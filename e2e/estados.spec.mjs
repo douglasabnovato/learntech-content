@@ -16,9 +16,22 @@ async function api(page, modo) {
   });
 }
 
+/* A contagem de /programs: "49 treinamentos" na produção até o deploy do learn-tech#175, e "49 programas" depois.
+   As duas valem, para o e2e não ficar vermelho no meio da troca. Com \b nas 2 pontas e sem o i (R19 do Esp QA do #72):
+   "149 programas" e "49 programasX" não passam. Depois do deploy do learn-tech#175, fixar só 'programas' (issue #73). */
+const CONTAGEM_PROGRAMAS = /\b49 (treinamentos|programas)\b/;
+
+/* O teste negativo do padrão: ele não depende de página, e falha se alguém tirar as âncoras. */
+test("a contagem de /programs: o padrão aceita só 49 e a palavra inteira", () => {
+  for (const certo of ["49 treinamentos", "49 programas", "Programas 49 programas"])
+    expect(CONTAGEM_PROGRAMAS.test(certo), certo).toBe(true);
+  for (const errado of ["149 programas", "49 programasX", "490 treinamentos", "49 Programa"])
+    expect(CONTAGEM_PROGRAMAS.test(errado), errado).toBe(false);
+});
+
 /* Listas: com a API lenta ou fora, o conteúdo vem da cópia de reserva. */
 const LISTAS = [
-  { site: "learn-tech", caminho: "/programs", texto: /49 treinamentos/i },
+  { site: "learn-tech", caminho: "/programs", texto: CONTAGEM_PROGRAMAS },
   { site: "bootcamps", caminho: "/", texto: /Concluídos/i },
   { site: "career", caminho: "/", texto: /Empresas Legais/i },
   { site: "tools", caminho: "/", texto: /Ferramentas que valeram o tempo/i },
@@ -89,5 +102,136 @@ for (const b of BUSCAS) {
     await expect(page.getByText(/nenhum|nada encontrado|sem resultado/i).first()).toBeVisible();
   });
 }
+
+/* Falha de carga de um pedaço no learn-tech (learn-tech#157-4, cenário B da revisão R19 do #156): o arquivo da Home
+   não chega (rede instável, ou uma aba aberta antes de um deploy). Em vez de tela branca, aparece "Algo não carregou"
+   com "Recarregar"; o menu continua funcionando, e navegar para outra página tira o erro.
+   O LimiteDeErro só existe a partir do learn-tech#156: enquanto ele não estiver no endereço testado (a produção vem da
+   main, que o autor atualiza), o teste é pulado com o motivo. Depois do deploy, ele passa a valer na próxima rodada
+   do e2e.yml (segundas, 09h23 UTC) ou num disparo manual (workflow_dispatch): o e2e não roda no deploy nem no PR.
+   Depois que a produção tiver o LimiteDeErro, o pulo vira um expect (revisão R19 do Esp QA, ressalva 2). */
+test.describe("learn-tech — falha de carga de uma página", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("a página que não carrega mostra 'Recarregar', e o menu recupera a navegação", async ({ page, request }) => {
+    const html = await (await request.get(base("learn-tech") + "/")).text();
+    const entrada = html.match(/src="(\/assets\/index-[^"]+\.js)"/)?.[1];
+    const js = entrada ? await (await request.get(base("learn-tech") + entrada)).text() : "";
+    test.skip(!js.includes("Algo não carregou"), "o LimiteDeErro (learn-tech#156) ainda não está neste endereço");
+
+    await page.route(/\/assets\/Home-[^/]+\.js$/, (rota) => rota.abort());
+    await page.goto(base("learn-tech") + "/");
+    await expect(page.getByRole("heading", { name: "Algo não carregou" })).toBeVisible();
+    await expect(page.getByRole("alert")).toBeVisible();
+    const recarregar = page.getByRole("button", { name: "Recarregar" });
+    await expect(recarregar).toBeVisible();
+    expect((await recarregar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(40);
+
+    await page.getByRole("link", { name: "Programas", exact: true }).first().click();
+    await expect(page).toHaveURL(/\/programs$/);
+    await expect(page.getByRole("heading", { name: "Algo não carregou" })).toHaveCount(0);
+    await expect(page.getByText(CONTAGEM_PROGRAMAS).first()).toBeVisible();
+  });
+});
+
+/* O pedaço do "Voltar ao topo" (ScrollToTop, sob demanda desde o learn-tech#170) não baixa: só o botão some, e a
+   página continua (sem LimiteDeErro em volta dele, o erro desmontava o app inteiro: R19 do #170, nota 3).
+   O teste conta os bloqueios e FALHA se nenhum pedaço for bloqueado (R19 do Esp QA do #67): sem isso, passaria calado
+   num endereço sem o pedaço. Por isso ele só vale contra o learn-tech com o #170 (a developer-mvp-2026, ou a produção
+   depois do deploy de quinta); o e2e.yml roda segunda às 09h23 UTC, depois que a developer daqui chegar à main. */
+test("learn-tech — sem o pedaço do 'Voltar ao topo', a página continua", async ({ page }) => {
+  const erros = [];
+  page.on("pageerror", (e) => erros.push(e.message));
+  let bloqueados = 0;
+  await page.route(/\/assets\/ScrollToTop-[^/]+\.js$/, (rota) => {
+    bloqueados += 1;
+    return rota.abort();
+  });
+  await page.goto(base("learn-tech") + "/");
+  await expect(page.locator("h1").first()).toBeVisible();
+  await expect(page.locator("#navbar")).toBeVisible();
+  await page.mouse.wheel(0, 1500);
+  await expect(page.locator("h1").first()).toBeAttached();
+  expect(erros, erros.join(" | ")).toEqual([]);
+  expect(bloqueados, "nenhum pedaço ScrollToTop-*.js foi bloqueado: o endereço testado não tem o learn-tech#170").toBeGreaterThan(0);
+});
+
+/* Guarda do cabeçalho do tools com fonte grande (tools#71, reduzida pela medida de 24/11/2026, refeita com a escala de
+   verdade): a 320 e 360 px, com o texto a 125% aplicado antes da 1ª pintura por adoptedStyleSheets (o documentElement
+   ainda é null no init script; um style nele não pegava, R19 do Esp QA do #69), confere que a fonte raiz é 20 px, que
+   o CLS fica em 0,1 ou menos (medido: 0,007 a 320 px e 0,064 a 360 px) e que a marca, as abas e o tema do cabeçalho
+   têm 44 px. */
+for (const largura of [320, 360]) {
+  test(`tools — cabeçalho estável a ${largura} px com o texto a 125%`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await page.addInitScript(() => {
+      globalThis.__cls = 0;
+      new globalThis.PerformanceObserver((lista) => {
+        for (const e of lista.getEntries()) if (!e.hadRecentInput) globalThis.__cls += e.value;
+      }).observe({ type: "layout-shift", buffered: true });
+      const folha = new globalThis.CSSStyleSheet();
+      folha.replaceSync("html { font-size: 125%; }");
+      globalThis.document.adoptedStyleSheets = [...globalThis.document.adoptedStyleSheets, folha];
+    });
+    await page.goto(base("tools") + "/");
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1500);
+    const r = await page.evaluate(() => {
+      const doc = globalThis.document;
+      const cabecalho = doc.querySelector("header, .site-header");
+      const alvos = cabecalho ? [".brand", ".tab", "#alternar-tema"].flatMap((s) => [...cabecalho.querySelectorAll(s)]) : [];
+      const pequenos = alvos
+        .map((e) => ({ nome: e.getAttribute("aria-label") || e.textContent.trim(), c: e.getBoundingClientRect() }))
+        .filter((a) => a.c.width < 44 || a.c.height < 44)
+        .map((a) => `${a.nome} ${a.c.width.toFixed(1)}x${a.c.height.toFixed(1)}`);
+      return {
+        fonte: globalThis.getComputedStyle(doc.documentElement).fontSize,
+        cls: globalThis.__cls,
+        alvos: alvos.length,
+        pequenos,
+      };
+    });
+    expect(r.fonte, "a escala de 125% não foi aplicada").toBe("20px");
+    expect(r.alvos, "a marca, as abas e o tema do cabeçalho não foram achados").toBeGreaterThanOrEqual(4);
+    expect(r.cls, `CLS do tools a ${largura} px com 125%: ${r.cls.toFixed(3)}`).toBeLessThanOrEqual(0.1);
+    expect(r.pequenos, r.pequenos.join(" | ")).toEqual([]);
+  });
+}
+
+/* O corpo de um artigo do learn-tech não chega (learn-tech#173): a API não responde e o pedaço local do corpo também
+   não baixa (rede instável, ou uma aba aberta antes de um deploy). No lugar do corpo aparece "Uma parte do artigo não
+   chegou" com "Recarregar"; o título continua, e "em preparação" fica só para o artigo que de fato não tem corpo.
+   Bloqueia as 2 fontes: só com a API fora, o pedaço local traz o corpo e o erro não aparece. Guarda (N): os 2 bloqueios
+   têm de acontecer, senão o teste passaria calado num endereço que mudou o nome do pedaço ou a rota da API. */
+test("learn-tech — artigo sem o corpo mostra 'Recarregar', não 'em preparação'", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const slug = "tecnicas-de-lideranca-e-equipes-produtivas";
+  const bloqueados = { api: 0, pedaco: 0 };
+  await page.route(
+    (u) => /\/v1\/learn-tech\/paginas\/blog\.json$/.test(u.pathname),
+    (rota) => {
+      bloqueados.api += 1;
+      return rota.abort();
+    },
+  );
+  await page.route(new RegExp(`/assets/${slug}-[^/]+\\.js$`), (rota) => {
+    bloqueados.pedaco += 1;
+    return rota.abort();
+  });
+  await page.goto(base("learn-tech") + "/blog/" + slug);
+  await expect(page.locator("h1")).toBeVisible();
+  /* A guarda vem antes da espera longa e falha rápido com o motivo (R19 do Esp QA do #87): sem um dos bloqueios, o
+     corpo chega, e a espera pelo "Recarregar" só daria tempo limite sem dizer por quê. */
+  const guarda = { timeout: 5_000 };
+  await expect.poll(() => bloqueados.api, { ...guarda, message: "a API do blog não foi bloqueada (a rota mudou?)" }).toBeGreaterThan(0);
+  await expect
+    .poll(() => bloqueados.pedaco, { ...guarda, message: "o pedaço do corpo não foi bloqueado (o nome mudou?)" })
+    .toBeGreaterThan(0);
+  const recarregar = page.getByRole("button", { name: "Recarregar" });
+  await expect(recarregar).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("Uma parte do artigo não chegou")).toBeVisible();
+  await expect(page.getByText(/em preparação/i)).toHaveCount(0);
+  expect((await recarregar.boundingBox())?.height ?? 0, "altura do Recarregar").toBeGreaterThanOrEqual(44);
+});
 
 /* Fim de estados.spec.mjs */
