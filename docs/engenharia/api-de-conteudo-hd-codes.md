@@ -7,7 +7,7 @@
 ## 1. O que já existe (e não muda)
 - **A leitura é estática:** `scripts/build.ts` valida `content/*.json` com Zod e gera `dist/v1/**.json`, servido pelos Static Assets com cache de 5 minutos (`cache-e-versionamento.md`). O Worker só atende escrita (acessos e mensagens) e saúde. **O desenho mantém isso:** busca e recomendação são geradas no build, e não custam invocação de Worker.
 - **O acervo** (`content/acervo.json`, schema `acervo.ts`) guarda o caminho de cada item do hd por hash, tipo e tamanho, nunca pelo nome do arquivo. Os estados são novo → extraido → triado → planejado (A1) → produzido → publicado → exibido.
-- **O tipo `disciplina`** (`disciplina.ts`, #47) existe, mas `dist/v1/learn-tech/disciplinas.json` ainda está vazio (`[]`).
+- **O tipo `disciplina`** (`disciplina.ts`, #47 e ADR 14) está na `main` desde 22/11. No build, `disciplinas.json` sai vazio (`[]`), porque não há nenhuma disciplina em `content/learn-tech/disciplinas/`. Na produção, a rota responde 404 (conferido em 30/11), porque o deploy da API é manual e é anterior ao tipo.
 - **O contrato é `/v1`:** campo novo entra como opcional, e nada se renomeia nem se remove.
 
 ## 2. Modelo de dados
@@ -44,7 +44,7 @@ Todos são estáticos, gerados no build e com o mesmo cache de 5 minutos.
 
 **Sem busca no servidor:** com até cerca de 2 mil materiais, o índice inteiro cabe num pedido de menos de 100 kB com gzip, e a busca roda no navegador em menos de 5 ms. Uma rota `/v1/busca?q=` no Worker só vale a pena se o índice passar de cerca de 1 MB. Com o plano gratuito, ela consumiria a cota de 100 mil invocações por dia.
 
-**Eficiência no learn-tech:** o índice é baixado sob demanda, quando a pessoa abre a busca, nunca na entrada. A entrada está em 278,5 kB, com teto de 285 kB.
+**Eficiência no learn-tech:** o índice é baixado sob demanda, quando a pessoa abre a busca, nunca na entrada. A entrada tinha 278,5 kB em 23/11 e 272,2 kB em 28/11, com teto de 285 kB.
 
 ## 4. Como o catálogo de 22/11 vira registros
 | O catálogo diz ("vira") | Itens | Vira o recurso | Site |
