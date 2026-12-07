@@ -41,42 +41,49 @@ test.describe("bootcamps", () => {
 
   /* A home hidrata a grade do prerender sem montar de novo (bootcamps#96, da R19 do #95). Uma diferença entre o HTML
      do build e a 1ª renderização no navegador (typeof window, BrowserRouter, localStorage) faz o React dar o erro #418,
-     montar de novo e trocar a capa, com tudo verde no Vitest. A capa prioritária é marcada assim que o parser a cria;
-     depois da hidratação, tem de ser o mesmo elemento, agora com o React ligado nele. */
-  test("home hidrata a casca do prerender sem erro e sem trocar a capa", async ({ page }) => {
-    const erros = [];
-    /* Um recurso que não baixa (o /_vercel/speed-insights fora da Vercel, por exemplo) não é erro de hidratação. */
-    page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && erros.push(m.text()));
-    page.on("pageerror", (e) => erros.push(e.message));
-    await page.addInitScript(() => {
-      /* Só a capa que o parser cria (documento ainda em "loading") conta como do prerender: o script do React é um
-         módulo e roda depois. Sem isso, a capa montada do zero também seria marcada (falso verde da mutação M3). */
-      new globalThis.MutationObserver((_, observador) => {
-        if (globalThis.document.readyState !== "loading") return observador.disconnect();
-        const capa = globalThis.document.querySelector('#root img[fetchpriority="high"]');
-        if (!capa) return;
-        capa.__doPrerender = true;
-        observador.disconnect();
-      }).observe(globalThis.document, { childList: true, subtree: true });
+     montar de novo e trocar a capa, com tudo verde no Vitest. O #root chega vazio: um script inline põe nele o
+     <template data-casca-home> (só em "/" sem "?"), com o documento ainda em "loading", e a capa prioritária é marcada
+     aí. Depois da hidratação, tem de ser o mesmo elemento, agora com o React ligado nele. Limite do método: uma
+     diferença só de atributo (um className que muda com typeof window) não gera erro no React 19 nem troca a capa, e
+     passa verde. Sem retry: uma falha intermitente de hidratação é o que se quer ver (R19 do Esp QA do lc#90). */
+  test.describe(() => {
+    test.describe.configure({ retries: 0 });
+    test("home hidrata a casca do prerender sem erro e sem trocar a capa", async ({ page }) => {
+      const erros = [];
+      /* Um recurso que não baixa (o /_vercel/speed-insights fora da Vercel, por exemplo) não é erro de hidratação. */
+      page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && erros.push(m.text()));
+      page.on("pageerror", (e) => erros.push(e.message));
+      await page.addInitScript(() => {
+        /* Só a capa posta no #root com o documento ainda em "loading" (pelo script inline da casca) conta como do
+           prerender: o script do React é um módulo e roda depois do parse. Sem isso, a capa montada do zero também
+           seria marcada (falso verde da mutação M3). */
+        new globalThis.MutationObserver((_, observador) => {
+          if (globalThis.document.readyState !== "loading") return observador.disconnect();
+          const capa = globalThis.document.querySelector('#root img[fetchpriority="high"]');
+          if (!capa) return;
+          capa.__doPrerender = true;
+          observador.disconnect();
+        }).observe(globalThis.document, { childList: true, subtree: true });
+      });
+      const resposta = await page.goto(base("bootcamps") + "/");
+      await page.waitForLoadState("networkidle");
+      /* Guarda (N): sem a capa no HTML do build, o teste não prova nada sobre a hidratação. */
+      expect(await resposta.text(), "o HTML da home não traz a casca do prerender").toMatch(/<img\b[^>]*fetchpriority="high"/i);
+      const capa = await page.evaluate(() => {
+        const atuais = [...globalThis.document.querySelectorAll('#root img[fetchpriority="high"]')];
+        const a = atuais[0];
+        return {
+          quantas: atuais.length,
+          doPrerender: Boolean(a?.__doPrerender),
+          comReact: Boolean(a && Object.keys(a).some((k) => k.startsWith("__reactFiber"))),
+        };
+      });
+      expect(capa.quantas, "nenhuma capa prioritária no #root").toBe(1);
+      expect(capa.doPrerender, "a capa foi trocada: o React montou de novo em vez de hidratar").toBe(true);
+      expect(capa.comReact, "o React não se ligou à capa do prerender").toBe(true);
+      /* 0 console.error e 0 erro de página: em produção, o React 19 manda o erro recuperável (#418) para o reportError. */
+      expect(erros, erros.join(" | ")).toEqual([]);
     });
-    const resposta = await page.goto(base("bootcamps") + "/");
-    await page.waitForLoadState("networkidle");
-    /* Guarda (N): sem a capa no HTML do build, o teste não prova nada sobre a hidratação. */
-    expect(await resposta.text(), "o HTML da home não traz a casca do prerender").toMatch(/<img\b[^>]*fetchpriority="high"/i);
-    const capa = await page.evaluate(() => {
-      const atuais = [...globalThis.document.querySelectorAll('#root img[fetchpriority="high"]')];
-      const a = atuais[0];
-      return {
-        quantas: atuais.length,
-        doPrerender: Boolean(a?.__doPrerender),
-        comReact: Boolean(a && Object.keys(a).some((k) => k.startsWith("__reactFiber"))),
-      };
-    });
-    expect(capa.quantas, "nenhuma capa prioritária no #root").toBe(1);
-    expect(capa.doPrerender, "a capa foi trocada: o React montou de novo em vez de hidratar").toBe(true);
-    expect(capa.comReact, "o React não se ligou à capa do prerender").toBe(true);
-    /* 0 console.error e 0 erro de página: em produção, o React 19 manda o erro recuperável (#418) para o reportError. */
-    expect(erros, erros.join(" | ")).toEqual([]);
   });
 
   test("evento mostra Veja também no ecossistema", async ({ page }) => {
