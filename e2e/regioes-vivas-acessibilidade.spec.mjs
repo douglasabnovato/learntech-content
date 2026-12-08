@@ -3,8 +3,10 @@
    - Uma região viva (aria-live diferente de off, ou os papéis status, log e alert) que envolve a grade faz o leitor de
      tela ler os cards todos a cada filtro ou busca. O certo é uma região só, no contador ("12 vagas encontradas").
      É a guarda da career#47 (career#48 e #52), do learn-tech#175 e dos outros 2 sites (item 15 da fila local).
-   - Em cada lista: exatamente 1 região viva, sem link nenhum dentro e com a contagem (um número, ou "nenhum").
-     Depois de uma busca sem resultado, continua 1 região, o texto muda e nenhum link entra numa região viva.
+   - Em cada lista: exatamente 1 região viva (o <output> conta: é status implícito), sem link nenhum dentro, com até
+     3 elementos e com a contagem (um número, ou "nenhum").
+     Depois de uma busca sem resultado, continua 1 região, o texto muda, e ela segue sem links e com até 3 elementos
+     (R19 do Esp QA do #93: K3 e K4).
    - Guarda de N: o "exatamente 1" falha também com 0 regiões, e a busca é achada pelo seletor dela. Se a marcação
      mudar, o teste fica vermelho em vez de passar com uma lista vazia.
    Na produção de 08/12/2026, às 20h55, os 4 sites já passavam (learn-tech "49 programas", bootcamps "27 eventos
@@ -19,7 +21,7 @@ const LISTAS = [
   { site: "tools", caminho: "/", busca: "#busca" },
 ];
 
-const VIVA = '[aria-live]:not([aria-live="off"]), [role="status"], [role="log"], [role="alert"]';
+const VIVA = '[aria-live]:not([aria-live="off"]), [role="status"], [role="log"], [role="alert"], output';
 /* Um termo que nenhum card tem. */
 const SEM_RESULTADO = "zzqxwv";
 const CONTAGEM = /\d|nenhum/i;
@@ -59,6 +61,10 @@ for (const l of LISTAS) {
     const depois = await lerRegioes(page);
     expect(depois, `regiões vivas depois da busca: ${JSON.stringify(depois)}`).toHaveLength(1);
     expect(depois[0].links, `depois da busca, a região viva ${depois[0].onde} envolve links`).toBe(0);
+    expect(
+      depois[0].elementos,
+      `depois da busca, a região viva ${depois[0].onde} envolve ${depois[0].elementos} elementos`,
+    ).toBeLessThanOrEqual(3);
     expect(depois[0].texto, "depois da busca, a região viva não diz a contagem").toMatch(CONTAGEM);
   });
 }
