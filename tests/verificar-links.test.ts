@@ -33,6 +33,15 @@ describe("extrairLinks", () => {
       { url: "https://c.dev/y", caminho: "$.corpo" },
     ]);
   });
+
+  it("num campo que é só a URL, mantém a pontuação do fim; num texto, tira (lc#58)", () => {
+    expect(extrairLinks({ url: "https://en.wikipedia.org/wiki/KaBuM!" })).toEqual([
+      { url: "https://en.wikipedia.org/wiki/KaBuM!", caminho: "$.url" },
+    ]);
+    expect(extrairLinks({ corpo: "Leia https://en.wikipedia.org/wiki/KaBuM!" })).toEqual([
+      { url: "https://en.wikipedia.org/wiki/KaBuM", caminho: "$.corpo" },
+    ]);
+  });
 });
 
 describe("classificar", () => {

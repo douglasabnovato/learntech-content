@@ -153,7 +153,7 @@
     "pricing": "Descontinuado",
     "thumb": "/media/tools/mockingbird.webp",
     "thumbPequena": "/media/tools/320/mockingbird.webp",
-    "site_url": "https://gomockingbird.com/home",
+    "site_url": "https://web.archive.org/web/20250428192858/https://gomockingbird.com/home",
     "slug": "mockingbird",
     "detalhe": {
       "resumo": "Ferramenta on-line de wireframes de baixa fidelidade que permitia criar, ligar e compartilhar esboços de telas no navegador. Segundo o AlternativeTo, o serviço foi encerrado e não está mais em operação.",
@@ -166,7 +166,7 @@
       "links": [
         {
           "label": "Site original (serviço encerrado)",
-          "url": "https://gomockingbird.com/home"
+          "url": "https://web.archive.org/web/20250428192858/https://gomockingbird.com/home"
         },
         {
           "label": "Alternativas listadas no AlternativeTo",
@@ -654,7 +654,7 @@
         },
         {
           "label": "GitHub (espelho): maykbrito/fronteditorv2, README",
-          "url": "https://github.winford.workers.dev/maykbrito/fronteditorv2"
+          "url": "https://github.com/maykbrito/fronteditorv2"
         },
         {
           "label": "GitHub: perfil maykbrito",
@@ -1144,7 +1144,7 @@
     "description": "Dashboards conectados a planilhas, bancos e Analytics, compartilháveis por link.",
     "category": "Dados",
     "pricing": "Gratuito",
-    "thumb": "https://www.google.com/s2/favicons?domain=datastudio.google.com&sz=256",
+    "thumb": "https://www.gstatic.com/analytics-lego/svg/ic_looker_studio.svg",
     "thumbFit": "contain",
     "site_url": "https://datastudio.google.com/",
     "slug": "data-studio",
@@ -1414,7 +1414,7 @@
         },
         {
           "label": "Pomofocus: llms.txt (resumo oficial do site)",
-          "url": "https://pomofocus.io/llms.txt"
+          "url": "https://web.archive.org/web/20260722134830/https://pomofocus.io/llms.txt"
         },
         {
           "label": "PCWorld: Struggling to concentrate? This free Pomodoro app fixes your focus",
@@ -1646,7 +1646,7 @@
         },
         {
           "label": "Documentação do Hashnode",
-          "url": "https://docs.hashnode.com"
+          "url": "https://hashnode.com/docs"
         },
         {
           "label": "Documentação: Publish from GitHub",
@@ -2420,7 +2420,7 @@
         },
         {
           "label": "Icons8 Blog: Icons8 pricing and user plans",
-          "url": "https://blog.icons8.com/articles/icons8-pricing-and-user-plans/amp"
+          "url": "https://web.archive.org/web/20250318004618/https://blog.icons8.com/articles/icons8-pricing-and-user-plans/amp/"
         },
         {
           "label": "Noun Project Blog: The Best Icon Sites for Commercial Use, A Complete Guide",
@@ -2713,7 +2713,7 @@
         },
         {
           "label": "UserJot: Canva Pricing 2025, Free vs Pro vs Teams",
-          "url": "https://userjot.com/blog/canva-pricing-2025-free-pro-teams-costs"
+          "url": "https://web.archive.org/web/20250809153521/https://userjot.com/blog/canva-pricing-2025-free-pro-teams-costs"
         }
       ],
       "relacionados": [
@@ -3399,7 +3399,7 @@
         },
         {
           "label": "Perguntas frequentes sobre licença",
-          "url": "https://staruml.io/faq"
+          "url": "https://web.archive.org/web/20250523205705/https://staruml.io/faq/"
         }
       ],
       "fontes": [
@@ -3409,7 +3409,7 @@
         },
         {
           "label": "StarUML: FAQ",
-          "url": "https://staruml.io/faq"
+          "url": "https://web.archive.org/web/20250523205705/https://staruml.io/faq/"
         },
         {
           "label": "Wikipedia: StarUML",
@@ -3560,11 +3560,11 @@
         },
         {
           "label": "Trailhead: unidades de negócio",
-          "url": "https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-business-units"
+          "url": "https://web.archive.org/web/20250429202111/https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-business-units"
         },
         {
           "label": "Trailhead: usuários e papéis",
-          "url": "https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-users-and-roles"
+          "url": "https://web.archive.org/web/20251018074803/https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-users-and-roles"
         },
         {
           "label": "Trailhead: importar dados de assinantes",
@@ -3598,11 +3598,11 @@
         },
         {
           "label": "Trailhead: Manage Business Units",
-          "url": "https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-business-units"
+          "url": "https://web.archive.org/web/20250429202111/https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-business-units"
         },
         {
           "label": "Trailhead: Manage Users and Roles",
-          "url": "https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-users-and-roles"
+          "url": "https://web.archive.org/web/20251018074803/https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-setup/manage-users-and-roles"
         },
         {
           "label": "Meta for Developers: Pricing on the WhatsApp Business Platform",
@@ -5102,7 +5102,7 @@
         },
         {
           "label": "LWSA: histórico da empresa",
-          "url": "https://ri.lwsa.tech/en/company/history/"
+          "url": "https://web.archive.org/web/20250618170756/https://ri.lwsa.tech/en/company/history/"
         },
         {
           "label": "Lojas que usam Wake Commerce (Wappalyzer)",
@@ -5120,7 +5120,7 @@
         },
         {
           "label": "LWSA RI: histórico (2016, aquisição da Fbits; 2023, lançamento da Wake)",
-          "url": "https://ri.lwsa.tech/en/company/history/"
+          "url": "https://web.archive.org/web/20250618170756/https://ri.lwsa.tech/en/company/history/"
         },
         {
           "label": "Central do Varejo: Wake lança campanha institucional WAKE&MAKE (28/10/2025)",

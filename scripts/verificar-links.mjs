@@ -63,6 +63,9 @@ const AGENTE = "Mozilla/5.0 (compatible; learntech-links/1.0; verificador de lin
 /** Percorre um valor JSON e devolve [{ url, caminho }] de toda URL http(s) achada, inclusive dentro de textos. */
 export function extrairLinks(valor, caminho = "$") {
   if (typeof valor === "string") {
+    /* Um campo que é só a URL vale inteiro: a pontuação do fim faz parte dela, como em ".../wiki/KaBuM!" (lc#58).
+       Dentro de texto, a pontuação do fim é da frase e sai. */
+    if (/^https?:\/\/[^\s"'<>]+$/.test(valor)) return [{ url: valor, caminho }];
     return [...valor.matchAll(/https?:\/\/[^\s"'<>()\]]+/g)].map((m) => ({ url: m[0].replace(/[.,;:!?]+$/, ""), caminho }));
   }
   if (Array.isArray(valor)) return valor.flatMap((item, i) => extrairLinks(item, `${caminho}[${i}]`));

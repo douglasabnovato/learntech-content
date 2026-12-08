@@ -814,7 +814,7 @@
     },
     {
       "label": "FastAPI — Tutorial: Dependencies",
-      "url": "https://fastapi.tiangolo.com/em/tutorial/dependencies"
+      "url": "https://fastapi.tiangolo.com/tutorial/dependencies/"
     },
     {
       "label": "FastAPI — Reference: Dependencies, Depends() and Security()",

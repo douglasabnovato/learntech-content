@@ -578,7 +578,7 @@
         },
         {
           "label": "Perfil da Revelo para candidatos (Brasil)",
-          "url": "https://home.revelo.com.br/empresas/revelo"
+          "url": "https://www.revelo.com/work"
         }
       ],
       "fontes": [
@@ -592,7 +592,7 @@
         },
         {
           "label": "Revelo Brasil: perfil da empresa Revelo",
-          "url": "https://home.revelo.com.br/empresas/revelo"
+          "url": "https://www.revelo.com/work"
         }
       ],
       "relacionados": [
@@ -765,7 +765,7 @@
     "title": "Rocketseat",
     "location": "Remote",
     "thumb": "./assets/thumb_good-companies/rocketseat.jpg",
-    "site_url": "https://rocketseat.gupy.io/",
+    "site_url": "https://www.rocketseat.com.br/",
     "category": "Education",
     "slug": "rocketseat",
     "detalhe": {
@@ -846,7 +846,7 @@
     "title": "GeekHunter",
     "location": "Remote",
     "thumb": "./assets/thumb_good-companies/geekhunter.jpg",
-    "site_url": "https://geekhunter.gupy.io/",
+    "site_url": "https://www.geekhunter.com.br/",
     "category": "Recruitment",
     "slug": "geekhunter",
     "detalhe": {
@@ -869,7 +869,7 @@
         },
         {
           "label": "Central de ajuda: como me candidatar a uma vaga",
-          "url": "https://suporte.geekhunter.com.br/support/solutions/articles/9000146331-como-faco-para-me-candidatar-a-uma-vaga-"
+          "url": "https://web.archive.org/web/20250517145817/https://suporte.geekhunter.com.br/support/solutions/articles/9000146331-como-faco-para-me-candidatar-a-uma-vaga-"
         }
       ],
       "fontes": [
@@ -883,7 +883,7 @@
         },
         {
           "label": "Central de Ajuda GeekHunter: Como faço para me candidatar a uma vaga?",
-          "url": "https://suporte.geekhunter.com.br/support/solutions/articles/9000146331-como-faco-para-me-candidatar-a-uma-vaga-"
+          "url": "https://web.archive.org/web/20250517145817/https://suporte.geekhunter.com.br/support/solutions/articles/9000146331-como-faco-para-me-candidatar-a-uma-vaga-"
         },
         {
           "label": "Forbes Brasil: Howdy.com compra GeekHunter e mira R$ 175 milhões em receita até 2024",
@@ -1145,11 +1145,11 @@
         },
         {
           "label": "Carreiras em tecnologia",
-          "url": "https://carreiras.itau.com.br/tecnologia"
+          "url": "https://web.archive.org/web/20250523041700/https://carreiras.itau.com.br/tecnologia"
         },
         {
           "label": "Busca de vagas",
-          "url": "https://carreiras.itau.com.br/busca-de-vagas"
+          "url": "https://web.archive.org/web/20250514074204/https://carreiras.itau.com.br/busca-de-vagas"
         }
       ],
       "fontes": [
@@ -1402,7 +1402,7 @@
     "title": "Pitang",
     "location": "Recife",
     "thumb": "/media/career/pitang.webp",
-    "site_url": "https://www.pitang.com/home",
+    "site_url": "https://www.pitang.com/",
     "category": "Software House",
     "slug": "pitang",
     "detalhe": {
@@ -1893,7 +1893,7 @@
   {
     "title": "Ambev Tech",
     "location": "Blumenau / Remote",
-    "thumb": "https://www.google.com/s2/favicons?domain=ambevtech.com.br&sz=128",
+    "thumb": "https://www.google.com/s2/favicons?domain=www.ambevtech.com.br&sz=128",
     "site_url": "https://ambevtech.gupy.io/",
     "category": "Software House",
     "slug": "ambev-tech",
