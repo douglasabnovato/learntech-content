@@ -106,6 +106,41 @@ test.describe("career", () => {
     await page.goto(base("career") + "/detalhe.html#tipo=empresas&id=abc-da-construcao");
     await expect(page.getByText("ABC da Construção").first()).toBeVisible();
   });
+
+  /* career#30: abrir o detalhe pelo card e voltar ao catálogo, que continua de pé. */
+  test("abre o detalhe pelo card e volta ao catálogo", async ({ page }) => {
+    await page.goto(base("career") + "/?secao=empresas");
+    const card = page.locator('a[href*="detalhe.html?tipo="]').first();
+    await expect(card).toBeVisible();
+    await card.click();
+    await expect(page).toHaveURL(/detalhe\.html\?tipo=/);
+    await expect(page.locator("h1").first()).not.toBeEmpty();
+    await page.goBack();
+    await expect(page.locator("#items-counter")).toBeVisible();
+    await expect(page.locator('a[href*="detalhe.html?tipo="]').first()).toBeVisible();
+  });
+
+  /* career#30: a seção de currículos lista os modelos e o accordion abre um de cada vez. */
+  test("currículos: lista os modelos e abre um pelo botão", async ({ page }) => {
+    await page.goto(base("career") + "/?secao=curriculos");
+    const itens = page.locator(".resume-item");
+    await expect(itens.first()).toBeVisible();
+    expect(await itens.count()).toBeGreaterThanOrEqual(3);
+    const gatilho = itens.nth(1).locator(".resume-item__trigger");
+    await gatilho.click();
+    await expect(gatilho).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".resume-item.is-open")).toHaveCount(1);
+  });
+
+  /* career#29 e #30: ?modelo=<slug> leva aos currículos com aquele modelo aberto, e só ele. */
+  test("link direto ?modelo= abre o modelo pedido", async ({ page }) => {
+    const slug = "transicao-de-carreira-para-dados";
+    await page.goto(base("career") + `/?modelo=${slug}`);
+    const item = page.locator(`.resume-item[data-slug="${slug}"]`);
+    await expect(item).toHaveClass(/is-open/);
+    await expect(item.locator(".resume-item__trigger")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".resume-item.is-open")).toHaveCount(1);
+  });
 });
 
 test.describe("tools", () => {
