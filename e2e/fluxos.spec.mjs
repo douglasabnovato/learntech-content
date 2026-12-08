@@ -112,10 +112,14 @@ test.describe("career", () => {
     await page.goto(base("career") + "/?secao=empresas");
     const card = page.locator('a[href*="detalhe.html?tipo="]').first();
     await expect(card).toBeVisible();
+    /* O h1 do detalhe tem de ser o nome do card clicado: "Carregando..." ou "Página não encontrada" não contam (R19). */
+    const nome = (await card.locator(".title").textContent())?.trim();
+    expect(nome).toBeTruthy();
     await card.click();
     await expect(page).toHaveURL(/detalhe\.html\?tipo=/);
-    await expect(page.locator("h1").first()).not.toBeEmpty();
+    await expect(page.locator("#detalhe-titulo")).toHaveText(nome);
     await page.goBack();
+    await expect(page).toHaveURL(/secao=empresas/);
     await expect(page.locator("#items-counter")).toBeVisible();
     await expect(page.locator('a[href*="detalhe.html?tipo="]').first()).toBeVisible();
   });
@@ -126,9 +130,16 @@ test.describe("career", () => {
     const itens = page.locator(".resume-item");
     await expect(itens.first()).toBeVisible();
     expect(await itens.count()).toBeGreaterThanOrEqual(3);
-    const gatilho = itens.nth(1).locator(".resume-item__trigger");
-    await gatilho.click();
-    await expect(gatilho).toHaveAttribute("aria-expanded", "true");
+    const segundo = itens.nth(1).locator(".resume-item__trigger");
+    const terceiro = itens.nth(2).locator(".resume-item__trigger");
+    await segundo.click();
+    await expect(segundo).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".resume-item.is-open")).toHaveCount(1);
+    /* Um de cada vez: abrir o 3º fecha o 2º (R19). */
+    await terceiro.click();
+    await expect(terceiro).toHaveAttribute("aria-expanded", "true");
+    await expect(segundo).toHaveAttribute("aria-expanded", "false");
+    await expect(itens.nth(1)).not.toHaveClass(/is-open/);
     await expect(page.locator(".resume-item.is-open")).toHaveCount(1);
   });
 
