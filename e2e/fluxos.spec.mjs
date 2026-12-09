@@ -199,6 +199,14 @@ test.describe("tools", () => {
     await page.keyboard.press("Home");
     await expect(tools).toBeFocused();
     await expect(painel).toHaveAttribute("aria-labelledby", "aba-tools");
+
+    /* A seta para a esquerda na primeira vai para a última, e na última volta à primeira (sev 1 da R19 do #94). */
+    await page.keyboard.press("ArrowLeft");
+    await expect(host).toBeFocused();
+    await expect(host).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("ArrowLeft");
+    await expect(tools).toBeFocused();
+    await expect(tools).toHaveAttribute("aria-selected", "true");
   });
 
   /* tools#58: abrir o detalhe a partir do card, e não só pelo endereço. O nome do card é o h1 do detalhe. */
