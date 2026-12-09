@@ -96,3 +96,18 @@ Cada decisão tem contexto, escolha e consequência. Mudou de ideia? Acrescente 
   - a OpenAPI ganha as duas rotas, e o recurso por item fica fora do `index.json`, como nos programas e eventos;
   - o exemplo da DCC013 fica em `tests/apoio/disciplina-dcc013.json`, como teste de formato, e não em `content/`. Conteúdo de disciplina só entra depois do A1 dela;
   - a página no learn-tech e a cópia (`npm run copias`) são um passo à parte.
+
+## ADR 15: Cópia dos eventos do bootcamps dividida em cards e conteúdo (09/12/2026)
+
+- **Contexto:** sem API configurada, o bootcamps começa a home com a cópia local dos eventos (`events.data.ts`), para a 1ª renderização bater com o HTML do prerender. A cópia leva os 27 eventos inteiros: 42,4 kB gzip, dos quais 40,2 kB são o `content` (texto longo, parágrafos, currículo, edições e fontes), que só a página do evento usa. É quase todo o pedaço `utils` (52,7 kB gzip) que a home baixa, e pesa no critério 7 do MVP ([bootcamps#73](https://github.com/douglasabnovato/bootcamps/issues/73): JS inicial ≤ 100 KB gzip). Decisão D05 do Líder, 09/12/2026, com o mesmo padrão da D20 (o blog do learn-tech).
+- **Decisão:**
+  - `npm run copias` grava `events.data.ts` só com os campos de card (tipo `BootcampEventCard`);
+  - o `content` de cada evento vai para `src/entities/event/api/conteudo/<slug>.ts`;
+  - o site carrega esse arquivo sob demanda, no detalhe, e o prerender junta os 2 no build.
+- **O que não muda:**
+  - o schema (`src/schemas/bootcamps.ts`) e a API: `/v1/bootcamps/eventos.json` e `/v1/bootcamps/eventos/{slug}.json` seguem com o evento inteiro;
+  - a OpenAPI.
+- **Consequência:**
+  - o slug do evento vira nome de arquivo e precisa casar com `^[a-z0-9-]+$` (o gerador falha se não casar);
+  - um evento que sai da API tem o arquivo de conteúdo apagado pela cópia, como os artigos do blog;
+  - no bootcamps, o detalhe sem API espera um pedaço a mais. A home e os filtros usam só o tipo de card.

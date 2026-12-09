@@ -72,14 +72,31 @@ function saidas() {
   const recursos = montarRecursos(conteudo);
   const recurso = (caminho) => recursos.find((x) => x.caminho === caminho).dados;
 
-  const eventos = [...recurso("bootcamps/eventos.json")].sort((a, b) => Number(a.id) - Number(b.id));
+  /* Eventos do bootcamps divididos (ADR 15, Decisão D05 de 09/12/2026, o padrão da D20): events.data.ts leva só os
+     campos de card, que a home, os filtros e o prerender da grade usam; o `content` de cada evento vai para
+     conteudo/<slug>.ts, que o detalhe carrega sob demanda. Antes, os 27 eventos inteiros (42,4 kB gzip, 40,2 kB
+     deles de content) entravam no JavaScript da home. */
+  const eventos = absolutizar([...recurso("bootcamps/eventos.json")].sort((a, b) => Number(a.id) - Number(b.id)));
   r.push({
     site: "bootcamps",
     arquivo: "src/entities/event/api/events.data.ts",
     texto:
-      CABECALHO("content/bootcamps/eventos/*.json") +
-      `import type { BootcampEvent } from "../model/types";\n\nexport const events: BootcampEvent[] = ${json(absolutizar(eventos))};\n`,
+      CABECALHO("content/bootcamps/eventos/*.json (só os campos de card; o content está em conteudo/<slug>.ts)") +
+      `import type { BootcampEventCard } from "../model/types";\n\n` +
+      `export const events: BootcampEventCard[] = ${json(eventos.map(({ content, ...card }) => card))};\n`,
   });
+  for (const e of eventos) {
+    if (!/^[a-z0-9-]+$/.test(e.slug)) throw new Error(`bootcamps: slug "${e.slug}" não serve de nome de arquivo`);
+    r.push({
+      site: "bootcamps",
+      arquivo: `src/entities/event/api/conteudo/${e.slug}.ts`,
+      pasta: "src/entities/event/api/conteudo",
+      texto:
+        CABECALHO(`content/bootcamps/eventos/*.json (o content de ${e.slug})`) +
+        `import type { BootcampEvent } from "../../model/types";\n\n` +
+        `const conteudo: BootcampEvent["content"] = ${json(e.content)};\n\nexport default conteudo;\n`,
+    });
+  }
 
   /* Blog do learn-tech dividido (Decisão LIDER D20, 20/11/2026): blogData.js leva só os campos de card e o lide,
      que a home, a lista, as trilhas e o topo do artigo usam; o resto de cada artigo vai para blog/<id>.js, que o
@@ -178,7 +195,8 @@ for (const s of saidas()) {
   fs.writeFileSync(destino, texto);
   console.log(`+ ${s.site}/${s.arquivo}`);
 }
-/* Pastas geradas arquivo a arquivo (o blog do learn-tech): o que sobrou de um artigo que saiu da API também é cópia velha. */
+/* Pastas geradas arquivo a arquivo (o blog do learn-tech e o content dos eventos do bootcamps): o que sobrou de um item
+   que saiu da API também é cópia velha. */
 const geradas = new Map();
 for (const s of saidas().filter((x) => x.pasta)) {
   const chave = path.join(SITES, s.site, s.pasta);
@@ -189,11 +207,11 @@ for (const [pasta, esperados] of geradas) {
   if (!fs.existsSync(pasta)) continue;
   for (const nome of fs.readdirSync(pasta).filter((n) => !esperados.has(n))) {
     if (conferir) {
-      console.log(`x ${path.relative(SITES, path.join(pasta, nome))} sobrando (artigo fora da API)`);
+      console.log(`x ${path.relative(SITES, path.join(pasta, nome))} sobrando (item fora da API)`);
       divergentes++;
     } else {
       fs.rmSync(path.join(pasta, nome));
-      console.log(`- ${path.relative(SITES, path.join(pasta, nome))} (artigo fora da API)`);
+      console.log(`- ${path.relative(SITES, path.join(pasta, nome))} (item fora da API)`);
     }
   }
 }
