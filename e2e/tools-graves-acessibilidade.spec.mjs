@@ -1,0 +1,38 @@
+/* tools-graves-acessibilidade.spec.mjs — a home e o detalhe do tools sem violação serious nem critical do axe (tools#58).
+   Entra no projeto "acessibilidade" (o testMatch pega o fim do nome). O acessibilidade.spec.mjs geral só falha com
+   "critical"; a tools#58 pede também 0 "serious", na home e no detalhe.
+   - Larguras 360 e 1440 px, com as regras WCAG 2.0, 2.1 e 2.2 A e AA.
+   - Guarda de N: a página tem de ter renderizado (1 h1 com texto) e o axe tem de ter conferido pelo menos 15 regras com
+     sucesso. Com a página em branco, o "0 violações" passaria calado.
+   Na produção, em 08/12/2026, às 23h10: 0 graves nas 4 combinações (30 regras na home, 21 no detalhe). */
+import AxeBuilder from "@axe-core/playwright";
+import { test, expect } from "./visitante.mjs";
+import { SITES } from "./sites.mjs";
+
+const PAGINAS = [
+  { nome: "home", caminho: "/" },
+  { nome: "detalhe", caminho: "/detalhe.html?id=figma" },
+];
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const MINIMO_DE_REGRAS = 15;
+
+for (const largura of [360, 1440]) {
+  for (const p of PAGINAS) {
+    test(`tools — ${p.nome} a ${largura} px: 0 violações serious ou critical do axe`, async ({ page }) => {
+      await page.setViewportSize({ width: largura, height: 800 });
+      await page.goto(SITES.tools.replace(/\/$/, "") + p.caminho);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("h1")).not.toHaveText(/^\s*$/);
+      await page.waitForLoadState("networkidle");
+
+      const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(r.passes.length, "o axe conferiu poucas regras: a página renderizou?").toBeGreaterThanOrEqual(MINIMO_DE_REGRAS);
+      const graves = r.violations
+        .filter((v) => ["critical", "serious"].includes(v.impact))
+        .map((v) => `${v.impact}: ${v.id} x${v.nodes.length} (${v.nodes[0]?.target?.join(" ") ?? ""})`);
+      expect(graves, graves.join("\n")).toEqual([]);
+    });
+  }
+}
+
+/* Fim de tools-graves-acessibilidade.spec.mjs */
