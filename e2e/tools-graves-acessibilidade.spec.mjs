@@ -8,8 +8,10 @@
         e passava calada (sev 2 da R19 do Esp QA do #96).
         - Home: pelo menos 6 cards no #catalogo. A 1ª página tem 12, mas 12 exato ficaria vermelho sem defeito se a
           paginação ou o catálogo mudassem (sev 1 da R19 do #97); 6 ainda pega a lista sumida ou cortada à metade.
-        - Detalhe: o article#detalhe com 2 h2 (links e fontes) e com o corpo deles, pelo menos 1 link ou item de lista.
-          Só os h2 deixavam passar as seções sem parágrafos e listas (o M15 da R19 do #97).
+        - Detalhe: o article#detalhe com 2 h2 (links e fontes) e com o corpo deles.
+          Só os h2 deixavam passar as seções sem parágrafos e listas (o M15 da R19 do #97). O corpo é contado por
+          seção: 2 seções com link ou item de lista, e não 1 no article inteiro, que deixava passar uma das 2
+          vazia (o M19 da R19 do #98).
      2. Regras: o axe tem de ter conferido um mínimo de regras com sucesso, por página, cerca de 90% do medido em 08/12
         (home 30 → 27, detalhe 21 → 19; sev 1 da R19 do #95). Pega a página quase vazia.
    Na produção, em 08/12/2026, às 23h10: 0 graves nas 4 combinações (30 regras na home, 21 no detalhe). */
@@ -25,7 +27,7 @@ const PAGINAS = [
     minimoDeRegras: 19,
     conteudo: [
       ["article#detalhe h2", 2],
-      ["article#detalhe section a[href], article#detalhe section li", 1],
+      ["article#detalhe section:has(a[href], li)", 2],
     ],
   },
 ];
