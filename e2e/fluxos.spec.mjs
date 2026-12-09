@@ -166,4 +166,50 @@ test.describe("tools", () => {
     await page.goto(base("tools") + "/detalhe.html#id=figma");
     await expect(page.getByText(/Figma/).first()).toBeVisible();
   });
+
+  /* tools#58: a troca de aba pelo teclado (padrão ARIA de abas, corrigido em 03/11/2026). Só a aba ativa entra no Tab;
+     as setas, o Home e o End movem o foco e já trocam a seção. */
+  test("abas pelo teclado: setas, Home e End trocam a seção e levam o foco", async ({ page }) => {
+    await page.goto(base("tools") + "/");
+    const tools = page.locator("#aba-tools");
+    const host = page.locator("#aba-host");
+    const painel = page.locator('[role="tabpanel"]');
+    await expect(tools).toHaveAttribute("aria-selected", "true");
+    await expect(painel).toHaveAttribute("aria-labelledby", "aba-tools");
+    await expect(host).toHaveAttribute("tabindex", "-1");
+
+    await tools.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(host).toBeFocused();
+    await expect(host).toHaveAttribute("aria-selected", "true");
+    await expect(host).toHaveAttribute("tabindex", "0");
+    await expect(tools).toHaveAttribute("aria-selected", "false");
+    await expect(tools).toHaveAttribute("tabindex", "-1");
+    await expect(painel).toHaveAttribute("aria-labelledby", "aba-host");
+    await expect(page).toHaveTitle(/Hospedagens/);
+
+    /* Com 2 abas, a seta para a direita na última volta à primeira. */
+    await page.keyboard.press("ArrowRight");
+    await expect(tools).toBeFocused();
+    await expect(tools).toHaveAttribute("aria-selected", "true");
+
+    await page.keyboard.press("End");
+    await expect(host).toBeFocused();
+    await expect(host).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("Home");
+    await expect(tools).toBeFocused();
+    await expect(painel).toHaveAttribute("aria-labelledby", "aba-tools");
+  });
+
+  /* tools#58: abrir o detalhe a partir do card, e não só pelo endereço. O nome do card é o h1 do detalhe. */
+  test("o card da busca abre o detalhe da ferramenta", async ({ page }) => {
+    await page.goto(base("tools") + "/");
+    await page.locator("#busca").fill("figma");
+    const link = page.locator('#catalogo a[href*="detalhe.html"]').first();
+    await expect(link).toBeVisible();
+    await link.click();
+    await expect(page).toHaveURL(/\/detalhe\.html\?id=figma/);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toContainText(/Figma/i);
+  });
 });
