@@ -63,7 +63,18 @@ const AGENTE = "Mozilla/5.0 (compatible; learntech-links/1.0; verificador de lin
 /** Percorre um valor JSON e devolve [{ url, caminho }] de toda URL http(s) achada, inclusive dentro de textos. */
 export function extrairLinks(valor, caminho = "$") {
   if (typeof valor === "string") {
-    return [...valor.matchAll(/https?:\/\/[^\s"'<>()\]]+/g)].map((m) => ({ url: m[0].replace(/[.,;:!?]+$/, ""), caminho }));
+    /* Um campo que é só a URL vale inteiro: a pontuação do fim faz parte dela, como em ".../wiki/KaBuM!" (lc#58).
+       Dentro de texto, a pontuação do fim é da frase e sai. */
+    if (/^https?:\/\/[^\s"'<>]+$/.test(valor)) return [{ url: valor, caminho }];
+    /* Parênteses podem ser da URL, como em ".../wiki/Java_(linguagem)" (R19 do lc#91): o ")" do fim só sai quando
+       não fecha um "(" da própria URL, como em "(veja https://a.dev/x)". */
+    return [...valor.matchAll(/https?:\/\/[^\s"'<>\]]+/g)].map((m) => {
+      let url = m[0].replace(/[.,;:!?]+$/, "");
+      while (url.endsWith(")") && (url.match(/\(/g)?.length ?? 0) < (url.match(/\)/g)?.length ?? 0)) {
+        url = url.slice(0, -1).replace(/[.,;:!?]+$/, "");
+      }
+      return { url, caminho };
+    });
   }
   if (Array.isArray(valor)) return valor.flatMap((item, i) => extrairLinks(item, `${caminho}[${i}]`));
   if (valor && typeof valor === "object") return Object.entries(valor).flatMap(([k, v]) => extrairLinks(v, `${caminho}.${k}`));

@@ -33,6 +33,24 @@ describe("extrairLinks", () => {
       { url: "https://c.dev/y", caminho: "$.corpo" },
     ]);
   });
+
+  it("num campo que é só a URL, mantém a pontuação do fim; num texto, tira (lc#58)", () => {
+    expect(extrairLinks({ url: "https://en.wikipedia.org/wiki/KaBuM!" })).toEqual([
+      { url: "https://en.wikipedia.org/wiki/KaBuM!", caminho: "$.url" },
+    ]);
+    expect(extrairLinks({ corpo: "Leia https://en.wikipedia.org/wiki/KaBuM!" })).toEqual([
+      { url: "https://en.wikipedia.org/wiki/KaBuM", caminho: "$.corpo" },
+    ]);
+  });
+
+  it("num texto, mantém os parênteses da URL e tira só o que fecha a frase (R19 do lc#91)", () => {
+    expect(
+      extrairLinks({ corpo: "Leia https://pt.wikipedia.org/wiki/Java_(linguagem_de_programação). E (veja https://c.dev/y)." }),
+    ).toEqual([
+      { url: "https://pt.wikipedia.org/wiki/Java_(linguagem_de_programação)", caminho: "$.corpo" },
+      { url: "https://c.dev/y", caminho: "$.corpo" },
+    ]);
+  });
 });
 
 describe("classificar", () => {
