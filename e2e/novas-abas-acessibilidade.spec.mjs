@@ -21,10 +21,8 @@ const PAGINAS = [
   { site: "tools", nome: "ferramenta", caminho: "/detalhe.html#id=figma", minimo: 3 },
 ];
 
-/* Vermelho esperado na produção. Tire a linha quando a parte do site estiver na produção. */
-const PENDENTE = {
-  "learn-tech": "learntech-content#70, parte do learn-tech (ainda sem PR)",
-};
+/* Vermelho esperado na produção, por site, até a parte dele chegar à main. Vazio desde a onda 5 (10/12/2026). */
+const PENDENTE = {};
 /* O sites.mjs testa a produção quando a variável do site não está definida. */
 const VARIAVEL = { "learn-tech": "E2E_LEARN_TECH", bootcamps: "E2E_BOOTCAMPS", career: "E2E_CAREER", tools: "E2E_TOOLS" };
 const contraProducao = (site) => !process.env[VARIAVEL[site]];
