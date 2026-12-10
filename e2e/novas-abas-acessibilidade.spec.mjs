@@ -41,7 +41,21 @@ const medir = () => {
     .filter((a) => {
       const d = globalThis.getComputedStyle(a, "::after");
       const mascara = `${d.maskImage || ""} ${d.webkitMaskImage || ""}`;
-      return d.content === "none" || d.content === "normal" || parseFloat(d.width) <= 0 || !mascara.includes("svg");
+      /* A largura pintada é a da caixa: width mais o padding. Num ::after inline (learn-tech#222), o width é "auto" e
+         o tamanho vem só do padding; num inline-block, vem do width (R19 do Esp QA do #103, sev 2). */
+      const largura =
+        (Number.isFinite(parseFloat(d.width)) ? parseFloat(d.width) : 0) + parseFloat(d.paddingLeft) + parseFloat(d.paddingRight);
+      const transparente = /rgba\(\d+, \d+, \d+, 0\)|transparent/.test(d.backgroundColor);
+      return (
+        d.content === "none" ||
+        d.content === "normal" ||
+        d.display === "none" ||
+        d.visibility === "hidden" ||
+        parseFloat(d.opacity) === 0 ||
+        transparente ||
+        !(largura > 0) ||
+        !mascara.includes("svg")
+      );
     })
     .map((a) => `"${a.textContent.trim().replace(/\s+/g, " ").slice(0, 40)}" → ${a.getAttribute("href")}`);
   return { medidos: links.length, semSeta };
