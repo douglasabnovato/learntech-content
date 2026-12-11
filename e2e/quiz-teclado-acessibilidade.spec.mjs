@@ -86,7 +86,7 @@ for (const largura of [360, 1440]) {
         const vistos = [];
         const anotar = () => {
           const pergunta = doc.getElementById(idTitulo)?.textContent?.trim() ?? "";
-          const comResultado = /Resposta (certa|errada)./.test(doc.body.textContent);
+          const comResultado = /Resposta (certa|errada)\./.test(doc.body.textContent);
           const marcada = doc.querySelector("input[name=answer]:checked")?.id ?? null;
           if (pergunta.startsWith("2") && (comResultado || marcada))
             vistos.push({ pergunta: pergunta.slice(0, 30), comResultado, marcada });
