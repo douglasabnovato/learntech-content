@@ -43,14 +43,18 @@ test("bootcamps · home: os chips de filtro têm a mesma altura com o fallback e
 
   await page.route(/\.woff2?(\?|$)/, (r) => r.abort());
   await page.goto(`${SITES.bootcamps}/`);
-  await page.locator(`[aria-label="${GRUPOS[1]}"]`).waitFor();
+  await page
+    .locator(`[aria-label="${GRUPOS[1]}"]`)
+    .waitFor({ timeout: 15_000 }); /* sem os chips, falha em 15 s, e não aos 300 (R19 do Esp QA do #104) */
   await page.evaluate(() => globalThis.document.fonts.ready);
   expect(await page.evaluate(raleway), "na 1ª varredura a Raleway tinha de estar bloqueada").toBe(false);
   const comFallback = await varrer(page);
 
   await page.unroute(/\.woff2?(\?|$)/);
   await page.reload();
-  await page.locator(`[aria-label="${GRUPOS[1]}"]`).waitFor();
+  await page
+    .locator(`[aria-label="${GRUPOS[1]}"]`)
+    .waitFor({ timeout: 15_000 }); /* sem os chips, falha em 15 s, e não aos 300 (R19 do Esp QA do #104) */
   await page.evaluate(() => globalThis.document.fonts.ready);
   expect(await page.evaluate(raleway), "na 2ª varredura a Raleway tinha de estar carregada").toBe(true);
   const comRaleway = await varrer(page);
