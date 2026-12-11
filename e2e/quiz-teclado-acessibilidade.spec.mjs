@@ -72,22 +72,30 @@ for (const largura of [360, 1440]) {
 
     test("na Próxima, a pergunta nova nunca aparece com o resultado da anterior", async ({ page }) => {
       await page.locator("label[for='option-0']").click();
-      await page.getByRole("button", { name: "Responder" }).click();
+      // Se escolher já respondesse, o Responder sumiria aqui: falha com mensagem, e não por timeout (R19 da QA no #106).
+      const responder = page.getByRole("button", { name: "Responder" });
+      await expect(responder, "o Responder sumiu depois de escolher: a escolha já respondeu").toBeVisible({ timeout: 3000 });
+      await responder.click();
       await expect(page.getByText(RESULTADO)).toHaveCount(1);
 
+      /* Âncoras pelo papel e pelo nome (R19 da QA no #106): o título é o que o aria-labelledby do radiogroup aponta, e a
+         Próxima é o botão com esse nome. O MutationObserver olha a página inteira, e não uma classe de layout. */
       const quadrosVelhos = await page.evaluate(async () => {
-        const quiz = globalThis.document.querySelector("[role=radiogroup]").closest("div.w-full");
+        const doc = globalThis.document;
+        const idTitulo = doc.querySelector("[role=radiogroup]").getAttribute("aria-labelledby");
         const vistos = [];
         const anotar = () => {
-          const pergunta = quiz.querySelector("h3")?.textContent?.trim() ?? "";
-          const comResultado = /Resposta (certa|errada)\./.test(quiz.textContent);
-          const marcada = quiz.querySelector("input[name=answer]:checked")?.id ?? null;
+          const pergunta = doc.getElementById(idTitulo)?.textContent?.trim() ?? "";
+          const comResultado = /Resposta (certa|errada)./.test(doc.body.textContent);
+          const marcada = doc.querySelector("input[name=answer]:checked")?.id ?? null;
           if (pergunta.startsWith("2") && (comResultado || marcada))
             vistos.push({ pergunta: pergunta.slice(0, 30), comResultado, marcada });
         };
         const obs = new globalThis.MutationObserver(anotar);
-        obs.observe(quiz, { subtree: true, childList: true, characterData: true, attributes: true });
-        [...quiz.querySelectorAll("button")].find((b) => /Próxima/.test(b.textContent)).click();
+        obs.observe(doc.body, { subtree: true, childList: true, characterData: true, attributes: true });
+        const proxima = [...doc.querySelectorAll("button")].find((b) => b.textContent.trim().startsWith("Próxima"));
+        if (!proxima) return "sem o botão Próxima";
+        proxima.click();
         anotar();
         await new Promise((r) => globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(r)));
         obs.disconnect();
