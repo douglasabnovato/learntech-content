@@ -16,16 +16,16 @@ async function api(page, modo) {
   });
 }
 
-/* A contagem de /programs: "49 treinamentos" na produção até o deploy do learn-tech#175, e "49 programas" depois.
-   As duas valem, para o e2e não ficar vermelho no meio da troca. Com \b nas 2 pontas e sem o i (R19 do Esp QA do #72):
-   "149 programas" e "49 programasX" não passam. Depois do deploy do learn-tech#175, fixar só 'programas' (issue #73). */
-const CONTAGEM_PROGRAMAS = /\b49 (treinamentos|programas)\b/;
+/* A contagem de /programs: "49 programas" (desde o deploy do learn-tech#175, conferido na produção em 12/12/2026; a
+   palavra antiga "treinamentos" não passa mais: learntech-content#73). Com \b nas 2 pontas e sem o i (R19 do Esp QA
+   do #72): "149 programas" e "49 programasX" não passam. */
+const CONTAGEM_PROGRAMAS = /\b49 programas\b/;
 
-/* O teste negativo do padrão: ele não depende de página, e falha se alguém tirar as âncoras. */
+/* O teste negativo do padrão: ele não depende de página, e falha se alguém tirar as âncoras ou voltar a aceitar a
+   palavra antiga. */
 test("a contagem de /programs: o padrão aceita só 49 e a palavra inteira", () => {
-  for (const certo of ["49 treinamentos", "49 programas", "Programas 49 programas"])
-    expect(CONTAGEM_PROGRAMAS.test(certo), certo).toBe(true);
-  for (const errado of ["149 programas", "49 programasX", "490 treinamentos", "49 Programa"])
+  for (const certo of ["49 programas", "Programas 49 programas"]) expect(CONTAGEM_PROGRAMAS.test(certo), certo).toBe(true);
+  for (const errado of ["149 programas", "49 programasX", "490 treinamentos", "49 Programa", "49 treinamentos"])
     expect(CONTAGEM_PROGRAMAS.test(errado), errado).toBe(false);
 });
 
