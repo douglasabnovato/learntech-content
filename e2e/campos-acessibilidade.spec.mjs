@@ -29,12 +29,10 @@ const PAGINAS = [
   { site: "tools", caminho: "/", campos: 1, busca: "#busca" },
 ];
 
-/* Vermelho esperado na produção até o deploy. Tire a linha quando o deploy do site sair. */
-const PENDENTE = {
-  bootcamps: "bootcamps#88",
-  career: "career#49",
-  tools: "tools#72",
-};
+/* Vermelho esperado na produção até o deploy. Tire a linha quando o deploy do site sair; ponha o site com a issue se
+   outra correção ficar pendente de deploy. Vazio desde 12/12/2026: o bootcamps#88, o career#49 e o tools#72 passaram na
+   produção (o test.fail deles deu "Expected to fail, but passed"). */
+const PENDENTE = {};
 /* O sites.mjs testa a produção quando a variável do site não está definida. */
 const VARIAVEL = { "learn-tech": "E2E_LEARN_TECH", bootcamps: "E2E_BOOTCAMPS", career: "E2E_CAREER", tools: "E2E_TOOLS" };
 const contraProducao = (site) => !process.env[VARIAVEL[site]];
@@ -181,7 +179,8 @@ for (const esquema of ["light", "dark"]) {
    Guarda de N: a busca existe, está focada e tem o texto digitado; sem ela, o teste falha em vez de passar calado.
    Contra a produção, este teste tem o test.fail; a busca que some fica vermelha no teste de guarda acima, sem test.fail.
    O rótulo precisa de tamanho de texto (um sr-only de 1x1 passava no toBeVisible) e de 4,5:1 (R19 do Esp QA do #78). */
-const PENDENTE_TEXTO = null; /* O learn-tech#179 foi ao ar com o #182 (25/11/2026, 14h24). Volte a pôr o id da issue se outra correção ficar pendente de deploy. */
+const PENDENTE_TEXTO =
+  null; /* O learn-tech#179 foi ao ar com o #182 (25/11/2026, 14h24). Volte a pôr o id da issue se outra correção ficar pendente de deploy. */
 test("learn-tech — texto digitado e de exemplo da busca com 4,5:1 com foco, e o rótulo visível", async ({ page }) => {
   test.fail(contraProducao("learn-tech") && !!PENDENTE_TEXTO, `deploy pendente: ${PENDENTE_TEXTO}`);
   await page.setViewportSize({ width: 360, height: 800 });
