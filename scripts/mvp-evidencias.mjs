@@ -11,7 +11,14 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REL = path.join(RAIZ, "e2e", "relatorios");
 const ler = (f) => (fs.existsSync(path.join(REL, f)) ? JSON.parse(fs.readFileSync(path.join(REL, f), "utf8")) : null);
 
-const texto = montarEvidencias({ resultado: ler("resultado.json"), acessibilidade: ler("acessibilidade.json"), lcp: ler("lcp.json") });
+const dataDe = (f) => (fs.existsSync(path.join(REL, f)) ? hojeLocal(fs.statSync(path.join(REL, f)).mtime) : null);
+const lcp = ler("lcp.json");
+const texto = montarEvidencias({
+  resultado: ler("resultado.json"),
+  acessibilidade: ler("acessibilidade.json"),
+  lcp,
+  datasArquivos: { "acessibilidade.json": dataDe("acessibilidade.json"), "lcp.json": lcp?.data ?? null },
+});
 const destino = path.join(RAIZ, "docs", "engenharia", "relatorios", `mvp-evidencias-${hojeLocal()}.md`);
 fs.mkdirSync(path.dirname(destino), { recursive: true });
 fs.writeFileSync(destino, texto);

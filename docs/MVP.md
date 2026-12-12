@@ -41,3 +41,4 @@ As linhas dos critérios 3, 6, 7, 8 e 11 têm um resumo gerado por comando: `npm
 - 10/11/2026: primeira tabela, depois do ciclo de acessibilidade e busca nos quatro sites.
 - 12/11/2026: critérios 3 e 6 passam a Atende (e2e na CI, #10; testes do SDK, #6); 11 com 166 testes e o contrato com os sites; 12 conferido por teste automático (#28).
 - 09/12/2026: critério 8 atualizado. O axe no modal do SDK existe desde 24/11 e 25/11 (#71 e #81) e passa com o SDK do repositório (5 de 5); falta o deploy da API, do autor. O "Falta do código" do topo deixou de citar o modal.
+- 12/12/2026: as linhas dos critérios 3, 6, 7, 8 e 11 passam a ter um resumo por comando (`npm run mvp:evidencias`, #40), citado abaixo da tabela.

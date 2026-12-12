@@ -49,6 +49,23 @@ describe("evidências do MVP", () => {
     expect(md).toContain("| 2026-12-12 | https://x.test/: LCP mediana 2,3 s (meta 2,5 s), performance 91 / 93 / 92 |");
     expect(md).toContain("1 violações critical ou serious em 2 páginas");
   });
+
+  it("o critério 11 destaca as falhas e diz os projetos da rodada", () => {
+    const md = montarEvidencias({ resultado, acessibilidade: null, lcp: null });
+    expect(md).toContain("| 11 Testes dos fluxos críticos | `npm run e2e` (projetos da rodada: acessibilidade, estados, fluxos) |");
+    expect(md).toContain("| 4 de 5 passaram, 1 pulados (**1 falhou**) |");
+  });
+
+  it("avisa quando o acessibilidade.json ou o lcp.json é de outra rodada", () => {
+    const md = montarEvidencias({
+      resultado,
+      acessibilidade: null,
+      lcp: null,
+      datasArquivos: { "acessibilidade.json": "2026-12-07", "lcp.json": "2026-12-11" },
+    });
+    expect(md).toContain("Atenção: `acessibilidade.json` é de 2026-12-07, e o `resultado.json` é de 2026-12-11.");
+    expect(md).not.toContain("`lcp.json` é de");
+  });
 });
 
 /* Fim de evidencias-mvp.test.ts */

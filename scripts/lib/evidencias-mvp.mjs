@@ -28,15 +28,14 @@ const fracao = (c) => (c.total ? `${c.ok} de ${c.total - c.pulados} passaram${c.
 const seg = (ms) => (ms / 1000).toFixed(1).replace(".", ",") + " s";
 
 /* As linhas do resumo. Sem o relatório de um critério, a linha diz o que rodar, em vez de inventar um número. */
-export function montarEvidencias({ resultado, acessibilidade, lcp, agora = new Date() }) {
+export function montarEvidencias({ resultado, acessibilidade, lcp, agora = new Date(), datasArquivos = {} }) {
   const dataE2e = resultado?.stats?.startTime ? hojeLocal(new Date(resultado.stats.startTime)) : null;
   const testes = resultado ? listarTestes(resultado) : [];
   const e2e = (projetos) => {
     if (!resultado) return "sem relatório: rode `npm run e2e`";
     const c = contar(testes, projetos);
-    return c.total
-      ? `${fracao(c)}${c.falhas ? ` (**${c.falhas} ${c.falhas === 1 ? "falhou" : "falharam"}**)` : ""}`
-      : `nenhum teste dos projetos ${projetos.join(", ")} nesta rodada`;
+    if (!c.total) return projetos ? `nenhum teste dos projetos ${projetos.join(", ")} nesta rodada` : "nenhum teste";
+    return `${fracao(c)}${c.falhas ? ` (**${c.falhas} ${c.falhas === 1 ? "falhou" : "falharam"}**)` : ""}`;
   };
   const graves = acessibilidade?.reduce?.((s, r) => s + r.violacoes.filter((v) => ["critical", "serious"].includes(v.impacto)).length, 0);
   const linhas = [
@@ -63,12 +62,19 @@ export function montarEvidencias({ resultado, acessibilidade, lcp, agora = new D
     },
     {
       criterio: "11 Testes dos fluxos críticos",
-      comando: "`npm run e2e` (todos os projetos)",
+      comando: resultado
+        ? `\`npm run e2e\` (projetos da rodada: ${[...new Set(testes.map((t) => t.projeto))].sort().join(", ") || "nenhum"})`
+        : "`npm run e2e`",
       data: dataE2e,
-      resultado: resultado ? (fracao(contar(testes)) ?? "nenhum teste") : "sem relatório: rode `npm run e2e`",
+      resultado: resultado ? e2e(null) : "sem relatório: rode `npm run e2e`",
     },
   ];
   const hoje = hojeLocal(agora);
+  /* O acessibilidade.json e o lcp.json podem ser de outra rodada (R19 do Esp QA do #114): a data de cada arquivo vai
+     num aviso quando não bate com a do resultado.json. */
+  const avisos = Object.entries(datasArquivos)
+    .filter(([, d]) => d && dataE2e && d !== dataE2e)
+    .map(([f, d]) => `- Atenção: \`${f}\` é de ${d}, e o \`resultado.json\` é de ${dataE2e}.`);
   return [
     `# Evidências do MVP (critérios 3, 6, 7, 8 e 11), geradas em ${hoje}`,
     "",
@@ -78,6 +84,7 @@ export function montarEvidencias({ resultado, acessibilidade, lcp, agora = new D
     "|---|---|---|---|",
     ...linhas.map((l) => `| ${l.criterio} | ${l.comando} | ${l.data ?? "—"} | ${l.resultado} |`),
     "",
+    ...(avisos.length ? [...avisos, ""] : []),
   ].join("\n");
 }
 
