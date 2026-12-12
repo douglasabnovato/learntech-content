@@ -268,6 +268,8 @@ const SDK_PRODUCAO = "https://learntech-content.douglasabnovato.workers.dev/sdk/
 async function novoContexto(browser, opcoes) {
   const contexto = await browser.newContext(opcoes);
   if (SDK_LOCAL) await contexto.route(/[/]sdk[/]identificacao[.]js/, (r) => r.fulfill({ path: SDK_LOCAL, contentType: "text/javascript" }));
+  /* Nenhuma identificação de teste chega ao D1 (learntech-content#38): o POST /v1/acessos do SDK é respondido aqui. */
+  await contexto.route(/[/]v1[/]acessos/, (r) => (r.request().method() === "POST" ? r.fulfill({ status: 204 }) : r.continue()));
   return contexto;
 }
 /* A falha esperada, amarrada à correção: sem o E2E_SDK, o teste tem test.fail só enquanto o SDK publicado não tem a
@@ -291,6 +293,64 @@ baseTest("learn-tech — modal de identificação: abre na 1ª visita com os 2 c
   await expect(dialogo.getByRole("button", { name: "Continuar" })).toBeVisible();
   await contexto.close();
 });
+
+/* O mesmo modal no career e no tools (learntech-content#38, critério 8 da API): o SDK é o mesmo, mas a página em volta
+   muda (fonte, cores, o que fica atrás). Na 1ª visita a 360 px, o axe olha só o modal (include no host do shadow DOM):
+   0 violações critical ou serious, com a guarda de que ele entrou no shadow DOM. O learn-tech tem os testes completos
+   abaixo. O bootcamps fica fora: a produção é publicada sem VITE_API_URL, então não carrega o SDK nem mostra o modal
+   (conferido em 12/12; é configuração do autor na Vercel). */
+/* O contraste do texto (#lt-texto) e da nota (.nota) do modal contra o fundo da caixa (WCAG 1.4.3). */
+const textosDoModal = (dialogo) => {
+  const cv = globalThis.document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgb = (c) => {
+    cv.fillStyle = "#fff";
+    cv.fillRect(0, 0, 1, 1);
+    cv.fillStyle = c;
+    cv.fillRect(0, 0, 1, 1);
+    return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  };
+  const lum = (c) =>
+    c
+      .map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const caixa = dialogo.closest(".caixa") ?? dialogo;
+  const fundo = lum(rgb(globalThis.getComputedStyle(caixa).backgroundColor));
+  const alvos = [...caixa.querySelectorAll("#lt-texto, .nota")];
+  const fracos = alvos
+    .map((e) => {
+      const [x, y] = [lum(rgb(globalThis.getComputedStyle(e).color)), fundo].sort((m, n) => n - m);
+      return { nome: e.id || e.className, c: (x + 0.05) / (y + 0.05) };
+    })
+    .filter((a) => a.c < 4.5)
+    .map((a) => `${a.nome} ${a.c.toFixed(2)}:1`);
+  return { medidos: alvos.length, fracos };
+};
+
+for (const site of ["career", "tools"]) {
+  baseTest(`${site} — modal de identificação: axe a 360 px na 1ª visita`, async ({ browser }) => {
+    const contexto = await novoContexto(browser, { viewport: { width: 360, height: 800 } });
+    const page = await contexto.newPage();
+    await page.goto(SITES[site].replace(/\/$/, "") + "/");
+    const dialogo = page.getByRole("dialog");
+    await expect(dialogo, "o modal não abriu na 1ª visita").toBeVisible();
+    const r = await new AxeBuilder({ page })
+      .include("#learntech-identificacao")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    const graves = r.violations.filter((v) => ["critical", "serious"].includes(v.impact)).map((v) => `${v.id} x${v.nodes.length}`);
+    expect(graves, graves.join(" | ")).toEqual([]);
+    const naSombra = [...r.passes, ...r.violations, ...r.incomplete]
+      .flatMap((v) => v.nodes)
+      .filter((n) => Array.isArray(n.target[0]) && n.target[0][0] === "#learntech-identificacao").length;
+    expect(naSombra, "o axe não entrou no shadow DOM do modal").toBeGreaterThanOrEqual(20);
+    /* No tools, o axe deixa o contraste do texto do modal como "incompleto" (não acha o fundo atrás da caixa) e passaria
+       calado com um cinza claro. Por isso o texto e a nota são medidos aqui contra o fundo da caixa: 4,5:1. */
+    const textos = await dialogo.evaluate(textosDoModal);
+    expect(textos.medidos, "o texto e a nota do modal não foram achados").toBe(2);
+    expect(textos.fracos, textos.fracos.join(" | ")).toEqual([]);
+    await contexto.close();
+  });
+}
 
 const contrastes = (form) => {
   const cv = globalThis.document.createElement("canvas").getContext("2d", { willReadFrequently: true });
