@@ -111,31 +111,41 @@ for (const b of BUSCAS) {
    frase no JS da entrada e ficaria "pulado" para sempre se a frase mudasse, se o LimiteDeErro saísse da entrada ou se
    o pedido da entrada falhasse. Só E2E_SEM_LIMITE=1 pula, para rodar contra um endereço antigo, sem o learn-tech#156.
    O teste conta os pedaços da Home bloqueados e falha se nenhum for: sem isso, passaria calado num endereço sem eles. */
-test.describe("learn-tech — falha de carga de uma página", () => {
-  test.use({ viewport: { width: 1440, height: 900 } });
+/* Nas 2 larguras (a 360 px pelo menu do celular: sugestão 4 da R19 do Esp QA do #64, learntech-content#65). */
+for (const { largura, altura, celular } of [
+  { largura: 1440, altura: 900, celular: false },
+  { largura: 360, altura: 800, celular: true },
+]) {
+  test.describe(`learn-tech — falha de carga de uma página (${largura} px)`, () => {
+    test.use({ viewport: { width: largura, height: altura } });
 
-  test("a página que não carrega mostra 'Recarregar', e o menu recupera a navegação", async ({ page }) => {
-    test.skip(process.env.E2E_SEM_LIMITE === "1", "E2E_SEM_LIMITE=1: endereço sem o LimiteDeErro (learn-tech#156)");
+    test("a página que não carrega mostra 'Recarregar', e o menu recupera a navegação", async ({ page }) => {
+      test.skip(process.env.E2E_SEM_LIMITE === "1", "E2E_SEM_LIMITE=1: endereço sem o LimiteDeErro (learn-tech#156)");
 
-    let bloqueados = 0;
-    await page.route(/\/assets\/Home-[^/]+\.js$/, (rota) => {
-      bloqueados++;
-      return rota.abort();
+      let bloqueados = 0;
+      await page.route(/\/assets\/Home-[^/]+\.js$/, (rota) => {
+        bloqueados++;
+        return rota.abort();
+      });
+      await page.goto(base("learn-tech") + "/");
+      await expect.poll(() => bloqueados, { message: "nenhum pedaço da Home foi bloqueado: o teste não provaria nada" }).toBeGreaterThan(0);
+      await expect(page.getByRole("heading", { name: "Algo não carregou" })).toBeVisible();
+      await expect(page.getByRole("alert")).toBeVisible();
+      const recarregar = page.getByRole("button", { name: "Recarregar" });
+      await expect(recarregar).toBeVisible();
+      expect((await recarregar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(40);
+
+      if (celular) {
+        await page.getByRole("button", { name: "Abrir menu" }).click();
+        await expect(page.getByRole("button", { name: "Fechar menu" }), "o menu do celular abre por cima do erro").toBeVisible();
+      }
+      await page.getByRole("link", { name: "Programas", exact: true }).locator("visible=true").first().click();
+      await expect(page).toHaveURL(/\/programs$/);
+      await expect(page.getByRole("heading", { name: "Algo não carregou" })).toHaveCount(0);
+      await expect(page.getByText(CONTAGEM_PROGRAMAS).first()).toBeVisible();
     });
-    await page.goto(base("learn-tech") + "/");
-    await expect.poll(() => bloqueados, { message: "nenhum pedaço da Home foi bloqueado: o teste não provaria nada" }).toBeGreaterThan(0);
-    await expect(page.getByRole("heading", { name: "Algo não carregou" })).toBeVisible();
-    await expect(page.getByRole("alert")).toBeVisible();
-    const recarregar = page.getByRole("button", { name: "Recarregar" });
-    await expect(recarregar).toBeVisible();
-    expect((await recarregar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(40);
-
-    await page.getByRole("link", { name: "Programas", exact: true }).first().click();
-    await expect(page).toHaveURL(/\/programs$/);
-    await expect(page.getByRole("heading", { name: "Algo não carregou" })).toHaveCount(0);
-    await expect(page.getByText(CONTAGEM_PROGRAMAS).first()).toBeVisible();
   });
-});
+}
 
 /* O pedaço do "Voltar ao topo" (ScrollToTop, sob demanda desde o learn-tech#170) não baixa: só o botão some, e a
    página continua (sem LimiteDeErro em volta dele, o erro desmontava o app inteiro: R19 do #170, nota 3).
