@@ -295,7 +295,7 @@ baseTest("learn-tech — modal de identificação: abre na 1ª visita com os 2 c
 });
 
 /* O mesmo modal no career e no tools (learntech-content#38, critério 8 da API): o SDK é o mesmo, mas a página em volta
-   muda (fonte, cores, o que fica atrás). Na 1ª visita a 360 px, o axe olha só o modal (include no host do shadow DOM):
+   muda (fonte, cores, o que fica atrás). Nos 2 esquemas de cor (R19 do Esp QA do #110), na 1ª visita a 360 px, o axe olha só o modal (include no host do shadow DOM):
    0 violações critical ou serious, com a guarda de que ele entrou no shadow DOM. O learn-tech tem os testes completos
    abaixo. O bootcamps fica fora: a produção é publicada sem VITE_API_URL, então não carrega o SDK nem mostra o modal
    (conferido em 12/12; é configuração do autor na Vercel). */
@@ -326,9 +326,14 @@ const textosDoModal = (dialogo) => {
   return { medidos: alvos.length, fracos };
 };
 
-for (const site of ["career", "tools"]) {
-  baseTest(`${site} — modal de identificação: axe a 360 px na 1ª visita`, async ({ browser }) => {
-    const contexto = await novoContexto(browser, { viewport: { width: 360, height: 800 } });
+for (const [site, esquema] of [
+  ["career", "light"],
+  ["career", "dark"],
+  ["tools", "light"],
+  ["tools", "dark"],
+]) {
+  baseTest(`${site} — modal de identificação: axe a 360 px na 1ª visita (${esquema})`, async ({ browser }) => {
+    const contexto = await novoContexto(browser, { viewport: { width: 360, height: 800 }, colorScheme: esquema });
     const page = await contexto.newPage();
     await page.goto(SITES[site].replace(/\/$/, "") + "/");
     const dialogo = page.getByRole("dialog");
