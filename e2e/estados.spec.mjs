@@ -106,21 +106,24 @@ for (const b of BUSCAS) {
 /* Falha de carga de um pedaço no learn-tech (learn-tech#157-4, cenário B da revisão R19 do #156): o arquivo da Home
    não chega (rede instável, ou uma aba aberta antes de um deploy). Em vez de tela branca, aparece "Algo não carregou"
    com "Recarregar"; o menu continua funcionando, e navegar para outra página tira o erro.
-   O LimiteDeErro só existe a partir do learn-tech#156: enquanto ele não estiver no endereço testado (a produção vem da
-   main, que o autor atualiza), o teste é pulado com o motivo. Depois do deploy, ele passa a valer na próxima rodada
-   do e2e.yml (segundas, 09h23 UTC) ou num disparo manual (workflow_dispatch): o e2e não roda no deploy nem no PR.
-   Depois que a produção tiver o LimiteDeErro, o pulo vira um expect (revisão R19 do Esp QA, ressalva 2). */
+   Desde que a produção tem o LimiteDeErro (conferido em 12/12/2026), o teste não é mais pulado: se o limite não
+   aparecer, ele FALHA (learntech-content#65, ressalva 2 da R19 do Esp QA do #64). O pulo sai também porque ele lia a
+   frase no JS da entrada e ficaria "pulado" para sempre se a frase mudasse, se o LimiteDeErro saísse da entrada ou se
+   o pedido da entrada falhasse. Só E2E_SEM_LIMITE=1 pula, para rodar contra um endereço antigo, sem o learn-tech#156.
+   O teste conta os pedaços da Home bloqueados e falha se nenhum for: sem isso, passaria calado num endereço sem eles. */
 test.describe("learn-tech — falha de carga de uma página", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("a página que não carrega mostra 'Recarregar', e o menu recupera a navegação", async ({ page, request }) => {
-    const html = await (await request.get(base("learn-tech") + "/")).text();
-    const entrada = html.match(/src="(\/assets\/index-[^"]+\.js)"/)?.[1];
-    const js = entrada ? await (await request.get(base("learn-tech") + entrada)).text() : "";
-    test.skip(!js.includes("Algo não carregou"), "o LimiteDeErro (learn-tech#156) ainda não está neste endereço");
+  test("a página que não carrega mostra 'Recarregar', e o menu recupera a navegação", async ({ page }) => {
+    test.skip(process.env.E2E_SEM_LIMITE === "1", "E2E_SEM_LIMITE=1: endereço sem o LimiteDeErro (learn-tech#156)");
 
-    await page.route(/\/assets\/Home-[^/]+\.js$/, (rota) => rota.abort());
+    let bloqueados = 0;
+    await page.route(/\/assets\/Home-[^/]+\.js$/, (rota) => {
+      bloqueados++;
+      return rota.abort();
+    });
     await page.goto(base("learn-tech") + "/");
+    await expect.poll(() => bloqueados, { message: "nenhum pedaço da Home foi bloqueado: o teste não provaria nada" }).toBeGreaterThan(0);
     await expect(page.getByRole("heading", { name: "Algo não carregou" })).toBeVisible();
     await expect(page.getByRole("alert")).toBeVisible();
     const recarregar = page.getByRole("button", { name: "Recarregar" });
