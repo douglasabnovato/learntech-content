@@ -60,6 +60,7 @@ Regra de cobertura: o mesmo material deve aparecer no máximo de projetos que o 
 | `npm run sitemaps` | Gera os sitemaps dos quatro sites |
 | `npm run e2e` | Playwright contra produção: fluxos, acessibilidade e capturas (`npx playwright install chromium` depois de atualizar o Playwright) |
 | `npm run progresso` | Placar de 0 a 100 |
+| `npm run kpis -- --revisoes <pasta>` | KPIs da semana numa tabela com o real e a meta: JS, LCP, CI, PRs revisados, MVP, HD e backlog. Precisa do `gh`; grava `docs/engenharia/relatorios/kpis-AAAA-MM-DD.md` |
 | `npm run deploy` | Build e publicação na Cloudflare (wrangler autenticado) |
 
 ## 6. Estabilidade: o que conferir antes de dar por pronto
