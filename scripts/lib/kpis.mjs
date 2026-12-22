@@ -14,11 +14,27 @@ export const mediana = (xs) => {
 /* Um KPI sem dado diz o que falta, e nunca vira 0. */
 export const semDado = (nome, meta, motivo) => ({ nome, real: `sem dado: ${motivo}`, meta, ok: null });
 
-/* Os endereços que o HTML carrega antes do 1º render: <script src> e <link rel="modulepreload">, só do próprio site. */
+/* As listas que um script do <head> põe em modulepreload quando a rota é "/" (learn-tech e bootcamps): m(["/assets/...", ...]).
+   Se o script fala em modulepreload e a lista não aparece, o formato mudou: melhor falhar que contar de menos. */
+function preloadsDaHome(html) {
+  const inline = [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map(([, c]) => c);
+  return inline
+    .filter((c) => c.includes("modulepreload"))
+    .flatMap((c) => {
+      const daHome = c.match(/==="\/"\)\{([\s\S]*?)\}\s*else\b/)?.[1] ?? "";
+      const urls = [...daHome.matchAll(/\bm\(\[([^\]]*)\]\)/g)].flatMap(([, l]) => [...l.matchAll(/"([^"]+)"/g)].map(([, u]) => u));
+      if (!urls.length) throw new Error("o script de modulepreload do <head> mudou de formato");
+      return urls;
+    });
+}
+
+/* Os endereços que o HTML da home carrega: <script src>, <link rel="modulepreload"> e o modulepreload feito por script. Só do
+   próprio site. */
 export function scriptsDoHtml(html, base) {
   const atributo = (tag, nome) => tag.match(new RegExp(`\\b${nome}\\s*=\\s*["']([^"']+)["']`, "i"))?.[1];
   const semComentarios = html.replace(/<!--[\s\S]*?-->/g, "");
   const enderecos = [
+    ...preloadsDaHome(semComentarios),
     ...[...semComentarios.matchAll(/<script\b[^>]*>/gi)].map(([t]) => atributo(t, "src")),
     ...[...semComentarios.matchAll(/<link\b[^>]*>/gi)]
       .filter(([t]) => /modulepreload/i.test(atributo(t, "rel") ?? ""))
@@ -35,9 +51,18 @@ export function scriptsDoHtml(html, base) {
   ];
 }
 
+/* O chunk inicial: o <script type="module" src> do HTML. Pelo nome não dá: um pedaço comum também se chama index-*.js. */
+export function entradaDoHtml(html, base) {
+  const src = html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .match(/<script\b(?=[^>]*\btype\s*=\s*["']module["'])[^>]*?\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+  return src ? new URL(src, base).href : null;
+}
+
 /* Os imports estáticos de um módulo, com caminho relativo ou absoluto. O import() sob demanda não conta. */
 export function importsEstaticos(js, endereco) {
-  const codigo = js.replace(/\/\*[\s\S]*?\*\//g, "");
+  /* Um texto como "a/*" não abre comentário: os textos entre aspas são pulados primeiro. */
+  const codigo = js.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\/\*[\s\S]*?\*\//g, (_, texto) => texto ?? "");
   const achados = [...codigo.matchAll(/(?:^|[;\n}])\s*(?:import|export)\s*(?:[\w$*{][^;"'()]*?from\s*)?["']([./][^"']*)["']/g)];
   return [...new Set(achados.map(([, u]) => new URL(u, endereco).href))];
 }

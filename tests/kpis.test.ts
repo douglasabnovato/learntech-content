@@ -14,6 +14,24 @@ describe("JS inicial", () => {
     expect(k.scriptsDoHtml(html, BASE)).toEqual([`${BASE}js/tema.js`, `${BASE}js/main.js`, `${BASE}js/render.js`]);
   });
 
+  it("conta o modulepreload que um script do <head> faz na home, e não o das outras rotas", () => {
+    const script = (corpo: string) =>
+      `<script>(function(){var p=location.pathname;function m(hs){e.rel="modulepreload"}${corpo}})()</script>`;
+    const html = script(`if(p==="/"){l.onload=function(){m(["/a/Home.js","/a/Seo.js"])}}else if(/x/.test(p)){m(["/a/Detail.js"])}`);
+    expect(k.scriptsDoHtml(html, BASE)).toEqual(["https://exemplo.test/a/Home.js", "https://exemplo.test/a/Seo.js"]);
+    expect(() => k.scriptsDoHtml(script("outroFormato()"), BASE)).toThrow(/mudou de formato/);
+  });
+
+  it("o chunk inicial é o script module do HTML, e não outro arquivo index-", () => {
+    const html = `<script src="/a/index-velho.js"></script><link rel="modulepreload" href="/a/index-2.js"><script type="module" crossorigin src="/a/index-1.js"></script>`;
+    expect(k.entradaDoHtml(html, BASE)).toBe("https://exemplo.test/a/index-1.js");
+    expect(k.entradaDoHtml("<p></p>", BASE)).toBeNull();
+  });
+
+  it("um /* dentro de um texto não esconde o import que vem depois", () => {
+    expect(k.importsEstaticos(`const g="a/*";import"./b.js";/* import "./c.js" */`, `${BASE}i.js`)).toEqual([`${BASE}b.js`]);
+  });
+
   it("segue os imports estáticos, normais e minificados, e deixa de fora o import() sob demanda", () => {
     const js = `import { a } from "./a.js";
 import "./b.js";
@@ -96,7 +114,7 @@ describe("MVP, HD e backlog", () => {
 | 3  | C | Parcial | x |
 | 4  | D | Não se aplica | x |
 
-| 1 | Outra tabela | Atende | x |
+| 1 | Outra tabela | Não atende | x |
 | 13 | Fora da régua | Atende | x |`;
 
   it("conta cada critério uma vez, pela tabela, e não pelo resumo nem por outra tabela", () => {

@@ -51,7 +51,8 @@ const baixar = async (url) => {
 };
 
 async function js({ site, url, metaKb, metaChunkKb }) {
-  const fila = k.scriptsDoHtml((await baixar(url)).toString("utf8"), url);
+  const html = (await baixar(url)).toString("utf8");
+  const fila = k.scriptsDoHtml(html, url);
   if (!fila.length) throw new Error("nenhum script no HTML");
   const pesos = new Map();
   while (fila.length) {
@@ -65,9 +66,9 @@ async function js({ site, url, metaKb, metaChunkKb }) {
   const gzip = [...pesos.values()].reduce((s, b) => s + gzipSync(b, { level: 9 }).length, 0) / 1000;
   const linhas = [k.kpiJs({ nome: `JS inicial da home, gzip: ${site}`, kb: gzip, metaKb })];
   if (metaChunkKb) {
-    const entrada = [...pesos].find(([u]) => /\/assets\/index-[^/]+\.js$/.test(u));
+    const entrada = pesos.get(k.entradaDoHtml(html, url));
     if (!entrada) throw new Error("o chunk inicial não está no HTML");
-    linhas.unshift(k.kpiJs({ nome: `Chunk inicial, sem gzip: ${site}`, kb: entrada[1].length / 1000, metaKb: metaChunkKb }));
+    linhas.unshift(k.kpiJs({ nome: `Chunk inicial, sem gzip: ${site}`, kb: entrada.length / 1000, metaKb: metaChunkKb }));
   }
   return linhas;
 }
@@ -75,14 +76,16 @@ async function js({ site, url, metaKb, metaChunkKb }) {
 const porRepo = async (f) => (await Promise.all(REPOS.map(f))).flat();
 const acervoEm = async (ref) => JSON.parse(await comando("git", ["show", `${ref}:content/acervo.json`])).itens;
 
+/* [nome, coleta, meta]: a meta aparece na linha mesmo quando a coleta falha. */
 const coletas = [
-  ...SITES.map((s) => [`JS inicial da home: ${s.site}`, () => js(s)]),
+  ...SITES.map((s) => [`JS inicial da home: ${s.site}`, () => js(s), s.metaKb ? `até ${s.metaKb} kB` : "sem meta"]),
   [
     "LCP no celular",
     () => {
       const arquivo = path.join(RAIZ, "e2e", "relatorios", "lcp.json");
       return k.kpisLcp(fs.existsSync(arquivo) ? JSON.parse(fs.readFileSync(arquivo, "utf8")) : null, hoje);
     },
+    "até 2,5 s",
   ],
   [
     "CI e e2e verdes (main e developer)",
@@ -92,6 +95,7 @@ const coletas = [
           gh(`repos/${DONO}/${r}/actions/runs?created=%3E%3D${desde}&per_page=100`, ".workflow_runs[] | {name, head_branch, conclusion}"),
         ),
       ),
+    "100%",
   ],
   [
     "PRs revisados (R19)",
@@ -109,6 +113,7 @@ const coletas = [
       );
       return k.kpiRevisados(prs, pasta && fs.readdirSync(pasta, { recursive: true }).map((a) => path.basename(String(a))));
     },
+    "100%",
   ],
   [
     "Critérios do MVP (main)",
@@ -122,14 +127,17 @@ const coletas = [
           ),
         ),
       ),
+    "100%",
   ],
   [
     "Itens do HD publicados na semana",
     async () => {
+      await comando("git", ["fetch", "--quiet", "origin", "developer"]);
       const antes = (await comando("git", ["rev-list", "-1", `--before=${desde}T00:00:00-03:00`, "origin/developer"])).trim();
       if (!antes) throw new Error("o histórico local não chega a uma semana atrás");
       return k.kpiHd(await acervoEm(antes), await acervoEm("origin/developer"));
     },
+    "sem meta",
   ],
   [
     "Idade do backlog",
@@ -140,17 +148,20 @@ const coletas = [
         ),
         agora.getTime(),
       ),
+    "sem meta",
   ],
 ];
 
 /* Uma coleta que falha vira "sem dado" na linha dela, e as outras seguem. */
+let falhas = 0;
 const kpis = (
   await Promise.all(
-    coletas.map(async ([nome, coletar]) => {
+    coletas.map(async ([nome, coletar, meta]) => {
       try {
         return await coletar();
       } catch (e) {
-        return k.semDado(nome, "—", String(e.message).split("\n")[0]);
+        falhas++;
+        return k.semDado(nome, meta, String(e.message).split("\n")[0].slice(0, 100));
       }
     }),
   )
@@ -158,10 +169,15 @@ const kpis = (
 
 const texto = k.tabela(kpis, { hoje, desde });
 const destino = path.join(RAIZ, "docs", "engenharia", "relatorios", `kpis-${hoje}.md`);
-fs.mkdirSync(path.dirname(destino), { recursive: true });
-fs.writeFileSync(destino, texto);
+/* Uma rodada com falha (sem rede, sem gh) não apaga a boa do mesmo dia. */
+const manter = falhas > 0 && fs.existsSync(destino);
+if (!manter) {
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  fs.writeFileSync(destino, texto);
+}
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, texto);
 console.log(texto);
-console.log(`Gravado em ${path.relative(RAIZ, destino)}`);
+const arquivo = path.relative(RAIZ, destino);
+console.log(manter ? `${falhas} coleta(s) falharam: ${arquivo}, de hoje, ficou como estava` : `Gravado em ${arquivo}`);
 
 /* Fim de kpis.mjs */
