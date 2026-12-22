@@ -51,11 +51,11 @@ for (const modo of ["lenta", "fora"]) {
 const DETALHES = [
   {
     site: "career",
-    caminho: "/detalhe.html#tipo=empresas&id=abc-da-construcao",
+    caminho: "/detalhe.html?tipo=empresas&id=abc-da-construcao",
     carregando: /Carregando/i,
     falha: /Não foi possível carregar/i,
   },
-  { site: "tools", caminho: "/detalhe.html#id=figma", carregando: /Carregando detalhes/i, falha: /Detalhes indisponíveis/i },
+  { site: "tools", caminho: "/detalhe.html?id=figma", carregando: /Carregando detalhes/i, falha: /Detalhes indisponíveis/i },
 ];
 
 for (const d of DETALHES) {
