@@ -18,7 +18,7 @@ const PAGINAS = [
   { site: "bootcamps", nome: "home", caminho: "/", minimo: 1 },
   { site: "career", nome: "home", caminho: "/", minimo: 3 },
   { site: "tools", nome: "home", caminho: "/", minimo: 3 },
-  { site: "tools", nome: "ferramenta", caminho: "/detalhe.html#id=figma", minimo: 3 },
+  { site: "tools", nome: "ferramenta", caminho: "/detalhe.html?id=figma", minimo: 3 },
 ];
 
 /* Vermelho esperado na produção, por site, até a parte dele chegar à main. Vazio desde a onda 5 (10/12/2026). */
