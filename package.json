@@ -34,6 +34,7 @@
     "ux:lcp": "node scripts/ux/lcp.mjs",
     "ux:resumo": "node scripts/ux/resumir-e2e.mjs",
     "mvp:evidencias": "node scripts/mvp-evidencias.mjs",
+    "kpis": "node scripts/kpis.mjs",
     "sitemaps": "node scripts/gerar-sitemaps.mjs",
     "auditar": "node scripts/auditar-dependencias.mjs",
     "hd:extrair": "python scripts/hd-extrair.py",
