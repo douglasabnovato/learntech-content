@@ -23,8 +23,8 @@ const resultado = {
 describe("evidências do MVP", () => {
   it("conta o test.fail que falhou como passou, e separa os pulados e as falhas", () => {
     const ts = listarTestes(resultado);
-    expect(contar(ts)).toEqual({ total: 6, ok: 4, pulados: 1, falhas: 1 });
-    expect(contar(ts, ["estados"])).toEqual({ total: 2, ok: 2, pulados: 0, falhas: 0 });
+    expect(contar(ts)).toEqual({ total: 6, ok: 4, pulados: 1, falhas: 1, repetidos: 0 });
+    expect(contar(ts, ["estados"])).toEqual({ total: 2, ok: 2, pulados: 0, falhas: 0, repetidos: 0 });
   });
 
   it("usa a data da rodada em Brasília, não a UTC nem a de hoje", () => {
@@ -54,6 +54,23 @@ describe("evidências do MVP", () => {
     const md = montarEvidencias({ resultado, acessibilidade: null, lcp: null });
     expect(md).toContain("| 11 Testes dos fluxos críticos | `npm run e2e` (projetos da rodada: acessibilidade, estados, fluxos) |");
     expect(md).toContain("| 4 de 5 passaram, 1 pulados (**1 falhou**) |");
+  });
+
+  it("marca o teste que só passou ao repetir, e não o que falhou nas 2 vezes", () => {
+    const rodou = (...status: string[]) => ({
+      projectName: "fluxos",
+      expectedStatus: "passed",
+      results: status.map((s) => ({ status: s })),
+    });
+    const r = {
+      stats: resultado.stats,
+      suites: [{ specs: [{ tests: [rodou("passed"), rodou("timedOut", "passed"), rodou("failed", "failed")] }] }],
+    };
+    expect(contar(listarTestes(r))).toEqual({ total: 3, ok: 2, pulados: 0, falhas: 1, repetidos: 1 });
+    expect(montarEvidencias({ resultado: r, acessibilidade: null, lcp: null })).toContain(
+      "| 2 de 3 passaram (**1 só ao repetir**) (**1 falhou**) |",
+    );
+    expect(montarEvidencias({ resultado, acessibilidade: null, lcp: null })).not.toContain("ao repetir");
   });
 
   it("avisa quando o acessibilidade.json ou o lcp.json é de outra rodada", () => {
