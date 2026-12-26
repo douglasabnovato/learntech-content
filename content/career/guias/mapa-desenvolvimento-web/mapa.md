@@ -3,14 +3,14 @@
 Marque só o que você consegue **mostrar**. A coluna da direita diz como. Os itens com ◦ podem esperar.
 
 ## Fundamentos
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | Lógica de programação | resolvo no papel antes do código |
 | ☐ | HTTP e seus verbos | digo qual verbo usar em cada caso |
 | ☐ | Como a internet funciona: DNS, navegador, hospedagem | explico o caminho de um endereço |
 
 ## HTML e CSS
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | HTML semântico | a página faz sentido sem CSS |
 | ☐ | Formulários | todo campo tem rótulo e mensagem de erro |
@@ -23,7 +23,7 @@ Marque só o que você consegue **mostrar**. A coluna da direita diz como. Os it
 | ☐ | ◦ CSS dentro do JavaScript, como Styled Components | digo o que se ganha e o que se perde |
 
 ## JavaScript
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | Métodos de listas e textos | troco um laço por `map` ou `filter` e volto |
 | ☐ | JSON | leio, transformo e gravo |
@@ -33,7 +33,7 @@ Marque só o que você consegue **mostrar**. A coluna da direita diz como. Os it
 | ☐ | TypeScript | descrevo o formato de um objeto |
 
 ## Git e GitHub
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | Comandos do dia a dia | desfaço um engano sem apagar tudo |
 | ☐ | Branch e pull request | cada mudança tem o seu |
@@ -42,7 +42,7 @@ Marque só o que você consegue **mostrar**. A coluna da direita diz como. Os it
 | ☐ | ◦ Avançado: rebase, bisect | acho o commit que quebrou |
 
 ## React
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | Componentes e propriedades | divido uma tela em partes |
 | ☐ | Estado, hooks e ciclo de vida | digo quando a tela é refeita |
@@ -53,7 +53,7 @@ Marque só o que você consegue **mostrar**. A coluna da direita diz como. Os it
 | ☐ | ◦ GraphQL | comparo com REST |
 
 ## Servidor e dados
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | Node: módulos e scripts do npm | crio um comando para o projeto |
 | ☐ | Express | separo rota, regra e dados |
@@ -66,7 +66,7 @@ Marque só o que você consegue **mostrar**. A coluna da direita diz como. Os it
 | ☐ | Publicação | subo uma versão e sei voltar à anterior |
 
 ## Testes
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | Unitário, com Jest, Vitest ou o do Node | testo o caso comum, o vazio e o errado |
 | ☐ | De tela, com Testing Library | procuro o botão pelo nome, como a pessoa faria |
@@ -77,7 +77,7 @@ Marque só o que você consegue **mostrar**. A coluna da direita diz como. Os it
 Mocha e Jasmine aparecem em projetos mais antigos. A ideia é a mesma.
 
 ## Trabalho em equipe
-| | Item | Sei quando |
+| Já sei | Item | Sei quando |
 |---|---|---|
 | ☐ | Kanban e Scrum | digo o que está parado, e por quê |
 | ☐ | Comunicação | aviso o atraso antes do prazo |

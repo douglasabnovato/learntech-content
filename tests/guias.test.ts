@@ -51,6 +51,19 @@ describe("texto dos guias", () => {
     }
   });
 
+  it("só o que é para levar é copiável: modelo, lacuna a preencher e bloco de código", () => {
+    const copiavel = '<blockquote class="guia-copiavel">';
+    expect(paraHtml("> Eu ajudo [quem] a [quê].")).toContain(copiavel);
+    expect(paraHtml("Antes, preencha:\n\n> **Situação:** o que acontecia?")).toContain(copiavel);
+    expect(paraHtml("> Oi.", { modelos: true })).toContain(copiavel);
+    expect(paraHtml("O caso:\n\n> Uma oficina, com [fonte](https://a.com).")).not.toContain("guia-copiavel");
+  });
+
+  it("coluna de caixas tem título", () => {
+    for (const g of guias)
+      for (const p of g.partes) expect(p.corpo, g.slug).not.toMatch(/<thead><tr><td><\/td>.*<\/thead>\s*<tbody>\s*<tr><td><label/);
+  });
+
   it("cada tabela tem um nome só dela na página", () => {
     for (const g of guias) {
       const nomes = g.partes.flatMap((p) => [...p.corpo.matchAll(/aria-label="(Tabela: [^"]+)"/g)].map((m) => m[1]));

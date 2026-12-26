@@ -39,6 +39,7 @@ export function montarGuia(meta, lerParte) {
     const titulos = [];
     const corpo = paraHtml(md, {
       respostas: nome === "exercicios",
+      modelos: idParte === "modelos-para-copiar",
       titulo(nivel, texto) {
         if (primeiro) {
           primeiro = false;

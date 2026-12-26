@@ -51,7 +51,7 @@ const RESPOSTA = /^\*\*(Resposta|Resolução)/;
 
 /* Converte um texto em HTML. `titulo(nivel, texto)` devolve { tag, id } de cada título, na ordem.
    Com `respostas`, o que vai de "Resposta" ou "Resolução" até o próximo título fica recolhido num <details>. */
-export function paraHtml(md, { titulo, respostas = false } = {}) {
+export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}) {
   const linhas = md.replace(/\r\n/g, "\n").split("\n");
   const saida = [];
   let recolhido = false;
@@ -118,8 +118,12 @@ export function paraHtml(md, { titulo, respostas = false } = {}) {
       /* Sob um título com "em inglês", o leitor de tela troca de idioma.
          Nos modelos, cada linha da citação é uma linha do texto a copiar: a quebra fica. */
       const paragrafos = dentro.join("\n").split(/\n\s*\n/);
+      /* Só ganha o botão "Copiar" o que é para levar: o que vem sob "Modelos para copiar" e o que tem lacuna a preencher.
+         Exemplo e enunciado são citação comum. */
+      const antes = linhas.slice(0, i - dentro.length).findLast((x) => x.trim()) ?? "";
+      const modelo = modelos || /\[[^\]]+\](?!\()/.test(dentro.join(" ")) || /\bpreencha\b/i.test(antes);
       saida.push(
-        `<blockquote class="guia-copiavel"${/\bem inglês\b/i.test(tituloAtual) ? ' lang="en"' : ""}>${paragrafos.map((p) => `<p>${p.split("\n").map(linha).join("<br />\n")}</p>`).join("\n")}</blockquote>`,
+        `<blockquote${modelo ? ' class="guia-copiavel"' : ""}${/\bem inglês\b/i.test(tituloAtual) ? ' lang="en"' : ""}>${paragrafos.map((p) => `<p>${p.split("\n").map(linha).join("<br />\n")}</p>`).join("\n")}</blockquote>`,
       );
       continue;
     }

@@ -4,6 +4,6 @@ export function slugDe(s: string): string;
 export function linha(texto: string): string;
 export function paraHtml(
   md: string,
-  opcoes?: { titulo?: (nivel: number, texto: string) => { tag: string; id: string } | null; respostas?: boolean },
+  opcoes?: { titulo?: (nivel: number, texto: string) => { tag: string; id: string } | null; respostas?: boolean; modelos?: boolean },
 ): string;
 export function textoDe(html: string): string;
