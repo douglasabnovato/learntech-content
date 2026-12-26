@@ -11,7 +11,7 @@ import "../../content/learn-tech/fundamentos-da-web/javascript/demonstracao/cena
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/javascript/", import.meta.url);
 
 const { Analise, Laboratorio, Tarefas: T, Valores } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const RESPOSTAS = Object.fromEntries(ler("exercicios.md").split(/^## /m).slice(1).map((p) => [parseInt(p, 10), /```js\n([\s\S]*?)```/.exec(p)?.[1]]));
 const pegar = (n, nome) => new Function(`${RESPOSTAS[n]}; return ${nome};`)();
 async function console_(codigo) {

@@ -10,7 +10,7 @@ import "../../content/learn-tech/fundamentos-da-web/css/demonstracao/cenas-da-au
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/css/", import.meta.url);
 
 const { Analise, Contas: C, Laboratorio } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const peso = (s) => C.especificidade(s).join("-");
 const valores = (cena, passo, painel) => Object.fromEntries(Laboratorio.rodar(cena).fotos[passo].paineis.find((p) => p.nome === painel).itens.map((i) => [i.chave, i.valor]));
 

@@ -11,7 +11,7 @@ const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/html-semantico
 
 const { Analise, Laboratorio, Medidas } = globalThis;
 const { repartir, quebrar, justificar, faixas } = Medidas;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI));
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const soma = (lista) => lista.reduce((t, n) => t + n, 0);
 const item = (base, cresce = 0, encolhe = 1, minimo = 0) => ({ base, cresce, encolhe, minimo });
 const quase = (real, esperado) => {

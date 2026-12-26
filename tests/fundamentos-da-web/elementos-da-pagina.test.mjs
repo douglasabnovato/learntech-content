@@ -11,7 +11,7 @@ import "../../content/learn-tech/fundamentos-da-web/elementos-da-pagina/demonstr
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/elementos-da-pagina/", import.meta.url);
 
 const { Analise, Contas, Laboratorio, Regras: R } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const passos = (cena, painel, chave) => Laboratorio.rodar(cena).fotos.map((f) => f.paineis.find((p) => p.nome === painel)?.itens.find((i) => i.chave === chave)?.valor);
 
 test("as cenas estão coerentes", () => conferirCenas(Laboratorio));

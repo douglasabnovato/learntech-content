@@ -16,7 +16,7 @@ import "../../content/learn-tech/fundamentos-da-web/react-e-redux/exemplo/montar
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/react-e-redux/", import.meta.url);
 
 const { Analise, EXEMPLOS, Laboratorio, Loja, criarMiniReact, montarTarefas, transformarJsx } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const CODIGO = Object.fromEntries(ler("exercicios.md").split(/^## /m).slice(1).map((p) => [parseInt(p, 10), [...p.matchAll(/```jsx?\n([\s\S]*?)```/g)].map((m) => m[1]).join("\n")]));
 const pegar = (n, nome) => new Function(`"use strict"; ${CODIGO[n]}; return ${nome};`)();
 

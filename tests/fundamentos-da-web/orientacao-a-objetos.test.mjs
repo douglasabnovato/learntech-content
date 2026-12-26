@@ -16,7 +16,7 @@ import "../../content/learn-tech/fundamentos-da-web/orientacao-a-objetos/demonst
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/orientacao-a-objetos/", import.meta.url);
 
 const { Analise, Cadeia, Laboratorio } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 // A última parte de código de cada exercício é a resposta. No 3, é o próprio enunciado.
 const CODIGO = Object.fromEntries(ler("exercicios.md").split(/^## /m).slice(1).map((p) => [parseInt(p, 10), [...p.matchAll(/```js\n([\s\S]*?)```/g)].map((m) => m[1])]));
 const pegar = (n, ...nomes) => new Function(`"use strict"; ${CODIGO[n].at(-1)}; return [${nomes}];`)();

@@ -12,7 +12,7 @@ const { Analise, Laboratorio } = globalThis;
 const { analisar, linhas, lerCelula, todos } = Analise;
 const problemas = (html) => analisar(html).problemas;
 const desenho = (html) => linhas(analisar(html).raiz).map((l) => "  ".repeat(l.nivel) + l.texto).join("\n");
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI), "utf8");
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI), "utf8").replaceAll("\r\n", "\n");
 // Os trechos de código de um exercício, como estão no arquivo.
 const exercicio = (numero) => {
   const parte = ler("exercicios.md").split(/^## /m).find((p) => p.startsWith(`${numero}. `));

@@ -12,7 +12,7 @@ import "../../content/learn-tech/fundamentos-da-web/linguagens-e-algoritmos/demo
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/linguagens-e-algoritmos/", import.meta.url);
 
 const { Analise, Laboratorio, Portugol: P, Programas, Quebra } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const saida = (codigo, entradas = []) => {
   const r = P.rodar(codigo, entradas);
   assert.equal(r.erro, null);

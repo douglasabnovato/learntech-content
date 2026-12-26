@@ -17,7 +17,7 @@ import "../../content/learn-tech/fundamentos-da-web/nodejs-e-apis/demonstracao/c
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/nodejs-e-apis/", import.meta.url);
 
 const { Analise, Laboratorio, criarApi } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const CODIGO = Object.fromEntries(ler("exercicios.md").split(/^## /m).slice(1).map((p) => [parseInt(p, 10), [...p.matchAll(/```js\n([\s\S]*?)```/g)].map((m) => m[1])]));
 const pegar = (n, nome) => new Function(`"use strict"; ${CODIGO[n].join("\n")}; return ${nome};`)();
 const JSON_ = { "content-type": "application/json" };

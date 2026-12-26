@@ -11,7 +11,7 @@ import "../../content/learn-tech/fundamentos-da-web/git-e-github/demonstracao/ce
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/git-e-github/", import.meta.url);
 
 const { Analise, Laboratorio, Missoes, Repo, preparar } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const EXERCICIOS = Object.fromEntries(
   ler("exercicios.md").split(/^## /m).slice(1).map((p) => [parseInt(p, 10), [...p.matchAll(/```bash\n([\s\S]*?)```/g)].flatMap((m) => m[1].trim().split("\n"))]),
 );

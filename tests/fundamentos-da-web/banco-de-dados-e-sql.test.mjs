@@ -12,7 +12,7 @@ import "../../content/learn-tech/fundamentos-da-web/banco-de-dados-e-sql/demonst
 const AQUI = new URL("../../content/learn-tech/fundamentos-da-web/banco-de-dados-e-sql/", import.meta.url);
 
 const { Analise, BIBLIOTECA, Laboratorio, RoteirosSql, Sql } = globalThis;
-const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString();
+const ler = (arquivo) => readFileSync(new URL(arquivo, AQUI)).toString().replaceAll("\r\n", "\n");
 const blocos = (texto) => [...texto.matchAll(/```sql\n([\s\S]*?)```/g)].map((m) => m[1]);
 const EXERCICIOS = Object.fromEntries(ler("exercicios.md").split(/^## /m).slice(1).map((p) => [parseInt(p, 10), blocos(p).join("\n")]));
 
