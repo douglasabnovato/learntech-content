@@ -38,6 +38,7 @@ const robots = (base) => `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xm
 const programas = fs.readdirSync(path.join(C, "learn-tech/programas")).map((f) => ler(`learn-tech/programas/${f}`));
 const blog = lista(ler("learn-tech/paginas/blog.json"));
 const eventos = fs.readdirSync(path.join(C, "bootcamps/eventos")).map((f) => ler(`bootcamps/eventos/${f}`));
+const guias = fs.existsSync(path.join(C, "career/guias/guias.json")) ? ler("career/guias/guias.json") : [];
 const comDetalhe = (arq) => lista(ler(arq)).filter((i) => i.slug && i.detalhe);
 
 const saidas = {
@@ -67,6 +68,7 @@ const saidas = {
     ...["empresas", "vagas", "perfis"].flatMap((t) =>
       comDetalhe(`career/${t}.json`).map((i) => `${SITES.career}/detalhe.html?tipo=${t}&id=${i.slug}`),
     ),
+    ...(guias.length ? [`${SITES.career}/guias/`, ...guias.map((g) => `${SITES.career}/guias/${g.slug}.html`)] : []),
   ],
   /* Set: se uma ferramenta e uma hospedagem tiverem o mesmo slug, o detalhe.html abre a mesma página. */
   tools: [

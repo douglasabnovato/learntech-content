@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "marca-pessoal",
+    "categoria": "Presença profissional",
+    "resumo": "O que as pessoas encontram quando procuram por você, e como fazer isso trabalhar a seu favor sem virar personagem nem expor a sua vida.",
+    "partes": [
+      { "arquivo": "guia.md", "rotulo": "O guia" },
+      { "arquivo": "modelos.md", "rotulo": "Modelos para copiar" },
+      { "arquivo": "exercicios.md", "rotulo": "Exercícios resolvidos" }
+    ],
+    "atualizadoEm": "2026-12-26"
+  }
+]
