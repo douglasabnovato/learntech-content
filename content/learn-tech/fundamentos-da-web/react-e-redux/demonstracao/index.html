@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que muda na tela?</title>
+<meta name="description" content="Componentes, props, estado, listas e Redux, passo a passo, com um editor de JSX que roda dentro da página.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<link rel="stylesheet" href="../../comum/editor-react.css">
+<style>
+#acoes { display:flex; flex-wrap:wrap; gap:.75rem; margin:1rem 0; }
+#historico { height:12rem; overflow:auto; }
+#estado { height:21rem; overflow:auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>O que muda na tela?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que o React vai mostrar.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Escreva um componente</h2>
+    <p>A página usa um React pequeno, feito para a aula. O código roda aqui mesmo: um laço sem fim trava a aba. Não cole código de quem você não conhece: ele roda nesta página.</p>
+    <div id="editor"></div>
+  </section>
+
+  <section aria-labelledby="t-loja">
+    <h2 id="t-loja">Volte no tempo com o Redux</h2>
+    <p>Cada botão despacha uma ação. Como o redutor não muda nada por dentro, os estados antigos continuam inteiros.</p>
+    <div id="acoes"></div>
+    <label>Momento <input id="momento" type="range" min="0" max="0" value="0"></label>
+    <p id="dito" role="status"></p>
+    <div class="lado">
+      <div><h3>Ações</h3><pre class="saida" id="historico" tabindex="0" role="region" aria-label="Ações"></pre></div>
+      <div><h3>Estado</h3><pre class="saida" id="estado" tabindex="0" role="region" aria-label="Estado"></pre></div>
+    </div>
+  </section>
+  <p><a href="../exemplo/index.html">Abrir o exemplo: uma lista de tarefas com React e Redux</a></p>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../banco-de-dados-e-sql/demonstracao/index.html">Anterior: Banco de dados e SQL</a><a href="../../react-hooks/demonstracao/index.html">Próxima: React Hooks</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="../../comum/editor.js"></script>
+<script src="../../comum/jsx.js"></script>
+<script src="../../comum/mini-react.js"></script>
+<script src="../../comum/editor-react.js"></script>
+<script src="loja.js"></script>
+<script src="exemplos.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+criarEditorReact($("editor"), EXEMPLOS, (React) => ({ ...Loja, ...Loja.ligar(React) }));
+
+function carrinho(estado = [], acao) {
+  switch (acao.type) {
+    case "carrinho/entrou": {
+      const ja = estado.some((i) => i.nome === acao.payload);
+      return ja ? estado.map((i) => (i.nome === acao.payload ? { ...i, quantos: i.quantos + 1 } : i)) : [...estado, { nome: acao.payload, quantos: 1 }];
+    }
+    case "carrinho/saiu": return estado.filter((i) => i.nome !== acao.payload);
+    default: return estado;
+  }
+}
+const cupom = (estado = false, acao) => (acao.type === "cupom/trocado" ? !estado : estado);
+const ACOES = { "Pôr pão": { type: "carrinho/entrou", payload: "pão" }, "Pôr leite": { type: "carrinho/entrou", payload: "leite" }, "Tirar pão": { type: "carrinho/saiu", payload: "pão" }, "Trocar cupom": { type: "cupom/trocado" }, "Ação desconhecida": { type: "nada/a-ver" } };
+const LIMITE = 30;
+const store = Loja.createStore(Loja.combineReducers({ carrinho, cupom }));
+const linha = [{ acao: "início", estado: store.getState() }];
+function ver() {
+  const n = Number($("momento").value);
+  $("dito").textContent = `Momento ${n} de ${linha.length - 1}.${n && linha[n].estado === linha[n - 1].estado ? " Nada mudou: é o mesmo objeto de antes." : ""}`;
+  const lista = $("historico");
+  lista.textContent = linha.map((x, k) => `${k === n ? "→" : " "} ${k}. ${x.acao}`).join("\n");
+  // A seta fica sempre à vista, mesmo com muitas ações.
+  const altura = parseFloat(getComputedStyle(lista).lineHeight);
+  lista.scrollTop = Math.max(0, (n + 1.5) * altura - lista.clientHeight);
+  $("estado").textContent = JSON.stringify(linha[n].estado, null, 2);
+}
+for (const [nome, acao] of Object.entries(ACOES)) {
+  const b = criar("button", nome);
+  b.type = "button";
+  b.addEventListener("click", () => {
+    if (linha.length > LIMITE) return void ($("dito").textContent = `Chegou ao limite de ${LIMITE} ações. Recarregue a página para recomeçar.`);
+    store.dispatch(acao);
+    linha.push({ acao: `${acao.type}${acao.payload ? ` ${acao.payload}` : ""}`, estado: store.getState() });
+    $("momento").max = linha.length - 1;
+    $("momento").value = linha.length - 1;
+    ver();
+  });
+  $("acoes").append(b);
+}
+$("momento").addEventListener("input", ver);
+ver();
+</script>
+</body>
+</html>

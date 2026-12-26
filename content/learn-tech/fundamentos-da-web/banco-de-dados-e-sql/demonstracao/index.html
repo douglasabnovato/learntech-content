@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que o banco devolve?</title>
+<meta name="description" content="Tabelas, chaves, junções, grupos e transações em SQL, passo a passo, com um banco que roda dentro da página.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+.rolar { overflow-x:auto; max-width:100%; }
+table { border-collapse:collapse; margin:.25rem 0 1rem; }
+caption { text-align:left; white-space:nowrap; font-weight:600; padding:.25rem 0; }
+th, td { text-align:left; padding:.3rem .8rem .3rem 0; border-bottom:1px solid; white-space:nowrap; }
+td.vazio { font-style:italic; }
+#sql { min-height:9rem; }
+#aviso, #dito { font-weight:600; min-height:3.2em; }
+@media (max-width:30rem) { #aviso { min-height:4.8em; } }
+#resultado { min-height:16rem; }
+#par { min-height:18rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>O que o banco devolve?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o resultado.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-juntar">
+    <h2 id="t-juntar">Troque o tipo de junção</h2>
+    <p>Duda não tem empréstimo. O empréstimo de Sal está sem leitor.</p>
+    <label>Tipo <select id="tipo"></select></label>
+    <p id="dito" role="status"></p>
+    <div id="par"></div>
+  </section>
+
+  <section aria-labelledby="t-banco">
+    <h2 id="t-banco">Escreva a sua consulta</h2>
+    <p>O banco roda dentro desta página. Pode apagar tudo: o botão Recomeçar traz os dados de volta. Aqui, 7 / 2 dá 3,5, como no MySQL. No SQLite, dá 3.</p>
+    <form id="consulta">
+      <label>Começar de um exemplo <select id="exemplo"></select></label>
+      <label>SQL <textarea id="sql" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+      <div class="botoes"><button class="principal">Rodar</button><button type="button" id="recomecar">Recomeçar os dados</button></div>
+    </form>
+    <p id="aviso" role="status"></p>
+    <div id="resultado"></div>
+    <h3>As tabelas agora</h3>
+    <div id="tabelas"></div>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../nodejs-e-apis/demonstracao/index.html">Anterior: Node.js e APIs</a><a href="../../react-e-redux/demonstracao/index.html">Próxima: React e Redux</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="sql.js"></script>
+<script src="../exemplo/biblioteca.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+const MAXIMO = 100;
+function desenhar(titulo, colunas, linhas) {
+  const rolar = criar("div", undefined, "rolar");
+  rolar.tabIndex = 0;
+  rolar.setAttribute("role", "region");
+  rolar.setAttribute("aria-label", titulo);
+  const tabela = document.createElement("table");
+  tabela.createCaption().textContent = linhas.length ? titulo : `${titulo}: nenhuma linha`;
+  const topo = tabela.createTHead().insertRow();
+  for (const c of colunas) {
+    const th = criar("th", c);
+    th.scope = "col";
+    topo.append(th);
+  }
+  const corpo = tabela.createTBody();
+  for (const l of linhas.slice(0, MAXIMO)) {
+    const tr = corpo.insertRow();
+    for (const v of l) tr.append(criar("td", v === null ? "NULL" : String(v), v === null ? "vazio" : undefined));
+  }
+  rolar.append(tabela);
+  return rolar;
+}
+
+const TIPOS = {
+  "JOIN": "Só os pares completos.",
+  "LEFT JOIN": "Todos os leitores, com ou sem empréstimo.",
+  "RIGHT JOIN": "Todos os empréstimos, com ou sem leitor.",
+  "FULL JOIN": "Todos dos dois lados. O MySQL não tem este tipo.",
+};
+const pequeno = Sql.novo();
+pequeno.rodar("CREATE TABLE leitores (id INTEGER, nome TEXT); CREATE TABLE emprestimos (leitor_id INTEGER, livro TEXT); INSERT INTO leitores VALUES (1, 'Bia'), (2, 'Caio'), (3, 'Duda'); INSERT INTO emprestimos VALUES (1, 'Contos'), (1, 'Cartas'), (2, 'Contos'), (NULL, 'Sal');");
+for (const t of Object.keys(TIPOS)) $("tipo").add(new Option(t));
+function juntar() {
+  const tipo = $("tipo").value;
+  const [r] = pequeno.rodar(`SELECT l.nome, e.livro FROM leitores l ${tipo} emprestimos e ON e.leitor_id = l.id`);
+  $("dito").textContent = `${r.linhas.length} linhas. ${TIPOS[tipo]}`;
+  $("par").replaceChildren(desenhar(`leitores ${tipo} emprestimos`, r.colunas, r.linhas));
+}
+$("tipo").addEventListener("change", juntar);
+juntar();
+
+const EXEMPLOS = {
+  "Livros por ano": "SELECT titulo, ano\nFROM livros\nORDER BY ano DESC, titulo;",
+  "Livros que estão fora": "SELECT l.titulo, p.nome, e.saida\nFROM emprestimos e\nJOIN livros l ON l.id = e.livro_id\nJOIN leitores p ON p.id = e.leitor_id\nWHERE e.volta IS NULL\nORDER BY e.saida;",
+  "Quantos por leitor": "SELECT p.nome, COUNT(e.id) AS total\nFROM leitores p\nLEFT JOIN emprestimos e ON e.leitor_id = p.id\nGROUP BY p.id, p.nome\nORDER BY total DESC, p.nome;",
+  "Livros sem autoria": "SELECT titulo\nFROM livros\nWHERE id NOT IN (SELECT livro_id FROM livro_autor);",
+  "Cadastrar e ver": "INSERT INTO leitores (nome, cidade) VALUES ('Eli', 'Natal');\nSELECT * FROM leitores;",
+  "Apagar um livro emprestado": "DELETE FROM livros WHERE id = 1;",
+  "Coluna fora do grupo": "SELECT ano, titulo, COUNT(*)\nFROM livros\nGROUP BY ano;",
+};
+let banco;
+const mostrarTabelas = () => $("tabelas").replaceChildren(...banco.tabelas().map((t) => desenhar(t.nome, t.colunas, t.linhas)));
+function recomecar() {
+  banco = Sql.novo();
+  banco.rodar(BIBLIOTECA);
+  $("aviso").textContent = "";
+  $("resultado").replaceChildren();
+  mostrarTabelas();
+}
+for (const nome of Object.keys(EXEMPLOS)) $("exemplo").add(new Option(nome));
+const carregar = () => ($("sql").value = EXEMPLOS[$("exemplo").value]);
+$("exemplo").addEventListener("change", carregar);
+$("recomecar").addEventListener("click", recomecar);
+$("consulta").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const respostas = banco.rodar($("sql").value);
+  const r = respostas.at(-1);
+  const consulta = respostas.findLast((x) => x.linhas);
+  const quantas = (n) => `${n} ${n === 1 ? "linha" : "linhas"}`;
+  $("aviso").textContent = !r ? "Escreva um comando." : r.erro ? `Erro: ${r.erro}.` : r.linhas ? `${quantas(r.linhas.length)}.${r.linhas.length > MAXIMO ? ` Mostrando ${MAXIMO}.` : ""}` : r.aviso ? `Certo: ${r.aviso}.` : `Certo: ${quantas(r.mudou)} no comando.`;
+  $("resultado").replaceChildren(...(consulta ? [desenhar("Resultado", consulta.colunas, consulta.linhas)] : []));
+  mostrarTabelas();
+});
+carregar();
+recomecar();
+</script>
+</body>
+</html>

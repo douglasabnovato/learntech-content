@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  --fundo: #ffffff; --texto: #20242c; --suave: #5b6472; --marca: #7a2f8f; --sobre: #ffffff; --linha: #808a98;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #14161c; --texto: #e9ebf0; --suave: #abb3c0; --marca: #dba6ea; --sobre: #14161c; --linha: #768090; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 1.05rem/1.5 system-ui, sans-serif; }
+main { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { line-height: 1.2; }
+section { margin-top: 2rem; }
+:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--marca); border-radius: .5rem; background: var(--marca); color: var(--sobre); font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { border-color: var(--linha); background: none; color: var(--suave); cursor: default; }
+.contador { display: flex; align-items: center; gap: 1rem; }
+.contador button { width: 2.75rem; padding: 0; font-size: 1.4rem; }
+output { min-width: 4ch; text-align: center; font-size: 2rem; font-variant-numeric: tabular-nums; }
+.linha { display: flex; flex-wrap: wrap; gap: .5rem; }
+form label { font-weight: 600; }
+#texto { flex: 1 1 12rem; min-width: 0; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--linha); border-radius: .5rem; background: var(--fundo); color: inherit; font: inherit; }
+fieldset { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1rem 0 0; padding: .25rem .8rem; border: 1px solid var(--linha); border-radius: .5rem; }
+label { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
+input[type="checkbox"], input[type="radio"] { flex: none; width: 1.2rem; height: 1.2rem; accent-color: var(--marca); }
+#lista { margin: 0 0 1rem; padding: 0; list-style: none; }
+#lista li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--linha); }
+#lista label { flex: 1; min-width: 0; }
+#lista span { min-width: 0; overflow-wrap: anywhere; }
+#lista :checked + span { color: var(--suave); text-decoration: line-through; }
+#lista button { background: none; color: var(--marca); }
+small { color: var(--suave); }

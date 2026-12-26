@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que este código mostra?</title>
+<meta name="description" content="Veja valores, funções, listas, eventos e promessas passo a passo, e rode o seu JavaScript.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+.campos { display:grid; gap:.8rem 1rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin:1rem 0; }
+#editor { display:grid; gap:1rem; margin-top:1rem; }
+#codigo { min-height:14rem; }
+.resposta { font-weight:600; min-height:1.5em; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>O que este código mostra?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Rode o seu código</h2>
+    <p>Ele roda só no seu navegador. Aqui não há página para mexer: use <code>console.log</code> para ver os valores.</p>
+    <form id="editor">
+      <label>Começar de um exemplo <select id="exemplo"></select></label>
+      <label>Código <textarea id="codigo" rows="9" spellcheck="false" autocapitalize="off"></textarea></label>
+      <div class="botoes"><button class="principal">Rodar</button></div>
+    </form>
+    <p class="resposta" id="aviso" role="status"></p>
+    <h3 id="t-saida">Console</h3>
+    <pre class="saida" id="saida" aria-labelledby="t-saida"></pre>
+  </section>
+
+  <section aria-labelledby="t-igual">
+    <h2 id="t-igual">Compare dois valores</h2>
+    <div class="campos">
+      <label>Primeiro <select id="a"></select></label>
+      <label>Segundo <select id="b"></select></label>
+    </div>
+    <p class="resposta" id="iguais" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Os dois exercícios clássicos</h2>
+    <p>A página <a href="../exemplo/index.html">Contador e lista de tarefas</a> tem o código pronto e comentado, sem biblioteca.</p>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../linguagens-e-algoritmos/demonstracao/index.html">Anterior: Linguagens e algoritmos</a><a href="../../git-e-github/demonstracao/index.html">Próxima: Git e GitHub</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="valores.js"></script>
+<script src="../exemplo/tarefas.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+const EXEMPLOS = {
+  "Desconto": `const desconto = (preco, taxa = 10) => preco - (preco * taxa) / 100;
+console.log(desconto(200));
+console.log(desconto(200, 25));`,
+  "Listas": `const alunos = [{ nome: "Ana", nota: 8 }, { nome: "Rui", nota: 4 }];
+const passaram = alunos.filter((a) => a.nota >= 5);
+console.log(passaram);
+console.log(alunos.map((a) => a.nome).join(" e "));`,
+  "Ordem": `console.log("primeiro");
+setTimeout(() => console.log("por último"), 0);
+await null;
+console.log("depois");`,
+  "Um erro": `const cliente = null;
+console.log("antes");
+console.log(cliente.nome);`,
+};
+const LIMITE = 3000;
+const DENTRO = `const mostrar = ${Valores.mostrar.toString()};
+for (const nome of ["log", "info", "warn", "error", "debug"]) console[nome] = (...v) => postMessage({ linha: v.map((x) => mostrar(x)).join(" ") });
+onmessage = async ({ data }) => {
+  try {
+    await new (Object.getPrototypeOf(async () => {}).constructor)(data)();
+    postMessage({ fim: "Rodou até o fim." });
+  } catch (e) {
+    postMessage({ fim: "Parou com erro.", linha: mostrar(e) });
+  }
+};`;
+let operario = null;
+let relogio = 0;
+// Roda à parte, num worker: se o código não acabar nunca, a página continua viva.
+function rodar() {
+  operario?.terminate();
+  clearTimeout(relogio);
+  const linhas = [];
+  $("saida").textContent = "";
+  $("aviso").textContent = "Rodando…";
+  const url = URL.createObjectURL(new Blob([DENTRO], { type: "text/javascript" }));
+  const recusou = () => ($("aviso").textContent = "O navegador não deixou o editor rodar. Tente em outro navegador, ou rode o código com o Node.");
+  let novo;
+  try {
+    novo = operario = new Worker(url);
+  } catch {
+    operario = null;
+    recusou();
+    return;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+  let acabou = false;
+  novo.onerror = () => {
+    if (novo !== operario) return;
+    acabou = true;
+    recusou();
+  };
+  novo.onmessage = ({ data }) => {
+    if (novo !== operario) return;
+    if (data.linha !== undefined && linhas.length <= 200) {
+      linhas.push(linhas.length === 200 ? "… e mais linhas" : data.linha);
+      $("saida").textContent = linhas.join("\n");
+    }
+    if (data.fim) {
+      acabou = true;
+      $("aviso").textContent = data.fim;
+    }
+  };
+  relogio = setTimeout(() => {
+    novo.terminate();
+    if (!acabou) $("aviso").textContent = "Parei depois de 3 segundos. Há uma repetição sem fim?";
+  }, LIMITE);
+  novo.postMessage($("codigo").value);
+}
+for (const nome of Object.keys(EXEMPLOS)) $("exemplo").add(new Option(nome));
+function carregar() {
+  $("codigo").value = EXEMPLOS[$("exemplo").value];
+  $("saida").textContent = "";
+  $("aviso").textContent = "Pronto para rodar.";
+}
+$("exemplo").addEventListener("change", carregar);
+$("editor").addEventListener("submit", (e) => {
+  e.preventDefault();
+  rodar();
+});
+
+for (const nome of Object.keys(Valores.LISTA)) for (const id of ["a", "b"]) $(id).add(new Option(nome));
+function comparar() {
+  const [a, b] = [$("a").value, $("b").value];
+  const { frouxa, estrita } = Valores.comparar(a, b);
+  const conta = (v) => (Valores.LISTA[v] ? "verdadeiro" : "falso");
+  $("iguais").textContent = `${a} == ${b} é ${frouxa}. ${a} === ${b} é ${estrita}. Num if, ${a} conta como ${conta(a)}${a === b ? "." : `, e ${b}, como ${conta(b)}.`}`;
+}
+$("a").addEventListener("change", comparar);
+$("b").addEventListener("change", comparar);
+$("a").value = '"0"';
+$("b").value = "false";
+carregar();
+comparar();
+</script>
+</body>
+</html>

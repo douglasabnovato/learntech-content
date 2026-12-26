@@ -39,6 +39,15 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 - **Campos:** `id` (nome do arquivo), `codigo`, `nome`, `curso`, `grau`, `instituicao`, `ano` (4 dígitos ou "a confirmar"), `referencia` (formato fixo, conferido no build), `capitulos` (título, subcapítulos, resumo e exercícios com resolução), `usosPraticos` (exatamente 3, com fonte), `links` (repositório e visual) e `updatedAt`.
 - **Só depois do A1 da disciplina.**
 
+## Trilha de aulas: pasta `content/learn-tech/fundamentos-da-web/`
+- **Não é recurso da API:** nada em `/v1` nem nos schemas. `npm run copias` gera as páginas prontas em `learn-tech/public/fundamentos-da-web/` e o cartão de `/trilhas` em `src/constants/trilhaWebData.js`. `npm run sitemaps` inclui os endereços.
+- **Lista:** `trilha.json`, com as aulas na ordem (`slug`, `nome`, `resumo`) e `atualizadoEm`.
+- **Cada aula:** `resumo.md`, `usos-praticos.md`, `exercicios.md`, `exemplo.md` se houver código para baixar, e a pasta `demonstracao/`, que abre com dois cliques, sem servidor. `exemplo/` vai para o site como está.
+- **Links no texto:** a partir da raiz do site (`/fundamentos-da-web/<slug>`, sem barra no fim). Na demonstração, relativos: o gerador os troca.
+- **Estilo e botões:** `public/trilha/` do learn-tech, escritos à mão.
+- **Testes:** `tests/trilha-web.test.ts` confere as páginas, e `tests/fundamentos-da-web/` roda o código das aulas. O de Git usa o Git instalado.
+- **Fica fora:** código HC, nome de arquivo do acervo e pergunta para o autor.
+
 ## Checklist do produtor
 - [ ] `npm run validar`: `lessonsCount` igual aos passos, numeração, títulos iguais entre `modules` e `moduleContents`, quiz consistente.
 - [ ] Nenhum nome de escola, cliente ou pessoa dentro das aulas.

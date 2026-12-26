@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas</title>
+<style>
+:root { color-scheme:light dark; }
+body { max-width:36rem; margin:0 auto; padding:1.5rem 1rem; font:1.05rem/1.6 system-ui, sans-serif; }
+form, li { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+form { margin-bottom:1rem; align-items:end; }
+form label { flex:1 1 12rem; }
+input:not([type]) { width:100%; box-sizing:border-box; }
+input, button { font:inherit; padding:.5rem .75rem; }
+ul { list-style:none; padding:0; }
+li { padding:.5rem 0; border-bottom:1px solid; justify-content:space-between; }
+li span { flex:1; overflow-wrap:anywhere; }
+.grande { font-size:1.5em; }
+button[aria-pressed=true] { outline:2px solid; font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Notas</h1>
+  <div id="app"></div>
+  <p>As notas ficam só neste navegador. Quem usa este computador pode ler.</p>
+  <p><a href="../demonstracao/index.html">Voltar para a demonstração</a></p>
+</main>
+<script src="../../comum/jsx.js"></script>
+<script src="../../comum/mini-react.js"></script>
+<script src="notas.js"></script>
+<script src="montar.js"></script>
+<script>montarNotas(document, document.getElementById("app"), { getItem: (k) => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) });</script>
+</body>
+</html>

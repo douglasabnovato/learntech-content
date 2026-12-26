@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De quem é este dado?</title>
+<meta name="description" content="Classes, objetos, herança, dados privados e polimorfismo em JavaScript, passo a passo.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+.campos { display:grid; gap:.8rem 1rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin:1rem 0; }
+#caminho { padding-left:1.4rem; min-height:7.5rem; }
+#caminho .achou { font-weight:700; }
+.resposta { font-weight:600; min-height:3em; overflow-wrap:anywhere; }
+pre.fonte { overflow:auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>De quem é este dado?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-cadeia">
+    <h2 id="t-cadeia">Onde o JavaScript procura?</h2>
+    <p>Todo ebook é um livro, e todo livro é um produto. Escolha um objeto e um nome, e veja o caminho da busca.</p>
+    <div class="campos">
+      <label>Objeto <select id="objeto"></select></label>
+      <label>Nome <select id="nome"></select></label>
+    </div>
+    <ol id="caminho"></ol>
+    <p class="resposta" id="achado" role="status"></p>
+    <details>
+      <summary>Ver o código das três classes</summary>
+      <pre class="saida fonte" id="fonte" tabindex="0" aria-label="Código das classes"></pre>
+    </details>
+  </section>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Escreva a sua classe</h2>
+    <p>O código roda só no seu navegador. Use <code>console.log</code> para ver os valores.</p>
+    <div id="editor"></div>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../git-e-github/demonstracao/index.html">Anterior: Git e GitHub</a><a href="../../nodejs-e-apis/demonstracao/index.html">Próxima: Node.js e APIs</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="../../comum/editor.js"></script>
+<script src="cadeia.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+for (const [nome, o] of Object.entries(Cadeia.OBJETOS)) $("objeto").add(new Option(`${nome} (${o.constructor.name})`, nome));
+for (const nome of Cadeia.NOMES) $("nome").add(new Option(nome));
+function procurar() {
+  const { passos, texto } = Cadeia.explicar(Cadeia.OBJETOS[$("objeto").value], $("nome").value);
+  $("caminho").replaceChildren(...passos.map((p) => criar("li", `${p.lugar}: ${p.achou ? "achou" : "não tem"}`, p.achou ? "achou" : "")));
+  $("achado").textContent = texto;
+}
+$("objeto").addEventListener("change", procurar);
+$("nome").addEventListener("change", procurar);
+$("objeto").value = "guia";
+$("nome").value = "descrever";
+procurar();
+$("fonte").textContent = Object.values(Cadeia.classes).map((c) => c.toString().replace(/\n {2}/g, "\n")).join("\n\n");
+
+criarEditor($("editor"), {
+  "Classe e objeto": `class Cachorro {
+  constructor(nome) {
+    this.nome = nome;
+  }
+  latir() {
+    return this.nome + ": au!";
+  }
+}
+const rex = new Cachorro("Rex");
+console.log(rex);
+console.log(rex.latir());`,
+  "Herança e polimorfismo": `class Animal {
+  constructor(nome) { this.nome = nome; }
+  som() { return "..."; }
+  falar() { return this.nome + ": " + this.som(); }
+}
+class Gato extends Animal {
+  som() { return "miau"; }
+}
+class Pato extends Animal {
+  som() { return "quá"; }
+}
+for (const bicho of [new Gato("Mia"), new Pato("Zé"), new Animal("Bicho")]) {
+  console.log(bicho.falar());
+}`,
+  "Dado privado": `class Conta {
+  #saldo = 0;
+  depositar(valor) {
+    if (!(valor > 0)) throw new RangeError("Valor inválido");
+    this.#saldo += valor;
+  }
+  get saldo() { return this.#saldo; }
+}
+const c = new Conta();
+c.depositar(50);
+console.log(c.saldo);
+console.log(c); // o privado não aparece aqui
+c.depositar(-10);`,
+});
+</script>
+</body>
+</html>

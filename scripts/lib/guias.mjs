@@ -36,6 +36,7 @@ export function montarGuia(meta, lerParte) {
     /* Um arquivo com mais de um "#" tem capítulos: eles viram h3 e empurram o resto um nível. */
     const capitulos = (semCodigo.match(/^# /gm) ?? []).length > 1;
     let primeiro = true;
+    let noCapitulo = !meta.niveisSeguidos;
     const titulos = [];
     const corpo = paraHtml(md, {
       respostas: nome === "exercicios",
@@ -47,7 +48,9 @@ export function montarGuia(meta, lerParte) {
           if (indice === 0) tituloDoGuia = texto;
           return null;
         }
-        const n = Math.min(nivel + (capitulos ? 2 : 1), 6);
+        /* Com niveisSeguidos, o que vem antes do 1º capítulo fica no nível dele: nenhum título pula de h2 para h4. */
+        if (nivel === 1) noCapitulo = true;
+        const n = Math.min(nivel + (capitulos && noCapitulo ? 2 : 1), 6);
         const id = unico(`${indice === 0 ? "" : `${nome}-`}${slugDe(texto)}`);
         titulos.push({ id, texto, n });
         return { tag: `h${n}`, id };

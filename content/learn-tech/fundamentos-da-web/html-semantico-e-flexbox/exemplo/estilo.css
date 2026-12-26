@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: #1b1f24; background: #fff; }
+a { color: #0a56c2; }
+.pular { position: absolute; left: -999rem; }
+.pular:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; }
+
+/* Flexbox: uma direção. A marca de um lado, o menu do outro; se não couber, desce. */
+.topo, .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding: 1rem; background: #f0f4f8; }
+.marca { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.menu { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+
+/* Grid: duas direções. No celular, uma coluna; com espaço, três partes para uma. */
+.pagina { display: grid; gap: 2rem; max-width: 75rem; margin: auto; padding: 1rem; }
+@media (min-width: 60rem) { .pagina { grid-template-columns: 3fr 1fr; } }
+main, .lateral { min-width: 0; }
+
+/* Quantas colunas couberem, com pelo menos 16rem cada. */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+
+/* O cartão é uma coluna flex: o texto cresce, e o rodapé de todos fica alinhado embaixo. */
+.cartao { display: flex; flex-direction: column; padding: 1rem; border: 1px solid #8c959f; border-radius: .5rem; }
+.cartao h2 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.cartao > p { flex: 1; }
+.cartao header p, .cartao footer { color: #57606a; }
+progress { display: block; width: 100%; height: 1.25rem; }
+input { min-height: 2.75rem; padding: .4rem .6rem; font: inherit; max-width: 100%; }
+summary { padding: .5rem 0; cursor: pointer; }

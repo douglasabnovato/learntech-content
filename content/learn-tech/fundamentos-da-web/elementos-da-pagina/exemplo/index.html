@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina de bicicletas</title>
+  <meta name="description" content="Página de exemplo: programação e inscrição de uma oficina.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Oficina de bicicletas</strong>
+    <nav aria-label="Principal"><a href="#programa">Programa</a> <a href="#inscricao">Inscrição</a></nav>
+  </header>
+
+  <main>
+    <section class="capa">
+      <h1>Conserte a sua bicicleta</h1>
+      <p>Três sábados, das 9h às 12h. Traga a bicicleta e uma roupa velha.</p>
+    </section>
+
+    <section id="programa" aria-labelledby="t-programa">
+      <h2 id="t-programa">Programa</h2>
+      <div class="rolar" tabindex="0" role="region" aria-labelledby="legenda">
+        <table>
+          <caption id="legenda">O que se faz em cada sábado</caption>
+          <thead><tr><th scope="col">Dia</th><th scope="col">Assunto</th><th scope="col">Peças usadas</th><th scope="col" class="numero">Vagas</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">9 de janeiro</th><td>Pneu e câmara</td><td>Remendo, espátula, bomba</td><td class="numero">12</td></tr>
+            <tr><th scope="row">16 de janeiro</th><td>Freios</td><td>Sapata, cabo</td><td class="numero">8</td></tr>
+            <tr><th scope="row">23 de janeiro</th><td>Corrente e marchas</td><td>Chave de corrente, óleo</td><td class="numero">8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="inscricao" aria-labelledby="t-inscricao">
+      <h2 id="t-inscricao">Inscrição</h2>
+      <p>Página de exemplo: ao enviar, os dados aparecem no endereço desta mesma página e não vão para lugar nenhum. Use dados inventados. Numa página de verdade, o formulário usaria <code>post</code>, para um servidor, e <code>autocomplete</code> em cada campo.</p>
+      <form method="get" action="index.html" autocomplete="off">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" required maxlength="80">
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" required aria-describedby="dica-email">
+        <small id="dica-email">Por exemplo, ana@exemplo.com</small>
+
+        <label for="aro">Aro da roda</label>
+        <input id="aro" name="aro" type="number" min="12" max="29">
+
+        <label for="marca">Marca, se souber</label>
+        <input id="marca" name="marca" list="marcas">
+        <datalist id="marcas"><option value="Feita em casa"></option><option value="Herdada"></option><option value="Não sei"></option></datalist>
+
+        <label for="dia">Que dia prefere?</label>
+        <select id="dia" name="dia" required>
+          <option value="">Escolha</option>
+          <optgroup label="Para começar"><option value="09">9: pneu e câmara</option></optgroup>
+          <optgroup label="Para quem já consertou"><option value="16">16: freios</option><option value="23">23: corrente e marchas</option></optgroup>
+        </select>
+
+        <fieldset>
+          <legend>Já consertou uma bicicleta?</legend>
+          <label><input type="radio" name="experiencia" value="nao" required> Nunca</label>
+          <label><input type="radio" name="experiencia" value="sim"> Já</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vai precisar de quê?</legend>
+          <label><input type="checkbox" name="precisa" value="ferramentas"> Ferramentas</label>
+          <label><input type="checkbox" name="precisa" value="bicicleta"> Uma bicicleta emprestada</label>
+        </fieldset>
+
+        <label for="recado">Recado</label>
+        <textarea id="recado" name="recado" rows="4" maxlength="300"></textarea>
+
+        <div class="botoes"><button>Enviar</button></div>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>Galpão da Rua do Meio, 40</p></footer>
+</body>
+</html>

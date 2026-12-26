@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que o servidor responde?</title>
+<meta name="description" content="Callbacks, promessas, a linha única do Node.js e uma API que responde a pedidos, passo a passo.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+#pedido { display:grid; gap:1rem; margin-top:1rem; }
+.linha { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.linha label { max-width:none; }
+.resposta { font-weight:600; min-height:1.5em; }
+#corpo { min-height:5rem; }
+#livros { min-height:6rem; }
+#resposta { min-height:9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>O que o servidor responde?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-pedido">
+    <h2 id="t-pedido">Monte um pedido</h2>
+    <p>A resposta sai da mesma regra do servidor de exemplo, rodando aqui dentro da página. Nada vai para a rede.</p>
+    <form id="pedido">
+      <label>Começar de um exemplo <select id="exemplo"></select></label>
+      <div class="linha">
+        <label>Método <select id="metodo"></select></label>
+        <label>Endereço <input id="url" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      </div>
+      <label>Corpo, em JSON <textarea id="corpo" rows="2" spellcheck="false" autocapitalize="off"></textarea></label>
+      <div class="botoes"><button class="principal">Enviar</button><button type="button" id="recomecar">Recomeçar os dados</button></div>
+    </form>
+    <p class="resposta" id="status" role="status"></p>
+    <div class="lado">
+      <div><h3>Resposta</h3><pre class="saida" id="resposta"></pre></div>
+      <div><h3>Livros no servidor</h3><pre class="saida" id="livros"></pre></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Preveja a ordem</h2>
+    <p>Diga em que ordem as linhas aparecem. Depois rode.</p>
+    <div id="editor"></div>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../orientacao-a-objetos/demonstracao/index.html">Anterior: Orientação a objetos</a><a href="../../banco-de-dados-e-sql/demonstracao/index.html">Próxima: Banco de dados e SQL</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="../../comum/editor.js"></script>
+<script src="../exemplo/api.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+const NOMES = { 200: "certo", 201: "criado", 204: "feito, sem corpo", 400: "pedido errado", 404: "não encontrado", 405: "método não aceito" };
+const EXEMPLOS = {
+  "Listar": ["GET", "/livros", ""],
+  "Procurar": ["GET", "/livros?busca=minas", ""],
+  "Ver um": ["GET", "/livros/1", ""],
+  "Criar": ["POST", "/livros", '{ "titulo": "Poemas", "paginas": 60 }'],
+  "Trocar inteiro": ["PUT", "/livros/1", '{ "titulo": "Contos do rio", "paginas": 130 }'],
+  "Mudar um campo": ["PATCH", "/livros/1", '{ "paginas": 131 }'],
+  "Apagar": ["DELETE", "/livros/2", ""],
+  "Mandar dados errados": ["POST", "/livros", '{ "titulo": 5 }'],
+  "Mandar um JSON quebrado": ["POST", "/livros", "{ titulo: Poemas }"],
+};
+let api;
+const listar = () => ($("livros").textContent = api.livros().map((l) => `${l.id}: ${l.titulo}, ${l.paginas} páginas`).join("\n") || "Nenhum.");
+function recomecar() {
+  api = criarApi();
+  $("status").textContent = "";
+  $("resposta").textContent = "";
+  listar();
+}
+for (const m of ["GET", "POST", "PUT", "PATCH", "DELETE"]) $("metodo").add(new Option(m));
+for (const nome of Object.keys(EXEMPLOS)) $("exemplo").add(new Option(nome));
+const carregar = () => ([$("metodo").value, $("url").value, $("corpo").value] = EXEMPLOS[$("exemplo").value]);
+$("exemplo").addEventListener("change", carregar);
+$("recomecar").addEventListener("click", recomecar);
+$("pedido").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const r = api.atender({ metodo: $("metodo").value, url: $("url").value.trim(), tipo: "application/json", corpo: $("corpo").value });
+  $("status").textContent = `${r.status}, ${NOMES[r.status]}`;
+  const cabecalhos = Object.entries(r.cabecalhos).map(([k, v]) => `${k}: ${v}`);
+  $("resposta").textContent = [...cabecalhos, "", r.corpo === undefined ? "(sem corpo)" : JSON.stringify(r.corpo, null, 2)].join("\n").trim();
+  listar();
+});
+carregar();
+recomecar();
+
+criarEditor($("editor"), {
+  "Promessa e relógio": `console.log("1");
+setTimeout(() => console.log("2"), 0);
+Promise.resolve().then(() => console.log("3"));
+console.log("4");`,
+  "Um de cada vez ou juntos": `const esperar = (ms) => new Promise((certo) => setTimeout(certo, ms));
+let inicio = Date.now();
+await esperar(300);
+await esperar(200);
+console.log("um de cada vez:", Date.now() - inicio, "ms");
+inicio = Date.now();
+await Promise.all([esperar(300), esperar(200)]);
+console.log("juntos:", Date.now() - inicio, "ms");`,
+  "Recusa e catch": `async function buscar(id) {
+  if (id > 2) throw new Error("não existe");
+  return "livro " + id;
+}
+for (const id of [1, 9]) {
+  try {
+    console.log(await buscar(id));
+  } catch (erro) {
+    console.log("falhou:", erro.message);
+  }
+}
+console.log("fim");`,
+});
+</script>
+</body>
+</html>

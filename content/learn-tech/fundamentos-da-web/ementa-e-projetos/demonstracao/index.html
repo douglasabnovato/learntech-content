@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por onde começo, e quando estou pronto?</title>
+<meta name="description" content="O mapa da trilha, um plano de estudo com datas, uma lista para conferir projetos e um leitor de vagas.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+fieldset { border:1px solid; border-radius:.5rem; margin:1rem 0; padding:.5rem 1rem; }
+.marcar label { display:block; padding:.5rem 0; }
+.marcar input[type=checkbox] { width:1.25rem; height:1.25rem; vertical-align:middle; margin-right:.5rem; }
+.item { padding:.5rem 0; }
+.item input:not([type=checkbox]) { width:100%; max-width:30rem; }
+.rolar { overflow-x:auto; margin-top:1rem; }
+table { border-collapse:collapse; }
+th, td { padding:.4rem .75rem; text-align:left; white-space:nowrap; }
+#recado-copia, #aviso { min-height:1.6em; }
+#leiame { white-space:pre-wrap; overflow-wrap:anywhere; }
+#coberto a { display:inline-block; padding:.25rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Por onde começo, e quando estou pronto?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda. Depois, faça o seu plano.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-plano">
+    <h2 id="t-plano">Monte o seu caminho</h2>
+    <label>Quero chegar em <select id="objetivo"><option value="">todas as aulas</option></select></label>
+    <label>Horas por aula <input id="por-aula" type="number" min="1" max="100" value="6" inputmode="numeric"></label>
+    <label>Horas que tenho por semana <input id="por-semana" type="number" min="1" max="80" value="6" inputmode="numeric"></label>
+    <label>Começo em <input id="inicio" type="date"></label>
+    <fieldset class="marcar"><legend>Já vi</legend><div id="feitas"></div></fieldset>
+    <p id="aviso" role="status"></p>
+    <div class="rolar" tabindex="0" role="region" aria-label="Plano de estudo"><table><thead><tr><th scope="col">Aula</th><th scope="col">Terminar até</th><th scope="col">Rever em</th></tr></thead><tbody id="plano"></tbody></table></div>
+    <p>As seis horas são só um começo. Meça a sua primeira aula e troque o número.</p>
+  </section>
+
+  <section aria-labelledby="t-projeto">
+    <h2 id="t-projeto">Confira um projeto</h2>
+    <p>Marque o que está pronto e diga como fez. As respostas ficam guardadas só neste navegador.</p>
+    <label>Nome do projeto <input id="nome" autocomplete="off"></label>
+    <div id="lista" class="marcar"></div>
+    <h3>Para colar no README</h3>
+    <pre class="saida" id="leiame" tabindex="0" role="region" aria-label="Texto para o README"></pre>
+    <div class="botoes"><button type="button" class="principal" id="copiar">Copiar</button></div>
+    <p id="recado-copia" role="status"></p>
+  </section>
+
+  <section aria-labelledby="t-vaga">
+    <h2 id="t-vaga">Leia uma vaga</h2>
+    <p>Cole o texto de uma vaga. A página procura tecnologias conhecidas e mostra a aula de cada uma. Nada sai do seu navegador.</p>
+    <label>Texto da vaga <textarea id="vaga" rows="7">Pedimos HTML, CSS e JavaScript, prática com React e Git. É um diferencial conhecer TypeScript, testes unitários e SQL.</textarea></label>
+    <p id="resumo-vaga" role="status"></p>
+    <div class="rolar" tabindex="0" role="region" aria-label="Tecnologias da vaga"><table><thead><tr><th scope="col">A vaga pede</th><th scope="col">Onde estudar</th></tr></thead><tbody id="coberto"></tbody></table></div>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../computacao/demonstracao/index.html">Anterior: Computação</a><a href="../../sistemas-e-aplicacoes/demonstracao/index.html">Voltar ao começo: Sistemas e aplicações</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="trilha.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const T = Trilha;
+mostrarCenas($("cenas"), Laboratorio);
+const guardado = (() => {
+  try {
+    return JSON.parse(localStorage.getItem("learntech-projetos")) ?? {};
+  } catch {
+    return {};
+  }
+})();
+const estado = { feitas: guardado.feitas ?? [], nome: guardado.nome ?? "", respostas: guardado.respostas ?? {} };
+function guardar() {
+  try {
+    localStorage.setItem("learntech-projetos", JSON.stringify(estado));
+  } catch {
+    // Sem armazenamento, a página continua funcionando.
+  }
+}
+const link = (id) => {
+  const a = criar("a", T.AULAS[id].nome);
+  a.href = `../../${id}/demonstracao/index.html`;
+  return a;
+};
+const linha = (...celulas) => {
+  const tr = criar("tr");
+  tr.append(...celulas.map((c) => {
+    const td = criar("td");
+    td.append(...[c].flat());
+    return td;
+  }));
+  return tr;
+};
+const br = (data) => data.split("-").reverse().join("/");
+
+for (const [id, { nome }] of Object.entries(T.AULAS)) {
+  $("objetivo").append(new Option(nome, id));
+  const rotulo = criar("label");
+  const caixa = criar("input");
+  caixa.type = "checkbox";
+  caixa.checked = estado.feitas.includes(id);
+  caixa.addEventListener("change", () => {
+    estado.feitas = caixa.checked ? [...estado.feitas, id] : estado.feitas.filter((x) => x !== id);
+    guardar();
+    planejar();
+  });
+  rotulo.append(caixa, nome);
+  $("feitas").append(rotulo);
+}
+const hoje = new Date();
+$("inicio").value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;
+function planejar() {
+  const alvo = $("objetivo").value;
+  const aulas = T.caminho(alvo ? [alvo] : Object.keys(T.AULAS), estado.feitas);
+  const [horasPorAula, horasPorSemana, inicio] = [Number($("por-aula").value), Number($("por-semana").value), $("inicio").value];
+  if (!inicio || !(horasPorAula > 0) || !(horasPorSemana > 0)) {
+    $("aviso").textContent = "Preencha as horas, maiores que zero, e a data.";
+    $("plano").replaceChildren();
+    return;
+  }
+  const passos = T.plano({ aulas, horasPorAula, horasPorSemana, inicio });
+  $("aviso").textContent = passos.length ? `${passos.length} ${passos.length === 1 ? "aula" : "aulas"}, até ${br(passos.at(-1).fim)}.` : "Você já viu tudo o que este objetivo pede.";
+  $("plano").replaceChildren(...passos.map((p) => linha(link(p.id), br(p.fim), p.revisar.map((d) => br(d).slice(0, 5)).join(", "))));
+}
+for (const id of ["objetivo", "por-aula", "por-semana", "inicio"]) $(id).addEventListener("input", planejar);
+planejar();
+
+function verLeiame() {
+  $("leiame").textContent = T.leiame(estado.nome, estado.respostas);
+  $("recado-copia").textContent = "";
+  guardar();
+}
+$("nome").value = estado.nome;
+$("nome").addEventListener("input", () => {
+  estado.nome = $("nome").value;
+  verLeiame();
+});
+for (const { id, texto } of T.LISTA) {
+  const r = (estado.respostas[id] ??= { feito: false, como: "" });
+  const item = criar("div", "", "item");
+  const rotulo = criar("label");
+  const caixa = criar("input");
+  caixa.type = "checkbox";
+  caixa.checked = r.feito;
+  caixa.addEventListener("change", () => {
+    r.feito = caixa.checked;
+    verLeiame();
+  });
+  rotulo.append(caixa, texto);
+  const como = criar("input");
+  como.value = r.como;
+  como.placeholder = "Como foi feito";
+  como.setAttribute("aria-label", `Como foi feito: ${texto}`);
+  como.autocomplete = "off";
+  como.addEventListener("input", () => {
+    r.como = como.value;
+    verLeiame();
+  });
+  item.append(rotulo, como);
+  $("lista").append(item);
+}
+verLeiame();
+$("copiar").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("leiame").textContent);
+    $("recado-copia").textContent = "Copiado.";
+  } catch {
+    getSelection().selectAllChildren($("leiame"));
+    $("recado-copia").textContent = "Não deu para copiar. O texto está selecionado: use Ctrl+C.";
+  }
+});
+
+function lerVaga() {
+  const temas = T.lerVaga($("vaga").value);
+  const cobertos = temas.filter((t) => t.aulas.length).length;
+  $("resumo-vaga").textContent = temas.length ? `Reconheci ${temas.length}. A trilha tem aula para ${cobertos}.` : "Não reconheci nenhuma tecnologia neste texto.";
+  $("coberto").replaceChildren(...temas.map((t) => linha(t.nome, t.aulas.length ? t.aulas.flatMap((id, i) => (i ? [criar("br"), link(id)] : [link(id)])) : "fora da trilha")));
+}
+$("vaga").addEventListener("input", lerVaga);
+lerVaga();
+</script>
+</body>
+</html>

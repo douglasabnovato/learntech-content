@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem fica na frente, quem gruda, quem é enviado?</title>
+<meta name="description" content="Veja media queries, posição, pilha e formulários funcionando, e teste com os seus valores.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+.campos { display:grid; gap:.8rem 1rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin:1rem 0; align-items:end; }
+.resposta { font-weight:600; overflow-wrap:anywhere; }
+fieldset { margin:0; padding:.6rem .8rem .9rem; border:1px solid var(--linha); border-radius:.4rem; }
+legend { font-weight:600; padding:0 .3rem; }
+.marca { display:flex; align-items:center; gap:.6rem; min-height:2.75rem; }
+.marca input { width:1.2rem; height:1.2rem; }
+#mesa { position:relative; z-index:0; height:13rem; margin:1rem 0; border:1px dashed var(--linha); border-radius:.4rem; overflow:hidden; }
+#mesa div { height:7rem; width:10rem; padding:.3rem .5rem; border:2px solid #1b1f24; color:#1b1f24; font-weight:600; }
+#azul { background:#8ab8ff; margin:1rem 0 0 1rem; }
+#filho { background:#ffd45e; margin:1rem 0 0 1rem; }
+#rosa { background:#ffb3c7; margin:-4.5rem 0 0 5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quem fica na frente, quem gruda, quem é enviado?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-media">
+    <h2 id="t-media">Teste uma media query</h2>
+    <div class="campos">
+      <label>Consulta <input id="consulta" type="text" spellcheck="false" autocapitalize="off" value="(min-width: 600px) and (orientation: portrait)"></label>
+      <label>Largura, em px <input id="largura" type="number" min="1" max="4000" value="768"></label>
+      <label>Altura, em px <input id="altura" type="number" min="1" max="4000" value="1024"></label>
+    </div>
+    <p class="resposta" id="vale" role="status"></p>
+  </section>
+
+  <section aria-labelledby="t-pilha">
+    <h2 id="t-pilha">Mexa na pilha</h2>
+    <p>A caixa amarela está dentro da azul. A rosa vem depois delas no HTML. Entre caixas comuns, o navegador pinta todos os fundos antes dos textos: por isso um nome pode aparecer por cima da caixa que o cobre.</p>
+    <div class="campos" id="caixas"></div>
+    <div id="mesa" role="img" aria-label="As três caixas, uma por cima da outra. A ordem está escrita abaixo."><div id="azul">azul<div id="filho">amarela</div></div><div id="rosa">rosa</div></div>
+    <p class="resposta" id="ordem" role="status"></p>
+  </section>
+
+  <section aria-labelledby="t-envio">
+    <h2 id="t-envio">Veja o que vai no envio</h2>
+    <p>Nada sai desta página: o botão só mostra o resultado.</p>
+    <form id="ficha" novalidate>
+      <div class="campos">
+        <label>Nome <input name="nome" required autocomplete="off"></label>
+        <label>Idade, de 10 a 100 <input name="idade" type="number" min="10" max="100"></label>
+        <label>Cor, sem name <input type="text" value="verde"></label>
+        <label>Código, desligado <input name="codigo" value="7" disabled></label>
+        <fieldset><legend>Turno</legend>
+          <label class="marca"><input type="radio" name="turno" value="dia" checked> Dia</label>
+          <label class="marca"><input type="radio" name="turno" value="noite"> Noite</label>
+        </fieldset>
+        <label class="marca"><input type="checkbox" name="aviso" value="sim"> Quero avisos</label>
+      </div>
+      <button class="principal">Conferir</button>
+    </form>
+    <p class="resposta" id="dados" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Uma página inteira</h2>
+    <p>A página <a href="../exemplo/index.html">Oficina de bicicletas</a> junta tudo: menu que gruda, tabela, formulário e versão para imprimir.</p>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../css/demonstracao/index.html">Anterior: CSS</a><a href="../../linguagens-e-algoritmos/demonstracao/index.html">Próxima: Linguagens e algoritmos</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="regras.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+function testarConsulta() {
+  let texto;
+  try {
+    const janela = { largura: Number($("largura").value), altura: Number($("altura").value) };
+    texto = Regras.media($("consulta").value, janela) ? "Vale nesta janela." : "Não vale nesta janela.";
+    $("consulta").setAttribute("aria-invalid", "false");
+  } catch (e) {
+    texto = `Não deu para ler: ${e.message}. Aqui valem largura, altura e orientação.`;
+    $("consulta").setAttribute("aria-invalid", "true");
+  }
+  $("vale").textContent = texto;
+}
+for (const id of ["consulta", "largura", "altura"]) $(id).addEventListener("input", testarConsulta);
+
+const CAIXAS = [["azul", "Azul"], ["filho", "Amarela"], ["rosa", "Rosa"]];
+const opcoes = (...lista) => lista.map((v) => `<option>${v}</option>`).join("");
+$("caixas").innerHTML = CAIXAS.map(([id, nome]) => `<fieldset><legend>${nome}</legend>
+  <label>position <select name="${id}-p">${opcoes("static", "relative")}</select></label>
+  <label>z-index <select name="${id}-z">${opcoes("auto", "-1", "0", "1", "2", "999")}</select></label></fieldset>`).join("");
+function empilhar() {
+  const ler = (id, filhos) => {
+    const [p, z] = ["p", "z"].map((k) => $("caixas").querySelector(`[name=${id}-${k}]`).value);
+    Object.assign($(id).style, { position: p, zIndex: z });
+    return { nome: CAIXAS.find((c) => c[0] === id)[1].toLowerCase(), posicionada: p !== "static", z: z === "auto" ? z : Number(z), filhos };
+  };
+  const ordem = Regras.pilha({ nome: "mesa", filhos: [ler("azul", [ler("filho")]), ler("rosa")] });
+  $("ordem").textContent = `De trás para a frente: ${ordem.slice(1).join(", ")}.`;
+}
+$("caixas").addEventListener("input", empilhar);
+
+$("ficha").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ruim = [...e.target.elements].find((c) => c.willValidate && !c.validity.valid);
+  const dados = new URLSearchParams(new FormData(e.target)).toString();
+  if (ruim) ruim.focus();
+  $("dados").textContent = ruim ? `O navegador recusaria: ${ruim.closest("label").textContent.trim().split(",")[0]}. ${ruim.validationMessage}` : `Iria: ${dados}`;
+});
+testarConsulta();
+empilhar();
+</script>
+</body>
+</html>

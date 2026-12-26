@@ -1,7 +1,7 @@
-/* markdown-guia.mjs — converte o Markdown dos guias de carreira em HTML, sem biblioteca.
+/* markdown-guia.mjs — converte o Markdown dos guias de carreira e das aulas da trilha em HTML, sem biblioteca.
  *
  * Cobre só o que os guias usam: títulos, parágrafos, listas (com itens de marcar e uma lista dentro da outra), tabelas,
- * citações, blocos de código, negrito, itálico, código e links. Todo o resto do texto sai escapado: HTML escrito no
+ * citações, blocos de código, <details> com <summary>, negrito, itálico, código e links. Todo o resto do texto sai escapado: HTML escrito no
  * Markdown aparece como texto. O teste guias.test.ts confere, palavra por palavra, que nada do original se perde.
  */
 export const escapar = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -14,8 +14,8 @@ export const slugDe = (s) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/* Só https:, âncora da página ou arquivo vizinho: um javascript: no Markdown derruba a geração. */
-const LINK_SEGURO = /^(https:\/\/|#[\w-]+$|[a-z0-9-]+(\/[a-z0-9-]+)*\.(html|csv)(#[\w-]+)?$)/;
+/* Só https:, âncora da página, endereço do próprio site ou arquivo vizinho: um javascript: no Markdown derruba a geração. */
+const LINK_SEGURO = /^(https:\/\/|#[\w-]+$|\/[a-z0-9-]+(\/[\w-]+(\.[\w-]+)*)*$|[a-z0-9-]+(\/[a-z0-9-]+)*\.(html|csv)(#[\w-]+)?$)/;
 
 export function linha(texto) {
   const guardados = [];
@@ -85,6 +85,22 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
       const alvo = titulo(t[1].length, t[2]);
       if (alvo) saida.push(`<${alvo.tag} id="${alvo.id}">${linha(t[2])}</${alvo.tag}>`);
       tituloAtual = t[2];
+      i++;
+      continue;
+    }
+
+    /* O único HTML aceito: um trecho recolhido, com as etiquetas sozinhas na linha. */
+    const resumo = l === "<details>" && /^<summary>([^<]+)<\/summary>$/.exec(linhas[i + 1] ?? "");
+    if (resumo) {
+      if (recolhido) throw new Error("<details> dentro de uma resposta recolhida");
+      saida.push(`<details class="guia-resposta"><summary>${escapar(resumo[1])}</summary><div>`);
+      recolhido = true;
+      i += 2;
+      continue;
+    }
+    if (l === "</details>") {
+      if (!recolhido) throw new Error("</details> sem <details>");
+      fechar();
       i++;
       continue;
     }

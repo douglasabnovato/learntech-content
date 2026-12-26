@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio de hoje · Cantina da Praça</title>
+  <meta name="description" content="Sopa, torta e suco, de segunda a sexta, das 11h às 15h.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <style>
+    body { max-width: 40rem; margin: auto; padding: 1rem; font: 1.05rem/1.6 system-ui, sans-serif; }
+    img { max-width: 100%; height: auto; }
+    th, td { padding: .4rem .8rem; border: 1px solid; text-align: left; }
+    table { border-collapse: collapse; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Cantina da Praça</p>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Cardápio</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Cardápio de hoje</h1>
+    <p>Servimos das 11h às 15h. A sopa costuma acabar <strong>antes das 13h</strong>.</p>
+
+    <h2>Prato do dia</h2>
+    <figure>
+      <img src="sopa.svg" alt="Tigela marrom com sopa de abóbora, soltando fumaça" width="320" height="200">
+      <figcaption>Sopa de abóbora com gengibre</figcaption>
+    </figure>
+
+    <h2 id="precos">Preços</h2>
+    <table>
+      <caption>Preços de dezembro, em reais</caption>
+      <thead>
+        <tr><th scope="col">Item</th><th scope="col">Pequeno</th><th scope="col">Grande</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Sopa</th><td>12</td><td>18</td></tr>
+        <tr><th scope="row">Torta</th><td>9</td><td>14</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Como pedir</h2>
+    <ol>
+      <li>Escolha o tamanho.</li>
+      <li>Pague no caixa.</li>
+      <li>Retire no balcão com a senha.</li>
+    </ol>
+
+    <h2>Dúvidas</h2>
+    <details>
+      <summary>A sopa tem leite?</summary>
+      <p>Não. Ela é feita só com abóbora, cebola, gengibre e azeite.</p>
+    </details>
+    <blockquote>
+      <p>Sopa boa é a que a gente repete.</p>
+    </blockquote>
+  </main>
+
+  <footer>
+    <p>Rua das Flores, 10. <a href="#precos">Voltar aos preços</a></p>
+  </footer>
+</body>
+</html>
