@@ -48,6 +48,14 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 - **Testes:** `tests/trilha-web.test.ts` confere as páginas, e `tests/fundamentos-da-web/` roda o código das aulas. O de Git usa o Git instalado.
 - **Fica fora:** código HC, nome de arquivo do acervo e pergunta para o autor.
 
+## Biblioteca: pasta `content/learn-tech/biblioteca/`
+- **O que é:** leituras de livros e cursos e projetos comentados, em páginas prontas. Não é recurso da API: `npm run copias` gera `learn-tech/public/biblioteca/` e o convite de `/resources` em `src/constants/bibliotecaData.js`. `npm run sitemaps` inclui os endereços.
+- **Lista:** `biblioteca.json`, com os temas na ordem e, em cada texto, `slug`, `nome` e `resumo`. Texto fora da lista derruba a geração.
+- **Cada texto:** `<slug>.md`, com um `# ` só e as seções em `## `. Exercício é `### N. pergunta`, com a resposta em `<details>` e `<summary>Resposta do exercício N</summary>`. A última seção é `## Para fazer hoje`.
+- **Estilo e busca:** `public/trilha/biblioteca.css` e `biblioteca.js` do learn-tech, escritos à mão, por cima do `pagina.css` da trilha.
+- **Teste:** `tests/biblioteca.test.ts`.
+- **Fica fora:** código HC, nome de empresa ou pessoa a confirmar e pergunta para o autor.
+
 ## Checklist do produtor
 - [ ] `npm run validar`: `lessonsCount` igual aos passos, numeração, títulos iguais entre `modules` e `moduleContents`, quiz consistente.
 - [ ] Nenhum nome de escola, cliente ou pessoa dentro das aulas.

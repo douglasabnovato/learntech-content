@@ -1,0 +1,202 @@
+{
+  "titulo": "Biblioteca",
+  "resumo": "Livros, cursos e projetos lidos com calma: a ideia central, um exemplo completo e exercícios com resposta.",
+  "atualizadoEm": "2026-12-26",
+  "temas": [
+    {
+      "nome": "Programação e algoritmos",
+      "textos": [
+        {
+          "slug": "desafios-de-javascript",
+          "nome": "Desafios de JavaScript",
+          "resumo": "Onze desafios em quatro degraus: funções e listas, página, módulos e espera."
+        },
+        {
+          "slug": "desafio-da-semana",
+          "nome": "Desafio da semana",
+          "resumo": "Dez propostas de projeto pequeno, cada uma com problema real, critério de pronto e armadilha."
+        },
+        {
+          "slug": "introducao-a-programacao-com-python",
+          "nome": "Introdução à Programação com Python",
+          "resumo": "O primeiro livro de quem nunca programou: variáveis, decisões, laços e funções, com contas do dia a dia."
+        },
+        {
+          "slug": "c-como-programar",
+          "nome": "C: como programar",
+          "resumo": "Ponteiros, vetores e textos em C, com o desenho do que acontece na memória."
+        },
+        {
+          "slug": "pensar-como-quem-programa-em-c",
+          "nome": "Pensar como quem programa em C",
+          "resumo": "Três perguntas para cada função: o que lembrar, quem é o dono da memória e onde o texto acaba."
+        },
+        {
+          "slug": "conceitos-de-linguagens-de-programacao",
+          "nome": "Conceitos de Linguagens de Programação",
+          "resumo": "Cinco perguntas para entender qualquer linguagem nova sem começar do zero."
+        },
+        {
+          "slug": "algoritmos-parte-1",
+          "nome": "Algoritmos, parte 1",
+          "resumo": "Ordenar, procurar e escolher pela conta: o que muda quando a lista dobra de tamanho."
+        },
+        {
+          "slug": "algoritmos-parte-2",
+          "nome": "Algoritmos, parte 2",
+          "resumo": "Guardar respostas para não refazer contas e achar o melhor caminho num mapa."
+        }
+      ]
+    },
+    {
+      "nome": "Web: da página ao servidor",
+      "textos": [
+        {
+          "slug": "html-e-css",
+          "nome": "HTML & CSS",
+          "resumo": "O que continua valendo no livro mais bonito sobre o assunto, e o que fazer diferente hoje."
+        },
+        {
+          "slug": "uma-pagina-em-oito-aulas",
+          "nome": "Uma página em oito aulas",
+          "resumo": "Um plano para montar a primeira página com HTML, CSS, JavaScript e Git desde o primeiro dia."
+        },
+        {
+          "slug": "use-a-cabeca-javascript",
+          "nome": "Use a Cabeça! JavaScript",
+          "resumo": "Eventos, tipos e funções, montando um jogo de adivinhar que responde a cada palpite."
+        },
+        {
+          "slug": "primeiros-passos-com-nodejs",
+          "nome": "Primeiros passos com Node.js",
+          "resumo": "Um servidor sem instalar nada além do Node, e a ordem em que as coisas acontecem nele."
+        },
+        {
+          "slug": "construindo-apis-rest-com-nodejs",
+          "nome": "Construindo APIs REST com Node.js",
+          "resumo": "Uma API de tarefas em que cada pessoa só vê e só muda o que é dela."
+        },
+        {
+          "slug": "aplicacoes-web-real-time-com-nodejs",
+          "nome": "Aplicações web real-time com Node.js",
+          "resumo": "Como avisar quem está com a página aberta, e o que fazer quando a conexão cai."
+        }
+      ]
+    },
+    {
+      "nome": "Computador, terminal e segurança",
+      "textos": [
+        {
+          "slug": "organizacao-estruturada-de-computadores",
+          "nome": "Organização Estruturada de Computadores",
+          "resumo": "O computador em andares, do binário ao programa, com as contas feitas à mão."
+        },
+        {
+          "slug": "programacao-shell-linux",
+          "nome": "Programação Shell Linux",
+          "resumo": "O terminal que trabalha por você: filtros, laços e uma cópia de segurança que avisa se falhar."
+        },
+        {
+          "slug": "criptografia-e-seguranca-de-redes",
+          "nome": "Criptografia e Segurança de Redes",
+          "resumo": "O que cada peça promete: esconder, provar quem escreveu e notar uma mudança."
+        }
+      ]
+    },
+    {
+      "nome": "Experiência de uso",
+      "textos": [
+        {
+          "slug": "carreira-de-ux",
+          "nome": "Carreira de UX",
+          "resumo": "Como fazer o primeiro estudo de caso sem ter cliente, em um sábado."
+        },
+        {
+          "slug": "ux-e-usabilidade-em-mobile-e-web",
+          "nome": "UX e usabilidade em mobile e web",
+          "resumo": "Desenhar para quem está no ônibus, com uma mão e pouco sinal: a tela de marcar consulta."
+        }
+      ]
+    },
+    {
+      "nome": "Trabalho, dinheiro e cidadania",
+      "textos": [
+        {
+          "slug": "gestao-de-projetos-para-quem-programa",
+          "nome": "Gestão de projetos para quem programa",
+          "resumo": "Caminho crítico, metas que dá para medir e cuidado com dados pessoais."
+        },
+        {
+          "slug": "administracao-para-pequenas-empresas",
+          "nome": "Administração para pequenas empresas",
+          "resumo": "Por que uma loja com lucro fica sem dinheiro, com as contas de um mês inteiro."
+        },
+        {
+          "slug": "financas-pessoais",
+          "nome": "Finanças pessoais",
+          "resumo": "Do sonho ao plano: prazo, valor, limite e folga para o imprevisto."
+        },
+        {
+          "slug": "educacao-fiscal",
+          "nome": "Educação fiscal",
+          "resumo": "De onde vem o dinheiro da cidade, para onde vai e como perguntar por ele."
+        },
+        {
+          "slug": "tendencia-de-tecnologia",
+          "nome": "Tendência de tecnologia",
+          "resumo": "Como testar uma previsão com pouco dinheiro antes de gastar muito com ela."
+        }
+      ]
+    },
+    {
+      "nome": "Projetos comentados",
+      "textos": [
+        {
+          "slug": "logos-do-learntech",
+          "nome": "Logos do LearnTech",
+          "resumo": "Qual logo usar, em que tamanho e sobre qual fundo, com as contas de peso e contraste."
+        },
+        {
+          "slug": "adminjs",
+          "nome": "AdminJS",
+          "resumo": "Um painel pronto a partir das tabelas do banco, e as três portas que você precisa fechar."
+        },
+        {
+          "slug": "matx",
+          "nome": "MatX",
+          "resumo": "Um modelo de painel em React, e a diferença entre rota protegida e dado protegido."
+        },
+        {
+          "slug": "uko",
+          "nome": "Uko",
+          "resumo": "A tabela de um painel, com busca, ordem, páginas e exclusão que funcionam."
+        },
+        {
+          "slug": "estudar-por-desafio",
+          "nome": "Estudar por desafio",
+          "resumo": "Como fazer uma loja de estudo sair do lugar, em quatro semanas."
+        },
+        {
+          "slug": "a-pagina-de-um-evento",
+          "nome": "A página de um evento",
+          "resumo": "O que mostrar antes, durante e depois da data, com contagem e programação."
+        },
+        {
+          "slug": "proximo-onibus",
+          "nome": "Próximo ônibus",
+          "resumo": "Uma regra de horário com feriado, virada do dia e fuso, que não deixa ninguém no ponto."
+        },
+        {
+          "slug": "marketing-cloud",
+          "nome": "Marketing Cloud",
+          "resumo": "O que existe por trás de um e-mail que chega na hora certa."
+        },
+        {
+          "slug": "do-bit-ao-chamado",
+          "nome": "Do bit ao chamado",
+          "resumo": "Números binários, portas lógicas e a linguagem de uma equipe de suporte."
+        }
+      ]
+    }
+  ]
+}

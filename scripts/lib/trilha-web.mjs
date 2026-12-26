@@ -11,11 +11,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { montarGuia } from "./guias.mjs";
 import { escapar } from "./markdown-guia.mjs";
+import { SITE, avisoDeGerado, dataBr, pagina as casca, plural, tempo } from "./pagina-learntech.mjs";
 
 export const BASE = "/fundamentos-da-web";
-const SITE = "https://learn-tech-pied.vercel.app";
 const PASTA = "learn-tech/fundamentos-da-web";
-const GERADO = "GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão.";
+const ORIGEM = "content/learn-tech/fundamentos-da-web/";
+const GERADO = avisoDeGerado(ORIGEM);
+const pagina = (dados) => casca({ origem: ORIGEM, atual: "/trilhas", ...dados });
 const PARTES = [
   { arquivo: "resumo.md", rotulo: "A aula" },
   { arquivo: "exemplo.md", rotulo: "Exemplo" },
@@ -88,83 +90,6 @@ export function carregarTrilha(content) {
   const minutos = aulas.reduce((t, a) => t + a.minutos, 0);
   return { ...trilha, aulas, minutos, comum: arquivosDe(path.join(pasta, "comum")) };
 }
-
-const RODAPE = [
-  ["/programs", "Programas"],
-  ["/trilhas", "Trilhas"],
-  ["/conheca", "Conheça o learnTECH"],
-  ["/terms", "Termos de uso"],
-  ["/privacy", "Política de Privacidade"],
-];
-
-function pagina({ titulo, descricao, caminho, tipo, menu, estilos = "", main, scripts = "" }) {
-  const t = `${escapar(titulo)} | learnTECH`;
-  const d = escapar(descricao);
-  const itens = menu
-    .map(
-      ({ path: destino, name }) =>
-        `<li><a href="${destino}"${destino === "/trilhas" ? ' aria-current="true"' : ""}>${escapar(name)}</a></li>`,
-    )
-    .join("\n          ");
-  return `<!doctype html>
-<!-- ${GERADO} -->
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${t}</title>
-    <meta name="description" content="${d}" />
-    <link rel="canonical" href="${SITE}${caminho}" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#075985" />
-    <meta property="og:type" content="${tipo}" />
-    <meta property="og:site_name" content="learnTECH" />
-    <meta property="og:title" content="${t}" />
-    <meta property="og:description" content="${d}" />
-    <meta property="og:url" content="${SITE}${caminho}" />
-    <meta property="og:image" content="${SITE}/og-image.png" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-${estilos}<link rel="stylesheet" href="/trilha/pagina.css" />
-  </head>
-  <body>
-    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
-      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
-      <nav class="menu-largo" aria-label="Principal">
-        <ul>
-          ${itens}
-        </ul>
-      </nav>
-      <details class="menu-curto">
-        <summary>Menu</summary>
-        <nav aria-label="Principal">
-        <ul>
-          ${itens}
-        </ul>
-        </nav>
-      </details>
-    </header>
-${main}
-    <footer class="rodape">
-      <nav aria-label="Rodapé">
-        <ul>
-          ${RODAPE.map(([destino, nome]) => `<li><a href="${destino}">${nome}</a></li>`).join("\n          ")}
-        </ul>
-      </nav>
-      <p>Learn TECH. Todos os direitos reservados.</p>
-    </footer>
-${scripts}    <script src="/trilha/pagina.js" defer></script>
-  </body>
-</html>
-`;
-}
-
-const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-const dataBr = (iso) => iso.split("-").reverse().join("/");
-const tempo = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ""}`);
 
 const migalhas = (trilha, aula) => `        <nav class="migalhas" aria-label="Você está em">
           <ol>
