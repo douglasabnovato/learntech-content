@@ -41,6 +41,7 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 - **Texto:** `guia.md`, os complementos (`modelos.md`, por exemplo) e `exercicios.md`. O primeiro título de cada arquivo é `# `; o do `guia.md` é o nome do guia.
 - **Exercício:** `## N. Nome`, o enunciado e um parágrafo que começa com `**Resposta` ou `**Resolução`. Dali até o próximo título, a página recolhe.
 - **Markdown aceito:** o que `scripts/lib/markdown-guia.mjs` lista. HTML aparece como texto, e link que não seja `https://` ou da própria área derruba a geração.
+- **Fonte:** o guia que cita número, lei ou pesquisa traz o link da fonte, de preferência oficial, e o ano do dado. A regra dos 2 domínios vale para empresa, vaga e perfil, e não para guia.
 - **Fica fora:** nota de trabalho, código HC, nome de arquivo e pergunta para o autor (`tests/guias.test.ts` confere).
 
 ## Checklist do produtor
