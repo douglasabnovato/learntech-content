@@ -80,7 +80,7 @@ Receba uma parte antes de começar. E só comece com o aceite por escrito. Para 
 | Técnico | em geral, de 800 a 1.200 horas | profissão de nível médio, com diploma |
 | Tecnólogo e outras graduações | anos | nível superior, em [Escolher uma graduação em tecnologia](escolher-graduacao.html) |
 
-As horas da qualificação estão no [Decreto 5.154, de 2004](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/decreto/d5154.htm), e as do técnico, no [Catálogo Nacional de Cursos Técnicos, edição de 2020](https://saude.sp.gov.br/resources/crh/gsdrh/supervisao-escolar/catalogo23-12-205.pdf).
+As horas da qualificação estão no [Decreto 5.154, de 2004](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/decreto/d5154.htm), e as do técnico, no [Catálogo Nacional de Cursos Técnicos, edição de 2020](https://saude.sp.gov.br/resources/crh/gsdrh/supervisao-escolar/catalogo23-12-205.pdf) (cópia no site da Secretaria da Saúde de São Paulo; o original é do MEC).
 
 O governo mantém catálogos com nome, carga horária e perfil de cada curso. Use-os para conferir a propaganda:
 

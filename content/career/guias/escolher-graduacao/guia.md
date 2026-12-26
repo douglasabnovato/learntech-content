@@ -26,7 +26,7 @@ A duração muda de escola para escola. Anote a carga horária em horas e o núm
 
 ## As sete conferências
 1. **O curso existe?** Procure a instituição e o curso no e-MEC, o cadastro oficial. *Autorizado* quer dizer que pode funcionar. *Reconhecido* é o que, com o registro, dá [validade nacional ao diploma](https://www.planalto.gov.br/ccivil_03/leis/l9394.htm) (artigo 48). O reconhecimento tem prazo e é renovado: veja a data.
-2. **Que nota tem?** As notas vão de 1 a 5, e 3 é o mínimo considerado satisfatório ([Decreto 9.235, de 2017](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm), artigo 82). O curso só autorizado pode ainda não ter nota de curso. Veja o que ela mede e de que ano é: nota do curso e nota da instituição são diferentes.
+2. **Que nota tem?** Na visita do MEC, as notas (CC, do curso, e CI, da instituição) vão de 1 a 5, e 3 é o mínimo considerado satisfatório ([Decreto 9.235, de 2017](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm), artigo 82). O curso só autorizado pode ainda não ter nota de curso. Veja o que ela mede e de que ano é: nota do curso e nota da instituição são diferentes.
 3. **Qual é a grade?** Veja abaixo.
 4. **Quanto custa até o fim?** Mensalidade, reajuste, matrícula, taxas, prova presencial, transporte. "Gratuito" tem condições? Peça o contrato.
 5. **Quanto tempo por semana?** Divida a carga horária pelas semanas de aula.
