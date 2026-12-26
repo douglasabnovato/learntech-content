@@ -12,10 +12,9 @@ const LIMITE_CLS = 0.1;
    Nelas o teste exige o CLS ACIMA do limite: quando a correção chegar, ele fica vermelho com "a correção chegou", e a
    linha sai daqui. Não é um test.fail, que aceitaria qualquer erro como a falha esperada (R19 do Esp QA do #88): com a
    página bloqueada ou fora do ar, a guarda abaixo fica vermelha de verdade.
-   Vazio de 20/11/2026 (learn-tech#142, bootcamps#79 e tools#64 passaram na produção) até 26/11/2026. */
-const CONHECIDAS = {
-  "learn-tech programa-url-antiga": "learn-tech#187 (a correção é o learn-tech#188, que ainda não está no ar)",
-};
+   Vazio de 20/11/2026 (learn-tech#142, bootcamps#79 e tools#64 passaram na produção) até 26/11/2026, e de novo desde
+   12/12/2026 (learn-tech#187: a URL antiga do programa tem CLS 0,022 na produção, com o learn-tech#188 no ar). */
+const CONHECIDAS = {};
 
 /* Páginas só deste teste. A URL com a categoria antiga redireciona para a canônica (learn-tech#187): o redirecionamento
    não pode deixar a página vazia, senão o rodapé sobe ao topo da tela e o CLS vai a 1,0. */

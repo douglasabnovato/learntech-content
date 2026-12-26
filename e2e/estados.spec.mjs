@@ -16,16 +16,16 @@ async function api(page, modo) {
   });
 }
 
-/* A contagem de /programs: "49 treinamentos" na produção até o deploy do learn-tech#175, e "49 programas" depois.
-   As duas valem, para o e2e não ficar vermelho no meio da troca. Com \b nas 2 pontas e sem o i (R19 do Esp QA do #72):
-   "149 programas" e "49 programasX" não passam. Depois do deploy do learn-tech#175, fixar só 'programas' (issue #73). */
-const CONTAGEM_PROGRAMAS = /\b49 (treinamentos|programas)\b/;
+/* A contagem de /programs: "49 programas" (desde o deploy do learn-tech#175, conferido na produção em 12/12/2026; a
+   palavra antiga "treinamentos" não passa mais: learntech-content#73). Com \b nas 2 pontas e sem o i (R19 do Esp QA
+   do #72): "149 programas" e "49 programasX" não passam. */
+const CONTAGEM_PROGRAMAS = /\b49 programas\b/;
 
-/* O teste negativo do padrão: ele não depende de página, e falha se alguém tirar as âncoras. */
+/* O teste negativo do padrão: ele não depende de página, e falha se alguém tirar as âncoras ou voltar a aceitar a
+   palavra antiga. */
 test("a contagem de /programs: o padrão aceita só 49 e a palavra inteira", () => {
-  for (const certo of ["49 treinamentos", "49 programas", "Programas 49 programas"])
-    expect(CONTAGEM_PROGRAMAS.test(certo), certo).toBe(true);
-  for (const errado of ["149 programas", "49 programasX", "490 treinamentos", "49 Programa"])
+  for (const certo of ["49 programas", "Programas 49 programas"]) expect(CONTAGEM_PROGRAMAS.test(certo), certo).toBe(true);
+  for (const errado of ["149 programas", "49 programasX", "490 treinamentos", "49 Programa", "49 treinamentos"])
     expect(CONTAGEM_PROGRAMAS.test(errado), errado).toBe(false);
 });
 
@@ -106,33 +106,46 @@ for (const b of BUSCAS) {
 /* Falha de carga de um pedaço no learn-tech (learn-tech#157-4, cenário B da revisão R19 do #156): o arquivo da Home
    não chega (rede instável, ou uma aba aberta antes de um deploy). Em vez de tela branca, aparece "Algo não carregou"
    com "Recarregar"; o menu continua funcionando, e navegar para outra página tira o erro.
-   O LimiteDeErro só existe a partir do learn-tech#156: enquanto ele não estiver no endereço testado (a produção vem da
-   main, que o autor atualiza), o teste é pulado com o motivo. Depois do deploy, ele passa a valer na próxima rodada
-   do e2e.yml (segundas, 09h23 UTC) ou num disparo manual (workflow_dispatch): o e2e não roda no deploy nem no PR.
-   Depois que a produção tiver o LimiteDeErro, o pulo vira um expect (revisão R19 do Esp QA, ressalva 2). */
-test.describe("learn-tech — falha de carga de uma página", () => {
-  test.use({ viewport: { width: 1440, height: 900 } });
+   Desde que a produção tem o LimiteDeErro (conferido em 12/12/2026), o teste não é mais pulado: se o limite não
+   aparecer, ele FALHA (learntech-content#65, ressalva 2 da R19 do Esp QA do #64). O pulo sai também porque ele lia a
+   frase no JS da entrada e ficaria "pulado" para sempre se a frase mudasse, se o LimiteDeErro saísse da entrada ou se
+   o pedido da entrada falhasse. Só E2E_SEM_LIMITE=1 pula, para rodar contra um endereço antigo, sem o learn-tech#156.
+   O teste conta os pedaços da Home bloqueados e falha se nenhum for: sem isso, passaria calado num endereço sem eles. */
+/* Nas 2 larguras (a 360 px pelo menu do celular: sugestão 4 da R19 do Esp QA do #64, learntech-content#65). */
+for (const { largura, altura, celular } of [
+  { largura: 1440, altura: 900, celular: false },
+  { largura: 360, altura: 800, celular: true },
+]) {
+  test.describe(`learn-tech — falha de carga de uma página (${largura} px)`, () => {
+    test.use({ viewport: { width: largura, height: altura } });
 
-  test("a página que não carrega mostra 'Recarregar', e o menu recupera a navegação", async ({ page, request }) => {
-    const html = await (await request.get(base("learn-tech") + "/")).text();
-    const entrada = html.match(/src="(\/assets\/index-[^"]+\.js)"/)?.[1];
-    const js = entrada ? await (await request.get(base("learn-tech") + entrada)).text() : "";
-    test.skip(!js.includes("Algo não carregou"), "o LimiteDeErro (learn-tech#156) ainda não está neste endereço");
+    test("a página que não carrega mostra 'Recarregar', e o menu recupera a navegação", async ({ page }) => {
+      test.skip(process.env.E2E_SEM_LIMITE === "1", "E2E_SEM_LIMITE=1: endereço sem o LimiteDeErro (learn-tech#156)");
 
-    await page.route(/\/assets\/Home-[^/]+\.js$/, (rota) => rota.abort());
-    await page.goto(base("learn-tech") + "/");
-    await expect(page.getByRole("heading", { name: "Algo não carregou" })).toBeVisible();
-    await expect(page.getByRole("alert")).toBeVisible();
-    const recarregar = page.getByRole("button", { name: "Recarregar" });
-    await expect(recarregar).toBeVisible();
-    expect((await recarregar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(40);
+      let bloqueados = 0;
+      await page.route(/\/assets\/Home-[^/]+\.js$/, (rota) => {
+        bloqueados++;
+        return rota.abort();
+      });
+      await page.goto(base("learn-tech") + "/");
+      await expect.poll(() => bloqueados, { message: "nenhum pedaço da Home foi bloqueado: o teste não provaria nada" }).toBeGreaterThan(0);
+      await expect(page.getByRole("heading", { name: "Algo não carregou" })).toBeVisible();
+      await expect(page.getByRole("alert")).toBeVisible();
+      const recarregar = page.getByRole("button", { name: "Recarregar" });
+      await expect(recarregar).toBeVisible();
+      expect((await recarregar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(40);
 
-    await page.getByRole("link", { name: "Programas", exact: true }).first().click();
-    await expect(page).toHaveURL(/\/programs$/);
-    await expect(page.getByRole("heading", { name: "Algo não carregou" })).toHaveCount(0);
-    await expect(page.getByText(CONTAGEM_PROGRAMAS).first()).toBeVisible();
+      if (celular) {
+        await page.getByRole("button", { name: "Abrir menu" }).click();
+        await expect(page.getByRole("button", { name: "Fechar menu" }), "o menu do celular abre por cima do erro").toBeVisible();
+      }
+      await page.getByRole("link", { name: "Programas", exact: true }).locator("visible=true").first().click();
+      await expect(page).toHaveURL(/\/programs$/);
+      await expect(page.getByRole("heading", { name: "Algo não carregou" })).toHaveCount(0);
+      await expect(page.getByText(CONTAGEM_PROGRAMAS).first()).toBeVisible();
+    });
   });
-});
+}
 
 /* O pedaço do "Voltar ao topo" (ScrollToTop, sob demanda desde o learn-tech#170) não baixa: só o botão some, e a
    página continua (sem LimiteDeErro em volta dele, o erro desmontava o app inteiro: R19 do #170, nota 3).
