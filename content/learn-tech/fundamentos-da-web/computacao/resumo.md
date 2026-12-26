@@ -186,7 +186,7 @@ A [demonstração da aula](/fundamentos-da-web/computacao/demonstracao) traz est
 | Tipo de triângulo | 3, 3, 3 dá "ISÓSCELES" | [exercício 3](#exercicios-3-tipo-de-triangulo) |
 | União | junta os vetores, com repetidos. União não repete | [exercício 4](#exercicios-4-uniao-sem-repetir) |
 | Elementos comuns | mostra o 12 e nove zeros | [exercício 5](#exercicios-5-elementos-comuns) |
-| Só em R | compara com `s[i]`, e não `s[j]` | [exercício 6](#exercicios-6-so-em-r) |
+| Só em R | mostra os 10 números de R, porque compara com `s[i]`, e não `s[j]` | [exercício 6](#exercicios-6-so-em-r) |
 | Dividir pela diagonal | um zero na diagonal causa divisão por zero | confira antes de dividir |
 | Mudar o contador do for | muda o contador dentro do `for` | outros compiladores nem aceitam. Use `while` |
 

@@ -15,7 +15,7 @@ export const slugDe = (s) =>
     .replace(/^-|-$/g, "");
 
 /* Só https:, âncora da página, endereço do próprio site ou arquivo vizinho: um javascript: no Markdown derruba a geração. */
-const LINK_SEGURO = /^(https:\/\/|#[\w-]+$|\/[a-z0-9-]+(\/[\w.-]+)*$|[a-z0-9-]+(\/[a-z0-9-]+)*\.(html|csv)(#[\w-]+)?$)/;
+const LINK_SEGURO = /^(https:\/\/|#[\w-]+$|\/[a-z0-9-]+(\/[\w-]+(\.[\w-]+)*)*$|[a-z0-9-]+(\/[a-z0-9-]+)*\.(html|csv)(#[\w-]+)?$)/;
 
 export function linha(texto) {
   const guardados = [];

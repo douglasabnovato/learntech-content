@@ -41,7 +41,8 @@ begin
 end.
 `,
   "1. Começo/Fibonacci": `program Fibonacci;
-{ Cada número é a soma dos dois anteriores. }
+{ Cada número é a soma dos dois anteriores.
+  Num compilador em que integer tem 16 bits, troque por longint para passar de 21 números. }
 var
   quantos, i, atual, proximo, soma : integer;
 begin

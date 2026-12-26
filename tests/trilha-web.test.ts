@@ -142,7 +142,7 @@ describe("o que a trilha pediu ao conversor", () => {
 
   it("aceita endereço do próprio site, e recusa o de fora disfarçado", () => {
     expect(paraHtml("[a](/fundamentos-da-web/css)")).toContain('<a href="/fundamentos-da-web/css">a</a>');
-    for (const ruim of ["//outro.com/x", "/../x", "/a//b", "javascript:alert(1)"]) {
+    for (const ruim of ["//outro.com/x", "/../x", "/a//b", "/a/../b", "javascript:alert(1)"]) {
       let html = "";
       try {
         html = paraHtml(`[a](${ruim})`);
