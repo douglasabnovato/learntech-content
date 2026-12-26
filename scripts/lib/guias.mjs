@@ -71,7 +71,15 @@ export function carregarGuias(content) {
   if (!fs.existsSync(pasta)) return [];
   const lista = JSON.parse(fs.readFileSync(path.join(pasta, "guias.json"), "utf8"));
   if (new Set(lista.map((g) => g.slug)).size !== lista.length) throw new Error("guias.json: slug repetido");
-  return lista.map((meta) => montarGuia(meta, (arquivo) => fs.readFileSync(path.join(pasta, meta.slug, arquivo), "utf8")));
+  return lista.map((meta) => {
+    const ler = (arquivo) => fs.readFileSync(path.join(pasta, meta.slug, arquivo), "utf8");
+    /* Dados para baixar: ficam ao lado das páginas, e por isso o nome não pode se repetir entre guias. */
+    const dados = (meta.dados ?? []).map((nome) => {
+      if (!/^[a-z0-9-]+\.csv$/.test(nome)) throw new Error(`${meta.slug}: arquivo de dados inválido: ${nome}`);
+      return { nome, texto: ler(nome) };
+    });
+    return { ...montarGuia(meta, ler), dados };
+  });
 }
 
 /* Troca exatamente uma ocorrência; se o detalhe.html mudou de forma, a geração para em vez de sair errada. */
@@ -234,6 +242,8 @@ export function paginasDosGuias(guias, molde) {
   if (!guias.length) return [];
   /* O caminho ./guias/ vira ./ na página pronta: os guias moram dentro da pasta. */
   const noLugar = (html) => html.replace(/(href)="\.\.\/guias\/(?=[a-z])/g, '$1="./');
+  const dados = guias.flatMap((g) => g.dados ?? []);
+  if (new Set(dados.map((d) => d.nome)).size !== dados.length) throw new Error("guias: arquivo de dados com nome repetido");
   const busca = guias.map(({ slug, titulo, secoes }) => ({ slug, titulo, secoes }));
   return [
     {
@@ -248,6 +258,7 @@ export function paginasDosGuias(guias, molde) {
         pagina(molde, { titulo: g.titulo, descricao: g.resumo, url: `${URL_GUIAS}${g.slug}.html`, tipo: "article", main: mainDoGuia(g) }),
       ),
     })),
+    ...dados.map((d) => ({ arquivo: `guias/${d.nome}`, texto: d.texto })),
     { arquivo: "guias/busca.json", texto: `${JSON.stringify(busca)}\n` },
   ];
 }

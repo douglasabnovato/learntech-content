@@ -4,9 +4,219 @@
     "categoria": "Presença profissional",
     "resumo": "O que as pessoas encontram quando procuram por você, e como fazer isso trabalhar a seu favor sem virar personagem nem expor a sua vida.",
     "partes": [
-      { "arquivo": "guia.md", "rotulo": "O guia" },
-      { "arquivo": "modelos.md", "rotulo": "Modelos para copiar" },
-      { "arquivo": "exercicios.md", "rotulo": "Exercícios resolvidos" }
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "modelos.md",
+        "rotulo": "Modelos para copiar"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "ler-uma-vaga",
+    "categoria": "Seleção",
+    "resumo": "Como ler um anúncio de vaga, decidir se vale a candidatura, acompanhar as etapas e comparar propostas.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "modelos.md",
+        "rotulo": "Modelos para copiar"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "entrevistas",
+    "categoria": "Seleção",
+    "resumo": "Como se preparar para a conversa com quem contrata: o que a pergunta quer saber, como montar a resposta, como falar de salário e o que perguntar.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "ficha-de-preparo.md",
+        "rotulo": "Ficha de preparo"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "desafio-tecnico",
+    "categoria": "Seleção",
+    "resumo": "Como fazer o desafio técnico que se leva para casa: ler, cortar, construir, testar e entregar.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "testes-de-perfil",
+    "categoria": "Seleção",
+    "resumo": "O que são os testes de perfil, situação, inferência, cognição e idioma, como responder com honestidade e o que fazer com o resultado.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "raciocinio-logico",
+    "categoria": "Seleção",
+    "resumo": "Os tipos de questão que mais aparecem em testes de seleção, com um método para cada um.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "excel-em-testes",
+    "categoria": "Seleção",
+    "resumo": "As fórmulas que mais aparecem em testes de planilha, com dados pequenos, para conferir de cabeça.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "dados": ["vendas.csv", "produtos.csv", "faixas.csv"],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "estudar-sozinho",
+    "categoria": "Estudo",
+    "resumo": "Um guia para quem estuda sozinho, com pouco tempo, para uma prova, um concurso ou um teste de vaga.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "modelos.md",
+        "rotulo": "Modelos para copiar"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "mapa-desenvolvimento-web",
+    "categoria": "Estudo",
+    "resumo": "Um mapa para aprender front-end e back-end por entregas: cada etapa termina com algo que se pode mostrar.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "mapa.md",
+        "rotulo": "O mapa para marcar"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "escolher-graduacao",
+    "categoria": "Caminhos",
+    "resumo": "Como comparar cursos superiores de tecnologia sem se guiar pela propaganda: grade, reconhecimento, custo, tempo e prova.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "comparar.md",
+        "rotulo": "Ficha de comparação"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "outros-caminhos",
+    "categoria": "Caminhos",
+    "resumo": "Três caminhos além da vaga comum: o concurso público, o trabalho por conta própria e o curso técnico ou de qualificação.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "proposta.md",
+        "rotulo": "Modelo de proposta comercial"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
+    "slug": "transformacao-digital",
+    "categoria": "Caminhos",
+    "resumo": "O que faz quem ajuda uma organização a mudar a forma de trabalhar com tecnologia, e como começar a treinar isso com um caso pequeno.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
     ],
     "atualizadoEm": "2026-12-26"
   }

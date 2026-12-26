@@ -96,8 +96,16 @@ export function paraHtml(md, { titulo, respostas = false } = {}) {
       if (!regua?.every((c) => /^:?-+:?$/.test(c))) throw new Error(`tabela sem a linha de traços: ${l}`);
       if (corpo.some((r) => r.length !== cabeca.length)) throw new Error(`tabela com linha de tamanho diferente: ${l}`);
       const th = cabeca.map((c) => (c ? `<th scope="col">${linha(c)}</th>` : "<td></td>")).join("");
-      const trs = corpo.map((r) => `<tr>${r.map((c) => `<td>${linha(c)}</td>`).join("")}</tr>`).join("\n");
-      const nome = escapar(cabeca.filter(Boolean).join(", ").replace(/[`*]/g, "") || tituloAtual);
+      /* ☐ sozinho numa célula vira caixa de marcar, com o nome da seção e do item. */
+      const semMarca = (s) => s.replace(/[`*]/g, "");
+      const celula = (c, r) => {
+        if (c !== "☐") return linha(c);
+        const nome = semMarca(`${tituloAtual ? `${tituloAtual}: ` : ""}${r.find((x) => x && x !== "☐") ?? ""}`);
+        return `<label class="guia-caixa"><input type="checkbox" aria-label="${escapar(nome)}" /></label>`;
+      };
+      const trs = corpo.map((r) => `<tr>${r.map((c) => `<td>${celula(c, r)}</td>`).join("")}</tr>`).join("\n");
+      /* O título da seção entra no nome: duas tabelas com as mesmas colunas não podem soar iguais no leitor de tela. */
+      const nome = escapar([tituloAtual, cabeca.filter(Boolean).join(", ")].filter(Boolean).join(": ").replace(/[`*]/g, ""));
       saida.push(
         `<div class="guia-tabela" role="region" aria-label="Tabela: ${nome}" tabindex="0"><table>\n<thead><tr>${th}</tr></thead>\n<tbody>\n${trs}\n</tbody></table></div>`,
       );

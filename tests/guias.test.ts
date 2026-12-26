@@ -13,12 +13,17 @@ const guias = carregarGuias(CONTENT);
 /* Só letras e números, na ordem: tira a marcação dos dois lados sem depender do conversor. */
 const palavras = (s: string) => s.match(/[\p{L}\p{N}]+/gu) ?? [];
 const doMarkdown = (md: string) =>
-  palavras(
-    md
-      .replace(/^```\w*\s*$/gm, "")
-      .replace(/^(\s*)- \[[ x]\] /gm, "$1")
-      .replace(/^\s*\d+\.\s/gm, (m, i, t) => (/^#/.test(t.slice(t.lastIndexOf("\n", i) + 1)) ? m : " "))
-      .replace(/\]\((https:|#|[a-z0-9-]+\.(html|csv))[^)]*\)/g, "]"),
+  md.split(/^```/m).flatMap((trecho, i) =>
+    /* Dentro da cerca de código, tudo é texto: "- [x]", "1." e "**" ficam. */
+    i % 2
+      ? palavras(trecho.replace(/^\w*\s*$/m, ""))
+      : palavras(
+          trecho
+            .replace(/^(\s*)- \[[ x]\] /gm, "$1")
+            .replace(/^\s*\d+\.\s/gm, " ")
+            .replace(/\]\((https:|#|[a-z0-9-]+\.(html|csv))[^)]*\)/g, "]")
+            .replace(/\*\*/g, ""),
+        ),
   );
 
 describe("texto dos guias", () => {
@@ -44,6 +49,27 @@ describe("texto dos guias", () => {
       const ids = g.partes.flatMap((p) => [p.id, ...p.titulos.map((t) => t.id)]);
       expect(new Set(ids).size).toBe(ids.length);
     }
+  });
+
+  it("cada tabela tem um nome só dela na página", () => {
+    for (const g of guias) {
+      const nomes = g.partes.flatMap((p) => [...p.corpo.matchAll(/aria-label="(Tabela: [^"]+)"/g)].map((m) => m[1]));
+      expect(new Set(nomes).size, g.slug).toBe(nomes.length);
+    }
+  });
+
+  it("☐ na tabela vira caixa de marcar, com um nome só dela na página", () => {
+    const html = paraHtml("| | Item |\n|---|---|\n| ☐ | `git` **log** |");
+    expect(html).toContain('<td><label class="guia-caixa"><input type="checkbox" aria-label="git log" /></label></td>');
+    let caixas = 0;
+    for (const g of guias) {
+      const corpo = g.partes.map((p) => p.corpo).join("\n");
+      expect(corpo, g.slug).not.toContain("☐");
+      const nomes = [...corpo.matchAll(/<input type="checkbox" aria-label="([^"]+)"/g)].map((m) => m[1]);
+      expect(new Set(nomes).size, g.slug).toBe(nomes.length);
+      caixas += nomes.length;
+    }
+    expect(caixas).toBeGreaterThan(40);
   });
 
   it("nota interna do rascunho não entra", () => {
@@ -77,13 +103,41 @@ describe("páginas", () => {
 
   it("gera a área, uma página por guia e o índice, com endereço próprio", () => {
     const paginas = paginasDosGuias(guias, molde);
-    expect(paginas.map((p) => p.arquivo)).toEqual(["guias/index.html", ...guias.map((g) => `guias/${g.slug}.html`), "guias/busca.json"]);
+    const csv = ["guias/vendas.csv", "guias/produtos.csv", "guias/faixas.csv"];
+    expect(paginas.map((p) => p.arquivo)).toEqual([
+      "guias/index.html",
+      ...guias.map((g) => `guias/${g.slug}.html`),
+      ...csv,
+      "guias/busca.json",
+    ]);
     for (const g of guias) {
       const html = paginas.find((p) => p.arquivo === `guias/${g.slug}.html`)!.texto;
       expect(html).toContain(`<link rel="canonical" href="https://douglasabnovato.github.io/career/guias/${g.slug}.html" />`);
       expect(html).not.toMatch(/(href|src)="\.\/(js|css|assets|public)\//);
       expect(html).not.toContain("preload-detalhe");
     }
+  });
+
+  it("todo link entre guias e para arquivo leva a algo que existe, com a âncora", () => {
+    const paginas = new Map(paginasDosGuias(guias, molde).map((p) => [p.arquivo.replace("guias/", ""), p.texto]));
+    let vizinhos = 0;
+    for (const g of guias) {
+      const corpo = g.partes.map((p) => p.corpo).join("\n");
+      for (const [, alvo] of corpo.matchAll(/href="([^"]+)"/g)) {
+        if (alvo!.startsWith("https://")) continue;
+        const [arquivo, ancora] = alvo!.split("#") as [string, string | undefined];
+        const destino = paginas.get(arquivo || `${g.slug}.html`);
+        expect(destino, `${g.slug}: ${alvo}`).toBeDefined();
+        if (ancora) expect(destino, `${g.slug}: ${alvo}`).toContain(`id="${ancora}"`);
+        vizinhos++;
+      }
+    }
+    expect(vizinhos).toBeGreaterThan(10);
+  });
+
+  it("dois guias não podem publicar arquivo de dados com o mesmo nome", () => {
+    const g = { ...guias[0]!, dados: [{ nome: "a.csv", texto: "" }] };
+    expect(() => paginasDosGuias([g, { ...g, slug: "outro" }], molde)).toThrow(/nome repetido/);
   });
 
   it("para se o detalhe.html mudar de forma", () => {

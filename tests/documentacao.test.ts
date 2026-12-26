@@ -6,7 +6,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const RAIZ = path.resolve(import.meta.dirname, "..");
-const IGNORAR = new Set(["node_modules", "dist", ".git", ".wrangler", "e2e/relatorios"]);
+/* content/career/guias: os links são entre páginas geradas, e tests/guias.test.ts os confere na saída, com a âncora. */
+const IGNORAR = new Set(["node_modules", "dist", ".git", ".wrangler", "e2e/relatorios", "content/career/guias"]);
 
 /* Lista os .md do repositório, fora das pastas geradas. */
 function arquivosMd(dir = RAIZ): string[] {
