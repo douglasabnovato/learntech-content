@@ -10,21 +10,16 @@
         estado do DOM entre o clique e o fim da troca).
    - Por que aqui e não no vitest: o learn-tech testa no servidor, sem DOM (sem jsdom, por decisão de não trazer pilha
      nova). O clique, as setas, o foco e a ordem dos quadros só existem no navegador (R19 da QA no #232, sev 1).
-   - Guardas: o quiz com 2 perguntas ou mais e 3 opções ou mais; o rádio focado de fato depois do Tab.
-   Contra a produção, o test.fail anota o vermelho esperado enquanto a developer-mvp-2026 não chega à main. Quando
-   chegar, o Playwright marca "passou, mas devia falhar": aí é só tirar o PENDENTE. */
+   - Guardas: o quiz com 2 perguntas ou mais e 3 opções ou mais; o rádio focado de fato depois do Tab. */
 import { test, expect } from "./visitante.mjs";
 import { SITES } from "./sites.mjs";
 
-const PENDENTE = true;
-const contraProducao = !process.env.E2E_LEARN_TECH;
 const CAMINHO = "/program/web/1/enroll"; // programa da cópia local: o quiz não depende da API
 const RESULTADO = /^Resposta (certa|errada)\.$/;
 
 for (const largura of [360, 1440]) {
   test.describe(`learn-tech · quiz pelo teclado a ${largura} px`, () => {
     test.use({ viewport: { width: largura, height: 900 } });
-    test.fail(contraProducao && PENDENTE, "a developer-mvp-2026 com o #232 ainda não está na main");
 
     test.beforeEach(async ({ page }) => {
       await page.goto(SITES["learn-tech"] + CAMINHO);

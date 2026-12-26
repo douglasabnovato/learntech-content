@@ -12,14 +12,10 @@
    - Guardas: as 1121 larguras medidas; todos os elementos presentes; a Raleway de fato ausente na 1ª varredura e
      carregada na 2ª. Sem isso, as 2 varreduras usariam a mesma fonte e o teste passaria sem comparar nada.
    - Limite: o fallback medido é o desta máquina (Arial, se houver). Num celular sem Arial, as faixas podem ser outras
-     (bootcamps#116).
-   Contra a produção, o test.fail deixa o vermelho esperado anotado enquanto a reserva não chega à main. Quando
-   chegar, o Playwright marca "passou, mas devia falhar": aí é só tirar o PENDENTE. */
+     (bootcamps#116). */
 import { test, expect } from "./visitante.mjs";
 import { SITES } from "./sites.mjs";
 
-const PENDENTE = true;
-const contraProducao = !process.env.E2E_BOOTCAMPS;
 const [DE, ATE] = [320, 1440];
 /* altura: a do elemento; y: o topo na página (o 1º h2 é o começo da grade). */
 const MEDIDAS = [
@@ -54,7 +50,6 @@ const esperarAHome = (page) => page.locator(MEDIDAS[1].seletor).waitFor({ timeou
 
 test("bootcamps · home: chips, h1, subtítulo e grade iguais com o fallback e com a Raleway, de 320 a 1440 px", async ({ page }) => {
   test.setTimeout(300_000);
-  test.fail(contraProducao && PENDENTE, "a reserva de altura da home (bootcamps#112 e #115) ainda não está na main");
 
   await page.route(/\.woff2?(\?|$)/, (r) => r.abort());
   await page.goto(`${SITES.bootcamps}/`);
