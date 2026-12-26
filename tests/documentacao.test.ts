@@ -15,6 +15,7 @@ const IGNORAR = new Set([
   "e2e/relatorios",
   "content/career/guias",
   "content/learn-tech/fundamentos-da-web",
+  "content/learn-tech/biblioteca",
 ]);
 
 /* Lista os .md do repositório, fora das pastas geradas. */

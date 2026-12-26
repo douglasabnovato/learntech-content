@@ -20,6 +20,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { carregarConteudo, montarRecursos } from "./lib/conteudo.ts";
 import { carregarGuias, paginasDosGuias } from "./lib/guias.mjs";
+import { carregarBiblioteca, paginasDaBiblioteca, resumoDaBiblioteca } from "./lib/biblioteca.mjs";
 import { carregarTrilha, paginasDaTrilha, resumoDaTrilha } from "./lib/trilha-web.mjs";
 
 const API_PUBLICA = "https://learntech-content.douglasabnovato.workers.dev";
@@ -183,6 +184,21 @@ export default trilhasData;
       texto:
         CABECALHO("content/learn-tech/fundamentos-da-web/trilha.json") +
         `const trilhaWebData = ${json(resumoDaTrilha(trilhaWeb))};\n\nexport default trilhaWebData;\n`,
+    });
+  }
+
+  /* Biblioteca: páginas prontas em public/biblioteca/, e o convite na página /resources. */
+  const biblioteca = carregarBiblioteca(CONTENT);
+  if (biblioteca) {
+    for (const p of paginasDaBiblioteca(biblioteca, ler("learn-tech/paginas/navegacao.json").itens)) {
+      r.push({ site: "learn-tech", pasta: "public/biblioteca", arquivo: `public/biblioteca/${p.arquivo}`, texto: p.texto });
+    }
+    r.push({
+      site: "learn-tech",
+      arquivo: "src/constants/bibliotecaData.js",
+      texto:
+        CABECALHO("content/learn-tech/biblioteca/biblioteca.json") +
+        `const bibliotecaData = ${json(resumoDaBiblioteca(biblioteca))};\n\nexport default bibliotecaData;\n`,
     });
   }
 
