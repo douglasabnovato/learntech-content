@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como o computador lê um programa?</title>
+<meta name="description" content="Escreva um programa em português, veja as três análises, as instruções e o resultado.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+#editor { display:grid; gap:1rem; margin-top:1rem; }
+#codigo { min-height:19rem; }
+.resposta { font-weight:600; min-height:1.5em; overflow-wrap:anywhere; }
+details { margin-top:1rem; }
+summary { cursor:pointer; font-weight:600; min-height:2.75rem; align-content:center; }
+.rolar { overflow-x:auto; max-height:22rem; border:1px solid var(--linha); border-radius:.4rem; }
+table { border-collapse:collapse; width:100%; }
+th, td { text-align:left; padding:.35rem .7rem; border-bottom:1px solid var(--linha); overflow-wrap:anywhere; }
+td { font-family:var(--mono); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Como o computador lê um programa?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Escreva em português e rode</h2>
+    <p>Mude o programa e erre de propósito: apague um "então", some um texto com um número.</p>
+    <form id="editor">
+      <label>Começar de um exemplo <select id="exemplo"></select></label>
+      <label>Programa <textarea id="codigo" rows="12" spellcheck="false" autocapitalize="off"></textarea></label>
+      <label>Entradas, uma por linha <textarea id="entradas" rows="3" spellcheck="false" autocapitalize="off"></textarea></label>
+      <div class="botoes"><button class="principal">Rodar</button></div>
+    </form>
+    <p class="resposta" id="aviso" role="status"></p>
+    <h3 id="t-saida">Saída</h3>
+    <pre class="saida" id="saida" aria-labelledby="t-saida"></pre>
+    <details><summary>As palavras que a análise léxica achou</summary>
+      <div class="rolar" tabindex="0" role="group" aria-label="Palavras"><table><thead><tr><th scope="col">Linha</th><th scope="col">Palavra</th><th scope="col">Tipo</th></tr></thead><tbody id="palavras"></tbody></table></div></details>
+    <details><summary>As instruções geradas</summary>
+      <div class="rolar" tabindex="0" role="group" aria-label="Instruções"><table><thead><tr><th scope="col">Nº</th><th scope="col">Instrução</th><th scope="col">Linha</th></tr></thead><tbody id="instrucoes"></tbody></table></div></details>
+    <details><summary>As palavras da linguagem</summary>
+      <p><code>leia</code>, <code>escreva</code>, <code>se … então … senão … fim_se</code>, <code>enquanto … faça … fim_enquanto</code>, <code>repita … até</code>, <code>para i de 1 até 10 passo 2 faça … fim_para</code>, <code>escolha x caso 1, 2: … outro_caso: … fim_escolha</code>.</p>
+      <p>Contas: <code>+ - * / ^ div mod</code> e <code>tamanho(texto)</code>. Comparações: <code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code>. Lógica: <code>e</code>, <code>ou</code>, <code>não</code>. Atribuição: <code>&lt;-</code>. Comentário: <code>//</code>. O acento é opcional.</p></details>
+  </section>
+
+  <section aria-labelledby="t-hanoi">
+    <h2 id="t-hanoi">Quantos movimentos?</h2>
+    <label>Discos na torre de Hanói, de 1 a 64 <input id="discos" type="number" min="1" max="64" value="3"></label>
+    <p class="resposta" id="movimentos" role="status"></p>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../elementos-da-pagina/demonstracao/index.html">Anterior: Elementos da página</a><a href="../../javascript/demonstracao/index.html">Próxima: JavaScript</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="portugol.js"></script>
+<script src="programas.js"></script>
+<script src="quebra.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+for (const [nome, { titulo }] of Object.entries(Programas)) $("exemplo").add(new Option(titulo, nome));
+function carregar() {
+  const { codigo, entradas } = Programas[$("exemplo").value];
+  $("codigo").value = codigo;
+  $("entradas").value = entradas.join("\n");
+  rodar();
+}
+function tabela(id, linhas) {
+  $(id).replaceChildren(...linhas.map((celulas) => {
+    const tr = criar("tr");
+    tr.append(...celulas.map((c) => criar("td", String(c))));
+    return tr;
+  }));
+}
+function rodar() {
+  const codigo = $("codigo").value;
+  let erro = null;
+  let resultado = { saida: [], passos: 0 };
+  let instrucoes = [];
+  let palavras = [];
+  try {
+    palavras = Portugol.lexico(codigo);
+    ({ instrucoes } = Portugol.compilar(codigo));
+    resultado = Portugol.executar(instrucoes, $("entradas").value.split("\n").filter((l) => l.trim()));
+    ({ erro } = resultado);
+  } catch (e) {
+    if (!(e instanceof Portugol.Erro)) throw e;
+    erro = e;
+  }
+  const { saida, passos } = resultado;
+  $("codigo").setAttribute("aria-invalid", erro !== null);
+  $("aviso").textContent = erro ? `Erro ${erro.tipo}, linha ${erro.linha}: ${erro.message}.` : `Rodou até o fim, com ${passos} instruções executadas.`;
+  $("saida").textContent = saida.length > 500 ? `${saida.slice(0, 500).join("\n")}\n… e mais ${saida.length - 500} linhas` : saida.join("\n");
+  tabela("palavras", palavras.map((p) => [p.linha, p.texto, p.tipo]));
+  tabela("instrucoes", instrucoes.map((x, i) => [i, `${x.op} ${x.arg === undefined ? "" : typeof x.arg === "string" && x.op === "PÕE" ? `"${x.arg}"` : Portugol.mostrar(x.arg)}`, x.linha]));
+}
+$("exemplo").addEventListener("change", carregar);
+$("editor").addEventListener("submit", (e) => {
+  e.preventDefault();
+  rodar();
+});
+
+function contar() {
+  const n = Number($("discos").value);
+  const vale = Number.isInteger(n) && n >= 1 && n <= 64;
+  $("discos").setAttribute("aria-invalid", !vale);
+  if (!vale) return ($("movimentos").textContent = "Use um número inteiro de 1 a 64.");
+  const total = 2n ** BigInt(n) - 1n;
+  const anos = Number(total) / (60 * 60 * 24 * 365.25);
+  const escrever = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+  $("movimentos").textContent = `${escrever(total)} ${total === 1n ? "movimento" : "movimentos"}. ${anos >= 1 ? `A um por segundo, cerca de ${escrever(anos)} ${Math.round(anos) === 1 ? "ano" : "anos"}.` : ""}`;
+}
+$("discos").addEventListener("input", contar);
+carregar();
+contar();
+</script>
+</body>
+</html>

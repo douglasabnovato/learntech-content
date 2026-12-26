@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que esta regra ganhou?</title>
+<meta name="description" content="Veja a cascata, a caixa e as cores do CSS, e faça as contas com os seus valores.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+.campos { display:grid; gap:.8rem 1rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin:1rem 0; }
+.resposta { font-weight:600; }
+#amostra { padding:1rem; border:1px solid var(--linha); border-radius:.4rem; font-size:1.1rem; }
+#moldura { overflow-x:auto; padding:1rem 0; }
+#cartao { background:var(--caixa); border-style:solid; border-color:var(--destaque); }
+#cartao span { display:block; background:var(--destaque); color:var(--sobre); min-height:2.5rem; }
+input[type=color] { padding:.2rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Por que esta regra ganhou?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-peso">
+    <h2 id="t-peso">Compare dois seletores</h2>
+    <p>Suponha que os dois escolhem o mesmo elemento, e que o segundo vem depois no arquivo.</p>
+    <div class="campos">
+      <label>Primeiro <input id="s1" type="text" spellcheck="false" autocapitalize="off" value="#menu a:hover"></label>
+      <label>Segundo <input id="s2" type="text" spellcheck="false" autocapitalize="off" value="nav.topo ul li a.ativo"></label>
+    </div>
+    <p class="resposta" id="peso" role="status"></p>
+  </section>
+
+  <section aria-labelledby="t-caixa">
+    <h2 id="t-caixa">Meça a caixa</h2>
+    <div class="campos" id="campos-caixa">
+      <label>width, em px <input name="largura" type="number" min="0" max="600" value="200"></label>
+      <label>padding, em px <input name="padding" type="number" min="0" max="100" value="20"></label>
+      <label>border, em px <input name="borda" type="number" min="0" max="50" value="5"></label>
+      <label>margin, em px <input name="margem" type="number" min="0" max="100" value="10"></label>
+      <label>box-sizing <select name="modo"><option>content-box</option><option>border-box</option></select></label>
+    </div>
+    <p class="resposta" id="medida" role="status"></p>
+    <div id="moldura" tabindex="0" role="group" aria-label="A caixa desenhada"><div id="cartao"><span></span></div></div>
+  </section>
+
+  <section aria-labelledby="t-cor">
+    <h2 id="t-cor">Teste o contraste</h2>
+    <div class="campos">
+      <label>Cor do texto <input id="texto-cor" type="color" value="#767676"></label>
+      <label>Cor do fundo <input id="fundo-cor" type="color" value="#ffffff"></label>
+    </div>
+    <p id="amostra">Dá para ler este texto sem esforço?</p>
+    <p class="resposta" id="cor" role="status"></p>
+    <p id="escritas" class="meta"></p>
+  </section>
+
+  <section>
+    <h2>Uma página inteira</h2>
+    <p>A página <a href="../exemplo/index.html">Lugares para conhecer</a> usa o que a aula ensina, com variáveis, animação e tema escuro.</p>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../html-semantico-e-flexbox/demonstracao/index.html">Anterior: HTML semântico e flexbox</a><a href="../../elementos-da-pagina/demonstracao/index.html">Próxima: Elementos da página</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="contas.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+function compararSeletores() {
+  const pesos = [$("s1"), $("s2")].map((campo) => {
+    let peso = null;
+    let erro = "";
+    try {
+      peso = Contas.especificidade(campo.value);
+      document.querySelector(campo.value);
+    } catch (e) {
+      peso = null;
+      erro = e instanceof DOMException ? "o navegador não aceita este seletor" : e.message;
+    }
+    campo.setAttribute("aria-invalid", peso === null);
+    return { peso, erro };
+  });
+  const ruim = pesos.findIndex((p) => !p.peso);
+  if (ruim >= 0) return ($("peso").textContent = `${ruim ? "Segundo" : "Primeiro"} seletor: ${pesos[ruim].erro}.`);
+  const d = Contas.comparar(pesos[0].peso, pesos[1].peso);
+  $("peso").textContent = `${pesos[0].peso.join("-")} contra ${pesos[1].peso.join("-")}: ${d > 0 ? "ganha o primeiro." : d < 0 ? "ganha o segundo." : "empate, e ganha o segundo, por vir depois."}`;
+}
+$("s1").addEventListener("input", compararSeletores);
+$("s2").addEventListener("input", compararSeletores);
+
+function medirCaixa() {
+  const v = Object.fromEntries([...$("campos-caixa").querySelectorAll("input, select")].map((c) => [c.name, c.type === "number" ? Math.min(Math.max(Number(c.value) || 0, 0), Number(c.max)) : c.value]));
+  Object.assign($("cartao").style, { width: `${v.largura}px`, padding: `${v.padding}px`, borderWidth: `${v.borda}px`, margin: `${v.margem}px`, boxSizing: v.modo });
+  const { conteudo, visivel, espaco } = Contas.caixa(v);
+  $("medida").textContent = `Conteúdo: ${conteudo}px. Até a borda: ${visivel}px. Com a margem: ${espaco}px.`;
+}
+$("campos-caixa").addEventListener("input", medirCaixa);
+
+function testarCor() {
+  const [texto, fundo] = [$("texto-cor").value, $("fundo-cor").value];
+  Object.assign($("amostra").style, { color: texto, background: fundo });
+  const razao = Contas.contraste(Contas.deHex(texto), Contas.deHex(fundo));
+  // Arredonda para baixo: 4,49 não pode aparecer como 4,5.
+  const valor = (Math.floor(razao * 100) / 100).toFixed(2).replace(".", ",");
+  $("cor").textContent = `Contraste ${valor}: ${razao >= 4.5 ? "serve para qualquer texto." : razao >= 3 ? "serve só para texto grande." : "não serve para texto."}`;
+  const rgb = Contas.deHex(texto);
+  const [h, s, l] = Contas.paraHsl(rgb).map(Math.round);
+  $("escritas").textContent = `O texto em três escritas: ${texto}, rgb(${rgb.join(" ")}), hsl(${h} ${s}% ${l}%). O HSL está arredondado.`;
+}
+$("texto-cor").addEventListener("input", testarCor);
+$("fundo-cor").addEventListener("input", testarCor);
+compararSeletores();
+medirCaixa();
+testarCor();
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ export interface MetaDoGuia {
   resumo?: string;
   partes: { arquivo: string; rotulo: string }[];
   atualizadoEm: string;
+  niveisSeguidos?: boolean;
 }
 export interface Guia extends MetaDoGuia {
   titulo: string;

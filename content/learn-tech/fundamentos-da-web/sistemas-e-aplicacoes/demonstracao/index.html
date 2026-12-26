@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por dentro do computador e da web</title>
+<meta name="description" content="Veja, passo a passo, a CPU, a memória, o sistema operacional e o caminho de uma página.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+#partes { display:grid; gap:.5rem; margin:1rem 0 0; }
+#partes div { padding:.6rem .8rem; border:1px solid var(--linha); border-radius:.4rem; }
+#partes dt { font-weight:600; }
+#partes dd { margin:0; }
+#partes .valor { font-family:var(--mono); overflow-wrap:anywhere; }
+@media (min-width:44rem) { #partes div { display:grid; grid-template-columns:7rem 1fr 1.4fr; gap:1rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Por dentro do computador e da web</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+  <section aria-labelledby="t-url">
+    <h2 id="t-url">Desmonte um endereço</h2>
+    <p>Escreva um endereço e veja as partes. Nada é enviado: a conta é feita aqui, no navegador.</p>
+    <label>Endereço <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="erro-url" value="https://cantina.example:8443/busca?prato=sopa&amp;dia=2#precos"></label>
+    <p class="falha" id="erro-url" role="status"></p>
+    <dl id="partes"></dl>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../html/demonstracao/index.html">Próxima: HTML e elementos</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="modelos.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+mostrarCenas(document.getElementById("cenas"), Laboratorio);
+const campo = document.getElementById("url");
+function mostrarPartes() {
+  const { erro = "", partes = [] } = Modelos.desmontar(campo.value);
+  document.getElementById("erro-url").textContent = erro;
+  campo.setAttribute("aria-invalid", erro !== "");
+  document.getElementById("partes").replaceChildren(...partes.map(([nome, valor, nota]) => {
+    const linha = criar("div");
+    linha.append(criar("dt", nome), criar("dd", valor, "valor"), criar("dd", nota, "meta"));
+    return linha;
+  }));
+}
+campo.addEventListener("input", mostrarPartes);
+mostrarPartes();
+</script>
+</body>
+</html>

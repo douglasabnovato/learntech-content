@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem fica com o espaço?</title>
+<meta name="description" content="Veja como o flexbox e o grid repartem o espaço e escolha o elemento certo para cada parte da página.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+.controles { display:grid; gap:.8rem 1rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin:1rem 0; }
+.controles input[type=range] { width:100%; height:2.75rem; margin:0; accent-color:var(--destaque); }
+#palco { overflow-x:auto; padding-bottom:.5rem; }
+#caixa { display:flex; border:2px dashed var(--linha); min-height:11rem; }
+#caixa div { padding:.5rem; background:var(--destaque); color:var(--sobre); border:1px solid var(--fundo); }
+#caixa b { display:block; }
+#css { margin:1rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quem fica com o espaço?</h1>
+  <p>Avance passo a passo. Antes de cada clique, faça a conta e tente adivinhar.</p>
+  <div id="cenas"></div>
+  <section aria-labelledby="t-lab">
+    <h2 id="t-lab">Mexa na caixa</h2>
+    <p>Mude os valores e veja o navegador repartir. As larguras são medidas de verdade.</p>
+    <div class="controles" id="controles"></div>
+    <div id="palco" tabindex="0" role="group" aria-label="Resultado"><div id="caixa"></div></div>
+    <p id="medidas" class="meta" role="status"></p>
+    <h3>O CSS</h3>
+    <pre class="saida" id="css"></pre>
+  </section>
+  <section>
+    <h2>Uma página inteira</h2>
+    <p>O <a href="../exemplo/index.html">Jornal da Vila</a> usa os elementos semânticos, o flexbox e o grid juntos. Abra e mude a largura da janela.</p>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../html/demonstracao/index.html">Anterior: HTML e elementos</a><a href="../../css/demonstracao/index.html">Próxima: CSS</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="medidas.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+mostrarCenas(document.getElementById("cenas"), Laboratorio);
+const caixa = document.getElementById("caixa");
+const controles = document.getElementById("controles");
+const textos = ["A", "Banana", "Carambola madura"];
+caixa.append(...textos.map((t) => {
+  const item = criar("div", t);
+  item.append(criar("b"));
+  return item;
+}));
+const opcoes = {
+  "flex-direction": ["row", "column", "row-reverse", "column-reverse"],
+  "justify-content": ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"],
+  "align-items": ["stretch", "center", "flex-start", "flex-end", "baseline"],
+  "flex-wrap": ["nowrap", "wrap", "wrap-reverse"],
+  "gap": ["0px", "10px", "30px"],
+};
+const flex = ["0 1 auto", "1", "2", "auto", "none", "1 0 12rem"];
+function escolha(nome, valores, aplicar) {
+  const seletor = criar("select");
+  seletor.append(...valores.map((v) => new Option(v)));
+  seletor.addEventListener("change", () => {
+    aplicar(seletor.value);
+    medir();
+  });
+  const rotulo = criar("label", nome);
+  rotulo.append(seletor);
+  controles.append(rotulo);
+}
+for (const [nome, valores] of Object.entries(opcoes)) escolha(nome, valores, (v) => caixa.style.setProperty(nome, v));
+[...caixa.children].forEach((item, i) => escolha(`flex do item ${i + 1}`, flex, (v) => (item.style.flex = v)));
+const largura = criar("input");
+Object.assign(largura, { type: "range", min: 30, max: 100, value: 100 });
+largura.addEventListener("input", () => {
+  caixa.style.width = `${largura.value}%`;
+  medir();
+});
+const rotuloLargura = criar("label", "Largura da caixa, em %");
+rotuloLargura.append(largura);
+controles.append(rotuloLargura);
+function medir() {
+  const larguras = [...caixa.children].map((item) => {
+    const px = `${Math.round(item.getBoundingClientRect().width)}px`;
+    item.querySelector("b").textContent = px;
+    return px;
+  });
+  document.getElementById("medidas").textContent = `Caixa: ${caixa.clientWidth}px. Itens: ${larguras.join(", ")}.`;
+  const [direcao, justifica, alinha, quebra, vao, ...itens] = [...controles.querySelectorAll("select")].map((s) => s.value);
+  document.getElementById("css").textContent = `.caixa {\n  display: flex;\n  flex-direction: ${direcao};\n  justify-content: ${justifica};\n  align-items: ${alinha};\n  flex-wrap: ${quebra};\n  gap: ${vao};\n}\n${itens.map((f, i) => `.item-${i + 1} { flex: ${f}; }`).join("\n")}`;
+}
+new ResizeObserver(medir).observe(caixa);
+</script>
+</body>
+</html>

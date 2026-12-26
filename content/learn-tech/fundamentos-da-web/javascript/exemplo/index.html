@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contador e lista de tarefas</title>
+  <meta name="description" content="Dois exercícios clássicos de JavaScript, sem nenhuma biblioteca.">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="tarefas.js" defer></script>
+  <script src="pagina.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Contador e lista de tarefas</h1>
+
+    <section aria-labelledby="t-contador">
+      <h2 id="t-contador">Contador</h2>
+      <div class="contador">
+        <button type="button" id="menos" aria-label="Diminuir">-</button>
+        <output id="conta">0</output>
+        <button type="button" id="mais" aria-label="Aumentar">+</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-tarefas">
+      <h2 id="t-tarefas">Tarefas</h2>
+      <form id="nova">
+        <label for="texto">Nova tarefa</label>
+        <div class="linha">
+          <input id="texto" name="texto" maxlength="100" required autocomplete="off">
+          <button>Adicionar</button>
+        </div>
+      </form>
+      <fieldset id="filtros">
+        <legend>Mostrar</legend>
+        <label><input type="radio" name="filtro" value="todas" checked> Todas</label>
+        <label><input type="radio" name="filtro" value="abertas"> Abertas</label>
+        <label><input type="radio" name="filtro" value="feitas"> Feitas</label>
+      </fieldset>
+      <p id="resumo" role="status"></p>
+      <ul id="lista"></ul>
+      <button type="button" id="limpar" disabled>Apagar as feitas</button>
+      <p id="aviso" role="alert"></p>
+      <p><small>A lista fica guardada só neste navegador.</small></p>
+      <noscript><p>Esta página precisa de JavaScript.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

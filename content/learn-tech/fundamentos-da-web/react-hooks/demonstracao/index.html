@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando este código roda?</title>
+<meta name="description" content="Os hooks do React passo a passo, com um editor e uma ferramenta que mostra quem é desenhado de novo.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<link rel="stylesheet" href="../../comum/editor-react.css">
+<style>
+#desenhos { min-height:12rem; }
+#dito { min-height:3.2em; }
+.opcoes label { display:block; padding:.5rem 0; }
+.opcoes input { width:1.25rem; height:1.25rem; vertical-align:middle; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quando este código roda?</h1>
+  <p>Quase todo erro com hooks é de momento: algo rodou cedo, tarde ou vezes demais. Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-quem">
+    <h2 id="t-quem">Quem é desenhado de novo?</h2>
+    <p>App tem um Titulo e uma Lista, com um Item para cada nome. Ligue uma opção, digite e compare.</p>
+    <div class="opcoes">
+      <label><input type="checkbox" id="memo"> memo nos filhos</label>
+      <label><input type="checkbox" id="callback"> useCallback na função passada à Lista</label>
+    </div>
+    <div class="botoes"><button type="button" id="digitar">Digitar uma letra</button> <button type="button" id="criar">Pôr um item</button></div>
+    <p id="dito" role="status"></p>
+    <pre class="saida" id="desenhos" tabindex="0" role="region" aria-label="Quem foi desenhado"></pre>
+  </section>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Experimente um hook</h2>
+    <p>A página usa um React pequeno, feito para a aula. O código roda aqui mesmo: um laço sem fim trava a aba.</p>
+    <div id="editor"></div>
+  </section>
+  <p><a href="../exemplo/index.html">Abrir o exemplo: notas que ficam guardadas</a></p>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../react-e-redux/demonstracao/index.html">Anterior: React e Redux</a><a href="../../computacao/demonstracao/index.html">Próxima: Computação</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="../../comum/editor.js"></script>
+<script src="../../comum/jsx.js"></script>
+<script src="../../comum/mini-react.js"></script>
+<script src="../../comum/editor-react.js"></script>
+<script src="quem-desenha.js"></script>
+<script src="exemplos.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+criarEditorReact($("editor"), EXEMPLOS);
+
+let prova;
+function montar() {
+  const mini = criarMiniReact(document);
+  const nomes = [];
+  const { App, acoes } = criarQuemDesenha(mini.React, { comMemo: $("memo").checked, comCallback: $("callback").checked }, (n) => nomes.push(n));
+  mini.createRoot(document.createElement("div")).render(mini.React.createElement(App));
+  prova = { mini, nomes, acoes };
+  mostrar("Primeiro desenho");
+}
+function mostrar(motivo) {
+  const { nomes } = prova;
+  $("dito").textContent = `${motivo}: ${nomes.length} ${nomes.length === 1 ? "componente desenhado" : "componentes desenhados"}.`;
+  $("desenhos").textContent = nomes.join("\n");
+  nomes.length = 0;
+}
+const agir = (nome, motivo) => () => {
+  prova.acoes[nome]();
+  prova.mini.descarregar();
+  mostrar(motivo);
+};
+$("memo").addEventListener("change", montar);
+$("callback").addEventListener("change", montar);
+$("digitar").addEventListener("click", agir("digitar", "Depois de digitar"));
+$("criar").addEventListener("click", agir("criar", "Depois de pôr um item"));
+montar();
+</script>
+</body>
+</html>

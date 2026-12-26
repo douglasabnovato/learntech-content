@@ -20,6 +20,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { carregarConteudo, montarRecursos } from "./lib/conteudo.ts";
 import { carregarGuias, paginasDosGuias } from "./lib/guias.mjs";
+import { carregarTrilha, paginasDaTrilha, resumoDaTrilha } from "./lib/trilha-web.mjs";
 
 const API_PUBLICA = "https://learntech-content.douglasabnovato.workers.dev";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -170,6 +171,21 @@ export default trilhasData;
 `,
   });
 
+  /* Trilha Fundamentos da web: páginas prontas em public/, e o cartão dela para a página /trilhas. */
+  const trilhaWeb = carregarTrilha(CONTENT);
+  if (trilhaWeb) {
+    for (const p of paginasDaTrilha(trilhaWeb, ler("learn-tech/paginas/navegacao.json").itens)) {
+      r.push({ site: "learn-tech", pasta: "public/fundamentos-da-web", arquivo: `public/fundamentos-da-web/${p.arquivo}`, texto: p.texto });
+    }
+    r.push({
+      site: "learn-tech",
+      arquivo: "src/constants/trilhaWebData.js",
+      texto:
+        CABECALHO("content/learn-tech/fundamentos-da-web/trilha.json") +
+        `const trilhaWebData = ${json(resumoDaTrilha(trilhaWeb))};\n\nexport default trilhaWebData;\n`,
+    });
+  }
+
   if (fs.existsSync(path.join(CONTENT, "learn-tech/areas.json"))) {
     r.push({
       site: "learn-tech",
@@ -204,23 +220,24 @@ for (const s of saidas()) {
   fs.writeFileSync(destino, texto);
   console.log(`+ ${s.site}/${s.arquivo}`);
 }
-/* Pastas geradas arquivo a arquivo (o blog do learn-tech e o content dos eventos do bootcamps): o que sobrou de um item
-   que saiu da API também é cópia velha. */
+/* Pastas geradas arquivo a arquivo (o blog e a trilha web do learn-tech, os guias do career e o content dos eventos do
+   bootcamps): o que sobrou de um item que saiu da API também é cópia velha, inclusive nas pastas de dentro. */
 const geradas = new Map();
 for (const s of saidas().filter((x) => x.pasta)) {
   const chave = path.join(SITES, s.site, s.pasta);
   if (!geradas.has(chave)) geradas.set(chave, new Set());
-  geradas.get(chave).add(path.basename(s.arquivo));
+  geradas.get(chave).add(path.join(SITES, s.site, s.arquivo));
 }
 for (const [pasta, esperados] of geradas) {
   if (!fs.existsSync(pasta)) continue;
-  for (const nome of fs.readdirSync(pasta).filter((n) => !esperados.has(n))) {
+  const achados = fs.readdirSync(pasta, { recursive: true, withFileTypes: true }).filter((e) => e.isFile());
+  for (const inteiro of achados.map((e) => path.join(e.parentPath, e.name)).filter((f) => !esperados.has(f))) {
     if (conferir) {
-      console.log(`x ${path.relative(SITES, path.join(pasta, nome))} sobrando (item fora da API)`);
+      console.log(`x ${path.relative(SITES, inteiro)} sobrando (item fora da API)`);
       divergentes++;
     } else {
-      fs.rmSync(path.join(pasta, nome));
-      console.log(`- ${path.relative(SITES, path.join(pasta, nome))} (item fora da API)`);
+      fs.rmSync(inteiro);
+      console.log(`- ${path.relative(SITES, inteiro)} (item fora da API)`);
     }
   }
 }

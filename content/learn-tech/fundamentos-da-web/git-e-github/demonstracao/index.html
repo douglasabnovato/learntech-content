@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que cada comando do Git muda?</title>
+<meta name="description" content="Veja commits, branches, merge, rebase e conflitos passo a passo, e treine os comandos num Git de mentira.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+.lado { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-top:1rem; }
+.lado > * { min-width:0; }
+.linha { display:flex; flex-wrap:wrap; gap:.5rem; align-items:end; margin-top:1rem; }
+.linha label { flex:1 1 14rem; min-width:0; }
+.linha input { width:100%; }
+#terminal { height:19rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+#grafo { list-style:none; margin:.5rem 0; padding:0; }
+#grafo li { display:flex; gap:.6rem; min-height:3.25rem; }
+#grafo svg { flex:none; overflow:visible; }
+#grafo p { margin:0; min-width:0; overflow-wrap:anywhere; line-height:1.35; padding:.25rem 0; }
+#grafo .solto { opacity:.75; }
+.etiqueta { display:inline-block; border:1px solid currentColor; border-radius:.3rem; padding:0 .35rem; margin-right:.3rem; font-size:.85em; }
+#arquivos { padding-left:1.2rem; }
+#arquivos code { white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>O que cada comando do Git muda?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda. Os códigos c1, c2 e c3 são os commits, na ordem em que nasceram. No Git de verdade, são códigos longos, como <code>3f9a1c7</code>.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-treino">
+    <h2 id="t-treino">Treine sem medo</h2>
+    <p>Este Git existe só nesta página. Nada aqui toca nos seus arquivos. As respostas estão resumidas e em português.</p>
+    <label>Começar de <select id="comeco"></select></label>
+    <p id="missao"></p>
+    <form id="entrada" class="linha">
+      <label>Comando <input id="comando" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <button class="principal">Rodar</button>
+      <button type="button" id="colega">Outra pessoa envia</button>
+    </form>
+    <p><small>Escreva <code>ajuda</code> para ver os comandos.</small></p>
+    <div class="lado">
+      <div>
+        <h3 id="t-terminal">Terminal</h3>
+        <pre class="saida" id="terminal" role="log" aria-labelledby="t-terminal" tabindex="0"></pre>
+      </div>
+      <div>
+        <h3>Commits</h3>
+        <ol id="grafo"></ol>
+        <h3>Arquivos na pasta</h3>
+        <ul id="arquivos"></ul>
+      </div>
+    </div>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../javascript/demonstracao/index.html">Anterior: JavaScript</a><a href="../../orientacao-a-objetos/demonstracao/index.html">Próxima: Orientação a objetos</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="repo.js"></script>
+<script src="missoes.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+let repo;
+let vez = 0;
+const historico = [];
+let volta = 0;
+let cumprida = false;
+
+const [PASSO, ALTURA] = [18, 52];
+function desenho({ coluna, faixas, pais, destino, temFilho, solto }) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const x = (i) => i * PASSO + 9;
+  const colunas = Math.max(coluna + 1, faixas.length, ...pais.map((p) => destino[p] + 1));
+  svg.setAttribute("width", colunas * PASSO);
+  svg.setAttribute("height", ALTURA);
+  svg.setAttribute("aria-hidden", "true");
+  const por = (nome, atributos) => {
+    const el = document.createElementNS(ns, nome);
+    for (const [k, v] of Object.entries(atributos)) el.setAttribute(k, v);
+    svg.append(el);
+  };
+  const traco = { stroke: "currentColor", "stroke-width": 2, fill: "none" };
+  faixas.forEach((f, i) => f && por("path", { ...traco, d: `M${x(i)} 0V${ALTURA}` }));
+  if (temFilho) por("path", { ...traco, d: `M${x(coluna)} 0V14` });
+  for (const p of pais) por("path", { ...traco, d: `M${x(coluna)} 14C${x(coluna)} 34 ${x(destino[p])} 30 ${x(destino[p])} ${ALTURA}` });
+  por("circle", { cx: x(coluna), cy: 14, r: 6, stroke: "currentColor", "stroke-width": 2, fill: solto ? "none" : "currentColor" });
+  return svg;
+}
+function mostrar() {
+  const linhas = repo.grafo();
+  $("grafo").replaceChildren(...linhas.map((c) => {
+    const item = document.createElement("li");
+    item.className = c.solto ? "solto" : "";
+    const texto = criar("p", "");
+    for (const n of c.nomes) texto.append(criar("span", n, "etiqueta"), " ");
+    const pais = c.pais.length > 1 ? ` (pais: ${c.pais.join(" e ")})` : "";
+    texto.append(criar("strong", c.id), ` ${c.mensagem}${pais}${c.quem === "colega" ? " · outra pessoa" : ""}${c.solto ? " · sem branch" : ""}`);
+    item.append(desenho(c), texto);
+    return item;
+  }));
+  const estados = new Map(repo.estado().map(([xy, f]) => [f, xy]));
+  const O_QUE = (xy) => (!xy ? "" : xy === "??" ? "novo" : xy === "UU" || xy === "AA" ? "em conflito" : xy[1] === " " ? "preparado" : xy[0] === " " ? "falta preparar" : "parte preparada, parte não");
+  const nomes = Object.keys(repo.s.pasta).sort();
+  $("arquivos").replaceChildren(...(nomes.length ? nomes.map((f) => {
+    const item = criar("li", `${f}: `);
+    item.append(criar("code", repo.s.pasta[f]));
+    if (estados.has(f)) item.append(` (${O_QUE(estados.get(f))})`);
+    return item;
+  }) : [criar("li", "A pasta está vazia.")]));
+}
+function escrever(texto) {
+  $("terminal").textContent += `${texto}\n`;
+  $("terminal").scrollTop = $("terminal").scrollHeight;
+}
+function conferirMissao() {
+  if (cumprida || !Missoes[$("comeco").value].pronto(repo)) return;
+  cumprida = true;
+  escrever("✔ Missão cumprida!");
+}
+function comecar() {
+  const m = Missoes[$("comeco").value];
+  repo = preparar(m);
+  vez = 0;
+  cumprida = false;
+  $("missao").textContent = `Missão: ${m.missao}`;
+  $("terminal").textContent = "";
+  mostrar();
+}
+for (const [chave, m] of Object.entries(Missoes)) $("comeco").add(new Option(m.nome, chave));
+$("comeco").addEventListener("change", comecar);
+$("entrada").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const linha = $("comando").value.trim();
+  if (!linha) return;
+  historico.push(linha);
+  volta = historico.length;
+  escrever(`$ ${linha}\n${repo.rodar(linha).texto}`);
+  $("comando").value = "";
+  mostrar();
+  conferirMissao();
+});
+$("comando").addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+  e.preventDefault();
+  volta = Math.min(historico.length, Math.max(0, volta + (e.key === "ArrowUp" ? -1 : 1)));
+  $("comando").value = historico[volta] ?? "";
+});
+$("colega").addEventListener("click", () => {
+  escrever(`(${repo.colega("contato.html", `Fale conosco, versão ${++vez}`).texto})`);
+  mostrar();
+  conferirMissao();
+});
+comecar();
+</script>
+</body>
+</html>

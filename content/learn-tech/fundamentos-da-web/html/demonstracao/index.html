@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como o navegador lê o HTML</title>
+<meta name="description" content="Veja o HTML virar uma árvore, escreva o seu e receba os avisos na hora.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+#html { min-height:16rem; }
+#arvore { margin:0; padding:.7rem .8rem; border:1px solid var(--linha); border-radius:.4rem; font:1rem/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+#avisos { margin:0 0 1rem; padding-left:1.25rem; }
+#avisos li + li { margin-top:.3rem; }
+#resultado { width:100%; height:18rem; border:1px solid var(--linha); border-radius:.4rem; background:#fff; color-scheme:light; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Como o navegador lê o HTML</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+  <section aria-labelledby="t-html">
+    <h2 id="t-html">Escreva HTML</h2>
+    <p>Mude o texto e veja a página, a árvore e os avisos. O exemplo tem três erros. Ache os três.</p>
+    <div class="lado">
+      <div>
+        <label>Seu HTML <textarea id="html" spellcheck="false" autocapitalize="off">
+&lt;h1&gt;Cantina da praça&lt;/h1&gt;
+&lt;p&gt;Hoje tem &lt;strong&gt;sopa&lt;/p&gt;&lt;/strong&gt;
+&lt;h3&gt;Bebidas&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Suco&lt;/li&gt;
+  &lt;li&gt;Chá&lt;/li&gt;
+&lt;/ul&gt;
+&lt;img src="sopa.jpg"&gt;</textarea></label>
+        <p class="meta">Scripts não rodam aqui.</p>
+      </div>
+      <div>
+        <h3 id="t-avisos">Avisos</h3>
+        <p id="resumo" role="status"></p>
+        <ul id="avisos" aria-labelledby="t-avisos"></ul>
+        <h3>A página</h3>
+        <iframe id="resultado" title="A página que o seu HTML gera" sandbox=""></iframe>
+        <h3>A árvore</h3>
+        <pre id="arvore"></pre>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Uma página inteira</h2>
+    <p>A <a href="../exemplo/index.html">página da cantina</a> junta tudo o que a aula ensina. Abra e use Ctrl + U para ver o código.</p>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../sistemas-e-aplicacoes/demonstracao/index.html">Anterior: Sistemas e aplicações</a><a href="../../html-semantico-e-flexbox/demonstracao/index.html">Próxima: HTML semântico e flexbox</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="analise.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+mostrarCenas(document.getElementById("cenas"), Laboratorio);
+const campo = document.getElementById("html");
+let espera;
+function atualizar() {
+  const { raiz, problemas } = Analise.analisar(campo.value);
+  document.getElementById("resumo").textContent = problemas.length === 0 ? "Nenhum problema encontrado." : problemas.length === 1 ? "1 aviso:" : `${problemas.length} avisos:`;
+  document.getElementById("avisos").replaceChildren(...problemas.map((p) => criar("li", p)));
+  document.getElementById("arvore").textContent = Analise.linhas(raiz).map(({ nivel, texto }) => "  ".repeat(nivel) + texto).join("\n") || "vazia";
+  document.getElementById("resultado").srcdoc = campo.value;
+}
+campo.addEventListener("input", () => {
+  clearTimeout(espera);
+  espera = setTimeout(atualizar, 300);
+});
+atualizar();
+</script>
+</body>
+</html>

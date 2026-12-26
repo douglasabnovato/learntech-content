@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jornal da Vila</title>
+  <meta name="description" content="Notícias, agenda e serviços da vila.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <p class="marca">Jornal da Vila</p>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#noticias">Notícias</a></li>
+        <li><a href="#tempo">Tempo</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="pagina">
+    <main id="conteudo">
+      <h1 id="noticias">Notícias de hoje</h1>
+      <div class="cartoes">
+        <article class="cartao">
+          <header>
+            <h2>A feira muda de rua no sábado</h2>
+            <p><time datetime="2026-12-26">26 de dezembro de 2026</time></p>
+          </header>
+          <p>As barracas vão para a rua da praça, por causa da obra na ponte. O horário continua o mesmo.</p>
+          <footer>Por Ana</footer>
+        </article>
+        <article class="cartao">
+          <header>
+            <h2>Biblioteca abre à noite</h2>
+            <p><time datetime="2026-12-25">25 de dezembro de 2026</time></p>
+          </header>
+          <p>Em janeiro, ela fica aberta até as 21h. A <mark>sala infantil</mark> fecha às 18h.</p>
+          <footer>Por Rui</footer>
+        </article>
+        <article class="cartao">
+          <header>
+            <h2>Horta da escola colhe 40 quilos</h2>
+            <p><time datetime="2026-12-24">24 de dezembro de 2026</time></p>
+          </header>
+          <p>A couve e a abóbora foram para a merenda.</p>
+          <footer>Por Ana</footer>
+        </article>
+      </div>
+
+      <section aria-labelledby="duvidas">
+        <h2 id="duvidas">Dúvidas</h2>
+        <details>
+          <summary>Como mando uma notícia?</summary>
+          <p>Deixe um bilhete na caixa da biblioteca, com o seu telefone.</p>
+        </details>
+        <details>
+          <summary>O jornal é pago?</summary>
+          <p>Não. Quem paga a impressão são os anúncios.</p>
+        </details>
+      </section>
+
+      <section aria-labelledby="bairro">
+        <h2 id="bairro">De onde você lê?</h2>
+        <p>
+          <label for="campo-bairro">Bairro</label>
+          <input id="campo-bairro" list="bairros">
+        </p>
+        <datalist id="bairros">
+          <option value="Centro"></option>
+          <option value="Ponte"></option>
+          <option value="Praça"></option>
+        </datalist>
+      </section>
+    </main>
+
+    <aside class="lateral" aria-label="Serviços">
+      <section aria-labelledby="tempo">
+        <h2 id="tempo">Tempo</h2>
+        <p>Sol pela manhã, chuva à tarde. 28 graus.</p>
+      </section>
+      <section aria-labelledby="campanha">
+        <h2 id="campanha">Campanha do agasalho</h2>
+        <p>
+          <label for="barra-campanha">Meta de 200 peças</label>
+          <progress id="barra-campanha" value="130" max="200">130 de 200</progress>
+          130 de 200
+        </p>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="rodape">
+    <p>Rua da Ponte, 3</p>
+    <p>Feito na vila</p>
+  </footer>
+</body>
+</html>

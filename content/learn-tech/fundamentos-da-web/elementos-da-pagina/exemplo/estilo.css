@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --fundo: #ffffff; --texto: #1d2733; --suave: #556270; --marca: #0b6b57; --sobre: #ffffff; --faixa: #eef5f3; --linha: #7f8b97;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #12181d; --texto: #e7edf2; --suave: #a9b6c2; --marca: #7fd8c0; --sobre: #12181d; --faixa: #1c262d; --linha: #74828f; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* O menu gruda no topo: sem isto, ele cobriria o título de destino. */
+html { scroll-padding-top: 6.5rem; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: Verdana, Geneva, sans-serif; line-height: 1.6; }
+a { color: var(--marca); }
+h1, h2 { line-height: 1.2; }
+:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+
+/* Primeiro a tela estreita */
+.topo { position: sticky; top: 0; z-index: 1; padding: .5rem 1rem; background: var(--fundo); box-shadow: 0 1px 6px rgb(0 0 0 / .3); }
+.topo nav { display: flex; gap: 1.25rem; }
+.topo a { padding-block: .5rem; }
+main { max-width: 60rem; margin-inline: auto; padding: 1rem; }
+.capa { padding: 2rem 1.25rem; border-radius: 1rem; color: #ffffff; background: linear-gradient(to right, #0b6b57, #14507a); }
+.capa h1 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.8rem); }
+
+/* Tabela */
+.rolar { overflow-x: auto; }
+table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+caption { padding-block: .5rem; text-align: left; color: var(--suave); }
+th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+tbody tr:nth-child(odd) { background: var(--faixa); }
+.numero { text-align: right; }
+
+/* Formulário */
+form { display: grid; gap: .35rem; max-width: 34rem; }
+form > label { margin-top: .75rem; font-weight: bold; }
+input:not([type="radio"], [type="checkbox"]), select, textarea { width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 1px solid var(--linha); border-radius: .4rem; background: var(--fundo); color: inherit; font: inherit; }
+fieldset { margin: .9rem 0 0; border: 1px solid var(--linha); border-radius: .4rem; }
+legend { padding-inline: .4rem; font-weight: bold; }
+fieldset label { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
+fieldset input { width: 1.2rem; height: 1.2rem; accent-color: var(--marca); }
+small { color: var(--suave); }
+:user-invalid { border-width: 2px; border-style: dashed; }
+button { min-height: 2.75rem; margin-top: 1rem; padding: .5rem 2rem; border: 0; border-radius: 999px; background: var(--marca); color: var(--sobre); font: inherit; font-weight: bold; cursor: pointer; }
+footer { padding: 1rem; text-align: center; color: var(--suave); }
+
+/* Depois, o que muda com mais espaço */
+@media (min-width: 48rem) {
+  .topo { display: flex; justify-content: space-between; align-items: center; }
+  html { scroll-padding-top: 4.5rem; }
+}
+
+/* No papel, só o que interessa */
+@media print {
+  .topo nav, #inscricao { display: none; }
+  .topo { position: static; box-shadow: none; }
+  .capa { padding: 0; color: #000000; background: none; }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como ensinar isso a uma máquina?</title>
+<meta name="description" content="Pensamento computacional, algoritmos, custo, códigos que corrigem erros, evolução, 3D e segurança, com programas em Pascal que rodam na página.">
+<link rel="stylesheet" href="../../comum/estilo.css">
+<style>
+#saida { min-height:14rem; max-height:26rem; overflow:auto; }
+#recado { min-height:3.2em; font-weight:600; }
+#bits { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+#bits button { min-width:3rem; padding:.5rem; }
+#bits button[aria-pressed=true] { outline:3px solid; outline-offset:2px; }
+#hamming { min-height:6.4em; }
+#cubo { width:100%; max-width:22rem; aspect-ratio:1; border:1px solid; border-radius:.5rem; display:block; }
+#cubo line { stroke:currentColor; stroke-width:.012; }
+#evolucao { height:22rem; overflow:auto; }
+#melhor { min-height:4.8em; }
+table { border-collapse:collapse; margin-top:1rem; }
+th, td { padding:.4rem .75rem; }
+input[type=range] { width:100%; max-width:22rem; }
+.opcoes label { display:block; padding:.5rem 0; }
+.opcoes input[type=checkbox] { width:1.25rem; height:1.25rem; vertical-align:middle; }
+.rolar { overflow-x:auto; }
+td:not(:first-child), th:not(:first-child) { text-align:right; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Como ensinar isso a uma máquina?</h1>
+  <p>Uma máquina só segue passos claros. Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-pascal">
+    <h2 id="t-pascal">Rode um programa em Pascal</h2>
+    <p>A página entende e roda estes programas. Os que têm “com erro” no nome são para você consertar. Mude o que quiser.</p>
+    <label>Programa <select id="programa"></select></label>
+    <label>Código <textarea id="codigo" rows="14" spellcheck="false" autocapitalize="off"></textarea></label>
+    <label>O que a pessoa digita, separado por espaços <input id="entradas" autocomplete="off"></label>
+    <div class="botoes"><button type="button" class="principal" id="rodar">Rodar</button></div>
+    <p id="recado" role="status"></p>
+    <pre class="saida" id="saida" tabindex="0" role="region" aria-label="Saída do programa"></pre>
+  </section>
+
+  <section aria-labelledby="t-custo">
+    <h2 id="t-custo">Conte as comparações</h2>
+    <label>Quantos números? <select id="quantos"><option>10</option><option>100</option><option selected>1000</option><option>5000</option></select></label>
+    <div class="rolar" tabindex="0" role="region" aria-label="Comparações de cada ordenação"><table><thead><tr><th scope="col">Lista</th><th scope="col">Bolha</th><th scope="col">Seleção</th><th scope="col">Intercalação</th></tr></thead><tbody id="custos"></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="t-hamming">
+    <h2 id="t-hamming">Estrague um bit</h2>
+    <p>Esta é a mensagem 1 0 1 1, protegida. Toque num bit para estragá-lo. Depois, tente estragar dois.</p>
+    <div id="bits" role="group" aria-label="Os sete bits"></div>
+    <p id="hamming" role="status"></p>
+  </section>
+
+  <section aria-labelledby="t-evolucao">
+    <h2 id="t-evolucao">Deixe a mochila evoluir</h2>
+    <p>Dez itens, e a mochila aguenta 15 kg. O programa não testa tudo: sorteia, escolhe e cruza.</p>
+    <div class="botoes"><button type="button" id="evoluir">Evoluir de novo</button></div>
+    <p id="melhor" role="status"></p>
+    <pre class="saida" id="evolucao" tabindex="0" role="region" aria-label="O melhor de cada geração"></pre>
+  </section>
+
+  <section aria-labelledby="t-cubo">
+    <h2 id="t-cubo">Mova a câmera</h2>
+    <div class="opcoes">
+      <label>Distância <input type="range" id="distancia" min="2" max="10" step="0.1" value="4"></label>
+      <label>Giro <input type="range" id="giro" min="0" max="90" value="25"></label>
+      <label><input type="checkbox" id="perspectiva" checked> Perspectiva: o que está longe fica menor</label>
+    </div>
+    <svg id="cubo" viewBox="-1.6 -1.6 3.2 3.2" role="img" aria-label="Um cubo de arame"></svg>
+  </section>
+  <nav class="aulas" aria-label="Outras aulas"><a href="../../react-hooks/demonstracao/index.html">Anterior: React Hooks</a><a href="../../ementa-e-projetos/demonstracao/index.html">Próxima: Ementa e projetos</a></nav>
+</main>
+<script src="../../comum/cenas.js"></script>
+<script src="../../comum/pagina.js"></script>
+<script src="algoritmos.js"></script>
+<script src="pascal.js"></script>
+<script src="programas.js"></script>
+<script src="entradas.js"></script>
+<script src="cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const A = Algoritmos;
+mostrarCenas($("cenas"), Laboratorio);
+
+function rodarPascal() {
+  let r;
+  try {
+    r = Pascal.rodar($("codigo").value, $("entradas").value);
+  } catch (erro) {
+    r = { saida: "", erro: erro.message };
+  }
+  $("recado").textContent = r.erro ? `Parou: ${r.erro}.` : "Terminou.";
+  $("saida").textContent = r.saida;
+}
+const grupos = {};
+for (const nome of Object.keys(PROGRAMAS)) {
+  const partes = nome.split("/");
+  const pasta = partes.length > 1 ? partes[0] : "Começo";
+  if (!grupos[pasta]) {
+    grupos[pasta] = document.createElement("optgroup");
+    grupos[pasta].label = pasta;
+    $("programa").append(grupos[pasta]);
+  }
+  grupos[pasta].append(new Option(partes.at(-1), nome));
+}
+function carregar() {
+  const nome = $("programa").value;
+  $("codigo").value = PROGRAMAS[nome];
+  $("entradas").value = ENTRADAS[nome] ?? "";
+  rodarPascal();
+}
+$("programa").value = "2. Vetor/Ordenar pela bolha";
+$("programa").addEventListener("change", carregar);
+$("rodar").addEventListener("click", rodarPascal);
+carregar();
+
+function contar() {
+  const n = Number($("quantos").value);
+  const r = A.sorteador(7);
+  const emOrdem = Array.from({ length: n }, (_, i) => i);
+  const listas = { Sorteada: emOrdem.map(() => Math.floor(r() * n * 10)), "Já em ordem": emOrdem, "Ao contrário": [...emOrdem].reverse() };
+  $("custos").replaceChildren(...Object.entries(listas).map(([nome, lista]) => {
+    const linha = criar("tr");
+    const titulo = criar("th", nome);
+    titulo.scope = "row";
+    linha.append(titulo, ...[A.bolha, A.selecao, A.intercalacao].map((f) => criar("td", f(lista).comparacoes.toLocaleString("pt-BR"))));
+    return linha;
+  }));
+}
+$("quantos").addEventListener("change", contar);
+contar();
+
+const enviados = A.proteger([1, 0, 1, 1]);
+const chegou = [...enviados];
+const botoes = chegou.map((_, i) => {
+  const b = criar("button");
+  b.type = "button";
+  b.addEventListener("click", () => {
+    chegou[i] ^= 1;
+    verBits();
+  });
+  $("bits").append(b);
+  return b;
+});
+function verBits() {
+  botoes.forEach((b, i) => {
+    b.textContent = chegou[i];
+    b.setAttribute("aria-label", `Bit ${i + 1}: ${chegou[i]}`);
+    b.setAttribute("aria-pressed", String(chegou[i] !== enviados[i]));
+  });
+  const estragados = chegou.filter((b, i) => b !== enviados[i]).length;
+  const { posicao, dados } = A.corrigir(chegou);
+  const certo = dados.join("") === "1011";
+  $("hamming").textContent = `${estragados === 0 ? "Nenhum bit estragado." : `${estragados} ${estragados === 1 ? "bit estragado" : "bits estragados"}.`} Quem recebe ${posicao ? `corrige o bit ${posicao}` : "não vê erro"} e lê ${dados.join(" ")}. ${certo ? "É a mensagem certa." : "Está errado: este código só conserta um bit."}`;
+}
+verBits();
+
+const ITENS = [["lanterna", 1, 6], ["barraca", 6, 14], ["fogareiro", 3, 7], ["corda", 2, 5], ["livro", 2, 3], ["água", 5, 12], ["casaco", 3, 8], ["mapa", 1, 4], ["panela", 4, 6], ["câmera", 2, 7]].map(([nome, peso, valor]) => ({ nome, peso, valor }));
+let semente = 0;
+function evoluirMochila() {
+  const historia = A.evoluir({ itens: ITENS, limite: 15, semente: ++semente });
+  const fim = historia.at(-1);
+  const melhor = A.todas(ITENS, 15);
+  $("melhor").textContent = `Valor ${fim.nota}, com ${A.peso(ITENS, fim.genes)} kg. ${fim.nota === melhor.nota ? "É o melhor possível" : `O melhor possível é ${melhor.nota}`}: conferimos as ${melhor.tentativas.toLocaleString("pt-BR")} combinações.`;
+  const vistas = historia.map((h, g) => ({ ...h, g })).filter((h, i) => i === 0 || h.nota > historia[i - 1].nota);
+  $("evolucao").textContent = `${vistas.map((h) => `geração ${String(h.g).padStart(2)}: ${h.genes.join("")} vale ${h.nota}`).join("\n")}\n\nVai na mochila:\n${ITENS.filter((_, i) => fim.genes[i]).map((i) => i.nome).join(", ")}`;
+}
+$("evoluir").addEventListener("click", evoluirMochila);
+evoluirMochila();
+
+function desenhar() {
+  const camera = { distancia: Number($("distancia").value), abertura: 60, perspectiva: $("perspectiva").checked };
+  const pontos = A.CUBO.pontos.map((p) => A.projetar(A.girar(p, Number($("giro").value)), camera));
+  $("cubo").replaceChildren(...A.CUBO.arestas.map(([a, b]) => {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    [["x1", pontos[a][0]], ["y1", -pontos[a][1]], ["x2", pontos[b][0]], ["y2", -pontos[b][1]]].forEach(([n, v]) => l.setAttribute(n, v));
+    return l;
+  }));
+}
+for (const id of ["distancia", "giro", "perspectiva"]) $(id).addEventListener("input", desenhar);
+desenhar();
+</script>
+</body>
+</html>

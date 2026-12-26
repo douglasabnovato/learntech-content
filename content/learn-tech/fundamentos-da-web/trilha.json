@@ -1,0 +1,82 @@
+{
+  "titulo": "Fundamentos da web",
+  "resumo": "Quinze aulas em ordem, do computador ao primeiro projeto. Cada uma tem o texto, uma demonstração para mexer, usos práticos e exercícios com resposta.",
+  "atualizadoEm": "2026-12-26",
+  "aulas": [
+    {
+      "slug": "sistemas-e-aplicacoes",
+      "nome": "Sistemas e aplicações",
+      "resumo": "O que há dentro do computador, o que o sistema operacional faz e o caminho de uma página pela rede."
+    },
+    {
+      "slug": "html",
+      "nome": "HTML e elementos",
+      "resumo": "As partes de uma página, a árvore que elas formam e como escolher o elemento certo."
+    },
+    {
+      "slug": "html-semantico-e-flexbox",
+      "nome": "HTML semântico e flexbox",
+      "resumo": "Dar significado às partes da página e repartir o espaço com flexbox e grid."
+    },
+    {
+      "slug": "css",
+      "nome": "CSS",
+      "resumo": "Escrever regras, entender qual delas ganha e cuidar da caixa, das medidas e das cores."
+    },
+    {
+      "slug": "elementos-da-pagina",
+      "nome": "Elementos da página",
+      "resumo": "Telas de vários tamanhos, posição, camadas e formulários que ajudam quem preenche."
+    },
+    {
+      "slug": "linguagens-e-algoritmos",
+      "nome": "Linguagens e algoritmos",
+      "resumo": "Escrever a receita antes do código, ver como o computador a lê e achar os erros."
+    },
+    {
+      "slug": "javascript",
+      "nome": "JavaScript",
+      "resumo": "Valores, funções, listas, eventos e promessas: a página que reage."
+    },
+    {
+      "slug": "git-e-github",
+      "nome": "Git e GitHub",
+      "resumo": "Guardar versões, trabalhar em branches, juntar mudanças e desfazer sem medo."
+    },
+    {
+      "slug": "orientacao-a-objetos",
+      "nome": "Orientação a objetos",
+      "resumo": "Objetos, classes, herança e composição, com os dados protegidos de quem não deve mudá-los."
+    },
+    {
+      "slug": "nodejs-e-apis",
+      "nome": "Node.js e APIs",
+      "resumo": "JavaScript fora do navegador, promessas e uma API que confere tudo o que recebe."
+    },
+    {
+      "slug": "banco-de-dados-e-sql",
+      "nome": "Banco de dados e SQL",
+      "resumo": "Desenhar as tabelas, ligar por chaves e perguntar com SELECT, JOIN e GROUP BY."
+    },
+    {
+      "slug": "react-e-redux",
+      "nome": "React e Redux",
+      "resumo": "Montar a tela com componentes, cuidar do estado e juntar tudo com o Redux."
+    },
+    {
+      "slug": "react-hooks",
+      "nome": "React Hooks",
+      "resumo": "Estado, efeito, contexto e os hooks que você mesmo cria, sem desenhar à toa."
+    },
+    {
+      "slug": "computacao",
+      "nome": "Computação",
+      "resumo": "Pensar em passos, medir o custo, corrigir erros de transmissão e proteger os dados."
+    },
+    {
+      "slug": "ementa-e-projetos",
+      "nome": "Ementa e projetos",
+      "resumo": "O mapa da trilha, um plano que cabe na semana, projetos que provam e vagas que se leem."
+    }
+  ]
+}
