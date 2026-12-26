@@ -11,6 +11,7 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 | Experiência numa empresa, material público dela | empresa | `career/empresas/<slug>` |
 | Plataforma, programa de estágio ou trainee | vaga | `career/vagas/<slug>` |
 | Pessoa pública de referência (só informação profissional e pública) | perfil | `career/perfis/<slug>` |
+| Texto de orientação: entrevista, prova, vaga, estudo | guia de carreira (página pronta, sem recurso na API) | `career/guias/<slug>` |
 | Currículo, certificados, consultoria de carreira | modelo de currículo fictício ou dicas de um modelo | `career/modelos-curriculo/<slug>` |
 
 ## Empresa, vaga e perfil: itens de `content/career/{empresas,vagas,perfis}.json`
@@ -33,6 +34,16 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 - **Schema:** `modeloCurriculoSchema`. **Exemplo:** `desenvolvedor-backend-senior`.
 - **Sempre fictício:** `ficticio: true`, contatos em `https://www.example.com/`. A experiência mantém o peso do original.
 - **Obrigatórios:** `slug`, `nivel` (`estagio`, `junior`, `pleno`, `senior` ou `transicao`), `paraQuem`, `nome`, `titulo`, `objetivo`, `resumo`, `competencias`, `experiencias`, `formacao`, `certificados`, `idiomas`, `dicas` (pelo menos 1), `fontes` (pelo menos 1), `atualizadoEm`.
+
+## Guia de carreira: pasta `content/career/guias/<slug>/`
+- **Não é recurso da API:** nada em `/v1` nem nos schemas publicados. `npm run copias` gera as páginas prontas em `career/guias/`, com o cabeçalho e o rodapé do `detalhe.html` do site.
+- **Lista:** `content/career/guias/guias.json`, com `slug`, `categoria`, `resumo`, `partes` (arquivo e rótulo, na ordem da página), `atualizadoEm` e, se houver, `dados` (arquivos `.csv` para baixar, publicados ao lado da página, com nome que não se repete).
+- **Texto:** `guia.md`, os complementos (`modelos.md`, por exemplo) e `exercicios.md`. O primeiro título de cada arquivo é `# `; o do `guia.md` é o nome do guia.
+- **Exercício:** `## N. Nome`, o enunciado e um parágrafo que começa com `**Resposta` ou `**Resolução`. Dali até o próximo título, a página recolhe.
+- **Markdown aceito:** o que `scripts/lib/markdown-guia.mjs` lista. HTML aparece como texto, e link que não seja `https://` ou da própria área derruba a geração.
+- **Caixa de marcar:** `- [ ]` na lista, ou `☐` sozinho na célula da tabela. A marca fica só no navegador da pessoa.
+- **Fonte:** o guia que cita número, lei ou pesquisa traz o link da fonte, de preferência oficial, e o ano do dado. A regra dos 2 domínios vale para empresa, vaga e perfil, e não para guia.
+- **Fica fora:** nota de trabalho, código HC, nome de arquivo e pergunta para o autor (`tests/guias.test.ts` confere).
 
 ## Checklist do produtor
 - [ ] `npm run validar` verde, sem item com `detalhe` e sem `slug`.

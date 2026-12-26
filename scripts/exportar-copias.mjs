@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { carregarConteudo, montarRecursos } from "./lib/conteudo.ts";
+import { carregarGuias, paginasDosGuias } from "./lib/guias.mjs";
 
 const API_PUBLICA = "https://learntech-content.douglasabnovato.workers.dev";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,6 +66,14 @@ function saidas() {
   career("js/destaques.js", "destaques", "content/career/destaques.json", ler("career/destaques.json"));
   if (fs.existsSync(path.join(CONTENT, "career/modelos-curriculo.json"))) {
     career("js/curriculos.js", "curriculos", "content/career/modelos-curriculo.json", absolutizar(ler("career/modelos-curriculo.json")));
+  }
+
+  /* Guias de carreira: páginas prontas, com o cabeçalho e o rodapé do detalhe.html do próprio site. */
+  const moldeDosGuias = path.join(SITES, "career/detalhe.html");
+  if (fs.existsSync(moldeDosGuias)) {
+    for (const p of paginasDosGuias(carregarGuias(CONTENT), fs.readFileSync(moldeDosGuias, "utf8"))) {
+      r.push({ site: "career", pasta: "guias", ...p });
+    }
   }
 
   const { conteudo, erros } = carregarConteudo(CONTENT);
