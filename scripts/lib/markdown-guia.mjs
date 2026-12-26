@@ -115,10 +115,11 @@ export function paraHtml(md, { titulo, respostas = false } = {}) {
     if (l.startsWith(">")) {
       const dentro = [];
       for (; i < linhas.length && linhas[i].startsWith(">"); i++) dentro.push(linhas[i].replace(/^>\s?/, ""));
-      /* Nos modelos, cada linha da citação é uma linha do texto a copiar: a quebra fica. */
+      /* Sob um título com "em inglês", o leitor de tela troca de idioma.
+         Nos modelos, cada linha da citação é uma linha do texto a copiar: a quebra fica. */
       const paragrafos = dentro.join("\n").split(/\n\s*\n/);
       saida.push(
-        `<blockquote class="guia-copiavel">${paragrafos.map((p) => `<p>${p.split("\n").map(linha).join("<br />\n")}</p>`).join("\n")}</blockquote>`,
+        `<blockquote class="guia-copiavel"${/\bem inglês\b/i.test(tituloAtual) ? ' lang="en"' : ""}>${paragrafos.map((p) => `<p>${p.split("\n").map(linha).join("<br />\n")}</p>`).join("\n")}</blockquote>`,
       );
       continue;
     }

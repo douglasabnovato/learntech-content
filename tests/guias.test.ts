@@ -90,6 +90,7 @@ describe("conversor", () => {
   it("listas, tabela e código", () => {
     expect(paraHtml("1. um\n   - dentro\n2. dois")).toBe("<ol>\n<li>um\n<ul>\n<li>dentro</li>\n</ul></li>\n<li>dois</li>\n</ol>");
     expect(paraHtml("| a | b |\n|---|---|\n| `x|y` | 2 |")).toContain("<td><code>x|y</code></td>");
+    expect(paraHtml("## D. Em inglês\n> Hi", { titulo: () => null })).toContain('lang="en"');
     expect(paraHtml("1.\n2.")).toBe("<ol>\n<li></li>\n<li></li>\n</ol>");
     expect(() => paraHtml("| a | b |\n|---|---|\n| 1 |")).toThrow(/tamanho diferente/);
     expect(() => paraHtml("```\nsem fim")).toThrow(/sem fim/);

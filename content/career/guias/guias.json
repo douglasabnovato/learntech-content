@@ -20,6 +20,26 @@
     "atualizadoEm": "2026-12-26"
   },
   {
+    "slug": "pitch-pessoal",
+    "categoria": "Presença profissional",
+    "resumo": "Como se apresentar em 30, 60 ou 90 segundos: em vídeo, no começo da entrevista ou num evento.",
+    "partes": [
+      {
+        "arquivo": "guia.md",
+        "rotulo": "O guia"
+      },
+      {
+        "arquivo": "roteiros.md",
+        "rotulo": "Modelos para copiar"
+      },
+      {
+        "arquivo": "exercicios.md",
+        "rotulo": "Exercícios resolvidos"
+      }
+    ],
+    "atualizadoEm": "2026-12-26"
+  },
+  {
     "slug": "ler-uma-vaga",
     "categoria": "Seleção",
     "resumo": "Como ler um anúncio de vaga, decidir se vale a candidatura, acompanhar as etapas e comparar propostas.",

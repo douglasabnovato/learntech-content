@@ -54,7 +54,7 @@ Ela funciona porque ele **mudou de ideia** e mostra como.
 ## Passo 3. Conheça os tipos de pergunta
 **Para quebrar o gelo.** "Achou fácil o endereço?" Responda com simpatia, em uma ou duas frases.
 
-**"Fale sobre você."** Use um pitch de 60 segundos: quem é você, em que é bom, uma prova disso, o que a sua história tem de diferente, o que faria ali e o próximo passo.
+**"Fale sobre você."** Use o seu [pitch de 60 segundos](pitch-pessoal.html).
 
 **"Qual é o seu defeito?"** Um defeito verdadeiro, que não impeça o trabalho, com o que você faz a respeito. "Demoro a pedir ajuda. Hoje marco 40 minutos: se não andei, pergunto." Evite "sou perfeccionista".
 
