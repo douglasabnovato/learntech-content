@@ -36,7 +36,7 @@ const arquivosDe = (pasta) =>
       })
     : [];
 
-function um(html, padrao, nome) {
+export function um(html, padrao, nome) {
   const achados = [...html.matchAll(new RegExp(padrao.source, "g"))];
   if (achados.length !== 1) throw new Error(`demonstração: esperava 1 ${nome}, achei ${achados.length}`);
   return achados[0][1];

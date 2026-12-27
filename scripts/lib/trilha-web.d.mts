@@ -22,6 +22,7 @@ export interface Trilha {
   comum: { nome: string; texto: string }[];
 }
 export const BASE: string;
+export function um(html: string, padrao: RegExp, nome: string): string;
 export function carregarTrilha(content: string): Trilha | null;
 export function lerDemonstracao(html: string, slug: string): Demonstracao;
 export function paginasDaTrilha(trilha: Trilha | null, menu: { path: string; name: string }[]): { arquivo: string; texto: string }[];

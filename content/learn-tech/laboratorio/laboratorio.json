@@ -1,0 +1,24 @@
+{
+  "titulo": "Laboratório",
+  "resumo": "Demonstrações para mexer: escolha uma cena, avance passo a passo e tente adivinhar o que vem depois.",
+  "atualizadoEm": "2026-12-26",
+  "temas": [
+    {
+      "nome": "Estruturas de dados",
+      "demonstracoes": [
+        {
+          "slug": "listas",
+          "nome": "Listas",
+          "resumo": "O que anda quando a lista recebe ou perde um valor: os valores, na lista contígua, ou as setas, na encadeada.",
+          "motor": "Listas"
+        },
+        {
+          "slug": "pilhas-e-filas",
+          "nome": "Pilhas e filas",
+          "resumo": "Quem entra e quem sai, na pilha, na fila e na fila circular, com dois erros comuns de propósito.",
+          "motor": "PilhasFilas"
+        }
+      ]
+    }
+  ]
+}
