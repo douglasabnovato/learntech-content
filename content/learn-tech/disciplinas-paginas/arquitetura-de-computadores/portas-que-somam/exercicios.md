@@ -19,11 +19,11 @@ Duas regras são iguais quando respondem igual em todos os casos. O somador comp
 **Resposta:** fica **`A e B`**, com duas letras em vez de três.
 
 ### 3. Um não por fora
-**Enunciado.** Encurte a regra `não (não (A e B) e não B)`, entrando com o "não" no parêntese.
+**Enunciado.** Encurte a regra `não (A ou não (B ou A))`, entrando com o "não" no parêntese.
 
-**Resolução.** O "não" de fora troca o E por OU e nega cada parte: `(A e B) ou B`. Se B é 1, dá 1. Se B é 0, dá 0.
+**Resolução.** O "não" de fora troca o OU por E e nega cada parte: `não A e (B ou A)`. Se A é 1, dá 0. Se A é 0, o parêntese vale o mesmo que B.
 
-**Resposta:** fica só **`B`**: o A não faz diferença nenhuma.
+**Resposta:** fica **`não A e B`**: só dá 1 quando A é 0 e B é 1.
 
 ### 4. O parêntese importa
 **Enunciado.** As regras `A ou (B e C)` e `(A ou B) e C` respondem igual em todos os casos?

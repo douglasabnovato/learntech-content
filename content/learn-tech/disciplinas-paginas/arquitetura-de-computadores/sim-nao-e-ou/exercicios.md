@@ -11,10 +11,10 @@ Nas luzes do placar, o tempo vale 1, a falta vale 2, a bola do A vale 4 e a pror
 
 **Resposta:** a porta **E**: ela só dá 1 quando as duas entradas são 1.
 
-### 2. As três janelas
-**Enunciado.** Um aviso acende se alguma das três janelas estiver aberta. O sensor dá 1 quando a janela está fechada. Que porta usar?
+### 2. A luz "aguarde"
+**Enunciado.** Dois times vão jogar. Cada um aperta um botão quando está pronto, e o botão passa a dar 1. A luz "aguarde" fica acesa enquanto faltar algum time. Que porta acende a luz?
 
-**Resolução.** O aviso só fica apagado quando as três estão fechadas, ou seja, quando os três sensores dão 1. É o contrário do E.
+**Resolução.** A luz só apaga quando os dois botões dão 1. É o contrário do E.
 
 **Resposta:** a porta **NÃO E**: ela só dá 0 quando todas as entradas são 1.
 
