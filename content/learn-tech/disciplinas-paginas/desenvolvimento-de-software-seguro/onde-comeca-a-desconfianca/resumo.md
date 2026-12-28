@@ -2,7 +2,7 @@
 
 A Dalva queria pôr uma votação no ar na sexta. O Rui pediu uma folha e meia hora. Desenhou o caminho do voto, do celular até o painel, e fez um risco onde o caminho saía da mão deles. "Daqui para lá, eu não acredito em nada." Quase todos os problemas que eles acharam estavam em cima do risco.
 
-**Para quem é.** Quem vai começar um sistema, ou uma parte nova. O [capítulo 1](/disciplinas/desenvolvimento-de-software-seguro/o-defeito-que-vira-porta) ajuda.
+**Para quem é.** Quem vai começar um sistema, ou uma parte nova. O [capítulo 1](/disciplinas/desenvolvimento-de-software-seguro/o-defeito-que-vira-porta) ajuda. **Para ir mais fundo:** dar nota ao risco e escolher o que aceitar, em [Quanto risco dá para aceitar](/disciplinas/seguranca-da-informacao/quanto-risco-da-para-aceitar).
 
 ## A ideia central: quatro perguntas e um risco no papel
 Modelar ameaças é pensar no ataque **antes** de escrever o código. O [manifesto](https://www.threatmodelingmanifesto.org/) de quem trabalha com isso resume em quatro perguntas:

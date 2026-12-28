@@ -2,7 +2,7 @@
 
 A Dalva jura que não apagou a lista de pedidos. O registro diz que foi a conta dela, do computador dela, às 14h10. Os dois estão certos. Às 14h10 ela abriu um link engraçado noutra aba, e aquela página mandou o navegador **dela** pedir o apagamento. O site conferiu quem ela era. Não conferiu se ela **quis**.
 
-**Para quem é.** Quem tem um site em que as pessoas entram com conta. **Para ir mais fundo:** a sessão em PHP, em [Entrar e sair](/disciplinas/desenvolvimento-web-ads/entrar-e-sair).
+**Para quem é.** Quem tem um site em que as pessoas entram com conta. **Para ir mais fundo:** a sessão em PHP, em [Entrar e sair](/disciplinas/desenvolvimento-web-ads/entrar-e-sair); senha, papéis e permissão, em [A porta, o crachá e a senha](/disciplinas/seguranca-da-informacao/a-porta-o-cracha-e-a-senha).
 
 ## A ideia central: três conferências em cada pedido
 Entrar com senha acontece uma vez. Depois vêm centenas de pedidos, e cada um precisa responder a três perguntas:

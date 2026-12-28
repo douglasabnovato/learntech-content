@@ -2,7 +2,7 @@
 
 O Téo pôs no app a chave do serviço de mapas. Estava "escondida" num arquivo do projeto. Um rapaz do grupo baixou o app, abriu o pacote com uma ferramenta gratuita e procurou por "chave". Achou em dois minutos. No fim do mês, a conta do mapa veio de um uso que ninguém do grupo fez.
 
-**Para quem é.** Quem vai fazer o app falar com um servidor ou guardar algo de alguém. **Para ir mais fundo:** as defesas do lado do servidor, em [Desenvolvimento de Software Seguro](/disciplinas/desenvolvimento-de-software-seguro).
+**Para quem é.** Quem vai fazer o app falar com um servidor ou guardar algo de alguém. **Para ir mais fundo:** as defesas do lado do servidor, em [Desenvolvimento de Software Seguro](/disciplinas/desenvolvimento-de-software-seguro); o que é cifrar e assinar, em [O cadeado e a assinatura](/disciplinas/seguranca-da-informacao/o-cadeado-e-a-assinatura).
 
 ## A ideia central: o app está na mão de qualquer um
 Um programa no servidor fica na sua casa. Um app instalado fica na casa **dos outros**. Quem o tem pode abrir, ler e mudar. Daí:

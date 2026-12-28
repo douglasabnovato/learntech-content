@@ -6,7 +6,7 @@ Um jornalista telefonou para o circo.
 
 Ninguém invadiu nada. A Luzia tinha marcado a pasta como pública para o fotógrafo baixar as fotos. As fotos moravam na mesma pasta que a lista.
 
-**Para quem é.** Para quem guarda arquivos ou contas na nuvem. **Para ir mais fundo:** chaves no código, em [A esteira que sabe dizer não](/disciplinas/desenvolvimento-de-software-seguro/a-esteira-que-sabe-dizer-nao).
+**Para quem é.** Para quem guarda arquivos ou contas na nuvem. **Para ir mais fundo:** chaves no código, em [A esteira que sabe dizer não](/disciplinas/desenvolvimento-de-software-seguro/a-esteira-que-sabe-dizer-nao); papéis e permissões, em [A porta, o crachá e a senha](/disciplinas/seguranca-da-informacao/a-porta-o-cracha-e-a-senha).
 
 ## A ideia central: comece fechado e abra o mínimo
 

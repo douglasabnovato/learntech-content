@@ -9,7 +9,7 @@ Na sala, havia cinco computadores velhos que ninguém usava. O Davi olhou para e
 
 — E se cada um guardasse um pedaço? E se cada pedaço ficasse em três deles?
 
-**Para quem é.** Para quem quer saber como se guarda o que é grande demais, ou importante demais, para um disco só.
+**Para quem é.** Para quem quer saber como se guarda o que é grande demais, ou importante demais, para um disco só. **Para ir mais fundo:** [A pasta que mora longe](/disciplinas/sistemas-distribuidos/a-pasta-que-mora-longe), sobre arquivos que muita gente abre pela rede.
 
 ## A ideia central: contar com a quebra
 Um disco quebra de vez em quando. Com mil máquinas, alguma está sempre quebrada. O manual do [HDFS](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html), o sistema de arquivos do Hadoop, parte daí: a falha é **a regra, e não a exceção**. Quatro escolhas saem dessa frase:

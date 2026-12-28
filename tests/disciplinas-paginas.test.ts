@@ -223,7 +223,7 @@ describe("Disciplinas em páginas", () => {
 
   it("os endereços do sitemap são os das páginas, e o convite leva a cada disciplina", () => {
     const enderecos = enderecosDasDisciplinas(l);
-    expect(enderecos).toHaveLength(288);
+    expect(enderecos).toHaveLength(386);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
@@ -244,9 +244,12 @@ describe("Disciplinas em páginas", () => {
       { nome: "Introdução ao Linux", capitulos: 4, exercicios: 32 },
       { nome: "Introdução à Ciência da Computação", capitulos: 6, exercicios: 48 },
       { nome: "Redes de Computadores", capitulos: 9, exercicios: 72 },
+      { nome: "Sistemas Distribuídos", capitulos: 13, exercicios: 104 },
       { nome: "Algoritmos (IF)", capitulos: 3, exercicios: 25 },
       { nome: "Lógica Computacional", capitulos: 3, exercicios: 32 },
       { nome: "Análise de Sistemas (IF)", capitulos: 4, exercicios: 32 },
+      { nome: "Introdução à Análise de Sistemas", capitulos: 7, exercicios: 56 },
+      { nome: "Engenharia de Software", capitulos: 8, exercicios: 64 },
       { nome: "Aplicativos e Utilitários", capitulos: 2, exercicios: 16 },
       { nome: "Banco de Dados (IF)", capitulos: 4, exercicios: 33 },
       { nome: "Desenvolvimento Web (IF)", capitulos: 4, exercicios: 40 },
@@ -268,6 +271,13 @@ describe("Disciplinas em páginas", () => {
       { nome: "Engenharia de Usabilidade", capitulos: 6, exercicios: 48 },
       { nome: "Estrutura de Dados em Python", capitulos: 7, exercicios: 63 },
       { nome: "Falar e escrever no trabalho", capitulos: 5, exercicios: 45 },
+      { nome: "Inteligência Artificial para Devs", capitulos: 10, exercicios: 90 },
+      { nome: "Matemática e Lógica", capitulos: 7, exercicios: 63 },
+      { nome: "Padrões de Projeto em Java", capitulos: 11, exercicios: 99 },
+      { nome: "Modelagem de Sistemas em UML", capitulos: 6, exercicios: 54 },
+      { nome: "Sistemas Operacionais (ADS)", capitulos: 10, exercicios: 90 },
+      { nome: "Paradigmas em Python", capitulos: 8, exercicios: 72 },
+      { nome: "Segurança da Informação", capitulos: 8, exercicios: 72 },
     ]);
     for (const d of convite.disciplinas) expect(enderecos).toContain(d.caminho);
   });

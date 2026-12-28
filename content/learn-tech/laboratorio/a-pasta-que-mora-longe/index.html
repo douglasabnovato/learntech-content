@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem fechou por último?</title>
+<meta name="description" content="Veja, passo a passo, a lista perder metade, a devolução com versão e a página com validade.">
+<style>
+html { scrollbar-gutter:stable; }
+:root { color-scheme: light dark; --fundo:#fff; --texto:#1b1f24; --suave:#57606a; --linha:#8c959f; --caixa:#f6f8fa; --destaque:#0a56c2; --sobre:#fff; --erro:#b3261e; --fundo-erro:#fdecea; }
+@media (prefers-color-scheme: dark) { :root { --fundo:#0f1318; --texto:#e8ecf1; --suave:#a9b4c0; --linha:#768390; --caixa:#1a2027; --destaque:#8ab8ff; --sobre:#0f1318; --erro:#ff9d94; --fundo-erro:#3a1a18; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:1rem/1.5 system-ui, sans-serif; }
+main { max-width:72rem; margin:auto; padding:1.25rem 1rem 3rem; }
+h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
+h2 { font-size:1.15rem; margin:0 0 .5rem; }
+p { max-width:65ch; }
+label { display:grid; gap:.2rem; font-weight:600; max-width:32rem; }
+select, button { min-height:2.75rem; font:inherit; border-radius:.4rem; }
+select { width:100%; padding:0 .6rem; border:1px solid var(--linha); background:var(--fundo); color:inherit; }
+button { padding:0 1rem; font-weight:600; border:1px solid var(--destaque); background:var(--fundo); color:var(--destaque); cursor:pointer; }
+button.principal { background:var(--destaque); color:var(--sobre); }
+button[aria-disabled="true"] { border-color:var(--linha); background:var(--fundo); color:var(--suave); cursor:default; }
+:is(button, select):focus-visible { outline:3px solid var(--destaque); outline-offset:2px; }
+.botoes { display:flex; flex-wrap:wrap; gap:.6rem; }
+.passo { padding:.9rem 1rem; background:var(--caixa); border-left:4px solid var(--destaque); }
+.codigo { list-style:none; margin:0; padding:.5rem 0; background:var(--caixa); border:1px solid var(--linha); border-radius:.4rem; font:1rem/1.6 ui-monospace, Consolas, monospace; }
+.codigo li { padding:.1rem .75rem; border-left:4px solid transparent; overflow-wrap:anywhere; }
+.codigo li[aria-current] { border-color:var(--destaque); font-weight:700; background:var(--fundo); }
+/* A altura em rem é a reserva do navegador que não conhece lh. */
+#texto { min-height:4.8rem; min-height:3lh; margin:0 0 .75rem; }
+@media (max-width:22.5rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+#falha { margin:.75rem 0 0; padding:.6rem .8rem; border-left:4px solid var(--erro); background:var(--fundo-erro); }
+#falha:empty { display:none; }
+.lado { display:grid; gap:1.25rem; margin-top:1.25rem; }
+@media (min-width:56rem) { .lado { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); } }
+.meta { color:var(--suave); font-size:.9rem; }
+.codigo li { white-space:pre-wrap; padding-left:2.75rem; text-indent:-2rem; }
+@media (max-width:55.99rem) { .codigo { padding:.3rem 0; font-size:.95rem; line-height:1.45; } .codigo li { padding-block:0; } }
+.objetos { display:flex; flex-wrap:wrap; align-items:flex-start; gap:.7rem; }
+.objeto { flex:1 1 9rem; min-width:min-content; max-width:min(22rem, 100%); border:2px solid var(--linha); border-radius:.4rem; }
+.objeto h3 { overflow-wrap:break-word; margin:0; padding:.4rem .7rem; font-size:1rem; background:var(--caixa); border-bottom:1px solid var(--linha); border-radius:.3rem .3rem 0 0; }
+.objeto.marcado, .objeto.atual { border-color:var(--destaque); }
+.objeto.errado { border:3px dashed var(--erro); }
+.valores { list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.objeto .valores { padding:.5rem .6rem; }
+.valores li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.1rem .8rem; padding:.3rem .5rem; border:2px solid transparent; border-radius:.3rem; }
+.fora .valores li { border-color:var(--linha); }
+.valores :is(span, b) { font:1rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap:anywhere; }
+.valores b { font-weight:700; }
+.valores li.marcado { border-color:var(--destaque); }
+.valores li.atual { border-color:var(--destaque); background:var(--destaque); color:var(--sobre); }
+.valores li.errado { border:2px dashed var(--erro); background:var(--fundo-erro); color:var(--erro); }
+.vazio { margin:0; color:var(--suave); }
+#tela { margin:0; padding:.5rem .75rem; min-height:2.5rem; border:1px solid var(--linha); border-radius:.4rem; font:1rem/1.5 ui-monospace, Consolas, monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+#t-tela { margin-top:1.25rem; }
+@media (max-width:55.99rem){.objeto .valores{padding:.35rem .4rem;gap:.2rem}.objeto .valores li{gap:0 .5rem;padding:.15rem .35rem}.objeto .valores :is(span,b){overflow-wrap:normal}.objetos{gap:.5rem}}
+@media (max-width:55.99rem) { .objeto { flex-basis:7.5rem; } }
+/* Um bloco que a cena não usa sai da página, e o que muda sobe. */
+[hidden] { display:none !important; }
+@media (max-width:55.99rem) { main { padding-top:.75rem; } .lado { gap:.8rem; margin-top:.8rem; } .passo { padding:.6rem .8rem; } #texto { margin-bottom:.5rem; } }
+/* Sem variáveis e sem tela, os objetos ocupam as duas colunas. */
+@media (min-width:56rem) { .area:has(> #fora[hidden]) > :last-child { grid-column:span 2; } .area:has(> #bloco-objetos[hidden]) > #fora { grid-column:span 2; } }
+/* No celular, a caixa da tela só aparece quando o programa já escreveu nela. */
+@media (max-width:55.99rem) { #bloco-tela:has(> #tela:empty) { display:none; } }
+/* No celular, a lista fechada corta o nome comprido. Ele aparece inteiro aqui; o leitor de tela já o lê na lista. */
+.nome-da-cena { display:none; }
+@media (max-width:30rem) { .nome-da-cena:not([hidden]) { display:block; margin:.35rem 0 0; font-weight:600; } }
+/* No celular, os botões ficam numa linha só, e sobra altura para ver o que muda. */
+@media (max-width:55.99rem) { .lado { gap:.8rem; margin-top:.8rem; } .codigo { padding:.3rem 0; font-size:.95rem; line-height:1.45; } .codigo li { padding-block:0; } .bloco { padding-block:.3rem; } .passo { padding:.6rem .8rem; } #texto { margin-bottom:.5rem; } .botoes { flex-wrap:nowrap; gap:.3rem; } .botoes button { padding-inline:.45rem; white-space:nowrap; } }
+/* No HTML, o passo é o último da área. Na tela larga ele fica sob o código; na média, logo depois dele. */
+.area { display:contents; }
+@media (min-width:56rem) { .lado { grid-template-rows:auto 1fr; } .area > * { grid-row:1 / span 2; } .area > .principal { grid-row:1; } .lado > .passo { grid-area:2 / 1; align-self:start; } }
+@media (max-width:55.99rem) { :is(.area > .principal, .lado > .passo) { order:-1; } }
+/* No celular em pé, o passo e os botões ficam presos embaixo: basta rolar uma vez por cena. */
+@media (max-width:55.99rem) and (min-height:36rem) { .lado { display:contents; } .area { display:flex; flex-direction:column; gap:.8rem; margin-top:.8rem; } .area > .principal { display:contents; } .passo { position:sticky; bottom:0; margin:.8rem -1rem 0; border-top:1px solid var(--linha); }
+  /* O passo pertence à página inteira, e por isso aparece já na primeira tela. Com a altura da área, ele nunca se solta do pé. */
+  .area { min-height:calc(100vh - 5rem); min-height:calc(100svh - 5rem); }
+  /* O aviso de erro abre para cima, e os botões não saem do lugar. */
+  .passo { display:flex; flex-direction:column; } #falha { order:-1; margin:0 0 .5rem; } }
+@media (min-width:56rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+.junto { white-space:nowrap; }
+/* No computador, o passo ocupa a largura toda e fica preso embaixo, com o texto ao lado dos botões. O que muda cabe acima dele. */
+@media (min-width:56rem) and (min-height:36rem) {
+  .lado { grid-template-rows:1fr auto; min-height:calc(100vh + 4rem); } .area > *, .area > .principal { grid-row:1; }
+  .lado > .passo { grid-area:2 / 1 / auto / -1; position:sticky; bottom:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:.5rem 1.5rem; padding:.6rem 1rem; border-top:1px solid var(--linha); }
+  .passo #texto { grid-row:2; align-self:center; margin:0; min-height:3.2rem; min-height:2lh; } .passo .botoes { grid-area:2 / 2; } .passo #falha { grid-area:1 / 1 / auto / -1; margin:0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Quem fechou por último?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <label>Cena <select id="cena"></select></label>
+  <p class="nome-da-cena" id="nome" aria-hidden="true" hidden></p>
+  <div class="lado">
+    <div class="area">
+      <div class="principal">
+        <h2>Código</h2>
+        <ol class="codigo" id="codigo"></ol>
+      </div>
+      <div class="fora" id="fora">
+        <h2 id="t-variaveis">Variáveis</h2>
+        <ul class="valores" id="variaveis" aria-labelledby="t-variaveis"></ul>
+        <div id="bloco-tela">
+          <h2 id="t-tela">Na tela</h2>
+          <p id="tela"></p>
+        </div>
+      </div>
+      <div id="bloco-objetos">
+        <h2>Arquivos</h2>
+        <div class="objetos" id="objetos"></div>
+      </div>
+    </div>
+    <div class="passo">
+      <p id="texto" role="status"></p>
+      <div class="botoes">
+        <button type="button" id="anterior" aria-label="Passo anterior">Anterior</button>
+        <button type="button" class="principal" id="proximo" aria-label="Próximo passo">Próximo</button>
+        <button type="button" id="inicio">Recomeçar</button>
+      </div>
+      <p id="falha" role="status"></p>
+    </div>
+  </div>
+  <p class="meta">Azul cheio: o que o passo muda. Borda azul: o que o passo usa. Tracejado: onde está o erro.</p>
+</main>
+<script src="memoria.js"></script>
+<script src="oficina.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
