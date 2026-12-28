@@ -102,7 +102,9 @@ function acompanhar(antes) {
   if (getComputedStyle(passo).position !== "sticky") return;
   const sobra = innerHeight - passo.getBoundingClientRect().bottom;
   if (sobra > 0) scrollBy({ top: -sobra, behavior: "instant" });
-  const mudou = partes().filter((e, i) => e.outerHTML !== antes[i] && e.getClientRects().length);
+  // O passo de fecho não tem linha do método: ele fala do resultado, que está nas contas.
+  const fecho = cena.fotos[atual].linha === undefined;
+  const mudou = fecho ? [...$("fora").querySelectorAll("li")] : partes().filter((e, i) => e.outerHTML !== antes[i] && e.getClientRects().length);
   if (!mudou.length) return;
   const caixas = mudou.map((e) => e.getBoundingClientRect());
   const topo = Math.min(...caixas.map((c) => c.top)) - 8;

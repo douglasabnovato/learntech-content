@@ -91,6 +91,20 @@ describe("Laboratório", () => {
     }
   });
 
+  it("o passo que fecha a cena não acende linha do método, e a página mostra as contas", () => {
+    for (const [slug, cena] of [
+      ["do-pedido-ao-diagrama", "pares"],
+      ["a-tabela-na-mao", "dobro"],
+    ] as const) {
+      const fotos = motorDe(slug).rodar(cena).fotos;
+      expect(fotos.at(-1)!.linha, slug).toBeUndefined();
+      for (const f of fotos.slice(0, -1)) expect(f.linha, `${slug}: ${f.texto}`).toBeDefined();
+      const pagina = lab.demonstracoes.find((d) => d.slug === slug)!.arquivos.find((a) => a.nome === "pagina.js")!.texto;
+      expect(pagina, slug).toContain("const fecho = cena.fotos[atual].linha === undefined;");
+      expect(pagina, slug).toContain('const mudou = fecho ? [...$("fora").querySelectorAll("li")] : partes()');
+    }
+  });
+
   it("cena sem conta nenhuma não deixa o título do quadro sozinho na tela", () => {
     let vazias = 0;
     for (const d of lab.demonstracoes) {
