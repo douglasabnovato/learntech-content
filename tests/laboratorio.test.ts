@@ -6232,3 +6232,108 @@ describe("Sistemas Operacionais", () => {
     expect([fim(d, "area4", 1), fim(d, "area6", 1)]).toEqual(["1", "0"]);
   });
 });
+
+/* Os números de Pensamento Computacional, refeitos por outro caminho a partir do enunciado. */
+describe("Pensamento Computacional", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+    desenho: { nos: { nome: string; estado: string }[] } | null;
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const fim = (slug: string, nome: string, qual = 0) => passos(slug, nome).at(-1)!.saida[qual]!.valor;
+
+  it("o robô para onde falta medida, e a água que sobra é a pedida menos a tigela", () => {
+    expect(fim("rapido-e-sem-juizo", "lia")).toBe("2 de 5");
+    expect(fim("rapido-e-sem-juizo", "reescrita")).toBe("5 de 5");
+    expect(passos("rapido-e-sem-juizo", "litros").at(-1)!.fileiras[0]!.itens[1]!.detalhe).toBe(`${300 - 5} l`);
+    expect([fim("rapido-e-sem-juizo", "par")]).toEqual(["sim"]);
+  });
+
+  it("o mutirão leva o caminho mais comprido, e sem a secagem o papel promete duas horas a menos", () => {
+    const caminho = 1 + 1 + 1 + 2 + 1;
+    expect(fim("partir-o-problema", "mutirao", 1)).toBe(`${caminho} h`);
+    expect(fim("partir-o-problema", "esquecida", 1)).toBe(`${caminho - 2} h`);
+    expect(fim("partir-o-problema", "tinta")).toBe(`${6 * 1.5 * 2} m², ${Math.ceil((6 * 1.5 * 2) / 10)} latas`);
+    const fica = (cena: string) =>
+      passos("partir-o-problema", cena)
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe === "fica");
+    expect(fica("tinta")).toEqual([true, true, true, false, false]);
+    expect(fica("idade")).toEqual([false, false, false, true, false]);
+  });
+
+  it("a escala andada semana por semana dá o mesmo vizinho que o resto", () => {
+    const andar = (semana: number, lista: number[]) => {
+      let i = 0;
+      for (let s = 1; s < semana; s++) i = i === lista.length - 1 ? 0 : i + 1;
+      return String(lista[i]);
+    };
+    const predio = [11, 12, 21, 22, 31];
+    expect(["trinta", "ponta", "entrou"].map((c) => fim("achar-o-que-se-repete", c, 1))).toEqual([
+      andar(38, predio),
+      andar(5, predio),
+      andar(38, [...predio, 32]),
+    ]);
+    expect(fim("achar-o-que-se-repete", "maior")).toBe("9");
+    let pior = 0;
+    for (let x = 1; x <= 100; x++) {
+      let [a, b, n] = [1, 100, 0];
+      for (let m = 0; m !== x;) {
+        m = (a + b) >> 1;
+        n++;
+        if (m < x) a = m + 1;
+        else b = m - 1;
+      }
+      pior = Math.max(pior, n);
+    }
+    expect(passos("achar-o-que-se-repete", "meio").at(-1)!.fileiras[0]!.itens).toHaveLength(pior);
+  });
+
+  it("a foto aberta pesa nove vezes o arquivo, e 64 GB são 59,6 GiB", () => {
+    expect(fim("do-clique-ao-resultado", "foto", 1)).toBe(`${(4000 * 3000 * 3) / 1e6} MB de pontos`);
+    expect(fim("do-clique-ao-resultado", "trinta", 1)).toBe("1.080 MB");
+    expect(fim("do-clique-ao-resultado", "pendrive", 1)).toBe((64e9 / 2 ** 30).toFixed(1).replace(".", ","));
+    expect(passos("do-clique-ao-resultado", "lento")[3]!.saida.map((s) => s.valor)).toEqual(["11 de 8 GB", "3 GB"]);
+    expect(fim("do-clique-ao-resultado", "energia")).toBe("2");
+  });
+
+  it("linha antes de coluna: o olho é preto, e o par trocado é branco", () => {
+    expect([fim("uma-imagem-e-uma-tabela", "olho", 2), fim("uma-imagem-e-uma-tabela", "trocado", 2)]).toEqual(["preto", "branco"]);
+    const nariz = passos("uma-imagem-e-uma-tabela", "nariz");
+    expect(nariz[2]!.desenho!.nos.filter((n) => n.estado.includes("cor-255-0-0"))).toHaveLength(1);
+    expect(nariz[3]!.desenho!.nos.filter((n) => n.estado.includes("cor-255-0-0"))).toHaveLength(0);
+  });
+
+  it("o laranja perde por um, o sinal trocado perde o último, e o tabuleiro pinta cinco de nove", () => {
+    const saida = (cena: string) =>
+      passos("mandar-repetir-e-mandar-escolher", cena)
+        .at(-1)!
+        .fileiras[1]!.itens.map((i) => i.nome);
+    expect(saida("inverter")).toEqual(["0, 255, 255", "0, 127, 255", "155, 155, 155", "0, 0, 0"]);
+    expect(saida("destaque")).toEqual(["255, 0, 0", "128, 128, 128", "100, 100, 100", "255, 255, 255"]);
+    expect([fim("mandar-repetir-e-mandar-escolher", "soma", 1), fim("mandar-repetir-e-mandar-escolher", "porum", 1)]).toEqual([
+      String((4 * 5) / 2),
+      String((3 * 4) / 2),
+    ]);
+    const pintados = passos("mandar-repetir-e-mandar-escolher", "tabuleiro").at(-1)!.desenho!.nos;
+    expect(pintados.filter((n) => n.estado.includes("cor-0-0-0"))).toHaveLength(5);
+  });
+
+  it("o teto da espera decide quem passa, e as duas medidas não concordam", () => {
+    expect([fim("fora-da-computacao", "tres"), fim("fora-da-computacao", "dois")]).toEqual(["Caio", "Beto"]);
+    expect(
+      passos("fora-da-computacao", "grupos")
+        .at(-1)!
+        .saida.map((s) => s.valor),
+    ).toEqual(["10%", "5%", "30%"]);
+    const ultima = passos("fora-da-computacao", "medidas").at(-1)!;
+    expect(ultima.saida.map((s) => s.valor)).toEqual(["60% e 60%", "40% e 10%"]);
+    for (const grupo of ["Grupo A", "Grupo B"]) {
+      const caixas = ultima.fileiras.filter((f) => f.nome.startsWith(grupo)).flatMap((f) => f.itens);
+      expect(caixas).toHaveLength(4);
+      expect(caixas.reduce((t, i) => t + Number(i.nome), 0)).toBe(100);
+    }
+  });
+});

@@ -3922,6 +3922,81 @@
           }
         }
       ]
+    },
+    {
+      "nome": "Pensamento Computacional",
+      "demonstracoes": [
+        {
+          "slug": "rapido-e-sem-juizo",
+          "nome": "Rápido e sem juízo",
+          "resumo": "Dê uma receita a um robô e veja onde ele para, o que ele cumpre e quando não termina.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Rápido e sem juízo",
+            "caminho": "/disciplinas/pensamento-computacional/rapido-e-sem-juizo"
+          }
+        },
+        {
+          "slug": "partir-o-problema",
+          "nome": "Partir o problema e escolher o que importa",
+          "resumo": "Organize o mutirão de uma praça e descubra o que muda a conta da tinta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Partir o problema e escolher o que importa",
+            "caminho": "/disciplinas/pensamento-computacional/partir-o-problema"
+          }
+        },
+        {
+          "slug": "achar-o-que-se-repete",
+          "nome": "Achar o que se repete e escrever o passo a passo",
+          "resumo": "Descubra quem limpa a escada na semana 38 e ache um número com sete perguntas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Achar o que se repete e escrever o passo a passo",
+            "caminho": "/disciplinas/pensamento-computacional/achar-o-que-se-repete"
+          }
+        },
+        {
+          "slug": "do-clique-ao-resultado",
+          "nome": "Do clique ao resultado",
+          "resumo": "Siga um toque até a foto aparecer, derrube a energia e encha a memória.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do clique ao resultado",
+            "caminho": "/disciplinas/pensamento-computacional/do-clique-ao-resultado"
+          }
+        },
+        {
+          "slug": "uma-imagem-e-uma-tabela",
+          "nome": "Uma imagem é uma tabela de números",
+          "resumo": "Ache um olho pela linha e pela coluna, some luzes e mude um número do desenho.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma imagem é uma tabela de números",
+            "caminho": "/disciplinas/pensamento-computacional/uma-imagem-e-uma-tabela"
+          }
+        },
+        {
+          "slug": "mandar-repetir-e-mandar-escolher",
+          "nome": "Mandar repetir e mandar escolher",
+          "resumo": "Inverta cores, deixe só o avermelhado e veja um sinal trocado mudar a soma.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Mandar repetir e mandar escolher",
+            "caminho": "/disciplinas/pensamento-computacional/mandar-repetir-e-mandar-escolher"
+          }
+        },
+        {
+          "slug": "fora-da-computacao",
+          "nome": "Fora da computação",
+          "resumo": "Mude a regra de uma fila inventada e veja quem cada uma deixa para trás.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Fora da computação",
+            "caminho": "/disciplinas/pensamento-computacional/fora-da-computacao"
+          }
+        }
+      ]
     }
   ]
 }
