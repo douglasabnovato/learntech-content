@@ -1,0 +1,113 @@
+// Liga a régua e os botões da página às cenas em contas.js.
+const $ = (id) => document.getElementById(id);
+let cena = null;
+let atual = 0;
+let pelaRegua = false;
+let espera = 0;
+
+function criar(tag, texto = "", classe = "") {
+  const e = document.createElement(tag);
+  e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+}
+
+function desenharBarra({ rotulo, valor, largura }) {
+  const li = criar("li");
+  const linha = criar("p");
+  linha.append(criar("span", rotulo), criar("strong", valor));
+  const trilho = criar("div", "", "trilho");
+  const cheio = criar("div", "", "cheio");
+  cheio.style.width = `${100 * largura}%`;
+  trilho.append(cheio);
+  li.append(linha, trilho);
+  return li;
+}
+
+// O gráfico repete, em desenho, o que o texto e as barras já dizem. Por isso o leitor de tela não passa por ele.
+function desenharGrafico() {
+  const svg = (tag, atributos) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [nome, valor] of Object.entries(atributos)) e.setAttribute(nome, valor);
+    return e;
+  };
+  const todos = cena.fotos.flatMap((f) => f.ys).filter((y) => y !== null);
+  const alto = Math.max(...todos, 0);
+  const baixo = Math.min(...todos, 0);
+  const x = (i) => 8 + (304 * i) / (cena.fotos.length - 1);
+  const y = (v) => 112 - (104 * (v - baixo)) / (alto - baixo);
+  const desenho = svg("svg", { viewBox: "0 0 320 120", class: "grafico", "aria-hidden": "true" });
+  desenho.append(svg("line", { x1: 8, x2: 312, y1: y(0), y2: y(0), class: "eixo" }));
+  desenho.append(svg("line", { x1: x(atual), x2: x(atual), y1: 8, y2: 112, class: "aqui" }));
+  cena.fotos[0].ys.forEach((_, s) => {
+    const pontos = cena.fotos.map((f, i) => (f.ys[s] === null ? null : `${x(i).toFixed(1)},${y(f.ys[s]).toFixed(1)}`)).filter(Boolean);
+    desenho.append(svg("polyline", { points: pontos.join(" "), class: s ? "curva tracejada" : "curva" }));
+    const agora = cena.fotos[atual].ys[s];
+    if (agora !== null) desenho.append(svg("circle", { cx: x(atual), cy: y(agora), r: 5, class: "ponto" }));
+  });
+  $("grafico").replaceChildren(desenho);
+}
+
+function desenhar() {
+  const foto = cena.fotos[atual];
+  $("texto").textContent = `${foto.rotulo}. ${foto.texto}`;
+  /* O leitor de tela ouve #fala. A régua já diz o valor: por ela, a fala traz só o resto, e depois que a pessoa para. */
+  clearTimeout(espera);
+  if (pelaRegua) espera = setTimeout(() => ($("fala").textContent = foto.texto), 600);
+  else $("fala").textContent = $("texto").textContent;
+  $("conta").replaceChildren(...foto.conta.map((linha) => criar("li", linha)));
+  $("dentro").replaceChildren(...foto.barras.map(desenharBarra));
+  desenharGrafico();
+  $("regua").value = atual;
+  $("regua").setAttribute("aria-valuetext", foto.rotulo);
+  $("anterior").setAttribute("aria-disabled", atual === 0);
+  $("inicio").setAttribute("aria-disabled", atual === cena.inicio);
+  $("proximo").setAttribute("aria-disabled", atual === cena.fotos.length - 1);
+}
+
+// As partes do desenho que podem mudar de um valor para o outro.
+const partes = () => ["conta", "grafico", "dentro"].flatMap((id) => [...$(id).querySelectorAll("li, svg")]);
+const fotografar = () => partes().map((e) => e.outerHTML);
+
+/* No celular, a régua fica presa embaixo e pode cobrir o que acabou de mudar. A página rola só o que falta. */
+function acompanhar(antes) {
+  const passo = document.querySelector(".passo");
+  if (getComputedStyle(passo).position !== "sticky") return;
+  const sobra = innerHeight - passo.getBoundingClientRect().bottom;
+  if (sobra > 0) scrollBy({ top: -sobra, behavior: "instant" });
+  const mudou = partes().filter((e, i) => e.outerHTML !== antes[i] && e.getClientRects().length);
+  if (!mudou.length) return;
+  const caixas = mudou.map((e) => e.getBoundingClientRect());
+  const topo = Math.min(...caixas.map((c) => c.top)) - 8;
+  const falta = Math.max(...caixas.map((c) => c.bottom)) + 8 - passo.getBoundingClientRect().top;
+  if (topo < 0) scrollBy({ top: topo, behavior: "instant" });
+  else if (falta > 0) scrollBy({ top: Math.min(falta, topo), behavior: "instant" });
+}
+
+function ir(n, daRegua = false) {
+  pelaRegua = daRegua;
+  const novo = Math.min(Math.max(n, 0), cena.fotos.length - 1);
+  if (novo === atual) return;
+  atual = novo;
+  const antes = fotografar();
+  desenhar();
+  acompanhar(antes);
+}
+
+function abrir(nome) {
+  cena = Contas.rodar(nome);
+  atual = cena.inicio;
+  pelaRegua = false;
+  $("r-regua").textContent = cena.controle;
+  $("regua").max = cena.fotos.length - 1;
+  $("legenda").textContent = cena.legenda;
+  desenhar();
+}
+
+$("cena").append(...Contas.cenas.map((nome) => new Option(Contas.rodar(nome).titulo, nome)));
+$("cena").addEventListener("change", () => abrir($("cena").value));
+$("regua").addEventListener("input", () => ir(Number($("regua").value), true));
+$("proximo").addEventListener("click", () => ir(atual + 1));
+$("anterior").addEventListener("click", () => ir(atual - 1));
+$("inicio").addEventListener("click", () => ir(cena.inicio));
+abrir($("cena").value);

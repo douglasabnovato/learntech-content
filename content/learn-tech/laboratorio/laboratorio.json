@@ -4,19 +4,2677 @@
   "atualizadoEm": "2026-12-26",
   "temas": [
     {
+      "nome": "Algoritmos",
+      "demonstracoes": [
+        {
+          "slug": "dados-entrada-e-saida",
+          "nome": "Dados, entrada e saída",
+          "resumo": "O que muda em cada variável, linha a linha: guardar, trocar, dividir, ler do teclado e mostrar na tela.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Dados, entrada e saída",
+            "caminho": "/disciplinas/algoritmos/dados-entrada-e-saida"
+          }
+        },
+        {
+          "slug": "funcoes",
+          "nome": "Funções",
+          "resumo": "Para onde o programa vai quando uma função é chamada, e por que ela muda só a cópia.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Funções",
+            "caminho": "/disciplinas/algoritmos/funcoes"
+          }
+        },
+        {
+          "slug": "decidir-e-repetir",
+          "nome": "Decidir e repetir",
+          "resumo": "A resposta de cada pergunta e o que muda em cada volta, com o laço que nunca acaba.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Decidir e repetir",
+            "caminho": "/disciplinas/algoritmos/decidir-e-repetir"
+          }
+        },
+        {
+          "slug": "vetores",
+          "nome": "Vetores",
+          "resumo": "Que caixa é lida ou mudada em cada passo: percorrer, procurar, contar, inverter e passar do fim.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Vetores",
+            "caminho": "/disciplinas/algoritmos/vetores"
+          }
+        },
+        {
+          "slug": "strings",
+          "nome": "Strings",
+          "resumo": "Um texto como uma fila de letras que termina com um sinal próprio: contar, comparar, juntar e ler.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Strings",
+            "caminho": "/disciplinas/algoritmos/strings"
+          }
+        },
+        {
+          "slug": "matrizes",
+          "nome": "Matrizes",
+          "resumo": "Que linha e que coluna em cada passo: somar, seguir a diagonal, trocar linhas por colunas e errar a ordem.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Matrizes",
+            "caminho": "/disciplinas/algoritmos/matrizes"
+          }
+        },
+        {
+          "slug": "estruturas",
+          "nome": "Estruturas",
+          "resumo": "Uma ficha com campos: criar, copiar, comparar, guardar várias num vetor e passar para uma função.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Estruturas",
+            "caminho": "/disciplinas/algoritmos/estruturas"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Princípio de Desenvolvimento de Algoritmos",
+      "demonstracoes": [
+        {
+          "slug": "escreva-primeiro-em-portugues",
+          "nome": "Escreva primeiro em português",
+          "resumo": "Confira um plano em português à mão, com um dia comum e um dia de chuva.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Escreva primeiro em português",
+            "caminho": "/disciplinas/principio-de-desenvolvimento-de-algoritmos/escreva-primeiro-em-portugues"
+          }
+        },
+        {
+          "slug": "o-programa-de-ontem",
+          "nome": "O programa de ontem",
+          "resumo": "Rode quatro programas antigos e veja a entrada que mostra cada erro.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "O programa de ontem",
+            "caminho": "/disciplinas/principio-de-desenvolvimento-de-algoritmos/o-programa-de-ontem"
+          }
+        },
+        {
+          "slug": "quem-pode-mexer-na-minha-caixa",
+          "nome": "Quem pode mexer na minha caixa?",
+          "resumo": "Entregue um número e uma lista a uma rotina e veja o que muda do lado de fora.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Quem pode mexer na minha caixa?",
+            "caminho": "/disciplinas/principio-de-desenvolvimento-de-algoritmos/quem-pode-mexer-na-minha-caixa"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Estruturas de dados",
       "demonstracoes": [
+        {
+          "slug": "introducao-e-complexidade",
+          "nome": "Introdução ao C++ e complexidade",
+          "resumo": "Conte as operações de cada algoritmo e veja o que acontece quando a entrada dobra.",
+          "motor": "Crescimento",
+          "texto": {
+            "nome": "Introdução ao C++ e complexidade",
+            "caminho": "/disciplinas/estrutura-de-dados-1/introducao-e-complexidade"
+          }
+        },
+        {
+          "slug": "recursividade",
+          "nome": "Recursividade",
+          "resumo": "Cada chamada entra na pilha, espera e sai com a resposta: fatorial, potência, busca, Fibonacci e o caso que não para.",
+          "motor": "Pilha",
+          "texto": {
+            "nome": "Recursividade",
+            "caminho": "/disciplinas/estrutura-de-dados-1/recursividade"
+          }
+        },
+        {
+          "slug": "ponteiros",
+          "nome": "Ponteiros e alocação dinâmica",
+          "resumo": "Endereços, new e delete, linha a linha, com os quatro erros de memória mais comuns.",
+          "motor": "Memoria",
+          "texto": {
+            "nome": "Ponteiros e alocação dinâmica",
+            "caminho": "/disciplinas/estrutura-de-dados-1/ponteiros"
+          }
+        },
+        {
+          "slug": "tipos-abstratos-de-dados",
+          "nome": "Tipos abstratos de dados",
+          "resumo": "De um lado, o que o programa enxerga. Do outro, os dados guardados e protegidos.",
+          "motor": "Tad",
+          "texto": {
+            "nome": "Tipos abstratos de dados",
+            "caminho": "/disciplinas/estrutura-de-dados-1/tipos-abstratos-de-dados"
+          }
+        },
+        {
+          "slug": "matriz-esparsa",
+          "nome": "Matrizes e matriz esparsa",
+          "resumo": "Consulte, atribua e exclua numa matriz que guarda só o que não é zero. Dá para usar os seus números.",
+          "motor": "Esparsa",
+          "texto": {
+            "nome": "Matrizes e matriz esparsa",
+            "caminho": "/disciplinas/estrutura-de-dados-1/matriz-esparsa"
+          }
+        },
         {
           "slug": "listas",
           "nome": "Listas",
           "resumo": "O que anda quando a lista recebe ou perde um valor: os valores, na lista contígua, ou as setas, na encadeada.",
-          "motor": "Listas"
+          "motor": "Listas",
+          "texto": {
+            "nome": "Listas",
+            "caminho": "/disciplinas/estrutura-de-dados-1/listas"
+          }
         },
         {
           "slug": "pilhas-e-filas",
           "nome": "Pilhas e filas",
           "resumo": "Quem entra e quem sai, na pilha, na fila e na fila circular, com dois erros comuns de propósito.",
-          "motor": "PilhasFilas"
+          "motor": "PilhasFilas",
+          "texto": {
+            "nome": "Pilhas e filas",
+            "caminho": "/disciplinas/estrutura-de-dados-1/pilhas-e-filas"
+          }
+        },
+        {
+          "slug": "arvores",
+          "nome": "Árvores",
+          "resumo": "Os quatro percursos, e como buscar, inserir e remover numa árvore de busca.",
+          "motor": "Arvores",
+          "texto": {
+            "nome": "Árvores",
+            "caminho": "/disciplinas/estrutura-de-dados-1/arvores"
+          }
+        },
+        {
+          "slug": "heaps",
+          "nome": "Heaps",
+          "resumo": "O maior fica na raiz: inserir, remover, ordenar e resolver empates.",
+          "motor": "Heaps",
+          "texto": {
+            "nome": "Heaps",
+            "caminho": "/disciplinas/estrutura-de-dados-1/heaps"
+          }
+        },
+        {
+          "slug": "grafos",
+          "nome": "Grafos",
+          "resumo": "Guardar em matriz e em listas, percorrer em largura e em profundidade, e achar um caminho.",
+          "motor": "Grafos",
+          "texto": {
+            "nome": "Grafos",
+            "caminho": "/disciplinas/estrutura-de-dados-1/grafos"
+          }
+        },
+        {
+          "slug": "introducao-a-ordenacao",
+          "nome": "Introdução à ordenação",
+          "resumo": "Bolha, seleção, inserção e Shell, com a conta de comparações e trocas.",
+          "motor": "Ordenacao",
+          "texto": {
+            "nome": "Introdução à ordenação",
+            "caminho": "/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Algoritmos na prática",
+      "demonstracoes": [
+        {
+          "slug": "maior-e-menor",
+          "nome": "Maior e menor",
+          "resumo": "Quatro jeitos de achar o maior, o menor e o segundo, com cada comparação contada.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Maior e menor",
+            "caminho": "/disciplinas/laboratorio-de-programacao-1/maior-e-menor"
+          }
+        },
+        {
+          "slug": "tentar-e-voltar-atras",
+          "nome": "Tentar e voltar atrás",
+          "resumo": "A função escolhe, segue, desfaz e tenta a próxima: somas, rainhas e saltos do cavalo.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Tentar e voltar atrás",
+            "caminho": "/disciplinas/laboratorio-de-programacao-1/tentar-e-voltar-atras"
+          }
+        },
+        {
+          "slug": "so-os-k-primeiros-e-o-sorteio-justo",
+          "nome": "Só os k primeiros e o sorteio justo",
+          "resumo": "A fila que guarda os melhores, a separação pelo pivô e o embaralhamento, carta por carta.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Só os k primeiros e o sorteio justo",
+            "caminho": "/disciplinas/laboratorio-de-programacao-1/so-os-k-primeiros-e-o-sorteio-justo"
+          }
+        },
+        {
+          "slug": "contagem-e-radix",
+          "nome": "Contagem e radix",
+          "resumo": "O valor vira posição: contar, achar onde cada um começa e ordenar por algarismo.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Contagem e radix",
+            "caminho": "/disciplinas/laboratorio-de-programacao-1/contagem-e-radix"
+          }
+        },
+        {
+          "slug": "hash-perfeito",
+          "nome": "Hash perfeito",
+          "resumo": "Trocar o multiplicador até ninguém colidir, os dois níveis e a busca.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Hash perfeito",
+            "caminho": "/disciplinas/laboratorio-de-programacao-1/hash-perfeito"
+          }
+        },
+        {
+          "slug": "grafos-em-uso",
+          "nome": "Grafos em uso",
+          "resumo": "A fila de tarefas, os grupos que se juntam, os cabos e os vizinhos de uma casa.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Grafos em uso",
+            "caminho": "/disciplinas/laboratorio-de-programacao-1/grafos-em-uso"
+          }
+        },
+        {
+          "slug": "quicksort-externo",
+          "nome": "Quicksort externo",
+          "resumo": "A área na memória, a escolha da ponta e uma passada pelo disco.",
+          "motor": "Laboratorio",
+          "texto": {
+            "nome": "Quicksort externo",
+            "caminho": "/disciplinas/laboratorio-de-programacao-1/quicksort-externo"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Estruturas de dados na prática",
+      "demonstracoes": [
+        {
+          "slug": "do-pseudocodigo-ao-cpp",
+          "nome": "Do pseudocódigo ao C++",
+          "resumo": "Laços, escolha, textos e a ligação de vários arquivos, com os erros mais comuns.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Do pseudocódigo ao C++",
+            "caminho": "/disciplinas/laboratorio-de-programacao-2/do-pseudocodigo-ao-cpp"
+          }
+        },
+        {
+          "slug": "recursao-ponteiros-e-memoria",
+          "nome": "Recursão, ponteiros e memória",
+          "resumo": "A recursão que anda no vetor, as três trocas e um vetor que cresce enquanto lê.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Recursão, ponteiros e memória",
+            "caminho": "/disciplinas/laboratorio-de-programacao-2/recursao-ponteiros-e-memoria"
+          }
+        },
+        {
+          "slug": "tads-que-cuidam-de-memoria",
+          "nome": "TADs que cuidam de memória",
+          "resumo": "Um objeto que pede, copia, troca e devolve a memória, e as contas de uma matriz.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "TADs que cuidam de memória",
+            "caminho": "/disciplinas/laboratorio-de-programacao-2/tads-que-cuidam-de-memoria"
+          }
+        },
+        {
+          "slug": "listas-partir-e-ordenar",
+          "nome": "Listas: partir e ordenar",
+          "resumo": "Achar o meio, cortar, intercalar, ordenar e descobrir um círculo, só com setas.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Listas: partir e ordenar",
+            "caminho": "/disciplinas/laboratorio-de-programacao-2/listas-partir-e-ordenar"
+          }
+        },
+        {
+          "slug": "pilhas-e-filas-em-uso",
+          "nome": "Pilhas e filas em uso",
+          "resumo": "Contas sem parênteses, a fila circular e uma fila para cada grau de urgência.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Pilhas e filas em uso",
+            "caminho": "/disciplinas/laboratorio-de-programacao-2/pilhas-e-filas-em-uso"
+          }
+        },
+        {
+          "slug": "arvores-mudar-medir-achar",
+          "nome": "Árvores: mudar, medir, achar",
+          "resumo": "Espelhar, medir cada nível, achar o caminho e tirar o menor.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Árvores: mudar, medir, achar",
+            "caminho": "/disciplinas/laboratorio-de-programacao-2/arvores-mudar-medir-achar"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Estrutura de Dados II",
+      "demonstracoes": [
+        {
+          "slug": "quicksort-e-timsort",
+          "nome": "Quicksort e Timsort",
+          "resumo": "Partir em volta de um pivô, achar trechos em ordem e juntar os vizinhos.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Quicksort e Timsort",
+            "caminho": "/disciplinas/estrutura-de-dados-2/quicksort-e-timsort"
+          }
+        },
+        {
+          "slug": "hashing-funcoes-e-colisoes",
+          "nome": "Hashing: funções e colisões",
+          "resumo": "A conta que dá a casa, a colisão, a busca e a casa removida.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Hashing: funções e colisões",
+            "caminho": "/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes"
+          }
+        },
+        {
+          "slug": "hashing-que-cresce",
+          "nome": "Hashing que cresce",
+          "resumo": "A tabela que dobra, o diretório de bits e o balde que se divide na vez dele.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Hashing que cresce",
+            "caminho": "/disciplinas/estrutura-de-dados-2/hashing-que-cresce"
+          }
+        },
+        {
+          "slug": "heaps-que-se-juntam",
+          "nome": "Heaps que se juntam",
+          "resumo": "O esquerdista desce pela direita, e o binomial soma como em binário.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Heaps que se juntam",
+            "caminho": "/disciplinas/estrutura-de-dados-2/heaps-que-se-juntam"
+          }
+        },
+        {
+          "slug": "arvores-que-se-equilibram",
+          "nome": "Árvores que se equilibram",
+          "resumo": "Os giros da AVL, as cores da rubro-negra e a chave que sobe na splay.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Árvores que se equilibram",
+            "caminho": "/disciplinas/estrutura-de-dados-2/arvores-que-se-equilibram"
+          }
+        },
+        {
+          "slug": "arvore-b-e-intercalacao-de-arquivos",
+          "nome": "Árvore B e intercalação de arquivos",
+          "resumo": "O nó que se divide, o que pega emprestado e a disputa entre os arquivos.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Árvore B e intercalação de arquivos",
+            "caminho": "/disciplinas/estrutura-de-dados-2/arvore-b-e-intercalacao-de-arquivos"
+          }
+        },
+        {
+          "slug": "quadtree-de-pontos-e-arvore-r",
+          "nome": "Quadtree de pontos e árvore R",
+          "resumo": "O mapa cortado em quatro, a janela da busca e as caixas que crescem.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Quadtree de pontos e árvore R",
+            "caminho": "/disciplinas/estrutura-de-dados-2/quadtree-de-pontos-e-arvore-r"
+          }
+        },
+        {
+          "slug": "tries",
+          "nome": "Tries",
+          "resumo": "Palavras que dividem o começo, na trie, na compacta e na ternária.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Tries",
+            "caminho": "/disciplinas/estrutura-de-dados-2/tries"
+          }
+        },
+        {
+          "slug": "achar-um-texto",
+          "nome": "Achar um texto",
+          "resumo": "Cinco buscas, com cada letra comparada e cada salto do padrão.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Achar um texto",
+            "caminho": "/disciplinas/estrutura-de-dados-2/achar-um-texto"
+          }
+        },
+        {
+          "slug": "comprimir-e-indexar",
+          "nome": "Comprimir e indexar",
+          "resumo": "Repetições, Huffman, LZ77 e um índice de palavras.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Comprimir e indexar",
+            "caminho": "/disciplinas/estrutura-de-dados-2/comprimir-e-indexar"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Orientação a Objetos",
+      "demonstracoes": [
+        {
+          "slug": "classes-e-objetos",
+          "nome": "Classes e objetos",
+          "resumo": "O que o Java guarda na memória: variáveis, referências e objetos.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Classes e objetos",
+            "caminho": "/disciplinas/orientacao-a-objetos/classes-e-objetos"
+          }
+        },
+        {
+          "slug": "objetos-que-trabalham-juntos",
+          "nome": "Objetos que trabalham juntos",
+          "resumo": "Uma lista de objetos: guardar, procurar, somar e tirar.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Objetos que trabalham juntos",
+            "caminho": "/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos"
+          }
+        },
+        {
+          "slug": "heranca-e-polimorfismo",
+          "nome": "Herança e polimorfismo",
+          "resumo": "Como o Java escolhe o método pelo objeto, e não pela variável.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Herança e polimorfismo",
+            "caminho": "/disciplinas/orientacao-a-objetos/heranca-e-polimorfismo"
+          }
+        },
+        {
+          "slug": "classes-abstratas-e-interfaces",
+          "nome": "Classes abstratas e interfaces",
+          "resumo": "O que a classe abstrata deixa pronto e o que a interface promete.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Classes abstratas e interfaces",
+            "caminho": "/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces"
+          }
+        },
+        {
+          "slug": "excecoes",
+          "nome": "Exceções",
+          "resumo": "Por onde passa uma exceção e quem cuida dela.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Exceções",
+            "caminho": "/disciplinas/orientacao-a-objetos/excecoes"
+          }
+        },
+        {
+          "slug": "colecoes-e-genericos",
+          "nome": "Coleções e genéricos",
+          "resumo": "Como conjunto, mapa e lista guardam, acham e ordenam objetos.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Coleções e genéricos",
+            "caminho": "/disciplinas/orientacao-a-objetos/colecoes-e-genericos"
+          }
+        },
+        {
+          "slug": "do-arquivo-ao-programa",
+          "nome": "Do arquivo ao programa",
+          "resumo": "Como o Java compila, decide, repete e converte valores.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Do arquivo ao programa",
+            "caminho": "/disciplinas/orientacao-a-objetos/do-arquivo-ao-programa"
+          }
+        },
+        {
+          "slug": "funcoes-como-valores-e-fluxos",
+          "nome": "Funções como valores e fluxos",
+          "resumo": "Uma função que vira valor, e um fluxo que escolhe, transforma e agrupa.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Funções como valores e fluxos",
+            "caminho": "/disciplinas/orientacao-a-objetos/funcoes-como-valores-e-fluxos"
+          }
+        },
+        {
+          "slug": "threads",
+          "nome": "Threads",
+          "resumo": "Duas threads, a memória dividida, a trava e a espera.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Threads",
+            "caminho": "/disciplinas/orientacao-a-objetos/threads"
+          }
+        },
+        {
+          "slug": "objetos-no-banco-de-dados",
+          "nome": "Objetos no banco de dados",
+          "resumo": "A linha do banco que vira objeto, e o que uma transação desfaz.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Objetos no banco de dados",
+            "caminho": "/disciplinas/orientacao-a-objetos/objetos-no-banco-de-dados"
+          }
+        },
+        {
+          "slug": "dividir-o-trabalho-entre-os-objetos",
+          "nome": "Dividir o trabalho entre os objetos",
+          "resumo": "Um objeto que pede a outro a parte que não é dele.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Dividir o trabalho entre os objetos",
+            "caminho": "/disciplinas/orientacao-a-objetos/dividir-o-trabalho-entre-os-objetos"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Contas do dia a dia",
+      "demonstracoes": [
+        {
+          "slug": "quanto-custa-a-viagem",
+          "nome": "Quanto custa a viagem?",
+          "resumo": "Mova a quantidade de músicos, a distância ou o preço do almoço, e ache o empate.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto custa a viagem?",
+            "caminho": "/disciplinas/contas-do-dia-a-dia/quanto-custa-a-viagem"
+          }
+        },
+        {
+          "slug": "dez-por-cento-de-que",
+          "nome": "Dez por cento de quê?",
+          "resumo": "Suba e desça a mesma porcentagem, ache o desconto que desfaz e compare o lucro em duas bases.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Dez por cento de quê?",
+            "caminho": "/disciplinas/contas-do-dia-a-dia/dez-por-cento-de-que"
+          }
+        },
+        {
+          "slug": "mais-gente-menos-dias",
+          "nome": "Mais gente, menos dias",
+          "resumo": "Mova uma quantidade e veja se a outra sobe, desce ou não muda, até faltar máquina.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Mais gente, menos dias",
+            "caminho": "/disciplinas/contas-do-dia-a-dia/mais-gente-menos-dias"
+          }
+        },
+        {
+          "slug": "o-preco-de-pagar-depois",
+          "nome": "O preço de pagar depois",
+          "resumo": "Adivinhe a taxa de um parcelamento, compare juros simples e compostos e ache a dívida que não acaba.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O preço de pagar depois",
+            "caminho": "/disciplinas/contas-do-dia-a-dia/o-preco-de-pagar-depois"
+          }
+        },
+        {
+          "slug": "o-preco-que-rende-mais",
+          "nome": "O preço que rende mais",
+          "resumo": "Mova o preço do ingresso e veja a arrecadação subir, parar e descer.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O preço que rende mais",
+            "caminho": "/disciplinas/contas-do-dia-a-dia/o-preco-que-rende-mais"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Algoritmos e Complexidade",
+      "demonstracoes": [
+        {
+          "slug": "a-mesma-resposta-com-menos-contas",
+          "nome": "A mesma resposta, com menos contas",
+          "resumo": "Mova a quantidade de perguntas e ache quando compensa guardar a soma pronta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A mesma resposta, com menos contas",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/a-mesma-resposta-com-menos-contas"
+          }
+        },
+        {
+          "slug": "o-que-acontece-quando-dobra",
+          "nome": "O que acontece quando dobra",
+          "resumo": "Dobre a quantidade de caixas e compare como cresce o trabalho de cada forma.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que acontece quando dobra",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/o-que-acontece-quando-dobra"
+          }
+        },
+        {
+          "slug": "caixa-dentro-de-caixa",
+          "nome": "Caixa dentro de caixa",
+          "resumo": "Abra as caixas, veja a pilha crescer e as respostas voltarem de dentro para fora.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Caixa dentro de caixa",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/caixa-dentro-de-caixa"
+          }
+        },
+        {
+          "slug": "jogar-metade-fora",
+          "nome": "Jogar metade fora",
+          "resumo": "Mova o tamanho da procura e compare olhar uma a uma com cortar ao meio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Jogar metade fora",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/jogar-metade-fora"
+          }
+        },
+        {
+          "slug": "por-em-ordem-uma-caixa-por-vez",
+          "nome": "Pôr em ordem, uma caixa por vez",
+          "resumo": "Siga a bolha, a seleção e a inserção, passo a passo, contando comparações.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Pôr em ordem, uma caixa por vez",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/por-em-ordem-uma-caixa-por-vez"
+          }
+        },
+        {
+          "slug": "por-em-ordem-em-pedacos",
+          "nome": "Pôr em ordem, em pedaços",
+          "resumo": "Junte dois montes pelas frentes e separe um monte em volta do pivô.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Pôr em ordem, em pedaços",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/por-em-ordem-em-pedacos"
+          }
+        },
+        {
+          "slug": "procurar-descendo",
+          "nome": "Procurar descendo",
+          "resumo": "Insira, procure e percorra a árvore, e veja a mesma lista virar uma fila.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Procurar descendo",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/procurar-descendo"
+          }
+        },
+        {
+          "slug": "a-arvore-que-nao-entorta",
+          "nome": "A árvore que não entorta",
+          "resumo": "Compare a mesma chegada com giros e sem giros.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A árvore que não entorta",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/a-arvore-que-nao-entorta"
+          }
+        },
+        {
+          "slug": "pontos-e-ligacoes",
+          "nome": "Pontos e ligações",
+          "resumo": "Visite o mapa em largura e em profundidade, ache os isolados e conte as pontas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Pontos e ligações",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/pontos-e-ligacoes"
+          }
+        },
+        {
+          "slug": "o-caminho-mais-barato-e-a-volta-completa",
+          "nome": "O caminho mais barato e a volta completa",
+          "resumo": "Feche os lugares do Dijkstra um a um e compare duas voltas completas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O caminho mais barato e a volta completa",
+            "caminho": "/disciplinas/algoritmos-e-complexidade/o-caminho-mais-barato-e-a-volta-completa"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Análise de Dados",
+      "demonstracoes": [
+        {
+          "slug": "o-caderno-da-papelaria",
+          "nome": "O caderno da papelaria",
+          "resumo": "Siga sete linhas de um caderno e veja quais entram na soma e quais viram pergunta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O caderno da papelaria",
+            "caminho": "/disciplinas/analise-de-dados/o-caderno-da-papelaria"
+          }
+        },
+        {
+          "slug": "o-cliente-do-meio",
+          "nome": "O cliente do meio",
+          "resumo": "Mova o valor de uma venda e veja a média correr atrás dela, com a mediana parada.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O cliente do meio",
+            "caminho": "/disciplinas/analise-de-dados/o-cliente-do-meio"
+          }
+        },
+        {
+          "slug": "um-desenho-antes-da-conta",
+          "nome": "Um desenho antes da conta",
+          "resumo": "Mova o começo do eixo e a largura das faixas e veja o mesmo dado mudar de cara.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um desenho antes da conta",
+            "caminho": "/disciplinas/analise-de-dados/um-desenho-antes-da-conta"
+          }
+        },
+        {
+          "slug": "separar-antes-de-comparar",
+          "nome": "Separar antes de comparar",
+          "resumo": "Mude o público que entra em cada turno e veja o total virar para o outro lado.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Separar antes de comparar",
+            "caminho": "/disciplinas/analise-de-dados/separar-antes-de-comparar"
+          }
+        },
+        {
+          "slug": "perguntar-a-poucos",
+          "nome": "Perguntar a poucos",
+          "resumo": "Mude o tamanho da pesquisa e veja que erro encolhe e que erro continua igual.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Perguntar a poucos",
+            "caminho": "/disciplinas/analise-de-dados/perguntar-a-poucos"
+          }
+        },
+        {
+          "slug": "quanto-pode-ser-sorte",
+          "nome": "Quanto pode ser sorte",
+          "resumo": "Mude a quantidade de vendas e veja o intervalo em volta da média se fechar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto pode ser sorte",
+            "caminho": "/disciplinas/analise-de-dados/quanto-pode-ser-sorte"
+          }
+        },
+        {
+          "slug": "a-promocao-funcionou",
+          "nome": "A promoção funcionou?",
+          "resumo": "Embaralhe os dias e conte quantas vezes o acaso chega à diferença que a loja viu.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A promoção funcionou?",
+            "caminho": "/disciplinas/analise-de-dados/a-promocao-funcionou"
+          }
+        },
+        {
+          "slug": "uma-reta-entre-os-pontos",
+          "nome": "Uma reta entre os pontos",
+          "resumo": "Incline a reta até o erro ficar o menor possível e veja um ponto só estragá-la.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma reta entre os pontos",
+            "caminho": "/disciplinas/analise-de-dados/uma-reta-entre-os-pontos"
+          }
+        },
+        {
+          "slug": "do-numero-a-decisao",
+          "nome": "Do número à decisão",
+          "resumo": "Mude o pedido de cadernos e compare o lucro médio com o do pior ano.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do número à decisão",
+            "caminho": "/disciplinas/analise-de-dados/do-numero-a-decisao"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Arquitetura de Computadores",
+      "demonstracoes": [
+        {
+          "slug": "o-que-ha-dentro-da-caixa",
+          "nome": "O que há dentro da caixa",
+          "resumo": "Mude a memória e a pressa de ligar e veja qual das três caixas sai da lista.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que há dentro da caixa",
+            "caminho": "/disciplinas/arquitetura-de-computadores/o-que-ha-dentro-da-caixa"
+          }
+        },
+        {
+          "slug": "contar-com-dois-dedos",
+          "nome": "Contar com dois dedos",
+          "resumo": "Troque 754 de base, some com “vai um” e transforme três letras em quatro caracteres.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Contar com dois dedos",
+            "caminho": "/disciplinas/arquitetura-de-computadores/contar-com-dois-dedos"
+          }
+        },
+        {
+          "slug": "letras-tambem-sao-numeros",
+          "nome": "Letras também são números",
+          "resumo": "Monte o ã e o € byte a byte e conte o mesmo nome de três jeitos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Letras também são números",
+            "caminho": "/disciplinas/arquitetura-de-computadores/letras-tambem-sao-numeros"
+          }
+        },
+        {
+          "slug": "sim-nao-e-ou",
+          "nome": "Sim, não, e, ou",
+          "resumo": "Ligue e desligue luzes num byte e abra uma torneira feita de portas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Sim, não, e, ou",
+            "caminho": "/disciplinas/arquitetura-de-computadores/sim-nao-e-ou"
+          }
+        },
+        {
+          "slug": "portas-que-somam",
+          "nome": "Portas que somam",
+          "resumo": "Some 9 e 7 só com portas e veja duas delas guardarem um bit.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Portas que somam",
+            "caminho": "/disciplinas/arquitetura-de-computadores/portas-que-somam"
+          }
+        },
+        {
+          "slug": "muitas-maos-no-mesmo-servico",
+          "nome": "Muitas mãos no mesmo serviço",
+          "resumo": "Aumente o número de pessoas e ache o ponto em que mais uma só atrasa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Muitas mãos no mesmo serviço",
+            "caminho": "/disciplinas/arquitetura-de-computadores/muitas-maos-no-mesmo-servico"
+          }
+        },
+        {
+          "slug": "poucas-instrucoes-ou-muitas",
+          "nome": "Poucas instruções ou muitas",
+          "resumo": "Compare dois estilos de processador pelo número de idas à memória.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Poucas instruções ou muitas",
+            "caminho": "/disciplinas/arquitetura-de-computadores/poucas-instrucoes-ou-muitas"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "DOS, UNIX e Linux",
+      "demonstracoes": [
+        {
+          "slug": "dos-unix-e-linux-tres-decisoes-antigas-que-voce-usa-hoje",
+          "nome": "DOS, UNIX e Linux: três decisões antigas que você usa hoje",
+          "resumo": "Ligue uma peça de cada vez e veja o texto que sai, até a contagem errar por falta de uma ordenação.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "DOS, UNIX e Linux: três decisões antigas que você usa hoje",
+            "caminho": "/disciplinas/dos-unix-e-linux/dos-unix-e-linux-tres-decisoes-antigas-que-voce-usa-hoje"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Introdução ao Linux",
+      "demonstracoes": [
+        {
+          "slug": "escolher-e-instalar-sem-perder-o-que-ja-existe",
+          "nome": "Escolher e instalar, sem perder o que já existe",
+          "resumo": "Confira a soma de um arquivo baixado e descubra quando ela bate e mesmo assim engana.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Escolher e instalar, sem perder o que já existe",
+            "caminho": "/disciplinas/introducao-ao-linux/escolher-e-instalar-sem-perder-o-que-ja-existe"
+          }
+        },
+        {
+          "slug": "a-janela-e-o-terminal-lado-a-lado",
+          "nome": "A janela e o terminal, lado a lado",
+          "resumo": "Rode comandos de mentira e veja os arquivos mudarem de pasta e de nome, ou sumirem.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "A janela e o terminal, lado a lado",
+            "caminho": "/disciplinas/introducao-ao-linux/a-janela-e-o-terminal-lado-a-lado"
+          }
+        },
+        {
+          "slug": "documento-planilha-e-apresentacao",
+          "nome": "Documento, planilha e apresentação",
+          "resumo": "Arraste fórmulas com e sem cifrão e veja que célula cada uma passa a olhar.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Documento, planilha e apresentação",
+            "caminho": "/disciplinas/introducao-ao-linux/documento-planilha-e-apresentacao"
+          }
+        },
+        {
+          "slug": "correio-filtros-e-copia-na-nuvem",
+          "nome": "Correio, filtros e cópia na nuvem",
+          "resumo": "Passe mensagens pelos filtros, troque a ordem e veja onde cada uma cai.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Correio, filtros e cópia na nuvem",
+            "caminho": "/disciplinas/introducao-ao-linux/correio-filtros-e-copia-na-nuvem"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Introdução à Ciência da Computação",
+      "demonstracoes": [
+        {
+          "slug": "por-que-acao-virou-outra-palavra",
+          "nome": "Por que \"ação\" virou \"aÃ§Ã£o\"",
+          "resumo": "Leia os mesmos bytes com duas tabelas e veja quando ainda dá para consertar.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Por que \"ação\" virou \"aÃ§Ã£o\"",
+            "caminho": "/disciplinas/introducao-a-computacao/por-que-acao-virou-outra-palavra"
+          }
+        },
+        {
+          "slug": "a-mesma-conta-em-quatro-alturas",
+          "nome": "A mesma conta em quatro alturas",
+          "resumo": "Rode uma conta um passo por vez e veja a pilha subir e descer.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "A mesma conta em quatro alturas",
+            "caminho": "/disciplinas/introducao-a-computacao/a-mesma-conta-em-quatro-alturas"
+          }
+        },
+        {
+          "slug": "cada-linguagem-nasceu-de-uma-dor",
+          "nome": "Cada linguagem nasceu de uma dor",
+          "resumo": "Conte as horas de trocar de linguagem, de escrever tipos e de ler código curto demais.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Cada linguagem nasceu de uma dor",
+            "caminho": "/disciplinas/introducao-a-computacao/cada-linguagem-nasceu-de-uma-dor"
+          }
+        },
+        {
+          "slug": "dizer-o-mesmo-com-menos",
+          "nome": "Dizer o mesmo com menos",
+          "resumo": "Junte as letras mais raras, leia bits sem separador e veja um arquivo crescer.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Dizer o mesmo com menos",
+            "caminho": "/disciplinas/introducao-a-computacao/dizer-o-mesmo-com-menos"
+          }
+        },
+        {
+          "slug": "quem-leva-leite-leva-pao",
+          "nome": "Quem leva leite leva pão?",
+          "resumo": "Compare com o comum e procure ligações em colunas de puro sorteio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem leva leite leva pão?",
+            "caminho": "/disciplinas/introducao-a-computacao/quem-leva-leite-leva-pao"
+          }
+        },
+        {
+          "slug": "ler-fichar-e-dizer-de-onde-veio",
+          "nome": "Ler, fichar e dizer de onde veio",
+          "resumo": "Preencha uma ficha, esqueça as aspas e veja a frase mudar de dono.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Ler, fichar e dizer de onde veio",
+            "caminho": "/disciplinas/introducao-a-computacao/ler-fichar-e-dizer-de-onde-veio"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Redes de Computadores",
+      "demonstracoes": [
+        {
+          "slug": "quanto-tempo-esperar-por-uma-resposta",
+          "nome": "Quanto tempo esperar por uma resposta",
+          "resumo": "Calcule a espera do TCP, dobre a cada toque e escolha o tempo máximo de um programa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto tempo esperar por uma resposta",
+            "caminho": "/disciplinas/redes-de-computadores/quanto-tempo-esperar-por-uma-resposta"
+          }
+        },
+        {
+          "slug": "nao-espere-na-porta",
+          "nome": "Não espere na porta",
+          "resumo": "Mande um por vez, encha a linha e repita só o que falta.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Não espere na porta",
+            "caminho": "/disciplinas/redes-de-computadores/nao-espere-na-porta"
+          }
+        },
+        {
+          "slug": "a-estrada-e-de-todos",
+          "nome": "A estrada é de todos",
+          "resumo": "Siga a janela por 16 idas e voltas, divida o cano entre dois e encha a fila do roteador.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A estrada é de todos",
+            "caminho": "/disciplinas/redes-de-computadores/a-estrada-e-de-todos"
+          }
+        },
+        {
+          "slug": "ninguem-tem-o-mapa-inteiro",
+          "nome": "Ninguém tem o mapa inteiro",
+          "resumo": "Ache a saída de um pacote pela tabela, pelo mapa e pelo boato, e veja o NAT anotar portas.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Ninguém tem o mapa inteiro",
+            "caminho": "/disciplinas/redes-de-computadores/ninguem-tem-o-mapa-inteiro"
+          }
+        },
+        {
+          "slug": "falar-um-de-cada-vez-e-perceber-o-ruido",
+          "nome": "Falar um de cada vez, e perceber o ruído",
+          "resumo": "Calcule o resto, estrague um bit e veja o comutador aprender onde está cada um.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Falar um de cada vez, e perceber o ruído",
+            "caminho": "/disciplinas/redes-de-computadores/falar-um-de-cada-vez-e-perceber-o-ruido"
+          }
+        },
+        {
+          "slug": "onde-termina-a-mensagem",
+          "nome": "Onde termina a mensagem?",
+          "resumo": "Entregue os mesmos bytes grudados e aos pedaços e veja o leitor separar as mensagens.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Onde termina a mensagem?",
+            "caminho": "/disciplinas/redes-de-computadores/onde-termina-a-mensagem"
+          }
+        },
+        {
+          "slug": "combinar-um-segredo-em-voz-alta",
+          "nome": "Combinar um segredo em voz alta",
+          "resumo": "Combine o segredo, ponha um impostor no meio e tente adivinhar como o curioso.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Combinar um segredo em voz alta",
+            "caminho": "/disciplinas/redes-de-computadores/combinar-um-segredo-em-voz-alta"
+          }
+        },
+        {
+          "slug": "a-conversa-por-tras-do-botao",
+          "nome": "A conversa por trás do botão",
+          "resumo": "Dobre o ponto da carta, calcule a porta do FTP e leia um contador que voltou ao zero.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "A conversa por trás do botão",
+            "caminho": "/disciplinas/redes-de-computadores/a-conversa-por-tras-do-botao"
+          }
+        },
+        {
+          "slug": "o-endereco-que-anda",
+          "nome": "O endereço que anda",
+          "resumo": "Separe duas vozes somadas, troque de antena com margem e siga um pacote pelo túnel.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "O endereço que anda",
+            "caminho": "/disciplinas/redes-de-computadores/o-endereco-que-anda"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Algoritmos (IF)",
+      "demonstracoes": [
+        {
+          "slug": "o-programa-rodou-esta-certo",
+          "nome": "O programa rodou. Está certo?",
+          "resumo": "Mude o valor até achar o caso em que o programa da época erra: raízes, notas, área e preço.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O programa rodou. Está certo?",
+            "caminho": "/disciplinas/algoritmos-if/o-programa-rodou-esta-certo"
+          }
+        },
+        {
+          "slug": "o-dado-viciado",
+          "nome": "O dado viciado",
+          "resumo": "Distribua dez valores em seis faces, ache quando o resto é honesto e jogue 60.000 vezes.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O dado viciado",
+            "caminho": "/disciplinas/algoritmos-if/o-dado-viciado"
+          }
+        },
+        {
+          "slug": "do-enunciado-ao-programa-uma-eleicao",
+          "nome": "Do enunciado ao programa: uma eleição",
+          "resumo": "Digite um voto de cada vez e veja o empate, os inválidos e o que vem depois do 9.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do enunciado ao programa: uma eleição",
+            "caminho": "/disciplinas/algoritmos-if/do-enunciado-ao-programa-uma-eleicao"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Lógica Computacional",
+      "demonstracoes": [
+        {
+          "slug": "o-mesmo-numero-com-outra-roupa",
+          "nome": "O mesmo número, com outra roupa",
+          "resumo": "Mova um número e veja o binário, o octal, a cor e a permissão mudarem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mesmo número, com outra roupa",
+            "caminho": "/disciplinas/logica-computacional/o-mesmo-numero-com-outra-roupa"
+          }
+        },
+        {
+          "slug": "somar-ate-dar-a-volta",
+          "nome": "Somar até dar a volta",
+          "resumo": "Some 1 até o 127 virar −128, e faça 5 menos 12 sem subtrair.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Somar até dar a volta",
+            "caminho": "/disciplinas/logica-computacional/somar-ate-dar-a-volta"
+          }
+        },
+        {
+          "slug": "da-frase-ao-circuito",
+          "nome": "Da frase ao circuito",
+          "resumo": "Percorra as linhas da tabela e ache onde duas regras parecidas se separam.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Da frase ao circuito",
+            "caminho": "/disciplinas/logica-computacional/da-frase-ao-circuito"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Análise de Sistemas (IF)",
+      "demonstracoes": [
+        {
+          "slug": "a-pergunta-que-faltou",
+          "nome": "A pergunta que faltou",
+          "resumo": "Uma regra, duas leituras: quanto custa a pergunta que ninguém fez.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A pergunta que faltou",
+            "caminho": "/disciplinas/analise-de-sistemas-if/a-pergunta-que-faltou"
+          }
+        },
+        {
+          "slug": "casos-de-uso-a-historia-de-cada-objetivo",
+          "nome": "Casos de uso: a história de cada objetivo",
+          "resumo": "Percorra um caso de uso e veja o que pode dar errado em cada passo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Casos de uso: a história de cada objetivo",
+            "caminho": "/disciplinas/analise-de-sistemas-if/casos-de-uso-a-historia-de-cada-objetivo"
+          }
+        },
+        {
+          "slug": "classes-quem-sabe-e-quem-faz",
+          "nome": "Classes: quem sabe e quem faz",
+          "resumo": "Veja o que muda quando um valor é guardado e quando é calculado na hora.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Classes: quem sabe e quem faz",
+            "caminho": "/disciplinas/analise-de-sistemas-if/classes-quem-sabe-e-quem-faz"
+          }
+        },
+        {
+          "slug": "o-sistema-em-movimento",
+          "nome": "O sistema em movimento",
+          "resumo": "Tente cada passagem de estado e conte o que a encomenda recusa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O sistema em movimento",
+            "caminho": "/disciplinas/analise-de-sistemas-if/o-sistema-em-movimento"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Aplicativos e Utilitários",
+      "demonstracoes": [
+        {
+          "slug": "quando-isto-faca-aquilo",
+          "nome": "Quando isto, faça aquilo",
+          "resumo": "Mude o ritmo, a gravidade e o lugar da moeda, e veja o jogo responder.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando isto, faça aquilo",
+            "caminho": "/disciplinas/aplicativos-e-utilitarios/quando-isto-faca-aquilo"
+          }
+        },
+        {
+          "slug": "inspirado-em-e-nao-copiado-de",
+          "nome": "Inspirado em, e não copiado de",
+          "resumo": "Passe pelas peças de um jogo e veja o que se pode publicar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Inspirado em, e não copiado de",
+            "caminho": "/disciplinas/aplicativos-e-utilitarios/inspirado-em-e-nao-copiado-de"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Banco de Dados (IF)",
+      "demonstracoes": [
+        {
+          "slug": "a-chave-que-deixou-81-voos-de-fora",
+          "nome": "A chave que deixou 81 voos de fora",
+          "resumo": "Acrescente colunas à chave e veja quais voos entram na tabela.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A chave que deixou 81 voos de fora",
+            "caminho": "/disciplinas/banco-de-dados-if/a-chave-que-deixou-81-voos-de-fora"
+          }
+        },
+        {
+          "slug": "juntar-pela-chave-inteira",
+          "nome": "Juntar pela chave inteira",
+          "resumo": "Tire uma coluna da condição e veja dez reservas virarem 28 linhas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Juntar pela chave inteira",
+            "caminho": "/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira"
+          }
+        },
+        {
+          "slug": "contas-vazios-e-datas",
+          "nome": "Contas, vazios e datas",
+          "resumo": "Veja a média, o total e a lista mudarem conforme o que se faz com o vazio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Contas, vazios e datas",
+            "caminho": "/disciplinas/banco-de-dados-if/contas-vazios-e-datas"
+          }
+        },
+        {
+          "slug": "o-mesmo-banco-em-tres-casas",
+          "nome": "O mesmo banco em três casas",
+          "resumo": "Compare quatro bancos e confira uma tabela que mudou de casa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mesmo banco em três casas",
+            "caminho": "/disciplinas/banco-de-dados-if/o-mesmo-banco-em-tres-casas"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Desenvolvimento Web (IF)",
+      "demonstracoes": [
+        {
+          "slug": "um-formulario-que-reage",
+          "nome": "Um formulário que reage",
+          "resumo": "Compare o que aparece na tela com o que vai no envio, e veja 5 e 5 virarem 55.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um formulário que reage",
+            "caminho": "/disciplinas/desenvolvimento-web-if/um-formulario-que-reage"
+          }
+        },
+        {
+          "slug": "a-pagina-de-2016-refeita",
+          "nome": "A página de 2016, refeita",
+          "resumo": "Aplique os consertos um a um e veja quando a página para de sobrar para o lado.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A página de 2016, refeita",
+            "caminho": "/disciplinas/desenvolvimento-web-if/a-pagina-de-2016-refeita"
+          }
+        },
+        {
+          "slug": "faixas-em-qual-delas-este-valor-cai",
+          "nome": "Faixas: em qual delas este valor cai?",
+          "resumo": "Pare na fronteira de cada faixa e veja o que um sinal trocado faz.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Faixas: em qual delas este valor cai?",
+            "caminho": "/disciplinas/desenvolvimento-web-if/faixas-em-qual-delas-este-valor-cai"
+          }
+        },
+        {
+          "slug": "um-site-inteiro-perguntas-em-que-o-link-e-a-resposta",
+          "nome": "Um site inteiro: perguntas em que o link é a resposta",
+          "resumo": "Conte páginas e links, e descubra o que só quebra depois de publicado.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um site inteiro: perguntas em que o link é a resposta",
+            "caminho": "/disciplinas/desenvolvimento-web-if/um-site-inteiro-perguntas-em-que-o-link-e-a-resposta"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Empreendedorismo",
+      "demonstracoes": [
+        {
+          "slug": "antes-da-ideia-o-problema",
+          "nome": "Antes da ideia, o problema",
+          "resumo": "Derrube uma aposta, combine a régua e veja quanto custa descobrir tarde.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Antes da ideia, o problema",
+            "caminho": "/disciplinas/empreendedorismo/antes-da-ideia-o-problema"
+          }
+        },
+        {
+          "slug": "cinquenta-mil-estudantes-nao-sao-cinquenta-mil-clientes",
+          "nome": "Cinquenta mil estudantes não são cinquenta mil clientes",
+          "resumo": "Desça de 50 mil estudantes até 30 compradores e veja o que muda ao dobrar um degrau.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Cinquenta mil estudantes não são cinquenta mil clientes",
+            "caminho": "/disciplinas/empreendedorismo/cinquenta-mil-estudantes-nao-sao-cinquenta-mil-clientes"
+          }
+        },
+        {
+          "slug": "a-conta-que-decide",
+          "nome": "A conta que decide",
+          "resumo": "Mude as vendas, a comissão e o preço, e veja quando a margem paga os gastos fixos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A conta que decide",
+            "caminho": "/disciplinas/empreendedorismo/a-conta-que-decide"
+          }
+        },
+        {
+          "slug": "quantos-meses-o-dinheiro-aguenta",
+          "nome": "Quantos meses o dinheiro aguenta?",
+          "resumo": "Mude a parte da meta e o tempo até ela, e veja em que mês o dinheiro acaba.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quantos meses o dinheiro aguenta?",
+            "caminho": "/disciplinas/empreendedorismo/quantos-meses-o-dinheiro-aguenta"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Banco de Dados (ADS)",
+      "demonstracoes": [
+        {
+          "slug": "da-planilha-as-tabelas",
+          "nome": "Da planilha confusa às tabelas",
+          "resumo": "Some o gasto de cada cliente e veja um deles sumir quando muda uma palavra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Da planilha confusa às tabelas",
+            "caminho": "/disciplinas/banco-de-dados-ads/da-planilha-as-tabelas"
+          }
+        },
+        {
+          "slug": "do-pedido-ao-diagrama",
+          "nome": "Do pedido ao diagrama",
+          "resumo": "Tire as peças de uma conversa e veja três pares inventarem uma aula.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do pedido ao diagrama",
+            "caminho": "/disciplinas/banco-de-dados-ads/do-pedido-ao-diagrama"
+          }
+        },
+        {
+          "slug": "do-desenho-as-tabelas",
+          "nome": "Do desenho às tabelas",
+          "resumo": "Adivinhe se o banco aceita ou recusa cada linha e veja que regra respondeu.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do desenho às tabelas",
+            "caminho": "/disciplinas/banco-de-dados-ads/do-desenho-as-tabelas"
+          }
+        },
+        {
+          "slug": "normalizar-e-saber-parar",
+          "nome": "Normalizar, e saber parar",
+          "resumo": "Ache o endereço que se contradiz, separe a planilha e junte tudo de volta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Normalizar, e saber parar",
+            "caminho": "/disciplinas/banco-de-dados-ads/normalizar-e-saber-parar"
+          }
+        },
+        {
+          "slug": "mudar-e-perguntar-com-cuidado",
+          "nome": "Mudar e perguntar com cuidado",
+          "resumo": "Veja o vazio escapar da consulta e desfaça um UPDATE sem WHERE.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Mudar e perguntar com cuidado",
+            "caminho": "/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado"
+          }
+        },
+        {
+          "slug": "perguntas-dentro-de-perguntas",
+          "nome": "Perguntas dentro de perguntas",
+          "resumo": "Compare cada livro com duas médias e veja um vazio esvaziar a resposta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Perguntas dentro de perguntas",
+            "caminho": "/disciplinas/banco-de-dados-ads/perguntas-dentro-de-perguntas"
+          }
+        },
+        {
+          "slug": "dois-usuarios-ao-mesmo-tempo",
+          "nome": "Dois usuários ao mesmo tempo",
+          "resumo": "Venda dois ingressos para um lugar e veja dois jeitos de evitar isso.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Dois usuários ao mesmo tempo",
+            "caminho": "/disciplinas/banco-de-dados-ads/dois-usuarios-ao-mesmo-tempo"
+          }
+        },
+        {
+          "slug": "o-postgresql-de-perto",
+          "nome": "O PostgreSQL de perto",
+          "resumo": "Aumente a tabela e ache o ponto em que o índice deixa de valer.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O PostgreSQL de perto",
+            "caminho": "/disciplinas/banco-de-dados-ads/o-postgresql-de-perto"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Linguagem de Programação I e II",
+      "demonstracoes": [
+        {
+          "slug": "o-link-que-apaga",
+          "nome": "O link que apaga",
+          "resumo": "Veja uma agenda com links se esvaziar, e a de botões ficar inteira.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O link que apaga",
+            "caminho": "/disciplinas/linguagem-de-programacao/o-link-que-apaga"
+          }
+        },
+        {
+          "slug": "o-objeto-que-sabe-dizer-nao",
+          "nome": "O objeto que sabe dizer não",
+          "resumo": "Venda mais do que há, saque além do limite e veja quem diz não.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O objeto que sabe dizer não",
+            "caminho": "/disciplinas/linguagem-de-programacao/o-objeto-que-sabe-dizer-nao"
+          }
+        },
+        {
+          "slug": "a-joana-d-arc-quebrou-o-sistema",
+          "nome": "A Joana D'Arc quebrou o sistema",
+          "resumo": "Veja o que o banco recebe quando o nome tem apóstrofo, e compare formas de guardar senha.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A Joana D'Arc quebrou o sistema",
+            "caminho": "/disciplinas/linguagem-de-programacao/a-joana-d-arc-quebrou-o-sistema"
+          }
+        },
+        {
+          "slug": "uma-porta-so",
+          "nome": "Uma porta só",
+          "resumo": "Siga um pedido pelas rotas, troque a ordem delas e descubra de onde sai o 404.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma porta só",
+            "caminho": "/disciplinas/linguagem-de-programacao/uma-porta-so"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Montagem e Manutenção",
+      "demonstracoes": [
+        {
+          "slug": "apertei-o-botao-e-nada",
+          "nome": "Apertei o botão e nada",
+          "resumo": "Diga até onde o computador chegou e escolha o teste que mostra a peça ruim.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Apertei o botão e nada",
+            "caminho": "/disciplinas/montagem-e-manutencao/apertei-o-botao-e-nada"
+          }
+        },
+        {
+          "slug": "a-mesa-a-gaveta-e-o-deposito",
+          "nome": "A mesa, a gaveta e o depósito",
+          "resumo": "Abra programas até a mesa transbordar, mude o acerto do cache e veja qual peça é a lenta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A mesa, a gaveta e o depósito",
+            "caminho": "/disciplinas/montagem-e-manutencao/a-mesa-a-gaveta-e-o-deposito"
+          }
+        },
+        {
+          "slug": "o-aparelho-que-o-sistema-nao-reconhece",
+          "nome": "O aparelho que o sistema não reconhece",
+          "resumo": "Compare o código do aparelho com o do driver e separe defeito de peça de falta de driver.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O aparelho que o sistema não reconhece",
+            "caminho": "/disciplinas/montagem-e-manutencao/o-aparelho-que-o-sistema-nao-reconhece"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Tópicos de Big Data em Python",
+      "demonstracoes": [
+        {
+          "slug": "quando-a-planilha-nao-abre",
+          "nome": "Quando a planilha não abre",
+          "resumo": "Mude a pressa, os anos e o intervalo, e veja quando uma máquina não basta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando a planilha não abre",
+            "caminho": "/disciplinas/big-data-em-python/quando-a-planilha-nao-abre"
+          }
+        },
+        {
+          "slug": "dividir-a-conta-entre-muitos",
+          "nome": "Dividir a conta entre muitos",
+          "resumo": "Veja a média das médias errar e o ganho bater no teto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Dividir a conta entre muitos",
+            "caminho": "/disciplinas/big-data-em-python/dividir-a-conta-entre-muitos"
+          }
+        },
+        {
+          "slug": "um-arquivo-em-pedacos",
+          "nome": "Um arquivo em pedaços",
+          "resumo": "Desligue máquinas e veja quando um bloco se perde.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um arquivo em pedaços",
+            "caminho": "/disciplinas/big-data-em-python/um-arquivo-em-pedacos"
+          }
+        },
+        {
+          "slug": "o-lago-e-o-deposito",
+          "nome": "O lago e o depósito",
+          "resumo": "Compare linha e coluna e recuse o que não dá para confiar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O lago e o depósito",
+            "caminho": "/disciplinas/big-data-em-python/o-lago-e-o-deposito"
+          }
+        },
+        {
+          "slug": "so-quando-pedirem",
+          "nome": "Só quando pedirem",
+          "resumo": "Monte um plano que não lê nada e veja o trabalho começar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Só quando pedirem",
+            "caminho": "/disciplinas/big-data-em-python/so-quando-pedirem"
+          }
+        },
+        {
+          "slug": "a-tabela-na-mao",
+          "nome": "A tabela na mão",
+          "resumo": "Junte duas tabelas e ache o dobro e a casa que ia sumir.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A tabela na mão",
+            "caminho": "/disciplinas/big-data-em-python/a-tabela-na-mao"
+          }
+        },
+        {
+          "slug": "um-numero-por-segundo",
+          "nome": "Um número por segundo",
+          "resumo": "Receba leituras fora de ordem e escolha quanto esperar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um número por segundo",
+            "caminho": "/disciplinas/big-data-em-python/um-numero-por-segundo"
+          }
+        },
+        {
+          "slug": "do-dado-ao-aviso",
+          "nome": "Do dado ao aviso",
+          "resumo": "Mova o corte e ache o ponto em que os erros custam menos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do dado ao aviso",
+            "caminho": "/disciplinas/big-data-em-python/do-dado-ao-aviso"
+          }
+        },
+        {
+          "slug": "quanto-custa-e-quem-cuida",
+          "nome": "Quanto custa e quem cuida",
+          "resumo": "Deixe as máquinas ligadas, leia menos e guarde por menos tempo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto custa e quem cuida",
+            "caminho": "/disciplinas/big-data-em-python/quanto-custa-e-quem-cuida"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Redes e Segurança",
+      "demonstracoes": [
+        {
+          "slug": "o-caminho-de-um-pacote",
+          "nome": "O caminho de um pacote",
+          "resumo": "Corte um arquivo em pacotes, conte as etiquetas e descubra quem está na mesma rede.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O caminho de um pacote",
+            "caminho": "/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote"
+          }
+        },
+        {
+          "slug": "a-senha-que-ninguem-lembra-e-a-copia-que-ninguem-testou",
+          "nome": "A senha que ninguém lembra e a cópia que ninguém testou",
+          "resumo": "Compare senhas sorteadas, veja o que uma senha repetida abre e o que cada cópia protege.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A senha que ninguém lembra e a cópia que ninguém testou",
+            "caminho": "/disciplinas/redes-e-seguranca/a-senha-que-ninguem-lembra-e-a-copia-que-ninguem-testou"
+          }
+        },
+        {
+          "slug": "uma-regra-que-da-para-cumprir",
+          "nome": "Uma regra que dá para cumprir",
+          "resumo": "Transforme uma frase em regra, mexa num registro selado e conte um prazo em dias úteis.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma regra que dá para cumprir",
+            "caminho": "/disciplinas/redes-e-seguranca/uma-regra-que-da-para-cumprir"
+          }
+        },
+        {
+          "slug": "quem-sabe-onde-fica-esse-nome",
+          "nome": "Quem sabe onde fica esse nome?",
+          "resumo": "Conte as perguntas até achar um nome e veja por quanto tempo a resposta antiga fica guardada.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem sabe onde fica esse nome?",
+            "caminho": "/disciplinas/redes-e-seguranca/quem-sabe-onde-fica-esse-nome"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sistemas Operacionais (IF)",
+      "demonstracoes": [
+        {
+          "slug": "um-processador-e-vinte-programas",
+          "nome": "Um processador e vinte programas",
+          "resumo": "Reveze três programas num processador e veja quem espera, e quanto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um processador e vinte programas",
+            "caminho": "/disciplinas/sistemas-operacionais-if/um-processador-e-vinte-programas"
+          }
+        },
+        {
+          "slug": "onde-eu-estou",
+          "nome": "Onde eu estou?",
+          "resumo": "Ande pelas pastas, teste um padrão de nomes e veja o que cada sinal faz com o arquivo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Onde eu estou?",
+            "caminho": "/disciplinas/sistemas-operacionais-if/onde-eu-estou"
+          }
+        },
+        {
+          "slug": "quem-pode-o-que",
+          "nome": "Quem pode o quê",
+          "resumo": "Ligue ler, gravar e executar, e veja quem entra, quem lê e quem apaga.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem pode o quê",
+            "caminho": "/disciplinas/sistemas-operacionais-if/quem-pode-o-que"
+          }
+        },
+        {
+          "slug": "quando-o-aparelho-envelhece-antes-da-hora",
+          "nome": "Quando o aparelho envelhece antes da hora",
+          "resumo": "Divida o preço pelos anos de uso e descubra quando o conserto compensa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando o aparelho envelhece antes da hora",
+            "caminho": "/disciplinas/sistemas-operacionais-if/quando-o-aparelho-envelhece-antes-da-hora"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Aplicações de Cloud, IoT e Indústria 4.0 em Python",
+      "demonstracoes": [
+        {
+          "slug": "a-coisa-que-fala",
+          "nome": "A coisa que fala",
+          "resumo": "Volte ao domingo da câmara e veja quem protege e quem só avisa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A coisa que fala",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/a-coisa-que-fala"
+          }
+        },
+        {
+          "slug": "sentir-e-agir",
+          "nome": "Sentir e agir",
+          "resumo": "Dê folga ao ventilador nervoso e aguente a leitura sem sentido.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Sentir e agir",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/sentir-e-agir"
+          }
+        },
+        {
+          "slug": "a-placa-e-o-laco",
+          "nome": "A placa e o laço",
+          "resumo": "Veja a placa perder a porta durante a espera e o cão de guarda agir.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A placa e o laço",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/a-placa-e-o-laco"
+          }
+        },
+        {
+          "slug": "assinar-um-assunto",
+          "nome": "Assinar um assunto",
+          "resumo": "Publique num assunto e diga, antes do clique, quem recebe.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Assinar um assunto",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/assinar-um-assunto"
+          }
+        },
+        {
+          "slug": "cada-conversa-um-protocolo",
+          "nome": "Cada conversa, um protocolo",
+          "resumo": "Compare o envelope, o tempo no rádio e o número de conexões.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Cada conversa, um protocolo",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/cada-conversa-um-protocolo"
+          }
+        },
+        {
+          "slug": "o-estado-combinado",
+          "nome": "O estado combinado",
+          "resumo": "Separe o pedido do estado e faça a regra parar de gritar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O estado combinado",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/o-estado-combinado"
+          }
+        },
+        {
+          "slug": "a-fabrica-que-se-ve",
+          "nome": "A fábrica que se vê",
+          "resumo": "Escolha o limite do aviso e veja quando vale esperar quebrar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A fábrica que se vê",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/a-fabrica-que-se-ve"
+          }
+        },
+        {
+          "slug": "errar-no-computador-primeiro",
+          "nome": "Errar no computador primeiro",
+          "resumo": "Ponha mais queijos no modelo e ache o que ninguém conferiu.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Errar no computador primeiro",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/errar-no-computador-primeiro"
+          }
+        },
+        {
+          "slug": "a-porta-dos-fundos",
+          "nome": "A porta dos fundos",
+          "resumo": "Mande pacotes bons e falsos e veja a placa aceitar, recusar ou voltar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A porta dos fundos",
+            "caminho": "/disciplinas/cloud-iot-e-industria-em-python/a-porta-dos-fundos"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Computação em Nuvem",
+      "demonstracoes": [
+        {
+          "slug": "o-computador-dos-outros",
+          "nome": "O computador dos outros",
+          "resumo": "Mude as horas de uso e ache o ponto em que alugar deixa de compensar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O computador dos outros",
+            "caminho": "/disciplinas/computacao-em-nuvem/o-computador-dos-outros"
+          }
+        },
+        {
+          "slug": "quem-cuida-de-que",
+          "nome": "Quem cuida de quê",
+          "resumo": "Troque o modelo e veja quais camadas sobram para você.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem cuida de quê",
+            "caminho": "/disciplinas/computacao-em-nuvem/quem-cuida-de-que"
+          }
+        },
+        {
+          "slug": "fatias-da-mesma-maquina",
+          "nome": "Fatias da mesma máquina",
+          "resumo": "Encaixe sete pedidos e veja o conserto feito à mão desaparecer.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Fatias da mesma máquina",
+            "caminho": "/disciplinas/computacao-em-nuvem/fatias-da-mesma-maquina"
+          }
+        },
+        {
+          "slug": "o-minuto-em-que-abre-a-venda",
+          "nome": "O minuto em que abre a venda",
+          "resumo": "Escolha o mínimo de cópias e conte quem ficou de fora.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O minuto em que abre a venda",
+            "caminho": "/disciplinas/computacao-em-nuvem/o-minuto-em-que-abre-a-venda"
+          }
+        },
+        {
+          "slug": "se-um-predio-apagar",
+          "nome": "Se um prédio apagar",
+          "resumo": "Apague uma zona e veja se o circo continua vendendo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Se um prédio apagar",
+            "caminho": "/disciplinas/computacao-em-nuvem/se-um-predio-apagar"
+          }
+        },
+        {
+          "slug": "a-conta-do-fim-do-mes",
+          "nome": "A conta do fim do mês",
+          "resumo": "Ache o empate do compromisso e emagreça o cartaz de 4 megas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A conta do fim do mês",
+            "caminho": "/disciplinas/computacao-em-nuvem/a-conta-do-fim-do-mes"
+          }
+        },
+        {
+          "slug": "a-porta-que-ficou-aberta",
+          "nome": "A porta que ficou aberta",
+          "resumo": "Diga, antes do clique, se o porteiro deixa entrar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A porta que ficou aberta",
+            "caminho": "/disciplinas/computacao-em-nuvem/a-porta-que-ficou-aberta"
+          }
+        },
+        {
+          "slug": "tres-lojas-as-mesmas-prateleiras",
+          "nome": "Três lojas, as mesmas prateleiras",
+          "resumo": "Mude o peso de um critério e veja se a vencedora muda.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Três lojas, as mesmas prateleiras",
+            "caminho": "/disciplinas/computacao-em-nuvem/tres-lojas-as-mesmas-prateleiras"
+          }
+        },
+        {
+          "slug": "servir-uma-pagina",
+          "nome": "Servir uma página",
+          "resumo": "Siga um pedido pasta por pasta e descubra onde ele para.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Servir uma página",
+            "caminho": "/disciplinas/computacao-em-nuvem/servir-uma-pagina"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Comunicação entre Aplicações",
+      "demonstracoes": [
+        {
+          "slug": "quando-cai-um-fio",
+          "nome": "Quando cai um fio",
+          "resumo": "Corte um cabo de cada desenho e diga quem fica sem rede.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando cai um fio",
+            "caminho": "/disciplinas/comunicacao-entre-aplicacoes/quando-cai-um-fio"
+          }
+        },
+        {
+          "slug": "sete-andares-para-um-recado",
+          "nome": "Sete andares para um recado",
+          "resumo": "Ache o defeito subindo, descendo ou começando pelo meio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Sete andares para um recado",
+            "caminho": "/disciplinas/comunicacao-entre-aplicacoes/sete-andares-para-um-recado"
+          }
+        },
+        {
+          "slug": "quanto-cabe-no-fio",
+          "nome": "Quanto cabe no fio",
+          "resumo": "Mude a faixa, a força e a perda, e veja o limite do sinal.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto cabe no fio",
+            "caminho": "/disciplinas/comunicacao-entre-aplicacoes/quanto-cabe-no-fio"
+          }
+        },
+        {
+          "slug": "a-pousada-em-quatro-pedacos",
+          "nome": "A pousada em quatro pedaços",
+          "resumo": "Reparta 256 endereços e veja o que muda quando a ordem é outra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A pousada em quatro pedaços",
+            "caminho": "/disciplinas/comunicacao-entre-aplicacoes/a-pousada-em-quatro-pedacos"
+          }
+        },
+        {
+          "slug": "quem-fala-no-lugar-do-outro",
+          "nome": "Quem fala no lugar do outro",
+          "resumo": "Veja o que o intermediário guarda, o que ele vaza e quem mente.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem fala no lugar do outro",
+            "caminho": "/disciplinas/comunicacao-entre-aplicacoes/quem-fala-no-lugar-do-outro"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Desenvolvimento Rápido em Python",
+      "demonstracoes": [
+        {
+          "slug": "mostrar-cedo-corrigir-cedo",
+          "nome": "Mostrar cedo, corrigir cedo",
+          "resumo": "Mude quantas vezes a pessoa vê o projeto e compare as horas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Mostrar cedo, corrigir cedo",
+            "caminho": "/disciplinas/desenvolvimento-rapido-em-python/mostrar-cedo-corrigir-cedo"
+          }
+        },
+        {
+          "slug": "ler-e-gravar-sem-perder",
+          "nome": "Ler e gravar sem perder",
+          "resumo": "Derrube a energia no meio da gravação e veja o que sobra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Ler e gravar sem perder",
+            "caminho": "/disciplinas/desenvolvimento-rapido-em-python/ler-e-gravar-sem-perder"
+          }
+        },
+        {
+          "slug": "texto-que-veio-torto",
+          "nome": "Texto que veio torto",
+          "resumo": "Junte quatro jeitos de escrever o mesmo livro.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Texto que veio torto",
+            "caminho": "/disciplinas/desenvolvimento-rapido-em-python/texto-que-veio-torto"
+          }
+        },
+        {
+          "slug": "o-programa-e-o-banco",
+          "nome": "O programa e o banco",
+          "resumo": "Empreste o mesmo livro duas vezes e veja quem barra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O programa e o banco",
+            "caminho": "/disciplinas/desenvolvimento-rapido-em-python/o-programa-e-o-banco"
+          }
+        },
+        {
+          "slug": "uma-janela-que-espera",
+          "nome": "Uma janela",
+          "resumo": "Veja a fila de cliques de uma janela que não responde.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma janela",
+            "caminho": "/disciplinas/desenvolvimento-rapido-em-python/uma-janela-que-espera"
+          }
+        },
+        {
+          "slug": "o-cadastro-inteiro",
+          "nome": "O cadastro inteiro",
+          "resumo": "Siga um clique pela tela, pelas regras e pelo banco.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O cadastro inteiro",
+            "caminho": "/disciplinas/desenvolvimento-rapido-em-python/o-cadastro-inteiro"
+          }
+        },
+        {
+          "slug": "do-pedido-ao-prototipo",
+          "nome": "Do pedido ao protótipo",
+          "resumo": "Observe a Dona Célia em três voltas e veja o que muda.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do pedido ao protótipo",
+            "caminho": "/disciplinas/desenvolvimento-rapido-em-python/do-pedido-ao-prototipo"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Desenvolvimento de Software Seguro",
+      "demonstracoes": [
+        {
+          "slug": "o-defeito-que-vira-porta",
+          "nome": "O defeito que vira porta",
+          "resumo": "Peça 47 letras de uma palavra de duas e veja o que sai da memória.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O defeito que vira porta",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/o-defeito-que-vira-porta"
+          }
+        },
+        {
+          "slug": "onde-comeca-a-desconfianca",
+          "nome": "Onde começa a desconfiança",
+          "resumo": "Leve um voto pela fronteira e conte as perguntas de cada peça.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Onde começa a desconfiança",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/onde-comeca-a-desconfianca"
+          }
+        },
+        {
+          "slug": "tudo-que-entra-passa-pela-mesa",
+          "nome": "Tudo que entra passa pela mesa",
+          "resumo": "Decida quatro recados, um número torto e um arquivo com nome falso.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Tudo que entra passa pela mesa",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/tudo-que-entra-passa-pela-mesa"
+          }
+        },
+        {
+          "slug": "recado-nao-e-ordem",
+          "nome": "Recado não é ordem",
+          "resumo": "Veja um texto virar ordem, e o mesmo texto ficar só texto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Recado não é ordem",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/recado-nao-e-ordem"
+          }
+        },
+        {
+          "slug": "o-que-sai-tambem-conta",
+          "nome": "O que sai também conta",
+          "resumo": "Siga um <b> do recado até a tela e ache o telefone que saiu junto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que sai também conta",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/o-que-sai-tambem-conta"
+          }
+        },
+        {
+          "slug": "foi-voce-mesmo-que-pediu",
+          "nome": "Foi você mesmo que pediu?",
+          "resumo": "Tente apagar um recado de quatro jeitos e veja onde cada um para.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Foi você mesmo que pediu?",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/foi-voce-mesmo-que-pediu"
+          }
+        },
+        {
+          "slug": "o-codigo-dos-outros",
+          "nome": "O código dos outros",
+          "resumo": "Instale dois pacotes, conte quantos vieram e siga o caminho até o defeito.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O código dos outros",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/o-codigo-dos-outros"
+          }
+        },
+        {
+          "slug": "quebrar-de-proposito",
+          "nome": "Quebrar de propósito",
+          "resumo": "Siga a ordem que põe no ar um recado que ninguém leu.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quebrar de propósito",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/quebrar-de-proposito"
+          }
+        },
+        {
+          "slug": "a-esteira-que-sabe-dizer-nao",
+          "nome": "A esteira que sabe dizer não",
+          "resumo": "Mande uma chave por engano e veja a esteira parar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A esteira que sabe dizer não",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/a-esteira-que-sabe-dizer-nao"
+          }
+        },
+        {
+          "slug": "depois-de-publicar",
+          "nome": "Depois de publicar",
+          "resumo": "Mude os dias do aviso na caixa errada e veja de onde vem a demora.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Depois de publicar",
+            "caminho": "/disciplinas/desenvolvimento-de-software-seguro/depois-de-publicar"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Desenvolvimento Web (ADS)",
+      "demonstracoes": [
+        {
+          "slug": "do-clique-a-resposta",
+          "nome": "Do clique à resposta",
+          "resumo": "Siga um pedido do navegador ao banco e volte com a resposta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do clique à resposta",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/do-clique-a-resposta"
+          }
+        },
+        {
+          "slug": "a-pagina-do-mural",
+          "nome": "A página do mural",
+          "resumo": "Estreite a área, aumente a letra e veja os cartões se arrumarem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A página do mural",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/a-pagina-do-mural"
+          }
+        },
+        {
+          "slug": "a-lista-que-responde",
+          "nome": "A lista que responde",
+          "resumo": "Digite sem acento, ordene números e veja o botão errar de item.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A lista que responde",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/a-lista-que-responde"
+          }
+        },
+        {
+          "slug": "buscar-sem-recarregar",
+          "nome": "Buscar sem recarregar",
+          "resumo": "Veja a resposta atrasada tentar cobrir a certa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Buscar sem recarregar",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/buscar-sem-recarregar"
+          }
+        },
+        {
+          "slug": "a-pagina-montada-no-servidor",
+          "nome": "A página montada no servidor",
+          "resumo": "Veja um texto virar etiqueta, e o tratamento que impede.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A página montada no servidor",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/a-pagina-montada-no-servidor"
+          }
+        },
+        {
+          "slug": "receber-um-formulario",
+          "nome": "Receber um formulário",
+          "resumo": "Recarregue a página e veja o aviso ser gravado duas vezes.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Receber um formulário",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/receber-um-formulario"
+          }
+        },
+        {
+          "slug": "php-e-o-banco",
+          "nome": "PHP e o banco",
+          "resumo": "Cole um texto no comando e veja o banco obedecer a um estranho.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "PHP e o banco",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/php-e-o-banco"
+          }
+        },
+        {
+          "slug": "entrar-e-sair",
+          "nome": "Entrar e sair",
+          "resumo": "Entre com um crachá plantado e veja quem mais entrou.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Entrar e sair",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/entrar-e-sair"
+          }
+        },
+        {
+          "slug": "o-mural-inteiro",
+          "nome": "O mural inteiro",
+          "resumo": "Peça o arquivo do banco pelo endereço e veja o que vem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mural inteiro",
+            "caminho": "/disciplinas/desenvolvimento-web-ads/o-mural-inteiro"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Programação para Dispositivos Móveis em Android",
+      "demonstracoes": [
+        {
+          "slug": "o-aparelho-na-mao",
+          "nome": "O aparelho na mão",
+          "resumo": "Mude a tela e veja o mesmo botão crescer ou sumir debaixo do dedo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O aparelho na mão",
+            "caminho": "/disciplinas/dispositivos-moveis/o-aparelho-na-mao"
+          }
+        },
+        {
+          "slug": "a-primeira-tela",
+          "nome": "A primeira tela",
+          "resumo": "Descubra por que a lista cresceu e o número ficou parado.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A primeira tela",
+            "caminho": "/disciplinas/dispositivos-moveis/a-primeira-tela"
+          }
+        },
+        {
+          "slug": "do-toque-a-lista",
+          "nome": "Do toque à lista",
+          "resumo": "Role 9.000 linhas e conte quantas foram mesmo desenhadas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do toque à lista",
+            "caminho": "/disciplinas/dispositivos-moveis/do-toque-a-lista"
+          }
+        },
+        {
+          "slug": "o-telefone-tocou-no-meio",
+          "nome": "O telefone tocou no meio",
+          "resumo": "Encerre o app no meio da digitação e veja o que volta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O telefone tocou no meio",
+            "caminho": "/disciplinas/dispositivos-moveis/o-telefone-tocou-no-meio"
+          }
+        },
+        {
+          "slug": "sem-sinal-no-meio-da-mata",
+          "nome": "Sem sinal no meio da mata",
+          "resumo": "Tire o sinal e compare duas telas: uma para, a outra continua.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Sem sinal no meio da mata",
+            "caminho": "/disciplinas/dispositivos-moveis/sem-sinal-no-meio-da-mata"
+          }
+        },
+        {
+          "slug": "quando-o-sinal-volta",
+          "nome": "Quando o sinal volta",
+          "resumo": "Perca a resposta do servidor e veja a garça ser gravada três vezes.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando o sinal volta",
+            "caminho": "/disciplinas/dispositivos-moveis/quando-o-sinal-volta"
+          }
+        },
+        {
+          "slug": "posso-usar-a-camera",
+          "nome": "Posso usar a câmera?",
+          "resumo": "Negue a câmera duas vezes e veja o que cada app faz.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Posso usar a câmera?",
+            "caminho": "/disciplinas/dispositivos-moveis/posso-usar-a-camera"
+          }
+        },
+        {
+          "slug": "o-segredo-nao-mora-no-aplicativo",
+          "nome": "O segredo não mora no aplicativo",
+          "resumo": "Abra o pacote do app e procure a chave que estava escondida.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O segredo não mora no aplicativo",
+            "caminho": "/disciplinas/dispositivos-moveis/o-segredo-nao-mora-no-aplicativo"
+          }
+        },
+        {
+          "slug": "o-celular-que-ficou-no-onibus",
+          "nome": "O celular que ficou no ônibus",
+          "resumo": "Perca um celular desligado e veja quais ordens chegam.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O celular que ficou no ônibus",
+            "caminho": "/disciplinas/dispositivos-moveis/o-celular-que-ficou-no-onibus"
+          }
+        },
+        {
+          "slug": "da-minha-mesa-ao-bolso-dos-outros",
+          "nome": "Da minha mesa ao bolso dos outros",
+          "resumo": "Publique para 5% e decida se aumenta, espera ou para.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Da minha mesa ao bolso dos outros",
+            "caminho": "/disciplinas/dispositivos-moveis/da-minha-mesa-ao-bolso-dos-outros"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Engenharia de Software (ADS)",
+      "demonstracoes": [
+        {
+          "slug": "por-que-projetos-atrasam",
+          "nome": "Por que projetos atrasam",
+          "resumo": "Atrase uma tarefa de cada vez e descubra qual delas mexe no prazo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Por que projetos atrasam",
+            "caminho": "/disciplinas/engenharia-de-software-ads/por-que-projetos-atrasam"
+          }
+        },
+        {
+          "slug": "o-que-pode-dar-errado",
+          "nome": "O que pode dar errado",
+          "resumo": "Mude a chance e o estrago, e veja que risco vai para o alto da lista.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que pode dar errado",
+            "caminho": "/disciplinas/engenharia-de-software-ads/o-que-pode-dar-errado"
+          }
+        },
+        {
+          "slug": "o-que-o-sistema-precisa-fazer",
+          "nome": "O que o sistema precisa fazer",
+          "resumo": "Pegue um pedido vago e pare só quando qualquer pessoa conseguir conferir.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que o sistema precisa fazer",
+            "caminho": "/disciplinas/engenharia-de-software-ads/o-que-o-sistema-precisa-fazer"
+          }
+        },
+        {
+          "slug": "do-pedido-ao-desenho",
+          "nome": "Do pedido ao desenho",
+          "resumo": "Troque a peça que guarda e veja se a regra percebe.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do pedido ao desenho",
+            "caminho": "/disciplinas/engenharia-de-software-ads/do-pedido-ao-desenho"
+          }
+        },
+        {
+          "slug": "testar-para-achar-o-erro",
+          "nome": "Testar para achar o erro",
+          "resumo": "Percorra os dias e ache o único em que o programa erra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Testar para achar o erro",
+            "caminho": "/disciplinas/engenharia-de-software-ads/testar-para-achar-o-erro"
+          }
+        },
+        {
+          "slug": "que-caminho-seguir",
+          "nome": "Que caminho seguir",
+          "resumo": "Mude a chance de ter entendido errado e veja quando vale mostrar cedo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Que caminho seguir",
+            "caminho": "/disciplinas/engenharia-de-software-ads/que-caminho-seguir"
+          }
+        },
+        {
+          "slug": "trabalhar-em-voltas-curtas",
+          "nome": "Trabalhar em voltas curtas",
+          "resumo": "Comece três consertos ao mesmo tempo e veja quando sai o primeiro.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Trabalhar em voltas curtas",
+            "caminho": "/disciplinas/engenharia-de-software-ads/trabalhar-em-voltas-curtas"
+          }
+        },
+        {
+          "slug": "medir-a-qualidade",
+          "nome": "Medir a qualidade",
+          "resumo": "Atrase um conserto só e veja a média deixar de descrever todos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Medir a qualidade",
+            "caminho": "/disciplinas/engenharia-de-software-ads/medir-a-qualidade"
+          }
+        },
+        {
+          "slug": "guardar-cada-versao",
+          "nome": "Guardar cada versão",
+          "resumo": "Procure entre dezesseis mudanças a que quebrou a agenda.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Guardar cada versão",
+            "caminho": "/disciplinas/engenharia-de-software-ads/guardar-cada-versao"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Engenharia de Usabilidade",
+      "demonstracoes": [
+        {
+          "slug": "o-corpo-a-cabeca-e-a-tela",
+          "nome": "O corpo, a cabeça e a tela",
+          "resumo": "Estique o tempo de uma pessoa só e veja a média deixar de descrever o grupo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O corpo, a cabeça e a tela",
+            "caminho": "/disciplinas/engenharia-de-usabilidade/o-corpo-a-cabeca-e-a-tela"
+          }
+        },
+        {
+          "slug": "o-nome-do-incomodo",
+          "nome": "O nome do incômodo",
+          "resumo": "Troque o Erro 12 por uma mensagem que diz o que falta, e conte os campos salvos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O nome do incômodo",
+            "caminho": "/disciplinas/engenharia-de-usabilidade/o-nome-do-incomodo"
+          }
+        },
+        {
+          "slug": "que-peca-usar-aqui",
+          "nome": "Que peça usar aqui?",
+          "resumo": "Ache o ano de 1950 numa lista e depois num campo de digitar, contando os gestos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Que peça usar aqui?",
+            "caminho": "/disciplinas/engenharia-de-usabilidade/que-peca-usar-aqui"
+          }
+        },
+        {
+          "slug": "duas-pessoas-a-mesma-resposta",
+          "nome": "Duas pessoas, a mesma resposta",
+          "resumo": "Mude quantas perguntas dividem duas pessoas e veja quanto do acordo era sorte.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Duas pessoas, a mesma resposta",
+            "caminho": "/disciplinas/engenharia-de-usabilidade/duas-pessoas-a-mesma-resposta"
+          }
+        },
+        {
+          "slug": "acessivel-desde-o-primeiro-rabisco",
+          "nome": "Acessível desde o primeiro rabisco",
+          "resumo": "Conserte 140 defeitos tela por tela e depois na peça que todas usam.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Acessível desde o primeiro rabisco",
+            "caminho": "/disciplinas/engenharia-de-usabilidade/acessivel-desde-o-primeiro-rabisco"
+          }
+        },
+        {
+          "slug": "da-reclamacao-a-tela-e-de-volta",
+          "nome": "Da reclamação à tela, e de volta",
+          "resumo": "Siga as setas a partir da tela inicial e descubra que tela ninguém alcança.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Da reclamação à tela, e de volta",
+            "caminho": "/disciplinas/engenharia-de-usabilidade/da-reclamacao-a-tela-e-de-volta"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Estrutura de Dados em Python",
+      "demonstracoes": [
+        {
+          "slug": "a-fila-que-anda-inteira",
+          "nome": "A fila que anda inteira",
+          "resumo": "Tire alguém da frente, do meio ou do fim da lista, e conte quantos precisam andar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A fila que anda inteira",
+            "caminho": "/disciplinas/estrutura-de-dados-em-python/a-fila-que-anda-inteira"
+          }
+        },
+        {
+          "slug": "nove-armarios-tres-de-verdade",
+          "nome": "Nove armários, três de verdade",
+          "resumo": "Guarde uma mala na parede errada e veja três armários ficarem ocupados.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Nove armários, três de verdade",
+            "caminho": "/disciplinas/estrutura-de-dados-em-python/nove-armarios-tres-de-verdade"
+          }
+        },
+        {
+          "slug": "entrar-e-sair-pelas-duas-pontas",
+          "nome": "Entrar e sair pelas duas pontas",
+          "resumo": "Siga o maior movimento das últimas três horas e veja quem perde a chance.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Entrar e sair pelas duas pontas",
+            "caminho": "/disciplinas/estrutura-de-dados-em-python/entrar-e-sair-pelas-duas-pontas"
+          }
+        },
+        {
+          "slug": "a-etiqueta-que-leva-direto",
+          "nome": "A etiqueta que leva direto",
+          "resumo": "Pendure cinco etiquetas num quadro de oito ganchos e troque a regra que as espalha.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A etiqueta que leva direto",
+            "caminho": "/disciplinas/estrutura-de-dados-em-python/a-etiqueta-que-leva-direto"
+          }
+        },
+        {
+          "slug": "o-bilhete-que-aponta-o-proximo",
+          "nome": "O bilhete que aponta o próximo",
+          "resumo": "Tire o Beto do meio da fila com dois riscos, sem ninguém trocar de lugar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O bilhete que aponta o próximo",
+            "caminho": "/disciplinas/estrutura-de-dados-em-python/o-bilhete-que-aponta-o-proximo"
+          }
+        },
+        {
+          "slug": "abrir-a-lista-no-meio",
+          "nome": "Abrir a lista no meio",
+          "resumo": "Percorra uma tabela de preços e veja em que horas a função trocada cobra a mais.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Abrir a lista no meio",
+            "caminho": "/disciplinas/estrutura-de-dados-em-python/abrir-a-lista-no-meio"
+          }
+        },
+        {
+          "slug": "que-caixa-usar",
+          "nome": "Que caixa usar?",
+          "resumo": "Devolva o armário 1 e veja o menor subir até o alto em duas trocas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Que caixa usar?",
+            "caminho": "/disciplinas/estrutura-de-dados-em-python/que-caixa-usar"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Falar e escrever no trabalho",
+      "demonstracoes": [
+        {
+          "slug": "o-recado-que-ninguem-entendeu",
+          "nome": "O recado que ninguém entendeu",
+          "resumo": "Acrescente uma peça por vez a um recado vago e veja as interpretações sumirem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O recado que ninguém entendeu",
+            "caminho": "/disciplinas/falar-e-escrever-no-trabalho/o-recado-que-ninguem-entendeu"
+          }
+        },
+        {
+          "slug": "diga-de-uma-vez",
+          "nome": "Diga de uma vez",
+          "resumo": "Tire o peso de uma carta, corte por corte, e conte as palavras que sobram.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Diga de uma vez",
+            "caminho": "/disciplinas/falar-e-escrever-no-trabalho/diga-de-uma-vez"
+          }
+        },
+        {
+          "slug": "para-quem-e-este-texto",
+          "nome": "Para quem é este texto?",
+          "resumo": "Separe cinco fatos entre o público, a diretoria e a oficina, sem esconder nenhum.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Para quem é este texto?",
+            "caminho": "/disciplinas/falar-e-escrever-no-trabalho/para-quem-e-este-texto"
+          }
+        },
+        {
+          "slug": "a-frase-dificil",
+          "nome": "A frase difícil",
+          "resumo": "Monte em quatro partes a conversa sobre o atraso do Beto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A frase difícil",
+            "caminho": "/disciplinas/falar-e-escrever-no-trabalho/a-frase-dificil"
+          }
+        },
+        {
+          "slug": "o-acento-que-muda-o-pedido",
+          "nome": "O acento que muda o pedido",
+          "resumo": "Troque a praça pelo parque e descubra, de ouvido, se há crase.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O acento que muda o pedido",
+            "caminho": "/disciplinas/falar-e-escrever-no-trabalho/o-acento-que-muda-o-pedido"
+          }
         }
       ]
     }

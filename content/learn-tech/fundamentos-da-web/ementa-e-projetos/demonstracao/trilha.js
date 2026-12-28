@@ -44,11 +44,12 @@ globalThis.Trilha = (() => {
     });
   }
 
-  // aulas vazias: a trilha não cobre.
+  // aulas vazias: a trilha não cobre. O quarto item é a palavra que não conta depois de um ponto: o js de Node.js.
+  // Sem (?<!…), que os navegadores antigos não leem: o erro derrubaria a página inteira.
   const TEMAS = [
     ["HTML", /html5?/, ["html", "html-semantico-e-flexbox"]],
     ["CSS", /css3?/, ["css", "elementos-da-pagina", "html-semantico-e-flexbox"]],
-    ["JavaScript", /javascript|(?<!\.)js/, ["javascript"]],
+    ["JavaScript", /javascript/, ["javascript"], /js/],
     ["TypeScript", /typescript/, []],
     ["React", /react(?:\.?js)?/, ["react-e-redux", "react-hooks"]],
     ["Node.js", /node(?:\.?js)?/, ["nodejs-e-apis"]],
@@ -68,7 +69,10 @@ globalThis.Trilha = (() => {
     ["Entrega contínua", /ci\/cd|continuous (?:integration|deployment|delivery)|integração contínua/, []],
     ["Styled Components", /styled[ -]components/, []],
     ["Inglês", /inglês/, []],
-  ].map(([nome, padrao, aulas]) => ({ nome, padrao: new RegExp(`(?<![\\p{L}\\p{N}])(?:${padrao.source})(?![\\p{L}\\p{N}])`, "iu"), aulas }));
+  ].map(([nome, padrao, aulas, solta]) => {
+    const palavra = (p, antes = "") => `(?:^|[^\\p{L}\\p{N}${antes}])(?:${p.source})(?![\\p{L}\\p{N}])`;
+    return { nome, padrao: new RegExp(solta ? `${palavra(padrao)}|${palavra(solta, ".")}` : palavra(padrao), "iu"), aulas };
+  });
   const lerVaga = (texto) => TEMAS.filter((t) => t.padrao.test(texto)).map(({ nome, aulas }) => ({ nome, aulas }));
 
   const LISTA = [

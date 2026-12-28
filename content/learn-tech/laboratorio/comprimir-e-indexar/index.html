@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como guardar em menos espaço?</title>
+<meta name="description" content="Veja, passo a passo, como comprimir um texto com repetições, Huffman e LZ77, e como um índice acha palavras em muitos documentos.">
+<style>
+html { scrollbar-gutter:stable; }
+:root { color-scheme: light dark; --fundo:#fff; --texto:#1b1f24; --suave:#57606a; --linha:#8c959f; --caixa:#f6f8fa; --destaque:#0a56c2; --sobre:#fff; --erro:#b3261e; --fundo-erro:#fdecea; }
+@media (prefers-color-scheme: dark) { :root { --fundo:#0f1318; --texto:#e8ecf1; --suave:#a9b4c0; --linha:#768390; --caixa:#1a2027; --destaque:#8ab8ff; --sobre:#0f1318; --erro:#ff9d94; --fundo-erro:#3a1a18; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:1rem/1.5 system-ui, sans-serif; }
+main { max-width:72rem; margin:auto; padding:1.25rem 1rem 3rem; }
+h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
+h2 { font-size:1.15rem; margin:0 0 .5rem; }
+p { max-width:65ch; }
+label { display:grid; gap:.2rem; font-weight:600; max-width:32rem; }
+select, button { min-height:2.75rem; font:inherit; border-radius:.4rem; }
+select { width:100%; padding:0 .6rem; border:1px solid var(--linha); background:var(--fundo); color:inherit; }
+button { padding:0 1rem; font-weight:600; border:1px solid var(--destaque); background:var(--fundo); color:var(--destaque); cursor:pointer; }
+button.principal { background:var(--destaque); color:var(--sobre); }
+button[aria-disabled="true"] { border-color:var(--linha); background:var(--fundo); color:var(--suave); cursor:default; }
+:is(button, select):focus-visible { outline:3px solid var(--destaque); outline-offset:2px; }
+.botoes { display:flex; flex-wrap:wrap; gap:.6rem; }
+.passo { padding:.9rem 1rem; background:var(--caixa); border-left:4px solid var(--destaque); }
+.codigo { list-style:none; margin:0; padding:.5rem 0; background:var(--caixa); border:1px solid var(--linha); border-radius:.4rem; font:1rem/1.6 ui-monospace, Consolas, monospace; }
+.codigo li { padding:.1rem .75rem; border-left:4px solid transparent; overflow-wrap:anywhere; }
+.codigo li[aria-current] { border-color:var(--destaque); font-weight:700; background:var(--fundo); }
+/* A altura em rem é a reserva do navegador que não conhece lh. */
+#texto { min-height:4.8rem; min-height:3lh; margin:0 0 .75rem; }
+@media (max-width:22.5rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+#falha { margin:.75rem 0 0; padding:.6rem .8rem; border-left:4px solid var(--erro); background:var(--fundo-erro); }
+#falha:empty { display:none; }
+.lado { display:grid; gap:1.25rem; margin-top:1.25rem; }
+@media (min-width:56rem) { .lado { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); } }
+.respostas { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
+.respostas li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; padding:.5rem .7rem; border:1px solid var(--linha); border-radius:.4rem; }
+.respostas code { font:1rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap:anywhere; }
+.respostas .falha { color:var(--erro); }
+.meta { color:var(--suave); font-size:.9rem; }
+.codigo li { white-space:pre-wrap; padding-left:2.75rem; text-indent:-2rem; }
+@media (max-width:55.99rem) { .codigo { padding:.3rem 0; font-size:.95rem; line-height:1.45; } .codigo li { padding-block:0; } }
+.casas { display:flex; flex-wrap:wrap; gap:.35rem; margin:0; padding:0; list-style:none; }
+.casas li { min-width:2.6rem; text-align:center; line-height:1.3; }
+.casas b { display:block; min-height:2.6rem; padding:.45rem .5rem; border:2px solid var(--linha); border-radius:.3rem; font:700 1.05rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap:anywhere; }
+.casas .marcado b { border-color:var(--destaque); }
+.casas .atual b { border-color:var(--destaque); background:var(--destaque); color:var(--sobre); }
+.casas .errado b { border:3px dashed var(--erro); background:var(--fundo-erro); color:var(--erro); }
+.fileira { margin:0 0 .3rem; font-weight:600; }
+#dentro { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; }
+@media (min-width:56rem) { .area:has(> [hidden]) > :nth-child(2) { grid-column:span 2; } }
+.letras { display:block; }
+.letras rect { fill:var(--fundo); stroke:var(--linha); stroke-width:2; }
+.letras text { fill:var(--texto); font:700 16px ui-monospace, Consolas, monospace; text-anchor:middle; dominant-baseline:central; }
+.letras text.posicao { fill:var(--suave); font:14px system-ui, sans-serif; }
+.letras rect.marcado { stroke:var(--destaque); stroke-width:3; }
+.letras rect.atual { fill:var(--destaque); stroke:var(--destaque); }
+.letras text.atual { fill:var(--sobre); }
+.letras rect.errado { fill:var(--fundo-erro); stroke:var(--erro); stroke-width:3; stroke-dasharray:5 3; }
+.letras text.errado { fill:var(--erro); }
+.casas span { display:block; color:var(--suave); font-size:.9rem; }
+.arvore { display:block; }
+.arvore line { stroke:var(--linha); stroke-width:2; }
+.arvore rect { fill:var(--fundo); stroke:var(--linha); stroke-width:2; }
+.arvore text { fill:var(--texto); font:700 16px ui-monospace, Consolas, monospace; text-anchor:middle; dominant-baseline:central; }
+.arvore text.rotulo { fill:var(--suave); font:14px system-ui, sans-serif; }
+.arvore rect.marcado { stroke:var(--destaque); stroke-width:3; }
+.arvore rect.atual { fill:var(--destaque); stroke:var(--destaque); }
+.arvore text.atual { fill:var(--sobre); }
+.arvore rect.errado { fill:var(--fundo-erro); stroke:var(--erro); stroke-width:3; stroke-dasharray:6 4; }
+.arvore text.errado { fill:var(--erro); }
+.arvore text.rotulo { paint-order:stroke; stroke:var(--fundo); stroke-width:5px; }
+/* No celular, a lista fechada corta o nome comprido. Ele aparece inteiro aqui; o leitor de tela já o lê na lista. */
+.nome-da-cena { display:none; }
+@media (max-width:30rem) { .nome-da-cena:not([hidden]) { display:block; margin:.35rem 0 0; font-weight:600; } }
+/* No celular, os botões ficam numa linha só, e sobra altura para ver o que muda. */
+@media (max-width:55.99rem) { .lado { gap:.8rem; margin-top:.8rem; } .codigo { padding:.3rem 0; font-size:.95rem; line-height:1.45; } .codigo li { padding-block:0; } .bloco { padding-block:.3rem; } .passo { padding:.6rem .8rem; } #texto { margin-bottom:.5rem; } .botoes { flex-wrap:nowrap; gap:.3rem; } .botoes button { padding-inline:.45rem; white-space:nowrap; } }
+/* No HTML, o passo é o último da área. Na tela larga ele fica sob o código; na média, logo depois dele. */
+.area { display:contents; }
+@media (min-width:56rem) { .lado { grid-template-rows:auto 1fr; } .area > * { grid-row:1 / span 2; } .area > .principal { grid-row:1; } .lado > .passo { grid-area:2 / 1; align-self:start; } }
+@media (max-width:55.99rem) { :is(.area > .principal, .lado > .passo) { order:-1; } }
+/* No celular em pé, o passo e os botões ficam presos embaixo: basta rolar uma vez por cena. */
+@media (max-width:55.99rem) and (min-height:36rem) { .lado { display:contents; } .area { display:flex; flex-direction:column; gap:.8rem; margin-top:.8rem; } .area > .principal { display:contents; } .passo { position:sticky; bottom:0; margin:.8rem -1rem 0; border-top:1px solid var(--linha); }
+  /* O passo pertence à página inteira, e por isso aparece já na primeira tela. Com a altura da área, ele nunca se solta do pé. */
+  .area { min-height:calc(100vh - 5rem); min-height:calc(100svh - 5rem); }
+  /* O aviso de erro abre para cima, e os botões não saem do lugar. */
+  .passo { display:flex; flex-direction:column; } #falha { order:-1; margin:0 0 .5rem; } }
+@media (min-width:56rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+.junto { white-space:nowrap; }
+/* No computador, o passo ocupa a largura toda e fica preso embaixo, com o texto ao lado dos botões. O que muda cabe acima dele. */
+@media (min-width:56rem) and (min-height:36rem) {
+  .lado { grid-template-rows:1fr auto; min-height:calc(100vh + 4rem); } .area > *, .area > .principal { grid-row:1; }
+  .lado > .passo { grid-area:2 / 1 / auto / -1; position:sticky; bottom:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:.5rem 1.5rem; padding:.6rem 1rem; border-top:1px solid var(--linha); }
+  .passo #texto { grid-row:2; align-self:center; margin:0; min-height:3.2rem; min-height:2lh; } .passo .botoes { grid-area:2 / 2; } .passo #falha { grid-area:1 / 1 / auto / -1; margin:0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Como guardar em menos espaço?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <label>Cena <select id="cena"></select></label>
+  <p class="nome-da-cena" id="nome" aria-hidden="true" hidden></p>
+  <div class="lado">
+    <div class="area">
+      <div class="principal">
+        <h2>Código</h2>
+        <ol class="codigo" id="codigo"></ol>
+      </div>
+      <div>
+        <h2>Memória</h2>
+        <div id="dentro"></div>
+      </div>
+      <div>
+        <h2 id="t-fora">Variáveis</h2>
+        <ul class="respostas" id="fora" aria-labelledby="t-fora"></ul>
+      </div>
+    </div>
+    <div class="passo">
+      <p id="texto" role="status"></p>
+      <div class="botoes">
+        <button type="button" id="anterior" aria-label="Passo anterior">Anterior</button>
+        <button type="button" class="principal" id="proximo" aria-label="Próximo passo">Próximo</button>
+        <button type="button" id="inicio">Recomeçar</button>
+      </div>
+      <p id="falha" role="status"></p>
+    </div>
+  </div>
+  <p class="meta">Azul cheio: o que o passo usa ou muda. Borda azul: a parte de que o texto fala. Tracejado: onde está o erro. Na árvore de Huffman, a folha é uma letra, com a contagem embaixo, e os outros nós são somas.</p>
+</main>
+<script src="oficina.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

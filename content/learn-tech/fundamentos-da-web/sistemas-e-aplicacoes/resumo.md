@@ -92,7 +92,7 @@ O escalonador precisa equilibrar metas que brigam: ser justo, responder rápido 
 
 **Arquivos.** Um arquivo tem nome, tamanho, data e tipo. A **extensão**, depois do último ponto, indica o tipo, mas é só parte do nome: trocar `.png` por `.pdf` não converte nada. As **pastas** guardam arquivos e outras pastas, e o conjunto forma uma árvore.
 
-| | Windows | Linux e macOS |
+| \ | Windows | Linux e macOS |
 |---|---|---|
 | Começo da árvore | uma letra por unidade, `C:\` | uma raiz só, `/` |
 | Separador | `\` | `/` |
@@ -117,7 +117,7 @@ Um **protocolo** é um conjunto de regras combinadas para conversar. Em 1º de j
 O aparelho fala com o **roteador** ou modem. Ele usa a **rede de acesso** (fibra, cabo, rádio) para chegar ao **provedor**, que entrega um endereço IP e a saída para a internet.
 
 ## IP e MAC
-| | Endereço IP | Endereço MAC |
+| \ | Endereço IP | Endereço MAC |
 |---|---|---|
 | Identifica | uma conexão com a rede | uma placa de rede |
 | Alcance | entre redes | só dentro da rede local |
@@ -165,7 +165,7 @@ Uma **página** é um documento com a sua URL. Um **site** é um conjunto de pá
 - **Site dinâmico:** a página é montada na hora, em geral com dados de um banco. Quem edita usa uma tela, como a de um **CMS**, e não precisa mexer no código.
 
 ## Front-end e back-end
-| | Front-end | Back-end |
+| \ | Front-end | Back-end |
 |---|---|---|
 | Roda | no navegador | no servidor |
 | Cuida | do que se vê e toca | das regras e dos dados |

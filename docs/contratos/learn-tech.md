@@ -39,6 +39,12 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 - **Campos:** `id` (nome do arquivo), `codigo`, `nome`, `curso`, `grau`, `instituicao`, `ano` (4 dígitos ou "a confirmar"), `referencia` (formato fixo, conferido no build), `capitulos` (título, subcapítulos, resumo e exercícios com resolução), `usosPraticos` (exatamente 3, com fonte), `links` (repositório e visual) e `updatedAt`.
 - **Só depois do A1 da disciplina.**
 
+## Tabela com título em cada linha (trilha, Biblioteca e disciplinas)
+- **A marca:** uma `\` no primeiro título diz que a primeira coluna também é de títulos. O leitor de tela passa a dizer a linha junto com o valor.
+- **Canto vazio:** `| \ | Pilha | Fila |`. A `\` não aparece na página.
+- **Canto com nome:** `| De \ para | pronta | entregue |`. O texto aparece como está.
+- **Sem a marca,** a tabela é comum. O teste está em `tests/guias.test.ts`.
+
 ## Trilha de aulas: pasta `content/learn-tech/fundamentos-da-web/`
 - **Não é recurso da API:** nada em `/v1` nem nos schemas. `npm run copias` gera as páginas prontas em `learn-tech/public/fundamentos-da-web/` e o cartão de `/trilhas` em `src/constants/trilhaWebData.js`. `npm run sitemaps` inclui os endereços.
 - **Lista:** `trilha.json`, com as aulas na ordem (`slug`, `nome`, `resumo`) e `atualizadoEm`.
@@ -56,10 +62,21 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 - **Teste:** `tests/biblioteca.test.ts`.
 - **Fica fora:** código HC, nome de empresa ou pessoa a confirmar e pergunta para o autor.
 
+## Disciplinas: pasta `content/learn-tech/disciplinas-paginas/`
+- **O que é:** uma disciplina inteira, capítulo por capítulo, em páginas prontas. Não é o recurso `disciplina` da API (ADR 14), que lê `content/learn-tech/disciplinas/`. `npm run copias` gera `learn-tech/public/disciplinas/` e o convite de `/trilhas` em `src/constants/disciplinasData.js`. `npm run sitemaps` inclui os endereços.
+- **Lista:** `disciplinas.json`, com `slug`, `nome`, `resumo`, `origem` (a referência da disciplina, só com fatos confirmados) e os capítulos na ordem.
+- **Cada capítulo:** `resumo.md`, `exercicios.md` e `usos-praticos.md`. O `# ` do resumo é o nome do capítulo na lista. Nos exercícios, os grupos são `## ` e cada exercício, `### N. nome`. O que vem de `**Resposta` ou `**Resolução` em diante fica recolhido: nada que resolva o exercício vem antes. Um bloco ```tela é o que o programa mostra. Um bloco ```classe é a caixa de um diagrama de classes: nome, campos e métodos, separados por `---`.
+- **Demonstração:** a do Laboratório com o mesmo slug. Lá, `texto` leva de volta ao capítulo.
+- **Programas inteiros:** pasta `programas/` do capítulo, só depois de compilados e testados na CI do repositório deles. Sem ela, a página avisa que eles ainda vêm. Arquivo que só existe no enunciado, como o `main.cpp` de um exercício, vai em `exemplos`, no `disciplinas.json`, e não conta. Aceita `.c`, `.h`, `.cpp`, `.java`, `.mjs` e `.sql`. Cada parte liga os programas que cita, e o aviso fica nos exercícios ou, se eles não citam nenhum, na primeira parte que cita. Programa da pasta que nenhum texto cita é erro, menos os `.h`.
+- **Teste:** `tests/disciplinas-paginas.test.ts`.
+- **Fica fora:** caminho de rascunho, nome de colega ou professor e trabalho em grupo.
+
 ## Laboratório: pasta `content/learn-tech/laboratorio/`
 - **O que é:** demonstrações para avançar passo a passo, em páginas prontas, fora da API. `npm run copias` gera `learn-tech/public/laboratorio/` e o convite de `/aprender` em `src/constants/laboratorioData.js`. `npm run sitemaps` inclui os endereços.
-- **Lista:** `laboratorio.json`, com os temas na ordem e, em cada demonstração, `slug`, `nome`, `resumo` e `motor`, o nome global que o script cria, com `cenas` e `rodar(nome)`.
+- **Lista:** `laboratorio.json`, com os temas na ordem e, em cada demonstração, `slug`, `nome`, `resumo` e `motor`, o nome global que o script cria, com `cenas` e `rodar(nome)`. A demonstração de um capítulo tem também `texto`, com o nome e o endereço dele.
 - **Cada demonstração:** uma pasta com `index.html`, que abre com dois cliques e sem servidor, e os scripts ao lado: o motor e o `pagina.js`, que liga os botões. Na página, só `<script src="nome.js"></script>`, depois do `</main>`; o gerador recusa o resto. O gerador põe o cabeçalho e o rodapé do site e troca os endereços.
+- **No celular (demonstração de capítulo):** o passo é o último da área, também no HTML, e fica preso no pé da tela, a tabela que cresce mostra as últimas linhas e rola por dentro, e a página rola só até o resultado aparecer. O botão "Próximo" aparece já na primeira tela a 320×640 e não pode mudar de lugar entre dois cliques. Nas demonstrações sem tabela que cresce, o que vem antes do passo fica em `.area`, e o passo se prende à página inteira. Sem tabela que cresce, `fotografar()` guarda o desenho antes do passo, e `acompanhar(antes)` leva a página até o que mudou.
+- **Classes:** nenhuma pode ter o nome de uma classe do site (`pagina.css`, `biblioteca.css`), que mudaria o desenho. O teste fica no `learn-tech`.
 - **Teste:** `tests/laboratorio.test.ts`.
 - **Fica fora:** nome ou código de disciplina, link para rascunho e trabalho em grupo.
 

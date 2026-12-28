@@ -10,7 +10,7 @@
 # Onde o código roda
 
 ## Front-end e back-end
-| | Front-end | Back-end |
+| \ | Front-end | Back-end |
 |---|---|---|
 | Roda | no navegador de cada pessoa | no servidor |
 | Cuida de | mostrar e reagir | regras, dados, permissões |

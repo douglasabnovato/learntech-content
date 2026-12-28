@@ -74,7 +74,7 @@ Outros são só de alguns elementos: `href` é do link, `src` é da imagem. Algu
 # Bloco e em linha
 Sem CSS, cada elemento tem um jeito de ocupar a página:
 
-| | Bloco | Em linha |
+| \ | Bloco | Em linha |
 |---|---|---|
 | Começa linha nova | sim | não |
 | Largura | toda a disponível | só a do conteúdo |

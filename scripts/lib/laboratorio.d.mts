@@ -12,6 +12,8 @@ export interface Demonstracao {
   nome: string;
   resumo: string;
   motor: string;
+  /* O capítulo de que a demonstração faz parte, se houver. */
+  texto?: { nome: string; caminho: string };
   tema: string;
   pagina: Pagina;
   arquivos: { nome: string; texto: string }[];

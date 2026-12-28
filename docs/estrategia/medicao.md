@@ -23,7 +23,21 @@
 
 Notas de 0 a 5 em cada critério, ponderadas pelo peso.
 
-## Recomendação
+## Revisão de 27/12/2026: GoatCounter
+
+**Recomendação nova: GoatCounter.** A de 20/11, logo abaixo, fica como registro. A escolha continua sendo do autor ([learntech-content#24](https://github.com/douglasabnovato/learntech-content/issues/24)).
+
+- **O que mudou:** desde 25/12/2026 existe uma conta no GoatCounter. O ponto contra ele era exigir conta nova, e a diferença era pequena (4,6 a 4,3).
+- **Vantagem:** o mesmo lugar para os sites do learnTECH e para os outros projetos do autor.
+- **Custo:** o serviço é gratuito para uso público razoável, e site pessoal ou empresa pequena e média pode ([termos](https://www.goatcounter.com/help/terms)). A condição "não comercial" da tabela acima não aparece nessa página.
+- **Vários sites:** dá para criar um site por domínio na mesma conta ([domínios](https://www.goatcounter.com/help/domains)). Num painel só, o `/` dos quatro sites viraria a mesma linha; nesse caso, um nome curto vai antes do caminho (`career/…`).
+- **O que se perde:** o Cloudflare mede o desempenho em visitas reais, e o GoatCounter não. O critério 7 segue medido pelo Lighthouse.
+- **O que ele não mede:** retorno de um dia ou de um mês para o outro. A mesma pessoa só é reconhecida por 8 horas, sem cookie ([sessões](https://www.goatcounter.com/help/sessions)). Por isso a métrica do tools muda em [`hipoteses.md`](hipoteses.md).
+- **Não confirmado:** se o painel compara eventos e visitas na mesma base. Conferir no primeiro mês.
+
+O passo a passo do fim deste arquivo é o do Cloudflare. O do GoatCounter entra depois da escolha.
+
+## Recomendação de 20/11/2026
 
 **Cloudflare Web Analytics.** Não cria conta nova, não usa cookie, tem painel pronto e ainda mede o desempenho real no celular (Core Web Vitals), o que ajuda o critério 7 do MVP. O limite de 10 sites fora do proxy cobre os 4 sites com folga.
 

@@ -7,7 +7,7 @@
 **O que foi lido.** Um projeto de estudo inteiro e quatro páginas da documentação oficial, em 26/12/2026.
 
 ## Ficha
-| | |
+| \ | |
 |---|---|
 | O que faz | lista, busca, cria, edita e apaga registros, sem você desenhar as telas |
 | Licença | MIT: pode usar, mudar e vender, mantendo o aviso de autoria |
@@ -41,7 +41,7 @@ A confusão entre a segunda e a terceira é a falha mais comum: esconder não é
 ## Exemplo completo: o painel de um sebo
 Um sebo tem três papéis. As regras, antes de qualquer código:
 
-| | livro: ver | livro: editar | livro: apagar | pessoa: ver | pessoa: editar |
+| \ | livro: ver | livro: editar | livro: apagar | pessoa: ver | pessoa: editar |
 |---|---|---|---|---|---|
 | caixa | sim | não | não | não | não |
 | estoque | sim | sim | não | não | não |

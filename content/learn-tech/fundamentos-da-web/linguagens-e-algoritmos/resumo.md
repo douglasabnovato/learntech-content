@@ -12,7 +12,7 @@
 ## Para o computador e para a gente
 O processador só entende **código de máquina**: números que dizem o que fazer.
 
-| | Baixo nível | Alto nível |
+| \ | Baixo nível | Alto nível |
 |---|---|---|
 | Exemplo | Assembly | Python, JavaScript, Java |
 | Perto de | processador | linguagem humana |
@@ -28,7 +28,7 @@ Não costumam ser chamadas assim. **HTML** é de marcação: diz o que cada part
 A pergunta rende discussão, e a resposta muda pouco no trabalho: são três ferramentas, e a página usa as três.
 
 ## Compilar e interpretar
-| | Compilar | Interpretar |
+| \ | Compilar | Interpretar |
 |---|---|---|
 | Traduz | o programa todo, antes | durante a execução |
 | Erro de escrita na última linha | aparece antes de começar | pode aparecer no meio, se a leitura for linha a linha |
@@ -84,7 +84,7 @@ Algumas linguagens pedem o tipo, como `int idade = 7;` em Java. Outras descobrem
 
 **Atribuir não é comparar.** `x <- x + 1` quer dizer: calcule a direita e guarde na esquerda.
 
-| | Português | Python | JavaScript |
+| \ | Português | Python | JavaScript |
 |---|---|---|---|
 | guardar | `x <- 5` | `x = 5` | `x = 5` |
 | comparar | `x = 5` | `x == 5` | `x === 5` |

@@ -1,0 +1,1572 @@
+{
+  "titulo": "Disciplinas",
+  "resumo": "Matérias inteiras, do primeiro ao último capítulo: a explicação, os exercícios com resposta, os usos na prática e uma demonstração para mexer.",
+  "atualizadoEm": "2026-12-26",
+  "disciplinas": [
+    {
+      "slug": "algoritmos",
+      "nome": "Algoritmos",
+      "resumo": "Os primeiros programas, em C, para quem nunca programou: guardar valores, decidir, repetir, dividir em funções e organizar dados.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.",
+      "capitulos": [
+        {
+          "slug": "dados-entrada-e-saida",
+          "nome": "Dados, entrada e saída",
+          "resumo": "O que é um programa, como guardar valores em variáveis, fazer contas, ler do teclado e mostrar na tela."
+        },
+        {
+          "slug": "funcoes",
+          "nome": "Funções",
+          "resumo": "Dividir o programa em partes com nome, que recebem valores, trabalham e devolvem uma resposta."
+        },
+        {
+          "slug": "decidir-e-repetir",
+          "nome": "Decidir e repetir",
+          "resumo": "Escolher um caminho com if e switch, e repetir com while, do e for, sem cair no laço que nunca acaba."
+        },
+        {
+          "slug": "vetores",
+          "nome": "Vetores",
+          "resumo": "Muitos valores do mesmo tipo com um nome só: percorrer, procurar, contar e não passar do fim."
+        },
+        {
+          "slug": "strings",
+          "nome": "Strings",
+          "resumo": "Como o C guarda um texto, por que ele termina com um sinal próprio e como comparar, copiar e juntar."
+        },
+        {
+          "slug": "matrizes",
+          "nome": "Matrizes",
+          "resumo": "Tabelas com linhas e colunas: somar cada uma, seguir a diagonal, girar e olhar os vizinhos."
+        },
+        {
+          "slug": "estruturas",
+          "nome": "Estruturas",
+          "resumo": "Fichas que juntam valores diferentes da mesma coisa: criar, copiar, comparar e guardar várias num vetor."
+        }
+      ]
+    },
+    {
+      "slug": "principio-de-desenvolvimento-de-algoritmos",
+      "nome": "Princípio de Desenvolvimento de Algoritmos",
+      "resumo": "Planejar antes do código, consertar um programa antigo e saber o que uma rotina pode mudar, na sorveteria da Dalva.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Princípio de Desenvolvimento de Algoritmos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "escreva-primeiro-em-portugues",
+          "nome": "Escreva primeiro em português",
+          "resumo": "Da frase ao pseudocódigo, e dele ao código, com a tabela que confere tudo à mão."
+        },
+        {
+          "slug": "o-programa-de-ontem",
+          "nome": "O programa de ontem",
+          "resumo": "Consertar um programa que alguém usa: repetir o erro, encolher, mudar uma coisa e guardar o caso."
+        },
+        {
+          "slug": "quem-pode-mexer-na-minha-caixa",
+          "nome": "Quem pode mexer na minha caixa?",
+          "resumo": "Cópia ou endereço: por que uma rotina que só olha pode mudar a lista dos outros."
+        }
+      ]
+    },
+    {
+      "slug": "estrutura-de-dados-1",
+      "nome": "Estrutura de Dados I",
+      "resumo": "Como guardar dados na memória para achar, inserir e pôr em ordem depressa, com exemplos em C++. Para quem já fez Algoritmos.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.",
+      "capitulos": [
+        {
+          "slug": "introducao-e-complexidade",
+          "nome": "Introdução ao C++ e complexidade",
+          "resumo": "Tipos, leitura e arquivos em C++, e como contar o trabalho de um algoritmo sem usar relógio."
+        },
+        {
+          "slug": "recursividade",
+          "nome": "Recursividade",
+          "resumo": "Resolver um problema com uma versão menor dele: caso base, pilha de chamadas e quando evitar."
+        },
+        {
+          "slug": "ponteiros",
+          "nome": "Ponteiros e alocação dinâmica",
+          "resumo": "Guardar endereços, mudar variáveis de outra função, pedir memória com new e devolver com delete."
+        },
+        {
+          "slug": "tipos-abstratos-de-dados",
+          "nome": "Tipos abstratos de dados",
+          "resumo": "Juntar dados e operações numa classe, e proteger o que fica por dentro.",
+          "exemplos": [
+            "main.cpp"
+          ]
+        },
+        {
+          "slug": "matriz-esparsa",
+          "nome": "Matrizes e matriz esparsa",
+          "resumo": "Guardar uma matriz numa fila de posições, com fórmula ou só com o que não é zero."
+        },
+        {
+          "slug": "listas",
+          "nome": "Listas",
+          "resumo": "Guardar valores em ordem, na memória seguida ou com setas, e saber quanto custa cada operação."
+        },
+        {
+          "slug": "pilhas-e-filas",
+          "nome": "Pilhas e filas",
+          "resumo": "Duas listas com regra: na pilha, sai o último que entrou; na fila, o primeiro."
+        },
+        {
+          "slug": "arvores",
+          "nome": "Árvores",
+          "resumo": "Nós com vários filhos, os quatro percursos e a árvore de busca, que descarta um lado a cada comparação."
+        },
+        {
+          "slug": "heaps",
+          "nome": "Heaps",
+          "resumo": "Deixar o maior sempre à mão, com uma árvore guardada num vetor."
+        },
+        {
+          "slug": "grafos",
+          "nome": "Grafos",
+          "resumo": "Coisas e ligações: guardar em matriz ou em listas, e percorrer sem dar voltas."
+        },
+        {
+          "slug": "introducao-a-ordenacao",
+          "nome": "Introdução à ordenação",
+          "resumo": "Bolha, seleção, inserção e Shell: como cada um põe em ordem e quanto trabalha."
+        }
+      ]
+    },
+    {
+      "slug": "laboratorio-de-programacao-1",
+      "nome": "Laboratório de Programação I",
+      "resumo": "Problemas pequenos em C para trabalhar menos: escolher, contar, sortear, ordenar e procurar. Para quem já fez Algoritmos.",
+      "origem": "Conteúdo criado a partir do material da disciplina de Laboratório de Programação I (DCC120) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "maior-e-menor",
+          "nome": "Maior e menor",
+          "resumo": "Achar o maior, o menor e o segundo maior, e contar as comparações para saber qual jeito trabalha menos."
+        },
+        {
+          "slug": "tentar-e-voltar-atras",
+          "nome": "Tentar e voltar atrás",
+          "resumo": "Fazer uma escolha, seguir e desfazer se não deu: o passeio do cavalo, as rainhas e a soma que falta."
+        },
+        {
+          "slug": "so-os-k-primeiros-e-o-sorteio-justo",
+          "nome": "Só os k primeiros e o sorteio justo",
+          "resumo": "Achar os dez primeiros sem ordenar todos, montar um placar e embaralhar sem favorecer ninguém."
+        },
+        {
+          "slug": "contagem-e-radix",
+          "nome": "Contagem e radix",
+          "resumo": "Ordenar sem comparar um valor com o outro, e testar um programa com outro programa."
+        },
+        {
+          "slug": "hash-perfeito",
+          "nome": "Hash perfeito",
+          "resumo": "Quando as chaves não mudam, escolher uma conta em que duas nunca caem no mesmo lugar."
+        },
+        {
+          "slug": "grafos-em-uso",
+          "nome": "Grafos em uso",
+          "resumo": "Pôr tarefas em ordem, juntar grupos, ligar pontos gastando pouco e sair de um labirinto."
+        },
+        {
+          "slug": "quicksort-externo",
+          "nome": "Quicksort externo",
+          "resumo": "Ordenar o que não cabe na memória, sem gastar o espaço de uma cópia no disco."
+        }
+      ]
+    },
+    {
+      "slug": "laboratorio-de-programacao-2",
+      "nome": "Laboratório de Programação II",
+      "resumo": "A parte prática de Estrutura de Dados I: programas maiores em C++, com listas, pilhas, filas, árvores e classes que cuidam da memória.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Laboratório de Programação II (DCC121) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "do-pseudocodigo-ao-cpp",
+          "nome": "Do pseudocódigo ao C++",
+          "resumo": "Traduzir cada comando, ler até um valor que encerra, partir textos e juntar vários arquivos num programa.",
+          "exemplos": [
+            "main.cpp",
+            "textos.cpp",
+            "chuva.cpp",
+            "controle.cpp",
+            "sqlite3.c"
+          ]
+        },
+        {
+          "slug": "recursao-ponteiros-e-memoria",
+          "nome": "Recursão, ponteiros e memória",
+          "resumo": "Recursão sobre um vetor sem copiar nada, três formas de trocar e um vetor que cresce durante a leitura."
+        },
+        {
+          "slug": "tads-que-cuidam-de-memoria",
+          "nome": "TADs que cuidam de memória",
+          "resumo": "Uma classe que pede, copia, passa adiante e devolve a própria memória, e a que não precisa de nada disso."
+        },
+        {
+          "slug": "listas-partir-e-ordenar",
+          "nome": "Listas: partir e ordenar",
+          "resumo": "Cortar uma lista em duas, ordenar mudando só as setas, tirar repetidos e descobrir se ela tem fim."
+        },
+        {
+          "slug": "pilhas-e-filas-em-uso",
+          "nome": "Pilhas e filas em uso",
+          "resumo": "Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência."
+        },
+        {
+          "slug": "arvores-mudar-medir-achar",
+          "nome": "Árvores: mudar, medir, achar",
+          "resumo": "Espelhar, medir cada nível, achar um caminho e tirar o menor sem perder o filho dele."
+        }
+      ]
+    },
+    {
+      "slug": "estrutura-de-dados-2",
+      "nome": "Estrutura de Dados II",
+      "resumo": "O que vem depois das listas e das árvores simples: tabelas hash, árvores que se equilibram, dados em disco, mapas, busca em textos e compressão, em C++.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quicksort-e-timsort",
+          "nome": "Quicksort e Timsort",
+          "resumo": "Duas ordenações usadas de verdade: uma separa em volta de um valor, e a outra aproveita o que já está em ordem."
+        },
+        {
+          "slug": "hashing-funcoes-e-colisoes",
+          "nome": "Hashing: funções e colisões",
+          "resumo": "Achar uma chave sem procurar: a conta que dá a posição, o que fazer quando duas caem juntas e o sorteio da função."
+        },
+        {
+          "slug": "hashing-que-cresce",
+          "nome": "Hashing que cresce",
+          "resumo": "Aumentar a tabela sem mudar tudo de lugar, com um diretório de bits ou um balde por vez."
+        },
+        {
+          "slug": "heaps-que-se-juntam",
+          "nome": "Heaps que se juntam",
+          "resumo": "Unir duas filas de prioridade depressa, com o heap esquerdista e o binomial."
+        },
+        {
+          "slug": "arvores-que-se-equilibram",
+          "nome": "Árvores que se equilibram",
+          "resumo": "AVL, rubro-negra e splay: três jeitos de girar os nós para a árvore não virar uma fila."
+        },
+        {
+          "slug": "arvore-b-e-intercalacao-de-arquivos",
+          "nome": "Árvore B e intercalação de arquivos",
+          "resumo": "Dados que não cabem na memória: árvores B e B+, com nós grandes, e a junção de vários arquivos em ordem."
+        },
+        {
+          "slug": "quadtree-de-pontos-e-arvore-r",
+          "nome": "Quadtree de pontos e árvore R",
+          "resumo": "Procurar num mapa: cortar o espaço em quatro, guardar polígonos e juntar objetos vizinhos em caixas."
+        },
+        {
+          "slug": "tries",
+          "nome": "Tries",
+          "resumo": "Guardar palavras letra por letra, para completar o que a pessoa começou a digitar."
+        },
+        {
+          "slug": "achar-um-texto",
+          "nome": "Achar um texto",
+          "resumo": "Procurar uma palavra num texto grande, com seis buscas que evitam trabalho repetido."
+        },
+        {
+          "slug": "comprimir-e-indexar",
+          "nome": "Comprimir e indexar",
+          "resumo": "Escrever o mesmo texto com menos bits, por letras ou por palavras, e montar o índice de uma busca."
+        }
+      ]
+    },
+    {
+      "slug": "orientacao-a-objetos",
+      "nome": "Orientação a Objetos",
+      "resumo": "Programas feitos de objetos que se ajudam: classes, herança, interfaces, exceções, coleções, threads e banco de dados, em Java.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "classes-e-objetos",
+          "nome": "Classes e objetos",
+          "resumo": "Juntar os dados e as funções que cuidam deles, com construtor, referência e proteção."
+        },
+        {
+          "slug": "objetos-que-trabalham-juntos",
+          "nome": "Objetos que trabalham juntos",
+          "resumo": "Vetores e listas de objetos: guardar, procurar, somar e tirar."
+        },
+        {
+          "slug": "heranca-e-polimorfismo",
+          "nome": "Herança e polimorfismo",
+          "resumo": "Uma classe que começa com o que outra já tem, e a mesma chamada que roda métodos diferentes."
+        },
+        {
+          "slug": "classes-abstratas-e-interfaces",
+          "nome": "Classes abstratas e interfaces",
+          "resumo": "Deixar uma parte por escrever, prometer um contrato e ler um diagrama de classes."
+        },
+        {
+          "slug": "excecoes",
+          "nome": "Exceções",
+          "resumo": "O caminho de um erro pelo programa, e quem deve cuidar dele."
+        },
+        {
+          "slug": "colecoes-e-genericos",
+          "nome": "Coleções e genéricos",
+          "resumo": "Lista, conjunto e mapa: qual escolher, como comparar e como pôr em ordem."
+        },
+        {
+          "slug": "do-arquivo-ao-programa",
+          "nome": "Do arquivo ao programa",
+          "resumo": "O que o Java faz com o seu código: compilar, rodar, converter valores e cuidar de textos."
+        },
+        {
+          "slug": "funcoes-como-valores-e-fluxos",
+          "nome": "Funções como valores e fluxos",
+          "resumo": "Passar uma função adiante e escolher, transformar e agrupar itens sem escrever o laço."
+        },
+        {
+          "slug": "threads",
+          "nome": "Threads",
+          "resumo": "Duas partes do programa ao mesmo tempo, com trava, espera e os erros que só aparecem às vezes."
+        },
+        {
+          "slug": "objetos-no-banco-de-dados",
+          "nome": "Objetos no banco de dados",
+          "resumo": "Do objeto à linha da tabela e de volta, com comandos seguros e transações."
+        },
+        {
+          "slug": "dividir-o-trabalho-entre-os-objetos",
+          "nome": "Dividir o trabalho entre os objetos",
+          "resumo": "Quem deve fazer o quê: delegação, coesão e acoplamento."
+        }
+      ]
+    },
+    {
+      "slug": "contas-do-dia-a-dia",
+      "nome": "Contas do dia a dia",
+      "resumo": "Equações, porcentagem, regra de três, juros e função de segundo grau, com as contas de uma banda de música.",
+      "origem": "Conteúdo criado a partir do estudo dos cursos complementares do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quanto-custa-a-viagem",
+          "nome": "Quanto custa a viagem?",
+          "resumo": "Equações do primeiro grau: achar o número que falta, tratando os dois lados da conta como uma balança."
+        },
+        {
+          "slug": "dez-por-cento-de-que",
+          "nome": "Dez por cento de quê?",
+          "resumo": "Porcentagem, razão e proporção: a base muda tudo, e subir 10% e descer 10% não volta ao começo."
+        },
+        {
+          "slug": "mais-gente-menos-dias",
+          "nome": "Mais gente, menos dias",
+          "resumo": "Regra de três direta, inversa e composta, e os casos em que ela não serve."
+        },
+        {
+          "slug": "o-preco-de-pagar-depois",
+          "nome": "O preço de pagar depois",
+          "resumo": "Juros simples e compostos, e como achar a taxa escondida num parcelamento."
+        },
+        {
+          "slug": "o-preco-que-rende-mais",
+          "nome": "O preço que rende mais",
+          "resumo": "Função de segundo grau: por que a curva vira, onde fica o vértice e o que o delta avisa."
+        }
+      ]
+    },
+    {
+      "slug": "algoritmos-e-complexidade",
+      "nome": "Algoritmos e Complexidade",
+      "resumo": "Contar passos, buscar, ordenar, descer em árvores e achar caminhos, com o dia a dia de um banco de alimentos.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Algoritmos e Complexidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "a-mesma-resposta-com-menos-contas",
+          "nome": "A mesma resposta, com menos contas",
+          "resumo": "Contar passos em vez de segundos, e guardar uma soma para não fazê-la de novo."
+        },
+        {
+          "slug": "o-que-acontece-quando-dobra",
+          "nome": "O que acontece quando dobra",
+          "resumo": "As formas de crescimento: o que acontece com o trabalho quando a quantidade dobra."
+        },
+        {
+          "slug": "caixa-dentro-de-caixa",
+          "nome": "Caixa dentro de caixa",
+          "resumo": "Recursão: o caso base, a pilha de chamadas e a Torre de Hanói."
+        },
+        {
+          "slug": "jogar-metade-fora",
+          "nome": "Jogar metade fora",
+          "resumo": "A busca que elimina metade a cada olhada e acha a fronteira entre o não e o sim."
+        },
+        {
+          "slug": "por-em-ordem-uma-caixa-por-vez",
+          "nome": "Pôr em ordem, uma caixa por vez",
+          "resumo": "Bolha, seleção e inserção, e o que acontece com os empates."
+        },
+        {
+          "slug": "por-em-ordem-em-pedacos",
+          "nome": "Pôr em ordem, em pedaços",
+          "resumo": "Intercalação e quicksort: dividir para comparar menos, e o pior caso de cada um."
+        },
+        {
+          "slug": "procurar-descendo",
+          "nome": "Procurar descendo",
+          "resumo": "A árvore de busca, os três percursos e a ordem de chegada que faz dela uma fila."
+        },
+        {
+          "slug": "a-arvore-que-nao-entorta",
+          "nome": "A árvore que não entorta",
+          "resumo": "A AVL: medir o balanço de cada nó e girar para manter a altura baixa."
+        },
+        {
+          "slug": "pontos-e-ligacoes",
+          "nome": "Pontos e ligações",
+          "resumo": "Grafos: quem está ligado a quem, busca em largura, busca em profundidade e graus."
+        },
+        {
+          "slug": "o-caminho-mais-barato-e-a-volta-completa",
+          "nome": "O caminho mais barato e a volta completa",
+          "resumo": "O método de Dijkstra para chegar, e por que dar a volta por todos é muito mais difícil."
+        }
+      ]
+    },
+    {
+      "slug": "analise-de-dados",
+      "nome": "Análise de Dados",
+      "resumo": "Limpar, resumir, desenhar, comparar e decidir, com os números de uma papelaria de bairro.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Análise de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-caderno-da-papelaria",
+          "nome": "O caderno da papelaria",
+          "resumo": "Tipos de dado e faxina: o que fazer com o vazio, o repetido e o valor estranho."
+        },
+        {
+          "slug": "o-cliente-do-meio",
+          "nome": "O cliente do meio",
+          "resumo": "Média, mediana, desvio e quartis: que resumo uma venda grande consegue puxar."
+        },
+        {
+          "slug": "um-desenho-antes-da-conta",
+          "nome": "Um desenho antes da conta",
+          "resumo": "Escolher o gráfico certo e reconhecer o que engana, como o eixo cortado."
+        },
+        {
+          "slug": "separar-antes-de-comparar",
+          "nome": "Separar antes de comparar",
+          "resumo": "O paradoxo de Simpson: quando o total diz o contrário de cada parte."
+        },
+        {
+          "slug": "perguntar-a-poucos",
+          "nome": "Perguntar a poucos",
+          "resumo": "Amostra, sorteio e viés: por que cem pessoas sorteadas valem mais que mil da página."
+        },
+        {
+          "slug": "quanto-pode-ser-sorte",
+          "nome": "Quanto pode ser sorte",
+          "resumo": "Erro padrão e intervalo de confiança: dizer a média com a margem dela."
+        },
+        {
+          "slug": "a-promocao-funcionou",
+          "nome": "A promoção funcionou?",
+          "resumo": "Teste de hipótese feito com embaralhadas: quando uma diferença é rara demais para ser sorte."
+        },
+        {
+          "slug": "uma-reta-entre-os-pontos",
+          "nome": "Uma reta entre os pontos",
+          "resumo": "Regressão: ler a inclinação, medir o erro e não usar a reta longe do que foi medido."
+        },
+        {
+          "slug": "do-numero-a-decisao",
+          "nome": "Do número à decisão",
+          "resumo": "Comparar escolhas pelo lucro médio e pelo pior caso, e contar o resultado sem jargão."
+        }
+      ]
+    },
+    {
+      "slug": "arquitetura-de-computadores",
+      "nome": "Arquitetura de Computadores",
+      "resumo": "Do que há dentro da caixa às instruções do processador, com o placar eletrônico de uma quadra de bairro.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Arquitetura de Computadores do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-que-ha-dentro-da-caixa",
+          "nome": "O que há dentro da caixa",
+          "resumo": "Cinco papéis em qualquer computador, e como escolher a caixa pelo que ela precisa fazer."
+        },
+        {
+          "slug": "contar-com-dois-dedos",
+          "nome": "Contar com dois dedos",
+          "resumo": "Bases, a soma com “vai um” e a Base64: a mesma conta no relógio e no computador."
+        },
+        {
+          "slug": "letras-tambem-sao-numeros",
+          "nome": "Letras também são números",
+          "resumo": "Como letras, cores e tamanhos viram bytes, e por que o mesmo nome tem três tamanhos."
+        },
+        {
+          "slug": "sim-nao-e-ou",
+          "nome": "Sim, não, e, ou",
+          "resumo": "Sete portas, oito luzes num byte e a máscara que muda só o que interessa."
+        },
+        {
+          "slug": "portas-que-somam",
+          "nome": "Portas que somam",
+          "resumo": "Encurtar uma regra sem quebrar, somar só com portas e guardar um bit."
+        },
+        {
+          "slug": "muitas-maos-no-mesmo-servico",
+          "nome": "Muitas mãos no mesmo serviço",
+          "resumo": "Quantas pessoas, ou núcleos, chamar antes que mais gente comece a atrapalhar."
+        },
+        {
+          "slug": "poucas-instrucoes-ou-muitas",
+          "nome": "Poucas instruções ou muitas",
+          "resumo": "CISC e RISC, o preço de ir à memória e por que um programa pronto não abre em outra máquina."
+        }
+      ]
+    },
+    {
+      "slug": "dos-unix-e-linux",
+      "nome": "DOS, UNIX e Linux",
+      "resumo": "De onde vieram três famílias de sistemas, o que ficou delas no seu computador e a ideia de ligar programas pequenos no terminal.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Introdução a Sistemas Operacionais do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "dos-unix-e-linux-tres-decisoes-antigas-que-voce-usa-hoje",
+          "nome": "DOS, UNIX e Linux: três decisões antigas que você usa hoje",
+          "resumo": "UNIX, DOS e Linux responderam a perguntas diferentes, e as respostas ainda aparecem nos nomes de arquivo, nas permissões e no terminal."
+        }
+      ]
+    },
+    {
+      "slug": "introducao-ao-linux",
+      "nome": "Introdução ao Linux",
+      "resumo": "Da escolha da distribuição ao dia a dia: instalar sem perder nada, usar a janela e o terminal, escrever, calcular e guardar cópias.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Introdução ao Linux do Programa de Universalização da Informática da UFJF, em 2012. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "escolher-e-instalar-sem-perder-o-que-ja-existe",
+          "nome": "Escolher e instalar, sem perder o que já existe",
+          "resumo": "Que Linux escolher, como testar sem apagar nada, conferir o que baixou e instalar ao lado do Windows."
+        },
+        {
+          "slug": "a-janela-e-o-terminal-lado-a-lado",
+          "nome": "A janela e o terminal, lado a lado",
+          "resumo": "As pastas do Linux, os comandos do dia a dia e quando o terminal ganha do mouse."
+        },
+        {
+          "slug": "documento-planilha-e-apresentacao",
+          "nome": "Documento, planilha e apresentação",
+          "resumo": "Estilos no texto, endereços na planilha e slide mestre: dizer o que cada coisa é, para mudar tudo de uma vez."
+        },
+        {
+          "slug": "correio-filtros-e-copia-na-nuvem",
+          "nome": "Correio, filtros e cópia na nuvem",
+          "resumo": "Arrumar o correio com filtros, na ordem certa, e saber por que uma pasta sincronizada não é uma cópia."
+        }
+      ]
+    },
+    {
+      "slug": "introducao-a-computacao",
+      "nome": "Introdução à Ciência da Computação",
+      "resumo": "O que quase todo curso supõe que alguém já explicou: texto em bytes, tradução de programas, linguagens, compactação, padrões e fontes.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Introdução à Ciência da Computação do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "por-que-acao-virou-outra-palavra",
+          "nome": "Por que \"ação\" virou \"aÃ§Ã£o\"",
+          "resumo": "O arquivo só tem números: como cada letra vira bytes, por que o texto entorta e como desentortar sem perder nada."
+        },
+        {
+          "slug": "a-mesma-conta-em-quatro-alturas",
+          "nome": "A mesma conta em quatro alturas",
+          "resumo": "Do pedido ao chip: o que é traduzir, compilar e interpretar, com uma máquina de pilha que cabe no papel."
+        },
+        {
+          "slug": "cada-linguagem-nasceu-de-uma-dor",
+          "nome": "Cada linguagem nasceu de uma dor",
+          "resumo": "Por que há tantas linguagens, o que cada uma quis resolver e como escolher uma sem seguir a moda."
+        },
+        {
+          "slug": "dizer-o-mesmo-com-menos",
+          "nome": "Dizer o mesmo com menos",
+          "resumo": "Por que um texto repetido encolhe e um sorteado não, com o código de Huffman feito à mão."
+        },
+        {
+          "slug": "quem-leva-leite-leva-pao",
+          "nome": "Quem leva leite leva pão?",
+          "resumo": "Achar um padrão é fácil. Saber se ele vale pede comparar com o comum e contar quantas vezes se procurou."
+        },
+        {
+          "slug": "ler-fichar-e-dizer-de-onde-veio",
+          "nome": "Ler, fichar e dizer de onde veio",
+          "resumo": "Anotar sem misturar a voz do autor com a sua, ler em três tempos e citar com origem."
+        }
+      ]
+    },
+    {
+      "slug": "redes-de-computadores",
+      "nome": "Redes de Computadores",
+      "resumo": "Como computadores que não se conhecem entregam dados por uma rede que perde pacotes: espera, janela, rotas, sockets, segredo e movimento.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Redes de Computadores do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quanto-tempo-esperar-por-uma-resposta",
+          "nome": "Quanto tempo esperar por uma resposta",
+          "resumo": "Como o TCP decide a hora de desistir e mandar de novo, e como pôr tempo máximo nos seus programas."
+        },
+        {
+          "slug": "nao-espere-na-porta",
+          "nome": "Não espere na porta",
+          "resumo": "Por que uma linha rápida pode andar devagar: a janela, a ida e volta, e a escolha entre TCP e UDP."
+        },
+        {
+          "slug": "a-estrada-e-de-todos",
+          "nome": "A estrada é de todos",
+          "resumo": "Como milhões de computadores dividem a rede sem combinar nada: subir devagar, cair depressa."
+        },
+        {
+          "slug": "ninguem-tem-o-mapa-inteiro",
+          "nome": "Ninguém tem o mapa inteiro",
+          "resumo": "Como um pacote acha o caminho: faixas de endereço, tabelas, mapa ou boato, grupos e NAT."
+        },
+        {
+          "slug": "falar-um-de-cada-vez-e-perceber-o-ruido",
+          "nome": "Falar um de cada vez, e perceber o ruído",
+          "resumo": "O último metro da rede: conferir se chegou inteiro, decidir quem fala, e por que o Wi-Fi é diferente."
+        },
+        {
+          "slug": "onde-termina-a-mensagem",
+          "nome": "Onde termina a mensagem?",
+          "resumo": "Programar com TCP e UDP: o TCP entrega bytes, e quem marca o fim de cada mensagem é você."
+        },
+        {
+          "slug": "combinar-um-segredo-em-voz-alta",
+          "nome": "Combinar um segredo em voz alta",
+          "resumo": "Como dois desconhecidos combinam uma chave com todo mundo ouvindo, e por que ainda falta a assinatura."
+        },
+        {
+          "slug": "a-conversa-por-tras-do-botao",
+          "nome": "A conversa por trás do botão",
+          "resumo": "Correio, FTP e gerência de rede por dentro: comandos curtos, números de resposta e bytes."
+        },
+        {
+          "slug": "o-endereco-que-anda",
+          "nome": "O endereço que anda",
+          "resumo": "Por que a chamada não cai no ônibus e congela ao sair do Wi-Fi: células, troca de antena e IP móvel."
+        }
+      ]
+    },
+    {
+      "slug": "algoritmos-if",
+      "nome": "Algoritmos (IF)",
+      "resumo": "Como descobrir que um programa está errado, sortear sem favorecer ninguém e ir do pedido ao código, com programas de quem estava aprendendo.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Algoritmos e Estruturas de Dados do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016 e 2017. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-programa-rodou-esta-certo",
+          "nome": "O programa rodou. Está certo?",
+          "resumo": "Como escolher o teste antes de rodar, e uma coleção de erros reais que não davam nenhuma mensagem."
+        },
+        {
+          "slug": "o-dado-viciado",
+          "nome": "O dado viciado",
+          "resumo": "Por que um dado feito com o resto da divisão favorece algumas faces, como provar e como sortear direito."
+        },
+        {
+          "slug": "do-enunciado-ao-programa-uma-eleicao",
+          "nome": "Do enunciado ao programa: uma eleição",
+          "resumo": "Do pedido em português ao programa pronto, com as perguntas que o enunciado não respondeu."
+        }
+      ]
+    },
+    {
+      "slug": "logica-computacional",
+      "nome": "Lógica Computacional",
+      "resumo": "Bases numéricas, contas em binário, tabelas-verdade e portas lógicas, para entender o que o computador faz com 0 e 1.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Lógica Computacional do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-mesmo-numero-com-outra-roupa",
+          "nome": "O mesmo número, com outra roupa",
+          "resumo": "Binário, octal, decimal e hexadecimal: quanto vale cada casa, e como passar de um para o outro na mão."
+        },
+        {
+          "slug": "somar-ate-dar-a-volta",
+          "nome": "Somar até dar a volta",
+          "resumo": "Números negativos em complemento de 2, a soma que serve para tudo e o que acontece quando não cabe."
+        },
+        {
+          "slug": "da-frase-ao-circuito",
+          "nome": "Da frase ao circuito",
+          "resumo": "Da regra em português à tabela-verdade com todos os casos, e da tabela ao código e ao circuito que soma."
+        }
+      ]
+    },
+    {
+      "slug": "analise-de-sistemas-if",
+      "nome": "Análise de Sistemas (IF)",
+      "resumo": "Da primeira conversa ao código que roda: achar as regras, contar os objetivos, dar dono a cada decisão e prever o que não pode.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Análise de Sistemas do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "a-pergunta-que-faltou",
+          "nome": "A pergunta que faltou",
+          "resumo": "Requisito funcional, não funcional e regra de negócio, e como achar as regras que ninguém contou."
+        },
+        {
+          "slug": "casos-de-uso-a-historia-de-cada-objetivo",
+          "nome": "Casos de uso: a história de cada objetivo",
+          "resumo": "O objetivo contado do começo ao fim, com os desvios: o que acontece quando dá errado."
+        },
+        {
+          "slug": "classes-quem-sabe-e-quem-faz",
+          "nome": "Classes: quem sabe e quem faz",
+          "resumo": "Dar um dono a cada regra, ligar as classes e decidir o que guardar e o que calcular."
+        },
+        {
+          "slug": "o-sistema-em-movimento",
+          "nome": "O sistema em movimento",
+          "resumo": "Sequência, estados e atividades: quem fala com quem, o que pode mudar e o que anda junto."
+        }
+      ]
+    },
+    {
+      "slug": "aplicativos-e-utilitarios",
+      "nome": "Aplicativos e Utilitários",
+      "resumo": "Como um jogo funciona por dentro e o que conferir antes de publicar o seu: regras, peças, licenças e teste com pessoas.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Aplicativos Básicos e Utilitários do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quando-isto-faca-aquilo",
+          "nome": "Quando isto, faça aquilo",
+          "resumo": "O jogo como uma lista de regras lida a cada quadro: ritmo, pulo, batida e a ordem das regras."
+        },
+        {
+          "slug": "inspirado-em-e-nao-copiado-de",
+          "nome": "Inspirado em, e não copiado de",
+          "resumo": "O que é ideia e o que tem dono, como ler uma licença e como testar um jogo com pessoas."
+        }
+      ]
+    },
+    {
+      "slug": "banco-de-dados-if",
+      "nome": "Banco de Dados (IF)",
+      "resumo": "O banco que responde errado sem dar erro: a chave curta, a junção que multiplica, o vazio nas contas e a mudança de um banco para outro.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016 e 2017. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "a-chave-que-deixou-81-voos-de-fora",
+          "nome": "A chave que deixou 81 voos de fora",
+          "resumo": "O que torna uma linha única, como uma chave curta demais perde dados e quando inventar um número."
+        },
+        {
+          "slug": "juntar-pela-chave-inteira",
+          "nome": "Juntar pela chave inteira",
+          "resumo": "Dizer quantas linhas se espera antes de juntar, agrupar pela pessoa e desconfiar do DISTINCT."
+        },
+        {
+          "slug": "contas-vazios-e-datas",
+          "nome": "Contas, vazios e datas",
+          "resumo": "O que o vazio faz com a contagem, a média e o total, e como não perder o último dia."
+        },
+        {
+          "slug": "o-mesmo-banco-em-tres-casas",
+          "nome": "O mesmo banco em três casas",
+          "resumo": "O que muda de sentido entre Oracle, MySQL, PostgreSQL e SQLite, e como provar que tudo chegou."
+        }
+      ]
+    },
+    {
+      "slug": "desenvolvimento-web-if",
+      "nome": "Desenvolvimento Web (IF)",
+      "resumo": "Quatro problemas inteiros: um formulário com campos que dependem uns dos outros, uma página antiga consertada passo a passo, regras por faixa e um site gerado de um arquivo.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Desenvolvimento Web do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "um-formulario-que-reage",
+          "nome": "Um formulário que reage",
+          "resumo": "Ler número, mostrar e esconder campos, e conferir tudo antes de enviar."
+        },
+        {
+          "slug": "a-pagina-de-2016-refeita",
+          "nome": "A página de 2016, refeita",
+          "resumo": "Medir uma página antiga, trocar a tabela por grid e abrir o menu pelo teclado."
+        },
+        {
+          "slug": "faixas-em-qual-delas-este-valor-cai",
+          "nome": "Faixas: em qual delas este valor cai?",
+          "resumo": "Idade, frete e quinzena numa tabela de \"a partir de\", com o teste na fronteira."
+        },
+        {
+          "slug": "um-site-inteiro-perguntas-em-que-o-link-e-a-resposta",
+          "nome": "Um site inteiro: perguntas em que o link é a resposta",
+          "resumo": "Separar o conteúdo do molde, gerar as páginas e seguir todos os links antes de publicar."
+        }
+      ]
+    },
+    {
+      "slug": "empreendedorismo",
+      "nome": "Empreendedorismo",
+      "resumo": "Um plano de negócio de 2017 relido linha por linha: as apostas, o tamanho do mercado, a conta do lucro e os meses que o dinheiro aguenta.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Empreendedorismo do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "antes-da-ideia-o-problema",
+          "nome": "Antes da ideia, o problema",
+          "resumo": "Separar as quatro apostas de uma ideia e testar primeiro a mais arriscada."
+        },
+        {
+          "slug": "cinquenta-mil-estudantes-nao-sao-cinquenta-mil-clientes",
+          "nome": "Cinquenta mil estudantes não são cinquenta mil clientes",
+          "resumo": "Descer do número grande até quem paga, e achar o degrau que vale consertar."
+        },
+        {
+          "slug": "a-conta-que-decide",
+          "nome": "A conta que decide",
+          "resumo": "Gasto fixo e variável, margem, lucro, ponto de equilíbrio e as linhas esquecidas."
+        },
+        {
+          "slug": "quantos-meses-o-dinheiro-aguenta",
+          "nome": "Quantos meses o dinheiro aguenta?",
+          "resumo": "Lucro não é caixa: seis cenários, o fundo do vale e a regra de parada."
+        }
+      ]
+    },
+    {
+      "slug": "banco-de-dados-ads",
+      "nome": "Banco de Dados (ADS)",
+      "resumo": "Da planilha confusa às tabelas que não se contradizem: desenhar, normalizar, perguntar, mudar e aguentar duas pessoas ao mesmo tempo.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "da-planilha-as-tabelas",
+          "nome": "Da planilha confusa às tabelas",
+          "resumo": "Um banco pequeno do começo ao fim, com a oficina de bicicletas: separar, perguntar e gravar sem deixar pela metade."
+        },
+        {
+          "slug": "do-pedido-ao-diagrama",
+          "nome": "Do pedido ao diagrama",
+          "resumo": "Uma pergunta para cada peça: entidade, ligação, atributo ou regra, na biblioteca de ferramentas do bairro."
+        },
+        {
+          "slug": "do-desenho-as-tabelas",
+          "nome": "Do desenho às tabelas",
+          "resumo": "Onde mora cada ligação, que chave escolher e três caminhos para a especialização."
+        },
+        {
+          "slug": "normalizar-e-saber-parar",
+          "nome": "Normalizar, e saber parar",
+          "resumo": "Tirar da tabela o fato que não é dela, conferir que nada se perdeu e repetir só de propósito."
+        },
+        {
+          "slug": "mudar-e-perguntar-com-cuidado",
+          "nome": "Mudar e perguntar com cuidado",
+          "resumo": "Mudar um banco que já tem gente dentro e perguntar sem perder as linhas com vazio."
+        },
+        {
+          "slug": "perguntas-dentro-de-perguntas",
+          "nome": "Perguntas dentro de perguntas",
+          "resumo": "Subconsultas, conjuntos e o engano do NOT IN, com os livros de um sebo."
+        },
+        {
+          "slug": "dois-usuarios-ao-mesmo-tempo",
+          "nome": "Dois usuários ao mesmo tempo",
+          "resumo": "Por que um lugar é vendido duas vezes, e três consertos: condição, trava e versão."
+        },
+        {
+          "slug": "o-postgresql-de-perto",
+          "nome": "O PostgreSQL de perto",
+          "resumo": "Escolher tipos, ler o plano de uma consulta lenta e saber quando o índice atrapalha."
+        }
+      ]
+    },
+    {
+      "slug": "linguagem-de-programacao",
+      "nome": "Linguagem de Programação I e II",
+      "resumo": "Quatro ideias que valem em qualquer linguagem, com exemplos em PHP e em JavaScript: ler ou mudar, o objeto que recusa, a consulta segura e cada coisa no seu lugar.",
+      "origem": "Capítulos 1 e 2: Conteúdo criado a partir do trabalho da disciplina de Linguagem de Programação I do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulos 3 e 4: Conteúdo criado a partir do estudo da disciplina de Linguagem de Programação II do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-link-que-apaga",
+          "nome": "O link que apaga",
+          "resumo": "GET só lê e POST muda, o 303 depois de incluir e o nome que virou código."
+        },
+        {
+          "slug": "o-objeto-que-sabe-dizer-nao",
+          "nome": "O objeto que sabe dizer não",
+          "resumo": "Uma classe que cumpre uma promessa: perguntar, recusar em voz alta e só depois mudar."
+        },
+        {
+          "slug": "a-joana-d-arc-quebrou-o-sistema",
+          "nome": "A Joana D'Arc quebrou o sistema",
+          "resumo": "Consulta de um lado e dados do outro, e como guardar uma senha."
+        },
+        {
+          "slug": "uma-porta-so",
+          "nome": "Uma porta só",
+          "resumo": "Rota, controlador, modelo e tela: quem cuida de quê, e de onde sai o 404."
+        }
+      ]
+    },
+    {
+      "slug": "montagem-e-manutencao",
+      "nome": "Montagem e Manutenção",
+      "resumo": "Achar o defeito de um computador sem trocar peça às cegas: até onde ele chegou, o que está cheio e quem é o aparelho.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Montagem e Manutenção de Computadores do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "apertei-o-botao-e-nada",
+          "nome": "Apertei o botão e nada",
+          "resumo": "As cinco etapas entre o botão e a área de trabalho, e um teste por vez até achar a peça ruim."
+        },
+        {
+          "slug": "a-mesa-a-gaveta-e-o-deposito",
+          "nome": "A mesa, a gaveta e o depósito",
+          "resumo": "Memória não é disco: por que perto é pequeno, longe é lento, e o que comprar."
+        },
+        {
+          "slug": "o-aparelho-que-o-sistema-nao-reconhece",
+          "nome": "O aparelho que o sistema não reconhece",
+          "resumo": "O driver, o código que diz quem é o aparelho e o relatório que outra pessoa entende."
+        }
+      ]
+    },
+    {
+      "slug": "big-data-em-python",
+      "nome": "Tópicos de Big Data em Python",
+      "resumo": "Uma companhia de água troca 80 mil medidores: quando uma máquina não basta, como dividir a conta, guardar, limpar e avisar, e quanto isso custa.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Tópicos de Big Data em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quando-a-planilha-nao-abre",
+          "nome": "Quando a planilha não abre",
+          "resumo": "Trabalho, prazo e máquinas: a conta que diz se é grande mesmo, antes de comprar."
+        },
+        {
+          "slug": "dividir-a-conta-entre-muitos",
+          "nome": "Dividir a conta entre muitos",
+          "resumo": "Mapear, embaralhar e reduzir, a média das médias e por que dez máquinas não rendem dez vezes."
+        },
+        {
+          "slug": "um-arquivo-em-pedacos",
+          "nome": "Um arquivo em pedaços",
+          "resumo": "Blocos, cópias e índice: guardar contando com a quebra, e por que cópia não é backup."
+        },
+        {
+          "slug": "o-lago-e-o-deposito",
+          "nome": "O lago e o depósito",
+          "resumo": "Guardar cru, limpo e pronto; linha ou coluna; e contar o que foi recusado."
+        },
+        {
+          "slug": "so-quando-pedirem",
+          "nome": "Só quando pedirem",
+          "resumo": "O Spark por dentro: o plano que não faz nada até a ação, e roda de novo a cada uma."
+        },
+        {
+          "slug": "a-tabela-na-mao",
+          "nome": "A tabela na mão",
+          "resumo": "Limpar, juntar e agrupar no pandas sem que as linhas se multipliquem."
+        },
+        {
+          "slug": "um-numero-por-segundo",
+          "nome": "Um número por segundo",
+          "resumo": "Dados que não param: a hora do evento, as janelas, a espera e o silêncio que não é zero."
+        },
+        {
+          "slug": "do-dado-ao-aviso",
+          "nome": "Do dado ao aviso",
+          "resumo": "De uma regra simples a um aviso que vale: precisão, cobertura e o custo de cada erro."
+        },
+        {
+          "slug": "quanto-custa-e-quem-cuida",
+          "nome": "Quanto custa e quem cuida",
+          "resumo": "A fatura da nuvem, a planilha sem nome que ainda fala da pessoa, e o prazo de guardar."
+        }
+      ]
+    },
+    {
+      "slug": "redes-e-seguranca",
+      "nome": "Redes e Segurança",
+      "resumo": "Por onde passa um pacote, quem traduz os nomes, e como proteger senhas, cópias e registros com regras que se conferem.",
+      "origem": "Capítulo 1: Conteúdo criado a partir do trabalho da disciplina de Redes de Computadores do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 2: Conteúdo criado a partir do estudo da disciplina de Segurança da Informação do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 3: Conteúdo criado a partir do trabalho da disciplina de Segurança da Informação do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 4: Conteúdo criado a partir do estudo da disciplina de Redes de Computadores do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-caminho-de-um-pacote",
+          "nome": "O caminho de um pacote",
+          "resumo": "As camadas, as etiquetas de cada pacote e quem está na mesma rede."
+        },
+        {
+          "slug": "a-senha-que-ninguem-lembra-e-a-copia-que-ninguem-testou",
+          "nome": "A senha que ninguém lembra e a cópia que ninguém testou",
+          "resumo": "Senha comprida e única, Wi-Fi bem fechado e uma cópia que volta."
+        },
+        {
+          "slug": "uma-regra-que-da-para-cumprir",
+          "nome": "Uma regra que dá para cumprir",
+          "resumo": "Quem, o quê, quando e como se vê: da frase bonita à regra que se confere."
+        },
+        {
+          "slug": "quem-sabe-onde-fica-esse-nome",
+          "nome": "Quem sabe onde fica esse nome?",
+          "resumo": "O DNS, a validade das respostas, o e-mail e por que alguns ainda veem o site antigo."
+        }
+      ]
+    },
+    {
+      "slug": "sistemas-operacionais-if",
+      "nome": "Sistemas Operacionais (IF)",
+      "resumo": "Quem decide a vez dos programas, onde o comando vai agir, quem pode mexer em quê, e até quando o aparelho serve.",
+      "origem": "Conteúdo criado a partir do trabalho da disciplina de Introdução a Sistemas Operacionais do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "um-processador-e-vinte-programas",
+          "nome": "Um processador e vinte programas",
+          "resumo": "Quem decide a vez de cada programa, e por que o computador parece fazer tudo junto."
+        },
+        {
+          "slug": "onde-eu-estou",
+          "nome": "Onde eu estou?",
+          "resumo": "O terminal, os caminhos e os sinais que mudam o que o comando atinge."
+        },
+        {
+          "slug": "quem-pode-o-que",
+          "nome": "Quem pode o quê",
+          "resumo": "Ler, gravar e executar: dar só a permissão que falta, e só a quem falta.",
+          "exemplos": [
+            "copia.sh"
+          ]
+        },
+        {
+          "slug": "quando-o-aparelho-envelhece-antes-da-hora",
+          "nome": "Quando o aparelho envelhece antes da hora",
+          "resumo": "Quebra, falta de apoio ou vontade: a conta por ano para trocar ou consertar."
+        }
+      ]
+    },
+    {
+      "slug": "cloud-iot-e-industria-em-python",
+      "nome": "Aplicações de Cloud, IoT e Indústria 4.0 em Python",
+      "resumo": "A câmara fria de uma queijaria aprende a medir, avisar e se proteger: sensores, placas, MQTT, plataformas, fábrica, simulação e segurança.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Aplicações de Cloud, IoT e Indústria 4.0 em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "a-coisa-que-fala",
+          "nome": "A coisa que fala",
+          "resumo": "As quatro camadas de um sistema de IoT, onde a decisão é tomada e quanto a pilha paga por falar."
+        },
+        {
+          "slug": "sentir-e-agir",
+          "nome": "Sentir e agir",
+          "resumo": "O sensor dá uma medida, e não a verdade: calibrar, resumir, descartar e dar folga ao motor."
+        },
+        {
+          "slug": "a-placa-e-o-laco",
+          "nome": "A placa e o laço",
+          "resumo": "Que placa escolher, por que a espera deixa a placa surda e para que serve o cão de guarda."
+        },
+        {
+          "slug": "assinar-um-assunto",
+          "nome": "Assinar um assunto",
+          "resumo": "MQTT sem mistério: filtros, garantias de entrega, a última medida guardada e o testamento."
+        },
+        {
+          "slug": "cada-conversa-um-protocolo",
+          "nome": "Cada conversa, um protocolo",
+          "resumo": "Wi-Fi ou LoRa, HTTP ou MQTT: escolher pelo tamanho do recado, pela distância e pela pilha."
+        },
+        {
+          "slug": "o-estado-combinado",
+          "nome": "O estado combinado",
+          "resumo": "O que foi pedido e o que está feito são coisas diferentes, e a regra só avisa quando muda."
+        },
+        {
+          "slug": "a-fabrica-que-se-ve",
+          "nome": "A fábrica que se vê",
+          "resumo": "Indústria 4.0 sem etiqueta: trocar antes de quebrar, conferir com câmera e respeitar quem trabalha."
+        },
+        {
+          "slug": "errar-no-computador-primeiro",
+          "nome": "Errar no computador primeiro",
+          "resumo": "Simular uma mudança cara, conferir o modelo com medidas e saber o que ele ainda não sabe."
+        },
+        {
+          "slug": "a-porta-dos-fundos",
+          "nome": "A porta dos fundos",
+          "resumo": "Senha própria, pacote assinado, dois espaços e um plano para o dia em que o serviço acaba."
+        }
+      ]
+    },
+    {
+      "slug": "computacao-em-nuvem",
+      "nome": "Computação em Nuvem",
+      "resumo": "Um circo vende ingressos pela internet e aprende a alugar computadores: quem cuida de quê, quanto custa, o que cai junto e quem pode entrar.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Computação em Nuvem do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-computador-dos-outros",
+          "nome": "O computador dos outros",
+          "resumo": "As cinco características da nuvem e a conta de comprar ou alugar um computador."
+        },
+        {
+          "slug": "quem-cuida-de-que",
+          "nome": "Quem cuida de quê",
+          "resumo": "Infraestrutura, plataforma ou programa pronto: o que o fornecedor faz e o que sobra para você."
+        },
+        {
+          "slug": "fatias-da-mesma-maquina",
+          "nome": "Fatias da mesma máquina",
+          "resumo": "O molde e as cópias, como os pedidos se encaixam e por que nada importante mora na cópia."
+        },
+        {
+          "slug": "o-minuto-em-que-abre-a-venda",
+          "nome": "O minuto em que abre a venda",
+          "resumo": "Crescer para os lados, reagir tarde demais e marcar hora para não deixar ninguém de fora."
+        },
+        {
+          "slug": "se-um-predio-apagar",
+          "nome": "Se um prédio apagar",
+          "resumo": "Zonas, regiões, quantas cópias ligar e a diferença entre repetir e guardar o passado."
+        },
+        {
+          "slug": "a-conta-do-fim-do-mes",
+          "nome": "A conta do fim do mês",
+          "resumo": "O que a nuvem cobra, quando o compromisso compensa e por que o alerta não é freio."
+        },
+        {
+          "slug": "a-porta-que-ficou-aberta",
+          "nome": "A porta que ficou aberta",
+          "resumo": "Menor privilégio, regras que permitem e proíbem, e o que fazer com a chave que vazou."
+        },
+        {
+          "slug": "tres-lojas-as-mesmas-prateleiras",
+          "nome": "Três lojas, as mesmas prateleiras",
+          "resumo": "AWS, Azure e Google Cloud sem decorar nomes, e um jeito honesto de escolher uma."
+        },
+        {
+          "slug": "servir-uma-pagina",
+          "nome": "Servir uma página",
+          "resumo": "Do endereço ao arquivo: usuários, permissões, o servidor Apache e a diferença entre 403 e 404."
+        }
+      ]
+    },
+    {
+      "slug": "comunicacao-entre-aplicacoes",
+      "nome": "Comunicação entre Aplicações",
+      "resumo": "Uma pousada na serra, uma cabra e um cabo roído: o desenho da rede, as camadas, o limite do fio, a divisão dos endereços e os intermediários.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Comunicação entre Aplicações do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quando-cai-um-fio",
+          "nome": "Quando cai um fio",
+          "resumo": "Fila, estrela, anel e malha: o desenho dos cabos decide quem cai junto."
+        },
+        {
+          "slug": "sete-andares-para-um-recado",
+          "nome": "Sete andares para um recado",
+          "resumo": "OSI e TCP/IP sem decoreba, e um jeito de achar o defeito andar por andar."
+        },
+        {
+          "slug": "quanto-cabe-no-fio",
+          "nome": "Quanto cabe no fio",
+          "resumo": "Sinal, ruído e faixa: por que gritar ajuda pouco e por que o cabo tem limite."
+        },
+        {
+          "slug": "a-pousada-em-quatro-pedacos",
+          "nome": "A pousada em quatro pedaços",
+          "resumo": "Sub-redes de tamanhos diferentes, redes virtuais e a regra que protege o caixa."
+        },
+        {
+          "slug": "quem-fala-no-lugar-do-outro",
+          "nome": "Quem fala no lugar do outro",
+          "resumo": "Proxy, proxy reverso, barreira e detecção: guardar, repassar, barrar ou avisar."
+        }
+      ]
+    },
+    {
+      "slug": "desenvolvimento-rapido-em-python",
+      "nome": "Desenvolvimento Rápido em Python",
+      "resumo": "Um caderno de empréstimos de uma biblioteca de bairro, do rabisco ao programa: arquivo, texto, banco, janela e três voltas com quem usa.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Desenvolvimento Rápido de Aplicações em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "mostrar-cedo-corrigir-cedo",
+          "nome": "Mostrar cedo, corrigir cedo",
+          "resumo": "O que é RAD, as quatro fases, quando serve e quando não serve."
+        },
+        {
+          "slug": "ler-e-gravar-sem-perder",
+          "nome": "Ler e gravar sem perder",
+          "resumo": "Arquivos, acentos, CSV e pastas, sem estragar o que já estava guardado."
+        },
+        {
+          "slug": "texto-que-veio-torto",
+          "nome": "Texto que veio torto",
+          "resumo": "Limpar, conferir, guardar numa forma só e avisar com educação."
+        },
+        {
+          "slug": "o-programa-e-o-banco",
+          "nome": "O programa e o banco",
+          "resumo": "O sqlite3 com valores separados, transação e erro traduzido."
+        },
+        {
+          "slug": "uma-janela-que-espera",
+          "nome": "Uma janela",
+          "resumo": "O tkinter: peças, eventos e uma tela que dá para usar só com o teclado."
+        },
+        {
+          "slug": "o-cadastro-inteiro",
+          "nome": "O cadastro inteiro",
+          "resumo": "Tela, regras e dados, cada um no seu lugar, e o teste sem janela."
+        },
+        {
+          "slug": "do-pedido-ao-prototipo",
+          "nome": "Do pedido ao protótipo",
+          "resumo": "Três voltas com quem vai usar, a troca do papel pelo programa e o relato."
+        }
+      ]
+    },
+    {
+      "slug": "desenvolvimento-de-software-seguro",
+      "nome": "Desenvolvimento de Software Seguro",
+      "resumo": "Uma rádio comunitária e o seu site de recados: o que entra, o que sai, quem pediu, o código dos outros e o que fazer quando dá errado.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Desenvolvimento de Software Seguro do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-defeito-que-vira-porta",
+          "nome": "O defeito que vira porta",
+          "resumo": "Defeito e vulnerabilidade, confiável e seguro, e para que lado o programa cai."
+        },
+        {
+          "slug": "onde-comeca-a-desconfianca",
+          "nome": "Onde começa a desconfiança",
+          "resumo": "Meia hora de papel antes do código: a fronteira, as seis letras e a história de abuso."
+        },
+        {
+          "slug": "tudo-que-entra-passa-pela-mesa",
+          "nome": "Tudo que entra passa pela mesa",
+          "resumo": "Tipo, tamanho, forma e sentido: descrever o que serve, e recusar o resto."
+        },
+        {
+          "slug": "recado-nao-e-ordem",
+          "nome": "Recado não é ordem",
+          "resumo": "Injeção em banco, comando e caminho, e o conserto: mandar em dois papéis."
+        },
+        {
+          "slug": "o-que-sai-tambem-conta",
+          "nome": "O que sai também conta",
+          "resumo": "Escapar para o lugar certo, mandar só o que foi pedido e escrever o erro duas vezes."
+        },
+        {
+          "slug": "foi-voce-mesmo-que-pediu",
+          "nome": "Foi você mesmo que pediu?",
+          "resumo": "Quem pede, se saiu daqui e se o dado é dele: três conferências em cada pedido."
+        },
+        {
+          "slug": "o-codigo-dos-outros",
+          "nome": "O código dos outros",
+          "resumo": "Pacotes que trazem pacotes: escolher, travar, conferir o selo e saber o que se usa."
+        },
+        {
+          "slug": "quebrar-de-proposito",
+          "nome": "Quebrar de propósito",
+          "resumo": "Entradas ao acaso e todas as ordens possíveis, em busca do que nunca pode acontecer."
+        },
+        {
+          "slug": "a-esteira-que-sabe-dizer-nao",
+          "nome": "A esteira que sabe dizer não",
+          "resumo": "Conferências no caminho, chaves esquecidas e exceções com data para vencer."
+        },
+        {
+          "slug": "depois-de-publicar",
+          "nome": "Depois de publicar",
+          "resumo": "Aviso, fila, correção aos poucos, o pior dia e o relatório sem culpado."
+        }
+      ]
+    },
+    {
+      "slug": "desenvolvimento-web-ads",
+      "nome": "Desenvolvimento Web (ADS)",
+      "resumo": "Um mural de achados e perdidos, do clique à publicação: página, lista que responde, busca sem recarregar, formulário, PHP, banco e entrada com senha.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Desenvolvimento Web em HTML5, CSS, JavaScript e PHP do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "do-clique-a-resposta",
+          "nome": "Do clique à resposta",
+          "resumo": "Cliente e servidor, pedido e resposta, os números e as camadas."
+        },
+        {
+          "slug": "a-pagina-do-mural",
+          "nome": "A página do mural",
+          "resumo": "Primeiro o sentido, depois o lugar: do celular ao telão, com foto, vídeo e letra grande."
+        },
+        {
+          "slug": "a-lista-que-responde",
+          "nome": "A lista que responde",
+          "resumo": "Os avisos num vetor: procurar, ordenar e desenhar de novo."
+        },
+        {
+          "slug": "buscar-sem-recarregar",
+          "nome": "Buscar sem recarregar",
+          "resumo": "Pedir só os dados: espera, vazio, falha e a chave que não vai na página."
+        },
+        {
+          "slug": "a-pagina-montada-no-servidor",
+          "nome": "A página montada no servidor",
+          "resumo": "PHP para quem vem do JavaScript, e o texto dos outros mostrado sem perigo."
+        },
+        {
+          "slug": "receber-um-formulario",
+          "nome": "Receber um formulário",
+          "resumo": "GET e POST, conferir no servidor e devolver o que foi digitado."
+        },
+        {
+          "slug": "php-e-o-banco",
+          "nome": "PHP e o banco",
+          "resumo": "PDO: conectar, gravar, procurar e tratar o erro sem contar segredos."
+        },
+        {
+          "slug": "entrar-e-sair",
+          "nome": "Entrar e sair",
+          "resumo": "Senha, sessão, crachá novo na entrada e quem pode o quê."
+        },
+        {
+          "slug": "o-mural-inteiro",
+          "nome": "O mural inteiro",
+          "resumo": "Pastas, configuração fora do código e a conferência antes de publicar."
+        }
+      ]
+    },
+    {
+      "slug": "dispositivos-moveis",
+      "nome": "Programação para Dispositivos Móveis em Android",
+      "resumo": "Um app para observar pássaros, do primeiro toque à publicação: tela, lista, vida do app, dados sem sinal, envio, permissões, segurança e versões.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Programação para Dispositivos Móveis em Android do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-aparelho-na-mao",
+          "nome": "O aparelho na mão",
+          "resumo": "As condições de uso, os três caminhos, o tamanho do toque e a bateria."
+        },
+        {
+          "slug": "a-primeira-tela",
+          "nome": "A primeira tela",
+          "resumo": "Estado, ação, componentes e a tela que também precisa ser ouvida."
+        },
+        {
+          "slug": "do-toque-a-lista",
+          "nome": "Do toque à lista",
+          "resumo": "Listas compridas, telas empilhadas e um formulário que pede pouco."
+        },
+        {
+          "slug": "o-telefone-tocou-no-meio",
+          "nome": "O telefone tocou no meio",
+          "resumo": "O ciclo de vida do app, a cópia do texto e o que parar em segundo plano."
+        },
+        {
+          "slug": "sem-sinal-no-meio-da-mata",
+          "nome": "Sem sinal no meio da mata",
+          "resumo": "Guardar no aparelho, com banco, código próprio e versão."
+        },
+        {
+          "slug": "quando-o-sinal-volta",
+          "nome": "Quando o sinal volta",
+          "resumo": "A fila de envio, repetir sem duplicar e juntar duas mudanças."
+        },
+        {
+          "slug": "posso-usar-a-camera",
+          "nome": "Posso usar a câmera?",
+          "resumo": "Permissões, posição, foto e avisos: a pergunta tem hora."
+        },
+        {
+          "slug": "o-segredo-nao-mora-no-aplicativo",
+          "nome": "O segredo não mora no aplicativo",
+          "resumo": "Chaves, cofre do sistema, HTTPS e o servidor que decide."
+        },
+        {
+          "slug": "o-celular-que-ficou-no-onibus",
+          "nome": "O celular que ficou no ônibus",
+          "resumo": "Gestão de aparelhos, os primeiros minutos da perda e o celular que é da pessoa."
+        },
+        {
+          "slug": "da-minha-mesa-ao-bolso-dos-outros",
+          "nome": "Da minha mesa ao bolso dos outros",
+          "resumo": "Teste, versão, assinatura e publicação aos poucos."
+        }
+      ]
+    },
+    {
+      "slug": "engenharia-de-software-ads",
+      "nome": "Engenharia de Software (ADS)",
+      "resumo": "A agenda de uma oficina de bicicletas, do primeiro pedido à versão em uso: prazo, riscos, requisitos, desenho, testes, caminhos, voltas curtas, medidas e versões.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Engenharia de Software do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "por-que-projetos-atrasam",
+          "nome": "Por que projetos atrasam",
+          "resumo": "Atividades, tarefas, folga e o caminho mais longo."
+        },
+        {
+          "slug": "o-que-pode-dar-errado",
+          "nome": "O que pode dar errado",
+          "resumo": "Riscos: achar, pesar, responder e saber quando aceitar."
+        },
+        {
+          "slug": "o-que-o-sistema-precisa-fazer",
+          "nome": "O que o sistema precisa fazer",
+          "resumo": "Requisitos, histórias, critérios, desvios e a ligação com os testes."
+        },
+        {
+          "slug": "do-pedido-ao-desenho",
+          "nome": "Do pedido ao desenho",
+          "resumo": "Camadas, coesão, acoplamento e a decisão escrita com o porquê."
+        },
+        {
+          "slug": "testar-para-achar-o-erro",
+          "nome": "Testar para achar o erro",
+          "resumo": "A beirada, o teste que se repete, os níveis de teste e a manutenção."
+        },
+        {
+          "slug": "que-caminho-seguir",
+          "nome": "Que caminho seguir",
+          "resumo": "Cascata, incremental, espiral e Processo Unificado, e como escolher."
+        },
+        {
+          "slug": "trabalhar-em-voltas-curtas",
+          "nome": "Trabalhar em voltas curtas",
+          "resumo": "Manifesto Ágil, Scrum, XP, Kanban e a previsão que usa o que já aconteceu."
+        },
+        {
+          "slug": "medir-a-qualidade",
+          "nome": "Medir a qualidade",
+          "resumo": "Da pergunta à medida: média, complexidade, custo e o número que engana."
+        },
+        {
+          "slug": "guardar-cada-versao",
+          "nome": "Guardar cada versão",
+          "resumo": "Versões, volta atrás, número da versão, montagem e pedidos de mudança."
+        }
+      ]
+    },
+    {
+      "slug": "engenharia-de-usabilidade",
+      "nome": "Engenharia de Usabilidade",
+      "resumo": "A marcação de consultas de um posto de saúde: medir, dar nome ao defeito, escolher a peça, conferir, tirar barreiras e voltar a quem usa.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Engenharia de Usabilidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-corpo-a-cabeca-e-a-tela",
+          "nome": "O corpo, a cabeça e a tela",
+          "resumo": "Ergonomia, as três medidas da usabilidade e a meta que se confere."
+        },
+        {
+          "slug": "o-nome-do-incomodo",
+          "nome": "O nome do incômodo",
+          "resumo": "Os 18 critérios ergonômicos, para dar nome ao defeito e achar o conserto."
+        },
+        {
+          "slug": "que-peca-usar-aqui",
+          "nome": "Que peça usar aqui?",
+          "resumo": "Rádio, lista, caixa, chave e calendário; agrupar e cortar perguntas."
+        },
+        {
+          "slug": "duas-pessoas-a-mesma-resposta",
+          "nome": "Duas pessoas, a mesma resposta",
+          "resumo": "Lista de verificação, acordo além da sorte, a nota certa e as travas."
+        },
+        {
+          "slug": "acessivel-desde-o-primeiro-rabisco",
+          "nome": "Acessível desde o primeiro rabisco",
+          "resumo": "As seis dimensões, as sete peças e o conserto feito uma vez só."
+        },
+        {
+          "slug": "da-reclamacao-a-tela-e-de-volta",
+          "nome": "Da reclamação à tela, e de volta",
+          "resumo": "Do pedido ao problema, a tarefa, o mapa das telas e a leitura do resultado."
+        }
+      ]
+    },
+    {
+      "slug": "estrutura-de-dados-em-python",
+      "nome": "Estrutura de Dados em Python",
+      "resumo": "O guarda-volumes de uma rodoviária, em Python: quanto custa cada operação e que caixa escolher para cada pergunta.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Estrutura de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "a-fila-que-anda-inteira",
+          "nome": "A fila que anda inteira",
+          "resumo": "Quanto custa pôr e tirar no começo, no meio e no fim da lista."
+        },
+        {
+          "slug": "nove-armarios-tres-de-verdade",
+          "nome": "Nove armários, três de verdade",
+          "resumo": "Listas de listas, a fileira repetida, a cópia rasa e a funda."
+        },
+        {
+          "slug": "entrar-e-sair-pelas-duas-pontas",
+          "nome": "Entrar e sair pelas duas pontas",
+          "resumo": "Pilha, fila e deque, a memória curta e o maior de uma janela."
+        },
+        {
+          "slug": "a-etiqueta-que-leva-direto",
+          "nome": "A etiqueta que leva direto",
+          "resumo": "Dicionário e conjunto: o espalhamento, as chaves e os sustos."
+        },
+        {
+          "slug": "o-bilhete-que-aponta-o-proximo",
+          "nome": "O bilhete que aponta o próximo",
+          "resumo": "A lista ligada, o nó de apoio e a caixa dos usados por último."
+        },
+        {
+          "slug": "abrir-a-lista-no-meio",
+          "nome": "Abrir a lista no meio",
+          "resumo": "Busca em lista ordenada, tabelas de faixas e o custo de inserir."
+        },
+        {
+          "slug": "que-caixa-usar",
+          "nome": "Que caixa usar?",
+          "resumo": "Escolher pela pergunta mais repetida; o heapq e duas caixas juntas."
+        }
+      ]
+    },
+    {
+      "slug": "falar-e-escrever-no-trabalho",
+      "nome": "Falar e escrever no trabalho",
+      "resumo": "Um cineclube de bairro aprende a dar recados, pedir, recusar e escrever sem deixar dúvida.",
+      "origem": "Conteúdo criado a partir do estudo dos cursos complementares do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-recado-que-ninguem-entendeu",
+          "nome": "O recado que ninguém entendeu",
+          "resumo": "Como a comunicação falha, que canal usar e como pedir retorno."
+        },
+        {
+          "slug": "diga-de-uma-vez",
+          "nome": "Diga de uma vez",
+          "resumo": "Frases claras, sem peso: o pedido na frente, o verbo direto e um sentido só."
+        },
+        {
+          "slug": "para-quem-e-este-texto",
+          "nome": "Para quem é este texto?",
+          "resumo": "Intenção, gênero, tom e a palavra que liga as frases."
+        },
+        {
+          "slug": "a-frase-dificil",
+          "nome": "A frase difícil",
+          "resumo": "Pedir, recusar, dar e receber retorno, firme com o problema e gentil com a pessoa."
+        },
+        {
+          "slug": "o-acento-que-muda-o-pedido",
+          "nome": "O acento que muda o pedido",
+          "resumo": "Crase, porquês, concordância e palavras parecidas, com um teste para cada dúvida."
+        }
+      ]
+    }
+  ]
+}
