@@ -4102,6 +4102,71 @@
           }
         }
       ]
+    },
+    {
+      "nome": "Tempo, Mudança e Carreira",
+      "demonstracoes": [
+        {
+          "slug": "o-dia-nao-cabe",
+          "nome": "O dia não cabe",
+          "resumo": "Ponha cinco tarefas em ordem e veja o que cabe em 300 minutos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O dia não cabe",
+            "caminho": "/disciplinas/tempo-mudanca-e-carreira/o-dia-nao-cabe"
+          }
+        },
+        {
+          "slug": "ninguem-pediu-esta-mudanca",
+          "nome": "Ninguém pediu esta mudança",
+          "resumo": "Troque o caderno pelo computador e veja o tempo piorar antes de melhorar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Ninguém pediu esta mudança",
+            "caminho": "/disciplinas/tempo-mudanca-e-carreira/ninguem-pediu-esta-mudanca"
+          }
+        },
+        {
+          "slug": "para-onde-eu-vou-daqui",
+          "nome": "Para onde eu vou daqui?",
+          "resumo": "Mude o peso de um critério e veja a escolha mudar de lugar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Para onde eu vou daqui?",
+            "caminho": "/disciplinas/tempo-mudanca-e-carreira/para-onde-eu-vou-daqui"
+          }
+        },
+        {
+          "slug": "o-que-a-tela-conta-de-voce",
+          "nome": "O que a tela conta de você",
+          "resumo": "Separe pistas, fixe os pesos e veja com quem um programa erra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que a tela conta de você",
+            "caminho": "/disciplinas/tempo-mudanca-e-carreira/o-que-a-tela-conta-de-voce"
+          }
+        },
+        {
+          "slug": "a-ideia-que-ja-existia",
+          "nome": "A ideia que já existia",
+          "resumo": "Junte ideias, corte com critério e desconfie de três clientes.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A ideia que já existia",
+            "caminho": "/disciplinas/tempo-mudanca-e-carreira/a-ideia-que-ja-existia"
+          }
+        },
+        {
+          "slug": "quem-paga-a-conta-da-decisao",
+          "nome": "Quem paga a conta da decisão?",
+          "resumo": "Mude o prazo e o descarte e veja quando a tinta barata sai cara.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem paga a conta da decisão?",
+            "caminho": "/disciplinas/tempo-mudanca-e-carreira/quem-paga-a-conta-da-decisao"
+          }
+        }
+      ]
     }
   ]
 }
