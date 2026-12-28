@@ -26,5 +26,11 @@ export function um(html: string, padrao: RegExp, nome: string): string;
 export function carregarTrilha(content: string): Trilha | null;
 export function lerDemonstracao(html: string, slug: string): Demonstracao;
 export function paginasDaTrilha(trilha: Trilha | null, menu: { path: string; name: string }[]): { arquivo: string; texto: string }[];
-export function resumoDaTrilha(trilha: Trilha): { titulo: string; resumo: string; tempo: string; caminho: string; aulas: { nome: string; caminho: string }[] };
+export function resumoDaTrilha(trilha: Trilha): {
+  titulo: string;
+  resumo: string;
+  tempo: string;
+  caminho: string;
+  aulas: { nome: string; caminho: string }[];
+};
 export function enderecosDaTrilha(trilha: Trilha): string[];

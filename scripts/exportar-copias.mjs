@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { carregarConteudo, montarRecursos } from "./lib/conteudo.ts";
 import { carregarGuias, paginasDosGuias } from "./lib/guias.mjs";
 import { carregarBiblioteca, paginasDaBiblioteca, resumoDaBiblioteca } from "./lib/biblioteca.mjs";
+import { carregarDisciplinas, paginasDasDisciplinas, resumoDasDisciplinas } from "./lib/disciplinas.mjs";
 import { carregarLaboratorio, paginasDoLaboratorio, resumoDoLaboratorio } from "./lib/laboratorio.mjs";
 import { carregarTrilha, paginasDaTrilha, resumoDaTrilha } from "./lib/trilha-web.mjs";
 
@@ -200,6 +201,21 @@ export default trilhasData;
       texto:
         CABECALHO("content/learn-tech/biblioteca/biblioteca.json") +
         `const bibliotecaData = ${json(resumoDaBiblioteca(biblioteca))};\n\nexport default bibliotecaData;\n`,
+    });
+  }
+
+  /* Disciplinas: páginas prontas em public/disciplinas/, e o convite na página /trilhas. */
+  const disciplinas = carregarDisciplinas(CONTENT);
+  if (disciplinas) {
+    for (const p of paginasDasDisciplinas(disciplinas, ler("learn-tech/paginas/navegacao.json").itens)) {
+      r.push({ site: "learn-tech", pasta: "public/disciplinas", arquivo: `public/disciplinas/${p.arquivo}`, texto: p.texto });
+    }
+    r.push({
+      site: "learn-tech",
+      arquivo: "src/constants/disciplinasData.js",
+      texto:
+        CABECALHO("content/learn-tech/disciplinas-paginas/disciplinas.json") +
+        `const disciplinasData = ${json(resumoDasDisciplinas(disciplinas))};\n\nexport default disciplinasData;\n`,
     });
   }
 

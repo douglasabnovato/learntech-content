@@ -7,7 +7,7 @@
 **O que foi lido.** As rotas, a entrada, os três contextos de sessão, o menu, o servidor de mentira e o README de um projeto de estudo. As 67 telas de demonstração de componentes foram só contadas. **O painel não foi instalado nem aberto:** o que está aqui vem da leitura do código.
 
 ## Ficha
-| | |
+| \ | |
 |---|---|
 | O que é | modelo de painel com menu, tema, gráficos, tabelas e telas de entrada |
 | Feito por | UI Lib |

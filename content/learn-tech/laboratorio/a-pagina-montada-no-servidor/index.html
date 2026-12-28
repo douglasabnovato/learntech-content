@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O programa some antes</title>
+<meta name="description" content="Veja o servidor trocar o programa pelo resultado, e um texto virar etiqueta quando ninguém o trata.">
+<style>
+html { scrollbar-gutter:stable; }
+:root { color-scheme: light dark; --fundo:#fff; --texto:#1b1f24; --suave:#57606a; --linha:#8c959f; --caixa:#f6f8fa; --destaque:#0a56c2; --sobre:#fff; --erro:#b3261e; --fundo-erro:#fdecea; }
+@media (prefers-color-scheme: dark) { :root { --fundo:#0f1318; --texto:#e8ecf1; --suave:#a9b4c0; --linha:#768390; --caixa:#1a2027; --destaque:#8ab8ff; --sobre:#0f1318; --erro:#ff9d94; --fundo-erro:#3a1a18; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:1rem/1.5 system-ui, sans-serif; }
+main { max-width:72rem; margin:auto; padding:1.25rem 1rem 3rem; }
+h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
+h2 { font-size:1.15rem; margin:0 0 .5rem; }
+p { max-width:65ch; }
+label { display:grid; gap:.2rem; font-weight:600; max-width:32rem; }
+select, button { min-height:2.75rem; font:inherit; border-radius:.4rem; }
+select { width:100%; padding:0 .6rem; border:1px solid var(--linha); background:var(--fundo); color:inherit; }
+button { padding:0 1rem; font-weight:600; border:1px solid var(--destaque); background:var(--fundo); color:var(--destaque); cursor:pointer; }
+button.principal { background:var(--destaque); color:var(--sobre); }
+button[aria-disabled="true"] { border-color:var(--linha); background:var(--fundo); color:var(--suave); cursor:default; }
+:is(button, select):focus-visible { outline:3px solid var(--destaque); outline-offset:2px; }
+.botoes { display:flex; flex-wrap:wrap; gap:.6rem; }
+.passo { padding:.9rem 1rem; background:var(--caixa); border-left:4px solid var(--destaque); }
+.codigo { list-style:none; margin:0; padding:.5rem 0; background:var(--caixa); border:1px solid var(--linha); border-radius:.4rem; font:1rem/1.6 ui-monospace, Consolas, monospace; }
+.codigo li { padding:.1rem .75rem; border-left:4px solid transparent; overflow-wrap:anywhere; }
+.codigo li[aria-current] { border-color:var(--destaque); font-weight:700; background:var(--fundo); }
+/* A altura em rem é a reserva do navegador que não conhece lh. */
+#texto { min-height:4.8rem; min-height:3lh; margin:0 0 .75rem; }
+@media (max-width:22.5rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+.lado { display:grid; gap:1.25rem; margin-top:1.25rem; }
+@media (min-width:56rem) { .lado { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); } }
+.respostas { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
+.respostas li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; padding:.5rem .7rem; border:1px solid var(--linha); border-radius:.4rem; }
+.respostas code { font:1rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap:anywhere; }
+.meta { color:var(--suave); font-size:.9rem; }
+.codigo li { white-space:pre-wrap; }
+/* No celular, os botões ficam numa linha só, e sobra altura para ver o que muda. */
+@media (max-width:55.99rem) { .lado { gap:.8rem; margin-top:.8rem; } .codigo { padding:.3rem 0; font-size:.95rem; line-height:1.45; } .codigo li { padding-block:0; } .bloco { padding-block:.3rem; } .passo { padding:.6rem .8rem; } #texto { margin-bottom:.5rem; } .botoes { flex-wrap:nowrap; gap:.3rem; } .botoes button { padding-inline:.45rem; white-space:nowrap; } }
+/* No HTML, o passo é o último da área. Na tela larga ele fica sob o código; na média, logo depois dele. */
+.area { display:contents; }
+@media (min-width:56rem) { .lado { grid-template-rows:auto 1fr; } .area > * { grid-row:1 / span 2; } .area > .principal { grid-row:1; } .lado > .passo { grid-area:2 / 1; align-self:start; } }
+@media (max-width:55.99rem) { :is(.area > .principal, .lado > .passo) { order:-1; } }
+/* No celular em pé, o passo e os botões ficam presos embaixo: basta rolar uma vez por cena. */
+@media (max-width:40rem) and (min-height:36rem) { .lado { display:contents; } .area { display:flex; flex-direction:column; gap:.8rem; margin-top:.8rem; } .area > .principal { display:contents; } .passo { position:sticky; bottom:0; margin:.8rem -1rem 0; border-top:1px solid var(--linha); }
+  /* O passo pertence à página inteira, e por isso aparece já na primeira tela. Com a altura da área, ele nunca se solta do pé. */
+  .area { min-height:calc(100vh - 5rem); min-height:calc(100svh - 5rem); }
+  /* O aviso de erro abre para cima, e os botões não saem do lugar. */
+  .passo { display:flex; flex-direction:column; } #falha { order:-1; margin:0 0 .5rem; } }
+@media (min-width:56rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+.fileira { margin:0 0 .6rem; }
+.fileira p { margin:0 0 .2rem; font-size:.95rem; }
+.fileira ul { list-style:none; display:flex; flex-wrap:wrap; gap:.35rem; margin:0; padding:0; min-height:3.5rem; }
+.fileira li { display:grid; align-content:center; min-width:3rem; padding:.2rem .4rem; text-align:center; line-height:1.3; border:2px solid var(--linha); border-radius:.4rem; }
+.fileira small { font-size:.85rem; }
+.fileira .marcado { border-color:var(--destaque); border-width:4px; padding:calc(.2rem - 2px) calc(.4rem - 2px); }
+.fileira .atual { border-color:var(--destaque); background:var(--destaque); color:var(--sobre); }
+.fileira .pronto { background:var(--caixa); border-style:double; border-width:4px; padding:calc(.2rem - 2px) calc(.4rem - 2px); }
+.pontos { display:block; width:100%; max-width:30rem; height:auto; margin:0 0 .6rem; }
+.pontos .linha { stroke:var(--linha); stroke-width:2; }
+.pontos .linha.usada { stroke:var(--destaque); stroke-width:5; }
+.pontos .linha.talvez { stroke:var(--texto); stroke-width:2; stroke-dasharray:5 4; }
+.pontos .seta { fill:var(--texto); }
+.pontos .no { fill:var(--fundo); stroke:var(--linha); stroke-width:2; }
+.pontos .no.marcado { stroke:var(--destaque); stroke-width:4; }
+.pontos .no.atual { fill:var(--destaque); stroke:var(--destaque); }
+.pontos .no.pronto { fill:var(--caixa); fill:color-mix(in srgb, var(--texto) 12%, var(--fundo)); stroke:var(--texto); stroke-width:2; }
+.pontos .volta { fill:var(--fundo); stroke:var(--texto); stroke-width:1.5; }
+.pontos text { text-anchor:middle; fill:var(--texto); font-size:14px; }
+.pontos .nome { font-weight:700; }
+.pontos .detalhe { font-size:13px; }
+.pontos text.atual { fill:var(--sobre); }
+.pontos .peso { font-weight:700; stroke:var(--fundo); stroke-width:5; paint-order:stroke; }
+/* No celular, o desenho usa a tela de ponta a ponta, para a letra não encolher. */
+@media (max-width:30rem) { .pontos { width:calc(100% + 2rem); max-width:none; margin-inline:-1rem; } }
+.fileira .nada { border-style:dashed; color:var(--suave); }
+/* No tablet, o método e o passo ficam lado a lado, e as contas cabem na tela. */
+@media (min-width:40.01rem) and (max-width:55.99rem) { .lado { grid-template-columns:repeat(2,minmax(0,1fr)); } .area > .principal { order:-2; } .area > :not(.principal) { grid-column:1 / -1; } .lado > .passo { align-self:start; } #texto { min-height:6.4rem; min-height:4lh; } #fora { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #dentro:has(.fileira:nth-child(4)) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 .8rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>O programa some antes</h1>
+  <p>Avance passo a passo. Antes de cada clique, diga o que chega ao navegador.</p>
+  <label>Cena <select id="cena"></select></label>
+  <div class="lado">
+    <div class="area">
+      <div class="principal">
+        <h2>O método</h2>
+        <ol class="codigo" id="conta"></ol>
+      </div>
+      <div>
+        <h2>A página</h2>
+        <div id="dentro"></div>
+      </div>
+      <div>
+        <h2 id="t-fora">Contas</h2>
+        <ul class="respostas" id="fora" aria-labelledby="t-fora"></ul>
+      </div>
+    </div>
+    <div class="passo">
+      <p id="texto" role="status"></p>
+      <div class="botoes">
+        <button type="button" id="anterior" aria-label="Passo anterior">Anterior</button>
+        <button type="button" class="principal" id="proximo" aria-label="Próximo passo">Próximo</button>
+        <button type="button" id="inicio">Recomeçar</button>
+      </div>
+    </div>
+  </div>
+  <p class="meta">Azul cheio: o que mudou agora. Borda grossa: resultado errado. Borda dupla: resultado certo. O PHP desta página não foi executado por nós.</p>
+</main>
+<script src="base.js"></script>
+<script src="contas.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

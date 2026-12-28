@@ -12,7 +12,14 @@ export interface Guia extends MetaDoGuia {
   arquivos: string[];
   minutos: number;
   secoes: { id: string; titulo: string; texto: string }[];
-  partes: { arquivo: string; id: string; rotulo: string; corpo: string; respostas: number; titulos: { id: string; texto: string; n: number }[] }[];
+  partes: {
+    arquivo: string;
+    id: string;
+    rotulo: string;
+    corpo: string;
+    respostas: number;
+    titulos: { id: string; texto: string; n: number }[];
+  }[];
 }
 export const URL_GUIAS: string;
 export function montarGuia(meta: MetaDoGuia, lerParte: (arquivo: string) => string): Guia;

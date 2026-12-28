@@ -107,12 +107,18 @@ const migalhas = (d) => `        <nav class="migalhas" aria-label="Você está e
           </ol>
         </nav>`;
 
+/* A demonstração de um capítulo leva de volta ao texto dele. */
+const lerOTexto = ({ texto }) =>
+  texto
+    ? `\n        <p class="ler-o-texto"><a class="botao-forte" href="${texto.caminho}">Ler o capítulo: ${escapar(texto.nome)}</a></p>`
+    : "";
+
 function mainDaDemonstracao(todas, i) {
   const [antes, depois] = [todas[i - 1], todas[i + 1]];
   const link = (d, classe, rotulo) => `<a class="${classe}" href="${BASE}/${d.slug}"><span>${rotulo}</span> ${escapar(d.nome)}</a>`;
   return `    <main id="conteudo" class="demonstracao">
 ${migalhas(todas[i])}
-${todas[i].pagina.main}
+${todas[i].pagina.main}${lerOTexto(todas[i])}
         <nav class="passar" aria-label="Outras demonstrações">
           ${antes ? link(antes, "passar__antes", "Anterior:") : ""}
           ${depois ? link(depois, "passar__depois", "Próxima:") : `<a class="passar__depois" href="${BASE}"><span>Voltar:</span> todas as demonstrações</a>`}
@@ -154,6 +160,11 @@ ${migalhas()}
         <p id="busca-estado" role="status" data-nada="Nenhuma demonstração encontrada" data-um="demonstração encontrada" data-varios="demonstrações encontradas"></p>
         <noscript><p>A busca e as demonstrações precisam de JavaScript.</p></noscript>
       </form>
+      <nav class="temas" aria-label="Grupos">
+        <ul>
+${l.temas.map((t) => `          <li><a href="#${t.id}">${escapar(t.nome)}</a></li>`).join("\n")}
+        </ul>
+      </nav>
 ${temas}
     </main>`;
 }

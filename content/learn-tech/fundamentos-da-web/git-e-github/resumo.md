@@ -108,7 +108,7 @@ git rebase main
 ```
 Os seus commits são **refeitos** em cima de `main`, com códigos novos. A história fica numa linha só.
 
-| | merge | rebase |
+| \ | merge | rebase |
 |---|---|---|
 | Commits antigos | ficam como estão | são trocados por novos |
 | História | mostra as duas linhas | uma linha só |

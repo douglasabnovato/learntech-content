@@ -14,8 +14,10 @@ export const slugDe = (s) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/* Só https:, âncora da página, endereço do próprio site ou arquivo vizinho: um javascript: no Markdown derruba a geração. */
-const LINK_SEGURO = /^(https:\/\/|#[\w-]+$|\/[a-z0-9-]+(\/[\w-]+(\.[\w-]+)*)*$|[a-z0-9-]+(\/[a-z0-9-]+)*\.(html|csv)(#[\w-]+)?$)/;
+/* Só https:, âncora da página, endereço do próprio site ou arquivo vizinho: um javascript: no Markdown derruba a geração.
+   De telefone, só os de emergência e apoio: 188 (CVV), 190 (polícia), 192 (SAMU) e 193 (bombeiros). */
+const LINK_SEGURO =
+  /^(https:\/\/|tel:(188|190|192|193)$|#[\w-]+$|\/[a-z0-9-]+(\/[\w-]+(\.[\w-]+)*)*(#[\w-]+)?$|[a-z0-9-]+(\/[a-z0-9-]+)*\.(html|csv)(#[\w-]+)?$)/;
 
 export function linha(texto) {
   const guardados = [];
@@ -32,17 +34,31 @@ export function linha(texto) {
   return s.replace(/\uE000(\d+)\uE000/g, (_, i) => guardados[Number(i)]);
 }
 
-/* Divide a linha da tabela nas barras que não estão dentro de `código`. */
+/* Divide a linha da tabela nas barras que não estão dentro de `código`. A barra escrita como \| é texto, com ou sem código. */
 function celulas(l) {
   const partes = [""];
   let codigo = false;
-  for (const c of l.trim().replace(/^\|/, "").replace(/\|$/, "")) {
+  for (const c of l
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/(?<!\\)\|$/, "")
+    .replace(/\\\|/g, "\uE001")) {
     if (c === "`") codigo = !codigo;
     if (c === "|" && !codigo) partes.push("");
     else partes[partes.length - 1] += c;
   }
-  return partes.map((p) => p.trim());
+  return partes.map((p) => p.trim().replaceAll("\uE001", "|"));
 }
+
+/* Na tabela, a coluna é estreita. A palavra curta com hífen ou colchete fica inteira, porque font-size partido parece duas.
+   O código de até 9 letras também: "5" + "5" partido parece duas contas.
+   O caminho comprido parte onde ele se divide, depois de cada barra. */
+const codigoDaTabela = (html) =>
+  html.replace(/<code>([^<]*)<\/code>/g, (_, c) => {
+    if (/^([A-Z]:)?[\\/]?[\w.~-]*([\\/][\w.~-]+){2,}[\\/]?$/.test(c)) return `<code>${c.replace(/[\\/](?=.)/g, "$&<wbr />")}</code>`;
+    if (/\s/.test(c) && c.replace(/&#?\w+;/g, "x").length <= 9) return `<code><span class="guia-inteiro">${c}</span></code>`;
+    return `<code>${c.replace(/[^\s]*[-[][^\s]*/g, (p) => (p.length <= 24 && /\w/.test(p) ? `<span class="guia-inteiro">${p}</span>` : p))}</code>`;
+  });
 
 /* O item pode vir vazio: as fichas têm linhas numeradas para a pessoa preencher. */
 const ITEM = /^(\s*)([-*]|\d+\.)(?:\s+(.*))?$/;
@@ -74,6 +90,24 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
       for (i++; i < linhas.length && linhas[i].trim() !== cerca[1]; i++) corpo.push(linhas[i]);
       if (i >= linhas.length) throw new Error("bloco de código sem fim");
       i++;
+      /* ```tela é o que o programa mostra: não é código, e não ganha o botão "Copiar". */
+      if (cerca[2] === "tela") {
+        saida.push(`<pre class="guia-tela" tabindex="0"><samp>${escapar(corpo.join("\n"))}</samp></pre>`);
+        continue;
+      }
+      /* ```classe é a caixa de um diagrama de classes: nome, campos e métodos, separados por ---. */
+      if (cerca[2] === "classe") {
+        const partes = corpo
+          .join("\n")
+          .split(/^---$/m)
+          .map((p) => p.trim().split("\n").filter(Boolean));
+        if (partes.length !== 3 || partes[0].length !== 1) throw new Error("a caixa de classe tem três partes: nome, campos e métodos");
+        const lista = (nome, itens) => `<ul aria-label="${nome}">${itens.map((x) => `<li><code>${escapar(x)}</code></li>`).join("")}</ul>`;
+        saida.push(
+          `<div class="guia-classe"><p><strong>${escapar(partes[0][0])}</strong></p>${lista("Campos", partes[1])}${lista("Métodos", partes[2])}</div>`,
+        );
+        continue;
+      }
       saida.push(`<div class="guia-copiavel"><pre tabindex="0"><code>${escapar(corpo.join("\n"))}</code></pre></div>`);
       continue;
     }
@@ -109,17 +143,22 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
       const tabela = [];
       for (; i < linhas.length && linhas[i].startsWith("|"); i++) tabela.push(celulas(linhas[i]));
       const [cabeca, regua, ...corpo] = tabela;
+      /* A marca \ no primeiro título diz que a primeira coluna também é de títulos, para o leitor de tela ligar o valor à linha.
+         Em "De \ para", o texto aparece como está; a \ sozinha deixa o canto vazio. Sem a marca, a tabela é comum. */
+      const dupla = /(^| )\\( |$)/.test(cabeca[0]);
+      if (cabeca[0] === "\\") cabeca[0] = "";
       if (!regua?.every((c) => /^:?-+:?$/.test(c))) throw new Error(`tabela sem a linha de traços: ${l}`);
       if (corpo.some((r) => r.length !== cabeca.length)) throw new Error(`tabela com linha de tamanho diferente: ${l}`);
-      const th = cabeca.map((c) => (c ? `<th scope="col">${linha(c)}</th>` : "<td></td>")).join("");
+      const th = cabeca.map((c) => (c ? `<th scope="col">${codigoDaTabela(linha(c))}</th>` : "<td></td>")).join("");
       /* ☐ sozinho numa célula vira caixa de marcar, com o nome da seção e do item. */
       const semMarca = (s) => s.replace(/[`*]/g, "");
       const celula = (c, r) => {
-        if (c !== "☐") return linha(c);
+        if (c !== "☐") return codigoDaTabela(linha(c));
         const nome = semMarca(`${tituloAtual ? `${tituloAtual}: ` : ""}${r.find((x) => x && x !== "☐") ?? ""}`);
         return `<label class="guia-caixa"><input type="checkbox" aria-label="${escapar(nome)}" /></label>`;
       };
-      const trs = corpo.map((r) => `<tr>${r.map((c) => `<td>${celula(c, r)}</td>`).join("")}</tr>`).join("\n");
+      const td = (c, r, k) => (dupla && k === 0 && c ? `<th scope="row">${codigoDaTabela(linha(c))}</th>` : `<td>${celula(c, r)}</td>`);
+      const trs = corpo.map((r) => `<tr>${r.map((c, k) => td(c, r, k)).join("")}</tr>`).join("\n");
       /* O título da seção entra no nome: duas tabelas com as mesmas colunas não podem soar iguais no leitor de tela. */
       const nome = escapar([tituloAtual, cabeca.filter(Boolean).join(", ")].filter(Boolean).join(": ").replace(/[`*]/g, ""));
       saida.push(

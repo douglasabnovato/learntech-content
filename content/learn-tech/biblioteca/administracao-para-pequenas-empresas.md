@@ -94,7 +94,7 @@ const precoPorMargem = (custo, margem) => {
 ## A armadilha do rateio
 A loja tem dois produtos e 3.600 de gasto fixo.
 
-| | Camisa | Boné |
+| \ | Camisa | Boné |
 |---|---|---|
 | Preço | 50 | 20 |
 | Custo | 30 | 12 |

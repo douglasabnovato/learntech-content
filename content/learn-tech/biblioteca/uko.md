@@ -7,7 +7,7 @@
 **O que foi lido.** As rotas, os guardas, a sessão, a tabela, a lista de pessoas, o servidor de mentira e o README. As outras telas foram só listadas. **O painel não foi instalado nem aberto:** os erros apontados vêm da leitura do código.
 
 ## Ficha
-| | |
+| \ | |
 |---|---|
 | O que é | modelo de painel com uma tela inicial, pessoas, perfil e entrada |
 | Feito por | UI Lib |

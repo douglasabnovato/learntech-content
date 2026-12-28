@@ -73,7 +73,7 @@ O `#` vale para atributos e métodos. Só o código dentro das chaves da classe 
 
 Há dois jeitos de dar acesso:
 
-| | Escreve-se | Usa-se |
+| \ | Escreve-se | Usa-se |
 |---|---|---|
 | com `get` e `set` | `get saldo() { ... }` | `conta.saldo` |
 | com métodos comuns | `getSaldo() { ... }` | `conta.getSaldo()` |

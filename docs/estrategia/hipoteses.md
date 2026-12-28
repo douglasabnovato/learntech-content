@@ -43,6 +43,12 @@ Métrica: contagem manual do autor (conversas iniciadas), até existir um formul
 
 Métrica: visitas de retorno (#24; a ferramenta escolhida precisa distinguir retorno sem cookie, ou a métrica muda para buscas por visita, tools#57).
 
+**Revisão de 27/12/2026, proposta:** nem o GoatCounter nem o Cloudflare medem retorno de um mês para o outro ([`medicao.md`](medicao.md)). Se o autor escolher um dos dois, a frase passa a ser:
+
+> Acreditamos que **as ferramentas que o autor usa de verdade, com o uso descrito** farão **quem monta o ambiente de estudo procurar no tools a próxima ferramenta**. Saberemos quando **pelo menos 1 em cada 5 visitas do mês fizer uma busca**.
+
+Métrica: visitas com ao menos uma busca, sobre o total de visitas. A busca vira um evento com nome fixo, sem o texto digitado. O número 1 em 5 repete os 20% da frase original, sem linha de base; o autor pode trocar. Ela mede interesse, e não retorno.
+
 ## O que o autor decide
 
 - [ ] Aceitar, trocar ou reescrever cada uma das 5 frases.

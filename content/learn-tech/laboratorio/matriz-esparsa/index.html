@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz esparsa: guardar só o que não é zero</title>
+<meta name="description" content="Veja a consulta, a atribuição e a exclusão numa matriz esparsa guardada em três vetores.">
+<style>
+html { scrollbar-gutter:stable; }
+:root { color-scheme: light dark; --fundo:#fff; --texto:#1b1f24; --suave:#57606a; --linha:#8c959f; --caixa:#f6f8fa; --destaque:#0a56c2; --sobre:#fff; --faixa:#dbe9ff; }
+@media (prefers-color-scheme: dark) { :root { --fundo:#0f1318; --texto:#e8ecf1; --suave:#a9b4c0; --linha:#768390; --caixa:#1a2027; --destaque:#8ab8ff; --sobre:#0f1318; --faixa:#1f3350; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:1rem/1.5 system-ui, sans-serif; }
+main { max-width:72rem; margin:auto; padding:1.25rem 1rem 3rem; }
+h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
+h2 { font-size:1.15rem; margin:0 0 .5rem; }
+p { max-width:65ch; }
+.lado { display:grid; gap:1.5rem; margin-top:1.5rem; }
+.area { display:contents; }
+.area > div { min-width:0; }
+@media (min-width:60rem) { .lado { grid-template-columns:1fr 1fr; } }
+.rolagem { overflow-x:auto; padding:3px; }
+.rolagem:focus-visible { outline:3px solid var(--destaque); }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th, td { border:1px solid var(--linha); min-width:2.75rem; height:2.4rem; padding:0 .35rem; text-align:center; }
+th { background:var(--caixa); font-weight:600; }
+tbody th { text-align:left; padding-right:.6rem; }
+tr > :first-child { position:sticky; left:0; background:var(--caixa); }
+td.zero { color:var(--suave); }
+td.cheio { font-weight:700; }
+.trecho { background:var(--faixa); }
+.foco { background:var(--destaque); color:var(--sobre) !important; font-weight:700; }
+.alvo { outline:3px solid var(--destaque); outline-offset:-3px; }
+.canto { font-size:.8rem; line-height:1.2; white-space:nowrap; text-align:left; }
+.legenda { display:flex; flex-wrap:wrap; gap:.25rem 1rem; list-style:none; margin:0 0 .5rem; padding:0; font-size:.9rem; }
+.legenda li::before { content:""; box-sizing:border-box; display:inline-block; width:.9rem; height:.9rem; margin-right:.35rem; vertical-align:-.1rem; border:1px solid var(--linha); }
+.legenda .l-foco::before { background:var(--destaque); }
+.legenda .l-faixa::before { background:var(--faixa); }
+.legenda .l-alvo::before { border:3px solid var(--destaque); }
+#controles { display:flex; flex-wrap:wrap; gap:.75rem; align-items:end; }
+label { display:grid; gap:.2rem; font-weight:600; }
+input { width:6rem; min-height:2.75rem; font:inherit; padding:0 .6rem; border:1px solid var(--linha); border-radius:.4rem; background:var(--fundo); color:inherit; }
+button { min-height:2.75rem; padding:0 1rem; font:inherit; font-weight:600; border:1px solid var(--destaque); border-radius:.4rem; background:var(--fundo); color:var(--destaque); cursor:pointer; }
+button.principal { background:var(--destaque); color:var(--sobre); }
+button[aria-disabled="true"] { background:var(--fundo); border-color:var(--linha); color:var(--suave); cursor:default; }
+button:focus-visible, input:focus-visible { outline:3px solid var(--destaque); outline-offset:2px; }
+.passo { padding:.9rem 1rem; background:var(--caixa); border-left:4px solid var(--destaque); }
+/* A altura em rem é a reserva do navegador que não conhece lh. */
+#texto { min-height:3.2rem; min-height:2lh; margin:0 0 .75rem; }
+@media (max-width:40rem) { #texto { min-height:4.8rem; min-height:3lh; } }
+.botoes { display:flex; flex-wrap:wrap; gap:.6rem; }
+select { width:100%; max-width:32rem; min-height:2.75rem; font:inherit; padding:0 .6rem; border:1px solid var(--linha); border-radius:.4rem; background:var(--fundo); color:inherit; }
+:is(select, summary):focus-visible { outline:3px solid var(--destaque); outline-offset:2px; }
+summary { min-height:2.75rem; padding:.6rem 0; font-weight:600; color:var(--destaque); cursor:pointer; }
+.lado .sua:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .75rem; margin:0 0 .5rem; }
+.meta { color:var(--suave); font-size:.9rem; }
+/* No celular, a lista fechada corta o nome comprido. Ele aparece inteiro aqui; o leitor de tela já o lê na lista. */
+.nome-da-cena { display:none; }
+@media (max-width:30rem) { .nome-da-cena:not([hidden]) { display:block; margin:.35rem 0 0; font-weight:600; } }
+/* No HTML, o passo é o último da área. Na tela larga ele fica sob os três vetores. */
+@media (min-width:60rem) { .lado { grid-template-rows:auto 1fr; } .area > * { grid-row:1 / span 2; } .area > :first-child { grid-row:1; } .lado > .passo { grid-area:2 / 1; align-self:start; } }
+@media (max-width:59.99rem) { .lado { gap:.8rem; margin-top:.8rem; } h2 { margin-bottom:.25rem; } :is(th, td) { height:1.9rem; } .lado p { margin:.25rem 0 0; } .passo { padding:.6rem .8rem; } .lado #texto { margin-bottom:.5rem; } .botoes { flex-wrap:nowrap; gap:.3rem; } .botoes button { padding-inline:.6rem; white-space:nowrap; } }
+/* No celular em pé, o passo e os botões ficam presos embaixo: basta rolar uma vez por cena. */
+@media (max-width:40rem) and (min-height:36rem) { .lado { display:contents; } .area { display:flex; flex-direction:column; gap:.8rem; margin-top:.8rem; } .passo { position:sticky; bottom:0; z-index:1; margin:.8rem -1rem 0; border-top:1px solid var(--linha); }
+  /* O passo pertence à página inteira, e por isso aparece já na primeira tela. Com a altura da área, ele nunca se solta do pé. */
+  .area { min-height:calc(100vh - 5rem); min-height:calc(100svh - 5rem); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Matriz esparsa: guardar só o que não é zero</h1>
+  <p>Os valores ficam em três vetores: linha, coluna e valor. Antes de cada clique, adivinhe qual tripla será olhada.</p>
+  <label>Cena <select id="cena"></select></label>
+  <p class="nome-da-cena" id="nome" aria-hidden="true" hidden></p>
+  <details>
+    <summary>Fazer a sua operação</summary>
+    <div id="controles" role="group" aria-label="Fazer a sua operação">
+      <label>Linha <input id="linha" type="number" inputmode="numeric" min="0" step="1" value="3"></label>
+      <label>Coluna <input id="coluna" type="number" inputmode="numeric" min="0" step="1" value="4"></label>
+      <label>Valor <input id="valor" type="number" step="any" value="7"></label>
+      <button class="principal" type="button" data-acao="consultar">Consultar</button>
+      <button type="button" data-acao="atribuir">Atribuir</button>
+      <button type="button" data-acao="excluir">Excluir posição</button>
+      <button type="button" data-acao="excluirValor">Excluir valor</button>
+    </div>
+    <p>“Excluir posição” usa a linha e a coluna. “Excluir valor” usa só o valor e apaga todas as posições que o têm.</p>
+  </details>
+  <div class="lado">
+    <div class="area">
+      <div>
+        <p class="sua" id="sua" hidden><span id="qual"></span> <button type="button" id="voltar">Voltar à cena</button></p>
+        <h2 id="t-esparsa">Três vetores</h2>
+        <div class="rolagem" tabindex="0" role="region" aria-labelledby="t-esparsa"><table id="esparsa"></table></div>
+      </div>
+      <div>
+        <h2 id="t-cheia">Matriz cheia</h2>
+        <div class="rolagem" tabindex="0" role="region" aria-labelledby="t-cheia"><table id="cheia"></table></div>
+        <p id="m-cheia"></p>
+        <p id="m-esparsa"></p>
+      </div>
+    </div>
+    <div class="passo">
+      <p id="texto" role="status"></p>
+      <div class="botoes">
+        <button type="button" id="anterior" aria-label="Passo anterior">Anterior</button>
+        <button type="button" class="principal" id="proximo" aria-label="Próximo passo">Próximo</button>
+        <button type="button" id="tocar">Tocar</button>
+      </div>
+    </div>
+  </div>
+  <ul class="legenda">
+    <li class="l-foco">a tripla deste passo</li>
+    <li class="l-faixa">onde o par ainda pode estar</li>
+    <li class="l-alvo">a posição pedida, na matriz cheia</li>
+  </ul>
+</main>
+<script src="esparsa.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

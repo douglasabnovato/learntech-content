@@ -71,6 +71,44 @@ describe("texto dos guias", () => {
     }
   });
 
+  it("a caixa de classe tem nome, campos e métodos, e recusa o que falta", () => {
+    const html = paraHtml("```classe\nConta\n---\n- saldo: int\n---\n+ sacar(): boolean\n+ ver(): List<T>\n```");
+    expect(html).toBe(
+      '<div class="guia-classe"><p><strong>Conta</strong></p><ul aria-label="Campos"><li><code>- saldo: int</code></li></ul>' +
+        '<ul aria-label="Métodos"><li><code>+ sacar(): boolean</code></li><li><code>+ ver(): List&lt;T&gt;</code></li></ul></div>',
+    );
+    expect(() => paraHtml("```classe\nConta\n---\n- saldo: int\n```")).toThrow("três partes");
+  });
+
+  it("na tabela, a palavra de código com hífen ou colchete fica inteira, e o caminho parte nas barras", () => {
+    const uma = (codigo: string) => paraHtml(`| a |\n|---|\n| \`${codigo}\` |`);
+    expect(uma("font-size")).toContain('<code><span class="guia-inteiro">font-size</span></code>');
+    expect(uma("m[2][3]")).toContain('<code><span class="guia-inteiro">m[2][3]</span></code>');
+    expect(uma("C:\\aulas\\web\\notas.txt")).toContain("<code>C:\\<wbr />aulas\\<wbr />web\\<wbr />notas.txt</code>");
+    expect(uma("/home/ana/notas.txt")).toContain("<code>/<wbr />home/<wbr />ana/<wbr />notas.txt</code>");
+    expect(uma("git reset --soft")).toContain('<code>git reset <span class="guia-inteiro">--soft</span></code>');
+    expect(uma('"5" + "5"')).toMatch(/<code><span class="guia-inteiro">[^<]+<\/span><\/code>/);
+    expect(uma("a > b && c")).not.toContain("guia-inteiro"); // 10 letras
+    expect(uma("a > b & c")).toContain("guia-inteiro"); // 9 letras, e mais que isso no HTML
+    for (const comum of ["O(n)", "int main(void) { return 0; }"]) expect(uma(comum)).not.toMatch(/guia-inteiro|<wbr/);
+    expect(paraHtml("Use `font-size` aqui.")).not.toContain("guia-inteiro");
+  });
+
+  it("na tabela de dupla entrada, a primeira célula de cada linha é um título de linha", () => {
+    const dupla = paraHtml("| De \\ para | A | B |\n|---|---|---|\n| **A** | não | sim |\n| B | sim | não |");
+    expect(dupla.match(/<th scope="row">/g)).toHaveLength(2);
+    expect(dupla).toContain('<th scope="row"><strong>A</strong></th><td>não</td>');
+    const canto = paraHtml("| \\ | A | B |\n|---|---|---|\n| **C** | 1 | 2 |\n| D | 3 | 4 |");
+    expect(canto).toContain('<thead><tr><td></td><th scope="col">A</th>');
+    expect(canto).toContain('aria-label="Tabela: A, B"');
+    expect(canto).toContain('<th scope="row">D</th><td>3</td>');
+    // Sem a marca, a tabela é comum, também com o canto vazio.
+    const comum = paraHtml("| | A | B |\n|---|---|---|\n| C | 1 | 2 |");
+    expect(comum).toContain("<td>C</td><td>1</td>");
+    expect(comum).not.toContain('scope="row"');
+    expect(paraHtml("| Letra | `\\n` |\n|---|---|\n| a | b |")).not.toContain('scope="row"');
+  });
+
   it("☐ na tabela vira caixa de marcar, com um nome só dela na página", () => {
     const html = paraHtml("| | Item |\n|---|---|\n| ☐ | `git` **log** |");
     expect(html).toContain('<td><label class="guia-caixa"><input type="checkbox" aria-label="git log" /></label></td>');
@@ -96,8 +134,20 @@ describe("texto dos guias", () => {
 describe("conversor", () => {
   it("HTML do texto aparece como texto, e link perigoso derruba a geração", () => {
     expect(linha("<img src=x onerror=alert(1)> `<b>`")).toBe("&lt;img src=x onerror=alert(1)&gt; <code>&lt;b&gt;</code>");
+    // Na tabela, a barra escrita como \\| é texto e não abre outra coluna.
+    const tabela = paraHtml("| e | ou |\n|---|---|\n| `&&` | `\\|\\|` |\n| a \\| b | c |");
+    expect(tabela).toContain("<code>||</code>");
+    expect(tabela).toContain("a | b");
+    expect(tabela.match(/<td/g)).toHaveLength(4);
     expect(() => linha("[x](javascript:alert)")).toThrow(/não aceito/);
+    // Um título de outra página do site pode; outro domínio disfarçado de caminho, não.
+    expect(linha("[x](/disciplinas/a#exercicios)")).toContain('href="/disciplinas/a#exercicios"');
+    for (const ruim of ["//a.com", "//a.com#x", "/a#x#y", "/a#", "/a?b#c"]) expect(() => linha(`[x](${ruim})`), ruim).toThrow(/não aceito/);
     expect(linha("[x](https://a.dev)")).toContain('rel="noopener noreferrer"');
+    // Ligar, só para emergência e apoio, e sem abrir outra aba.
+    for (const n of ["188", "190", "192", "193"]) expect(linha(`[${n}](tel:${n})`)).toBe(`<a href="tel:${n}">${n}</a>`);
+    for (const ruim of ["tel:191", "tel:1921", "tel:+5532999990000", "tel:", "tel:192;x", "TEL:192", "sms:192"])
+      expect(() => linha(`[x](${ruim})`), ruim).toThrow(/não aceito/);
   });
 
   it("listas, tabela e código", () => {
