@@ -51,7 +51,7 @@ SELECT id, estudio FROM gravacao g WHERE NOT EXISTS (SELECT 1 FROM estudio e WHE
 ### 7. Mudou o horário
 **Enunciado.** A exibição das 20h passou para as 21h, e já há participações marcadas nela. O que muda em cada desenho?
 
-**Resolução.** Com a chave longa, muda a exibição e também todas as participações dela. Por padrão, o banco recusa mudar só um dos lados. Um caminho é criar a chave estrangeira com `ON UPDATE CASCADE`, que leva a mudança às participações. Com o número inventado, muda uma linha.
+**Resolução.** Com a chave longa, muda a exibição e também todas as participações dela. Por padrão, o banco recusa mudar só um dos lados. Nos bancos que aceitam, um caminho é criar a chave estrangeira com `ON UPDATE CASCADE`, que leva a mudança às participações. O Oracle não tem essa opção. Com o número inventado, muda uma linha.
 
 ### 8. Sobra alguma?
 **Enunciado.** Numa tabela de dependentes, a chave proposta é (funcionário, número do dependente, nome do dependente). O número recomeça em 1 para cada funcionário. Sobra alguma coluna?

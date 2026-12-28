@@ -5,7 +5,7 @@ Uma escola tem 240 alunos no cadastro. A lista de quem mora em Juiz de Fora traz
 **Antes de começar:** [Banco de dados e SQL](/fundamentos-da-web/banco-de-dados-e-sql). O vazio do banco se chama `NULL`, e para achá-lo se escreve `IS NULL`. O `BETWEEN` inclui as duas pontas. O `GROUP BY` reúne as linhas de mesmo valor, para contar ou somar cada grupo. O banco é o do fim do [capítulo 2](/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira). Para mudar dados sem susto, veja [Mudar e perguntar com cuidado](/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado).
 
 ## A ideia central: vazio quer dizer "não sei"
-Numa das exibições da rádio, ninguém anotou de onde ela foi transmitida. Para o banco, a coluna está vazia, e "não sei é diferente de Morro da Antena?" responde "não sei". Só entra na lista o que é **verdadeiro**.
+Numa das exibições da rádio, ninguém anotou de onde ela foi transmitida. Para o banco, a coluna está vazia, e "não sei é diferente de Morro da Antena?" responde "não sei". Só entra na lista o que é **verdadeiro**. Em outra coluna, o vazio pode querer dizer "não tem", como no `ramal` dos estúdios sem telefone interno. O banco trata os dois do mesmo jeito: quem cria a tabela é que precisa anotar o sentido.
 
 ```sql
 SELECT COUNT(*) FROM exibicao WHERE transmitido = 'ANT';
@@ -115,7 +115,7 @@ SELECT COUNT(*) FROM exibicao WHERE dia || ' ' || hora >= '2026-05-04' AND dia |
 
 O segundo jeito, **do começo até antes do dia seguinte**, serve com ou sem hora.
 
-**Somar tempo pode mudar o dia.** O Plantão da Chuva, programa 3, começou às 23h40 e dura 45 minutos. Quando acabou?
+**Somar tempo pode mudar o dia.** O Plantão da Chuva, programa 3, começou às 23h40 e dura 45 minutos. Quando acabou? A função `datetime` é do SQLite, e outros bancos têm as suas:
 
 ```sql
 SELECT datetime(dia || ' ' || hora, '+45 minutes') FROM exibicao WHERE programa = 3;

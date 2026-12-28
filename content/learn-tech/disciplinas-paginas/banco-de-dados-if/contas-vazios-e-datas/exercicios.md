@@ -48,7 +48,7 @@ Sol | NULL
 
 **Resolução.** A primeira acha quem foi e não falou: 1 linha. A segunda inclui aquelas em que ninguém anotou o tempo: 3.
 ```sql
-SELECT SUM(minutos = 0), SUM(COALESCE(minutos, 0) = 0) FROM participacao;
+SELECT SUM(CASE WHEN minutos = 0 THEN 1 ELSE 0 END), SUM(CASE WHEN COALESCE(minutos, 0) = 0 THEN 1 ELSE 0 END) FROM participacao;
 ```
 ```tela
 1 | 3
@@ -82,10 +82,10 @@ A Escada, comprada exatamente em 1º de março de 2024, completou 2 anos nesse d
 ### 8. Ordem estranha
 **Enunciado.** Uma lista de valores formatados como texto saiu assim: 1000, 220, 300. O que houve?
 
-**Resolução.** Texto ordena letra por letra, e "1" vem antes de "2". Ordene pelo número e formate só para mostrar.
+**Resolução.** Texto ordena letra por letra, e "1" vem antes de "2". Ordene pelo número e formate só para mostrar. O nome `lista`, depois dos parênteses, é um apelido: o MySQL recusa a subconsulta sem ele.
 ```sql
-SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY x;
-SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY CAST(x AS INTEGER);
+SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY x;
+SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY CAST(x AS INTEGER);
 ```
 ```tela
 1000

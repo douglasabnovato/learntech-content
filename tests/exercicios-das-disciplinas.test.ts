@@ -82,6 +82,19 @@ describe("As contas dos exercícios batem com o que a página mostra", () => {
     expect(telas).toBe(41);
   });
 
+  it("Banco de Dados (IF): os pares de 15 participantes e as exibições que faltam", () => {
+    const participantes = "WITH RECURSIVE p(id) AS (SELECT 1 UNION ALL SELECT id + 1 FROM p WHERE id < 15)";
+    const banco = new DatabaseSync(":memory:");
+    const conta = (sql: string) => Number(Object.values(banco.prepare(`${participantes} ${sql}`).get()!)[0]);
+    const pares = exercicio("banco-de-dados-if/juntar-pela-chave-inteira", 7);
+    expect(pares).toContain(`= **${conta("SELECT COUNT(*) FROM p a JOIN p b ON a.id < b.id")}**`);
+    expect(pares).toContain(`15 × 15 = ${conta("SELECT COUNT(*) FROM p a, p b")}`);
+    banco.close();
+    const falta = exercicio("banco-de-dados-if/a-chave-que-deixou-81-voos-de-fora", 6);
+    const [arquivo, tabela] = [/tem (\d+) exibições/, /ficou com (\d+)/].map((r) => Number(falta.match(r)![1]));
+    expect(falta).toContain(`${arquivo} − ${tabela} = **${arquivo! - tabela!}**`);
+  });
+
   it("Sistemas Operacionais: pasta, conta, permissões e umask", () => {
     const onde = (n: number) => exercicio("sistemas-operacionais-if/onde-eu-estou", n);
     const quem = (n: number) => exercicio("sistemas-operacionais-if/quem-pode-o-que", n);
