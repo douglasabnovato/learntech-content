@@ -2,7 +2,7 @@
 
 O computador da associação tem 4 GB de memória. Os programas abertos, somados, pedem 6. E funciona. O truque é o mesmo da mesa de estudo: só ficam abertos os livros da vez; o resto está na estante. Enquanto você não precisa ir à estante a cada linha, tudo vai bem.
 
-**Para quem é.** Primeira leitura, depois do [capítulo 6](/disciplinas/sistemas-operacionais-ads/onde-cabe).
+**Para quem é.** Primeira leitura, depois do [capítulo 6](/disciplinas/sistemas-operacionais-ads/onde-cabe). Para ir mais fundo: [Quem sai para o próximo entrar](/disciplinas/sistemas-operacionais/quem-sai-para-o-proximo-entrar), que compara as regras com a melhor possível.
 
 ## A ideia central: a tabela que diz onde está
 A memória do programa é cortada em **páginas**. A memória física é cortada em **quadros** do mesmo tamanho. Uma tabela liga uma coisa à outra, e uma página pode estar em qualquer quadro, ou em nenhum.

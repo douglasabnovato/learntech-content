@@ -5,7 +5,7 @@ Numa roda de conversa, só fala quem está com o bastão. Ninguém precisa manda
 **Antes de começar:** a ideia de tranca dentro de um programa só, em [Threads](/disciplinas/orientacao-a-objetos/threads).
 
 ## A ideia central: uma tranca sem memória comum
-Dentro de um computador, a tranca é um lugar da memória que todos veem. Entre computadores não há esse lugar. Só há mensagens, que demoram e se perdem. Duas saídas:
+Dentro de um computador, a [tranca](/disciplinas/sistemas-operacionais/um-mais-um-deu-um) é um lugar da memória que todos veem. Entre computadores não há esse lugar. Só há mensagens, que demoram e se perdem. Duas saídas:
 
 | \ | Como | Fraqueza |
 |---|---|---|

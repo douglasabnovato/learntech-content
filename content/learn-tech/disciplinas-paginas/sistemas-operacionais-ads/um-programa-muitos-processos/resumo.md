@@ -2,7 +2,7 @@
 
 O programa de cadastro está gravado uma vez no disco. Na segunda-feira de manhã, três pessoas o abriram. São três cadastros em andamento, com três nomes diferentes na tela. O programa é um; os **processos** são três.
 
-**Para quem é.** Primeira leitura, depois do [capítulo 1](/disciplinas/sistemas-operacionais-ads/quem-pode-mexer-na-maquina).
+**Para quem é.** Primeira leitura, depois do [capítulo 1](/disciplinas/sistemas-operacionais-ads/quem-pode-mexer-na-maquina). Para ir mais fundo: [Pedir ao dono da casa](/disciplinas/sistemas-operacionais/pedir-ao-dono-da-casa), que mostra o que a cópia de um processo não vê.
 
 ## A ideia central: a receita e o prato no fogo
 O programa é a receita. O processo é o prato sendo feito: tem ingredientes próprios, um ponto em que está e alguém esperando.

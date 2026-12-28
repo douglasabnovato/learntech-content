@@ -4,7 +4,7 @@ A associação do bairro tem um computador com Linux que todos usam: a secretari
 
 Este capítulo continua [Um processador e vinte programas](/disciplinas/sistemas-operacionais-if/um-processador-e-vinte-programas), que apresenta o núcleo e a fila do processador.
 
-**Para quem é.** Primeira leitura: basta já ter usado um computador.
+**Para quem é.** Primeira leitura: basta já ter usado um computador. Para ir mais fundo: [Pedir ao dono da casa](/disciplinas/sistemas-operacionais/pedir-ao-dono-da-casa), que mede quanto custa cada pedido ao núcleo.
 
 ## A ideia central: dois modos e um balcão
 O processador trabalha em dois modos. O programa não escolhe em qual está: é o próprio hardware que faz valer a separação.
