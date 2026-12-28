@@ -5,14 +5,14 @@ Escreva em palavras quem pode o quê. Só depois passe para os números.
 ## Ler as nove letras
 
 ### 1. Em número
-**Enunciado.** Escreva em número a permissão `rw-r--r--`, uma trinca de cada vez.
+**Enunciado.** Escreva em número a permissão `rwxr-x--x`, uma trinca de cada vez.
 
-**Resolução.** Dono 6, grupo 4 e outros 4: **644**.
+**Resolução.** Dono 7, grupo 5 e outros 1: **751**.
 
 ### 2. Em letras
-**Enunciado.** Escreva em letras a permissão 755, uma trinca de cada vez.
+**Enunciado.** Escreva em letras a permissão 764, uma trinca de cada vez.
 
-**Resolução.** Dono `rwx`, grupo `r-x` e outros `r-x`: `rwxr-xr-x`.
+**Resolução.** Dono `rwx`, grupo `rw-` e outros `r--`: `rwxrw-r--`.
 
 ### 3. O 777
 **Enunciado.** O que ele permite a um desconhecido com conta no computador?
@@ -27,9 +27,9 @@ Escreva em palavras quem pode o quê. Só depois passe para os números.
 **Resolução.** **Sim.** Apagar mexe na pasta, e nela você grava. O `rm` só pergunta antes.
 
 ### 5. A minha pasta
-**Enunciado.** Por que uma pessoa comum não consegue trocar o nome de `/home/ana`, se a pasta é dela?
+**Enunciado.** A pasta `fotos` é da Ana, mas fica dentro de `/srv/clube`, que é de outra pessoa e está com 755. A Ana consegue trocar o nome dela?
 
-**Resolução.** Trocar o nome mexe em `/home`, que é do administrador. Dentro de `ana` ela manda; em volta, não.
+**Resolução.** Não. Trocar o nome mexe em `/srv/clube`, e nela a Ana não grava. Dentro de `fotos`, ela manda; em volta, não.
 
 ## Mudar e nascer
 
@@ -39,9 +39,9 @@ Escreva em palavras quem pode o quê. Só depois passe para os números.
 **Resolução.** Grupo: 4 + 2 = 6. Outros: 4. Fica **664**.
 
 ### 7. A umask
-**Enunciado.** Que umask faz arquivos nascerem com 640 e pastas com 750?
+**Enunciado.** Com a umask 027, com que permissões nascem um arquivo e uma pasta?
 
-**Resolução.** **027**: tira a gravação do grupo e tudo dos outros.
+**Resolução.** **640 e 750**: ela tira a gravação do grupo e tudo dos outros.
 
 ### 8. Sem o x
 **Enunciado.** Um roteiro `copia.sh` está com 644. `./copia.sh` dá "permissão negada", mas `bash copia.sh` funciona. Por quê?
