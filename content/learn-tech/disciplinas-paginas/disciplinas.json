@@ -1849,6 +1849,24 @@
       ]
     },
     {
+      "slug": "ler-em-ingles",
+      "nome": "Ler em inglês",
+      "resumo": "Ler o que o trabalho pede e o que dá gosto: a página de documentação, a mensagem de erro e um livro curto.",
+      "origem": "Conteúdo próprio, fora de disciplina. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "ler-documentacao-em-ingles",
+          "nome": "Ler documentação em inglês",
+          "resumo": "Achar a parte certa, ler o exemplo antes do texto e separar um erro em pedaços."
+        },
+        {
+          "slug": "um-livro-curto-em-outra-lingua",
+          "nome": "Um livro curto em outra língua",
+          "resumo": "Escolher uma história, ler sem parar a cada palavra e guardar as que importam."
+        }
+      ]
+    },
+    {
       "slug": "inteligencia-artificial-para-devs",
       "nome": "Inteligência Artificial para Devs",
       "resumo": "Uma cooperativa de reciclagem ensina o computador a separar, prever, juntar e responder, e descobre onde ele erra.",

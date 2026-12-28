@@ -4167,6 +4167,31 @@
           }
         }
       ]
+    },
+    {
+      "nome": "Ler em inglês",
+      "demonstracoes": [
+        {
+          "slug": "ler-documentacao-em-ingles",
+          "nome": "Ler documentação em inglês",
+          "resumo": "Ache a parte certa, teste um exemplo e descubra qual palavra obriga.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Ler documentação em inglês",
+            "caminho": "/disciplinas/ler-em-ingles/ler-documentacao-em-ingles"
+          }
+        },
+        {
+          "slug": "um-livro-curto-em-outra-lingua",
+          "nome": "Um livro curto em outra língua",
+          "resumo": "Decida quando seguir, que palavra guardar e que livro serve.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um livro curto em outra língua",
+            "caminho": "/disciplinas/ler-em-ingles/um-livro-curto-em-outra-lingua"
+          }
+        }
+      ]
     }
   ]
 }
