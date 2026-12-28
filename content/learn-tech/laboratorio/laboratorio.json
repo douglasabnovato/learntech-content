@@ -919,6 +919,111 @@
       ]
     },
     {
+      "nome": "Circuitos Digitais",
+      "demonstracoes": [
+        {
+          "slug": "quando-o-desenho-engana",
+          "nome": "Quando o desenho engana",
+          "resumo": "Cubra todos os casos com o mínimo de grupos e veja o maior ficar de fora.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando o desenho engana",
+            "caminho": "/disciplinas/circuitos-digitais/quando-o-desenho-engana"
+          }
+        },
+        {
+          "slug": "o-bit-que-denuncia",
+          "nome": "O bit que denuncia",
+          "resumo": "Ache e conserte um bit virado, e veja o código se enganar com dois.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O bit que denuncia",
+            "caminho": "/disciplinas/circuitos-digitais/o-bit-que-denuncia"
+          }
+        },
+        {
+          "slug": "uma-torneira-para-muitos-canos",
+          "nome": "Uma torneira para muitos canos",
+          "resumo": "Faça a conta com uma tabela nos fios e atenda quem tem mais pressa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma torneira para muitos canos",
+            "caminho": "/disciplinas/circuitos-digitais/uma-torneira-para-muitos-canos"
+          }
+        },
+        {
+          "slug": "o-circuito-leva-tempo",
+          "nome": "O circuito leva tempo",
+          "resumo": "Veja a saída piscar, segure-a com o grupo que sobra e espere uma soma.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O circuito leva tempo",
+            "caminho": "/disciplinas/circuitos-digitais/o-circuito-leva-tempo"
+          }
+        },
+        {
+          "slug": "na-hora-certa",
+          "nome": "Na hora certa",
+          "resumo": "Compare trava e flip-flop com o mesmo sinal e deixe o JK correr.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Na hora certa",
+            "caminho": "/disciplinas/circuitos-digitais/na-hora-certa"
+          }
+        },
+        {
+          "slug": "contar-e-deslocar",
+          "nome": "Contar e deslocar",
+          "resumo": "Veja os números falsos do contador em fila e uma letra num fio só.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Contar e deslocar",
+            "caminho": "/disciplinas/circuitos-digitais/contar-e-deslocar"
+          }
+        },
+        {
+          "slug": "um-botao-so",
+          "nome": "Um botão só",
+          "resumo": "Leve o portão de estado em estado e conte só os apertos de verdade.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um botão só",
+            "caminho": "/disciplinas/circuitos-digitais/um-botao-so"
+          }
+        },
+        {
+          "slug": "descrever-em-vez-de-desenhar",
+          "nome": "Descrever em vez de desenhar",
+          "resumo": "Leia o portão numa tabela de 16 lugares e veja uma trava nascer sem querer.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Descrever em vez de desenhar",
+            "caminho": "/disciplinas/circuitos-digitais/descrever-em-vez-de-desenhar"
+          }
+        },
+        {
+          "slug": "pecas-que-ja-vem-prontas",
+          "nome": "Peças que já vêm prontas",
+          "resumo": "Abra as peças: comparar, somar em decimal, converter e acender o placar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Peças que já vêm prontas",
+            "caminho": "/disciplinas/circuitos-digitais/pecas-que-ja-vem-prontas"
+          }
+        },
+        {
+          "slug": "onde-os-bits-dormem",
+          "nome": "Onde os bits dormem",
+          "resumo": "Grave por cima, apague o bloco e veja uma memória esquecer.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Onde os bits dormem",
+            "caminho": "/disciplinas/circuitos-digitais/onde-os-bits-dormem"
+          }
+        }
+      ]
+    },
+    {
       "nome": "DOS, UNIX e Linux",
       "demonstracoes": [
         {
