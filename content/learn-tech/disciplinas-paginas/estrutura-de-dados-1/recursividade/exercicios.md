@@ -117,29 +117,29 @@ void inverter(int* v, int inicio, int fim) {
 
 **Vetor vazio:** a chamada é com `inicio` 0 e `fim` −1. O caso base resolve.
 
-### 6. O ponto dos milhares
-**Enunciado.** Mostre um inteiro positivo com pontos entre os milhares: 1234567 aparece como 1.234.567.
+### 6. A plaqueta do medidor
+**Enunciado.** O número de um medidor de água é gravado na plaqueta em pares, contados a partir da direita, com um traço entre eles: 7051203 aparece como 7-05-12-03. Escreva uma função recursiva que mostre qualquer número assim.
 
 **Resolução.**
-1. Caso base: um número menor que 1.000 não tem ponto.
-2. Os três últimos algarismos são `n % 1000`. O resto do número é `n / 1000`.
-3. Mostre primeiro o resto do número, com a mesma função. Depois, o ponto e os três últimos.
+1. Caso base: um número menor que 100 não tem traço.
+2. Os dois últimos algarismos são `n % 100`. O resto do número é `n / 100`.
+3. Mostre primeiro o resto do número, com a mesma função. Depois, o traço e os dois últimos.
 
 ```cpp
 void mostrar(long long n) {
-    if (n < 1000) { std::cout << n; return; }
-    mostrar(n / 1000);
-    std::cout << '.' << std::setw(3) << std::setfill('0') << n % 1000;
+    if (n < 100) { std::cout << n; return; }
+    mostrar(n / 100);
+    std::cout << '-' << std::setw(2) << std::setfill('0') << n % 100;
 }
 ```
 
-**A armadilha.** Para 1002003, `n % 1000` vale 3. Sem completar com zeros, a tela mostra 1.2.3. O certo é **1.002.003**.
+**A armadilha.** Para 7051203, `n % 100` vale 3. Sem completar com zeros, a tela mostra 7-5-12-3. O certo é **7-05-12-03**.
 
 **O zero continua ligado.** O `setfill('0')` vale também depois da função. Para alinhar outra coisa com espaços, volte com `std::setfill(' ')`.
 
 **Por que a recursão combina?** Os algarismos saem da conta do fim para o começo, e a tela precisa deles do começo para o fim. Mostrar **depois** da chamada inverte a ordem.
 
-**Quantas chamadas?** Uma por grupo: 3 para 1234567.
+**Quantas chamadas?** Uma por par: 4 para 7051203.
 
 ## Entender e transformar
 
