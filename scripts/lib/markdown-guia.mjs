@@ -1,13 +1,22 @@
 /* markdown-guia.mjs — converte o Markdown dos guias de carreira e das aulas da trilha em HTML, sem biblioteca.
  *
  * Cobre só o que os guias usam: títulos, parágrafos, listas (com itens de marcar e uma lista dentro da outra), tabelas,
- * citações, blocos de código, <details> com <summary>, negrito, itálico, código e links. Todo o resto do texto sai escapado: HTML escrito no
+ * citações, blocos de código, <details> com <summary>, negrito, itálico, código, links e trecho em outra língua,
+ * escrito [the call may fail]{en}. Todo o resto do texto sai escapado: HTML escrito no
  * Markdown aparece como texto. O teste guias.test.ts confere, palavra por palavra, que nada do original se perde.
  */
 export const escapar = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/* A marca de idioma: [texto]{en}. Só as línguas desta lista; outra derruba a geração. Dentro de `código`, é texto comum. */
+const IDIOMAS = ["en", "fr"];
+const MARCA = /\[([^[\]]+)\]\{([^{}]*)\}/g;
+
+/* O texto sem a marca de idioma, para títulos, endereços e nomes lidos em voz alta. */
+export const semIdioma = (s) => s.replace(/(`+).+?\1|\[([^[\]]+)\]\{(?:en|fr)\}/g, (tudo, _crase, texto) => texto ?? tudo);
+export const semMarca = (s) => semIdioma(s).replace(/[`*]/g, "");
+
 export const slugDe = (s) =>
-  s
+  semIdioma(s)
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -24,12 +33,21 @@ export function linha(texto) {
   const guardar = (html) => `\uE000${guardados.push(html) - 1}\uE000`;
   let s = texto.replace(/(`+)(.+?)\1/g, (_, _c, codigo) => guardar(`<code>${escapar(codigo.trim())}</code>`));
   s = escapar(s);
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
+  const marcarIdioma = (t) =>
+    t.replace(MARCA, (_, trecho, lang) => {
+      if (!IDIOMAS.includes(lang)) throw new Error(`idioma não aceito: ${lang || "vazio"}`);
+      return `${guardar(`<span lang="${lang}">`)}${trecho}${guardar("</span>")}`;
+    });
+  /* Antes dos links, a marca que está dentro do rótulo. Depois, a que tem um link dentro. */
+  s = marcarIdioma(s);
+  s = s.replace(/\[([^[\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
     if (!LINK_SEGURO.test(url)) throw new Error(`link não aceito no guia: ${url}`);
     const fora = url.startsWith("https://");
     const aviso = fora ? '<span class="sr-only"> (abre em nova aba)</span>' : "";
     return `${guardar(`<a href="${url}"${fora ? ' target="_blank" rel="noopener noreferrer"' : ""}>`)}${rotulo}${guardar(`${aviso}</a>`)}`;
   });
+  s = marcarIdioma(s);
+  if (s.includes("]{")) throw new Error(`marca de idioma mal escrita: ${texto}`);
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^\w*])\*([^\s*](?:[^*]*[^\s*])?)\*(?![\w*])/g, "$1<em>$2</em>");
   return s.replace(/\uE000(\d+)\uE000/g, (_, i) => guardados[Number(i)]);
 }
@@ -151,7 +169,6 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
       if (corpo.some((r) => r.length !== cabeca.length)) throw new Error(`tabela com linha de tamanho diferente: ${l}`);
       const th = cabeca.map((c) => (c ? `<th scope="col">${codigoDaTabela(linha(c))}</th>` : "<td></td>")).join("");
       /* ☐ sozinho numa célula vira caixa de marcar, com o nome da seção e do item. */
-      const semMarca = (s) => s.replace(/[`*]/g, "");
       const celula = (c, r) => {
         if (c !== "☐") return codigoDaTabela(linha(c));
         const nome = semMarca(`${tituloAtual ? `${tituloAtual}: ` : ""}${r.find((x) => x && x !== "☐") ?? ""}`);
@@ -160,7 +177,7 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
       const td = (c, r, k) => (dupla && k === 0 && c ? `<th scope="row">${codigoDaTabela(linha(c))}</th>` : `<td>${celula(c, r)}</td>`);
       const trs = corpo.map((r) => `<tr>${r.map((c, k) => td(c, r, k)).join("")}</tr>`).join("\n");
       /* O título da seção entra no nome: duas tabelas com as mesmas colunas não podem soar iguais no leitor de tela. */
-      const nome = escapar([tituloAtual, cabeca.filter(Boolean).join(", ")].filter(Boolean).join(": ").replace(/[`*]/g, ""));
+      const nome = escapar(semMarca([tituloAtual, cabeca.filter(Boolean).join(", ")].filter(Boolean).join(": ")));
       saida.push(
         `<div class="guia-tabela" role="region" aria-label="Tabela: ${nome}" tabindex="0"><table>\n<thead><tr>${th}</tr></thead>\n<tbody>\n${trs}\n</tbody></table></div>`,
       );
@@ -176,7 +193,7 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
       /* Só ganha o botão "Copiar" o que é para levar: o que vem sob "Modelos para copiar" e o que tem lacuna a preencher.
          Exemplo e enunciado são citação comum. */
       const antes = linhas.slice(0, i - dentro.length).findLast((x) => x.trim()) ?? "";
-      const modelo = modelos || /\[[^\]]+\](?!\()/.test(dentro.join(" ")) || /\bpreencha\b/i.test(antes);
+      const modelo = modelos || /\[[^\]]+\](?!\()/.test(semIdioma(dentro.join(" "))) || /\bpreencha\b/i.test(antes);
       saida.push(
         `<blockquote${modelo ? ' class="guia-copiavel"' : ""}${/\bem inglês\b/i.test(tituloAtual) ? ' lang="en"' : ""}>${paragrafos.map((p) => `<p>${p.split("\n").map(linha).join("<br />\n")}</p>`).join("\n")}</blockquote>`,
       );
