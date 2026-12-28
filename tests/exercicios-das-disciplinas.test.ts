@@ -75,4 +75,43 @@ describe("As contas dos exercícios batem com o que a página mostra", () => {
     expect(texto).toContain(`Uma por par: ${chamadas} para 7051203.`);
     expect([7, 99, 100, 90040, 3000000].map((n) => mostrar(n, 2))).toEqual(["7", "99", "1-00", "9-00-40", "3-00-00-00"]);
   });
+
+  it("Arquitetura: a regra encurtada e a luz dão o mesmo em todos os casos", () => {
+    const [sn, regra] = [[false, true], exercicio("arquitetura-de-computadores/portas-que-somam", 3)];
+    expect(regra).toContain("`não (A ou não (B ou A))`");
+    expect(regra).toContain("**`não A e B`**");
+    for (const a of sn) for (const b of sn) expect(!(a || !(b || a))).toBe(!a && b);
+  });
+
+  it("Algoritmos e Complexidade: rondas, pares que faltam e voltas, contados um a um", () => {
+    const pares = Array.from({ length: 7 }, (_, i) => i).flatMap((i, _, todos) => todos.slice(i + 1).map((j) => [i, j]));
+    expect(exercicio("algoritmos-e-complexidade/pontos-e-ligacoes", 3)).toContain(`**${pares.length} rondas**`);
+    expect(exercicio("algoritmos-e-complexidade/pontos-e-ligacoes", 4)).toContain(`com ${pares.length - 8} ligações`);
+    // Voltas a partir do lugar 0. Só vale a que tem o primeiro vizinho menor que o último: a outra é a mesma, ao contrário.
+    let [todas, diferentes] = [0, 0];
+    const andar = (falta: number[], primeiro: number, ultimo: number) => {
+      if (falta.length === 0) {
+        todas += 1;
+        if (primeiro < ultimo) diferentes += 1;
+      }
+      for (const x of falta)
+        andar(
+          falta.filter((y) => y !== x),
+          primeiro || x,
+          x,
+        );
+    };
+    andar([1, 2, 3, 4, 5, 6, 7, 8], 0, 0);
+    const voltas = exercicio("algoritmos-e-complexidade/o-caminho-mais-barato-e-a-volta-completa", 8);
+    expect(voltas).toContain(`9! = ${(todas * 9).toLocaleString("pt-BR")} voltas`);
+    expect(voltas).toContain(`as diferentes são ${diferentes.toLocaleString("pt-BR")}.`);
+  });
+
+  it("Nuvem e Montagem: as horas sem explicação e a espera média do cache", () => {
+    expect(exercicio("computacao-em-nuvem/o-computador-dos-outros", 6)).toContain(`**${75 - 5 * 12} horas**`);
+    const media = (perto: number, erro: number) => perto + (erro * 100) / 100;
+    const vale = exercicio("montagem-e-manutencao/a-mesa-a-gaveta-e-o-deposito", 4);
+    expect(vale).toContain(`Hoje a média é ${media(4, 10)}. O primeiro dá ${media(3, 10)}. O segundo, 4 + 5 = **${media(4, 5)}**.`);
+    expect((100 - 96) / (100 - 98)).toBe(2);
+  });
 });

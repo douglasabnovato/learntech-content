@@ -33,10 +33,10 @@ Pergunte sempre: quem guardou esta resposta, e até quando ela vale?
 
 **Resolução.** Do menor número para o maior: principal, reserva, emergencia.
 
-### 6. Sumiram
-**Enunciado.** Bia baixou as mensagens no computador da loja e, no celular, a caixa está vazia. O que é provável?
+### 6. A caixa cheia
+**Enunciado.** O provedor avisa que a caixa de e-mail da loja encheu. O computador usa IMAP. Apagar mensagens antigas nele libera espaço no provedor?
 
-**Resolução.** O programa usa POP3 e apaga do servidor o que baixa. Troque para IMAP ou marque "deixar cópia no servidor".
+**Resolução.** **Sim**, depois de esvaziar a lixeira. Com IMAP, o computador mostra a caixa que está no servidor. Por isso elas somem do celular também: guarde antes uma cópia do que importa.
 
 ### 7. TCP ou UDP?
 **Enunciado.** Uma pergunta ao DNS costuma ir por UDP. Por que não há problema em perder uma?
