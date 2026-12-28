@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { hojeLocal } from "./lib/data-local.mjs";
 import { carregarBiblioteca, enderecosDaBiblioteca } from "./lib/biblioteca.mjs";
+import { carregarLaboratorio, enderecosDoLaboratorio } from "./lib/laboratorio.mjs";
 import { carregarTrilha, enderecosDaTrilha } from "./lib/trilha-web.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,6 +44,7 @@ const eventos = fs.readdirSync(path.join(C, "bootcamps/eventos")).map((f) => ler
 const guias = fs.existsSync(path.join(C, "career/guias/guias.json")) ? ler("career/guias/guias.json") : [];
 const trilhaWeb = carregarTrilha(C);
 const biblioteca = carregarBiblioteca(C);
+const laboratorio = carregarLaboratorio(C);
 const comDetalhe = (arq) => lista(ler(arq)).filter((i) => i.slug && i.detalhe);
 
 const saidas = {
@@ -67,6 +69,7 @@ const saidas = {
     ...blog.map((b) => `${SITES["learn-tech"]}/blog/${b.id}`),
     ...(trilhaWeb ? enderecosDaTrilha(trilhaWeb).map((e) => SITES["learn-tech"] + e) : []),
     ...(biblioteca ? enderecosDaBiblioteca(biblioteca).map((e) => SITES["learn-tech"] + e) : []),
+    ...(laboratorio ? enderecosDoLaboratorio(laboratorio).map((e) => SITES["learn-tech"] + e) : []),
   ],
   "bootcamps/public": [SITES.bootcamps + "/", ...eventos.map((e) => `${SITES.bootcamps}/event/${e.slug}`)],
   career: [

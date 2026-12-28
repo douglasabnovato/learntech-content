@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { carregarConteudo, montarRecursos } from "./lib/conteudo.ts";
 import { carregarGuias, paginasDosGuias } from "./lib/guias.mjs";
 import { carregarBiblioteca, paginasDaBiblioteca, resumoDaBiblioteca } from "./lib/biblioteca.mjs";
+import { carregarLaboratorio, paginasDoLaboratorio, resumoDoLaboratorio } from "./lib/laboratorio.mjs";
 import { carregarTrilha, paginasDaTrilha, resumoDaTrilha } from "./lib/trilha-web.mjs";
 
 const API_PUBLICA = "https://learntech-content.douglasabnovato.workers.dev";
@@ -199,6 +200,21 @@ export default trilhasData;
       texto:
         CABECALHO("content/learn-tech/biblioteca/biblioteca.json") +
         `const bibliotecaData = ${json(resumoDaBiblioteca(biblioteca))};\n\nexport default bibliotecaData;\n`,
+    });
+  }
+
+  /* Laboratório: demonstrações prontas em public/laboratorio/, e o convite na página /aprender. */
+  const laboratorio = carregarLaboratorio(CONTENT);
+  if (laboratorio) {
+    for (const p of paginasDoLaboratorio(laboratorio, ler("learn-tech/paginas/navegacao.json").itens)) {
+      r.push({ site: "learn-tech", pasta: "public/laboratorio", arquivo: `public/laboratorio/${p.arquivo}`, texto: p.texto });
+    }
+    r.push({
+      site: "learn-tech",
+      arquivo: "src/constants/laboratorioData.js",
+      texto:
+        CABECALHO("content/learn-tech/laboratorio/laboratorio.json") +
+        `const laboratorioData = ${json(resumoDoLaboratorio(laboratorio))};\n\nexport default laboratorioData;\n`,
     });
   }
 

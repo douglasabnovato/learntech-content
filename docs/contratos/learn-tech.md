@@ -56,6 +56,13 @@ Regras comuns, hierarquia das fontes e verificação geral: [`README.md`](README
 - **Teste:** `tests/biblioteca.test.ts`.
 - **Fica fora:** código HC, nome de empresa ou pessoa a confirmar e pergunta para o autor.
 
+## Laboratório: pasta `content/learn-tech/laboratorio/`
+- **O que é:** demonstrações para avançar passo a passo, em páginas prontas, fora da API. `npm run copias` gera `learn-tech/public/laboratorio/` e o convite de `/aprender` em `src/constants/laboratorioData.js`. `npm run sitemaps` inclui os endereços.
+- **Lista:** `laboratorio.json`, com os temas na ordem e, em cada demonstração, `slug`, `nome`, `resumo` e `motor`, o nome global que o script cria, com `cenas` e `rodar(nome)`.
+- **Cada demonstração:** uma pasta com `index.html`, que abre com dois cliques e sem servidor, e os scripts ao lado: o motor e o `pagina.js`, que liga os botões. Na página, só `<script src="nome.js"></script>`, depois do `</main>`; o gerador recusa o resto. O gerador põe o cabeçalho e o rodapé do site e troca os endereços.
+- **Teste:** `tests/laboratorio.test.ts`.
+- **Fica fora:** nome ou código de disciplina, link para rascunho e trabalho em grupo.
+
 ## Checklist do produtor
 - [ ] `npm run validar`: `lessonsCount` igual aos passos, numeração, títulos iguais entre `modules` e `moduleContents`, quiz consistente.
 - [ ] Nenhum nome de escola, cliente ou pessoa dentro das aulas.
