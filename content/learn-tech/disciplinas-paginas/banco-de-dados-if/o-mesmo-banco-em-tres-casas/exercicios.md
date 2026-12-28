@@ -22,14 +22,14 @@ Lixadeira | NULL
 (O `ORDER BY` só fixou a ordem da lista.)
 
 ### 2. Em que ordem carregar?
-**Enunciado.** Reserva, passageiro, voo, rota, aeroporto, companhia, aeronave.
+**Enunciado.** Diga em que ordem carregar estas tabelas: participação, anúncio, exibição, pessoa, programa, estúdio.
 
-**Resolução.** Aeroporto e companhia; aeronave e rota; voo e passageiro; reserva. Quem é apontado vem antes.
+**Resolução.** Estúdio, programa e pessoa; exibição; participação e anúncio. Quem é apontado vem antes.
 
-### 3. O passageiro que aponta para outro
-**Enunciado.** `responsavel` aponta para a própria tabela, e o filho pode vir antes do pai no arquivo. O que fazer?
+### 3. O programa que aponta para outro
+**Enunciado.** `nasceu_de` aponta para a própria tabela, e um programa pode vir no arquivo antes daquele de que nasceu. O que fazer?
 
-**Resolução.** Três caminhos: ordenar o arquivo com os responsáveis primeiro; criar a chave estrangeira depois da carga, como o material da aula fazia, com um `ALTER TABLE`; ou carregar sem responsável e preencher depois.
+**Resolução.** Três caminhos: ordenar o arquivo com os programas de origem primeiro; criar a chave estrangeira depois da carga, com um `ALTER TABLE`, nos bancos que aceitam; ou carregar com `nasceu_de` vazio e preencher depois.
 
 ## O vazio na viagem
 
@@ -51,11 +51,11 @@ Lixadeira | NULL
 **Resolução.** Não. Ele não confere. Procure com uma consulta, como no [capítulo 1](/disciplinas/banco-de-dados-if/a-chave-que-deixou-81-voos-de-fora).
 
 ### 7. Quantas linhas?
-**Enunciado.** Alguém esqueceu a condição e juntou 1.500 passageiros com 4.000 reservas. Quantas linhas saem?
+**Enunciado.** Alguém esqueceu a condição e juntou 1.200 pessoas com 3.000 participações. Quantas linhas saem?
 
-**Resolução.** 1.500 × 4.000 = **6.000.000**. A demora é o primeiro aviso.
+**Resolução.** 1.200 × 3.000 = **3.600.000**. A demora é o primeiro aviso.
 
 ### 8. Prova curta
-**Enunciado.** Você só pode comparar três números entre a origem e o destino da tabela de rotas. Quais?
+**Enunciado.** Você só pode comparar três números entre a origem e o destino da tabela de anúncios. Quais?
 
-**Resolução.** Linhas, soma dos preços e preços vazios. O primeiro pega linha perdida, o segundo pega valor trocado, e o terceiro, o vazio que virou zero ou texto.
+**Resolução.** Linhas, soma dos valores e valores vazios. O primeiro pega linha perdida, o segundo pega valor trocado, e o terceiro, o vazio que virou zero ou texto.

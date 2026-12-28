@@ -43,15 +43,15 @@ Mar | 5
 Sol | NULL
 ```
 
-### 4. Desconto de verdade
-**Enunciado.** Qual a diferença entre `WHERE desconto = 0` e `WHERE COALESCE(desconto, 0) = 0`?
+### 4. Zero de verdade
+**Enunciado.** Na tabela de participações, qual a diferença entre `WHERE minutos = 0` e `WHERE COALESCE(minutos, 0) = 0`?
 
-**Resolução.** A segunda inclui quem não informou: 3 e 5.
+**Resolução.** A primeira acha quem foi e não falou: 1 linha. A segunda inclui aquelas em que ninguém anotou o tempo: 3.
 ```sql
-SELECT SUM(desconto = 0), SUM(COALESCE(desconto, 0) = 0) FROM reserva;
+SELECT SUM(minutos = 0), SUM(COALESCE(minutos, 0) = 0) FROM participacao;
 ```
 ```tela
-3 | 5
+1 | 3
 ```
 
 ### 5. Nota média
@@ -62,7 +62,7 @@ SELECT SUM(desconto = 0), SUM(COALESCE(desconto, 0) = 0) FROM reserva;
 ## Datas e ordem
 
 ### 6. O mês de março
-**Enunciado.** Escreva a condição para "março de 2026" que funcione com hora.
+**Enunciado.** Escreva a condição para "março de 2026" que funcione com hora. A coluna `quando` guarda dia e hora.
 
 **Resolução.** `quando >= '2026-03-01' AND quando < '2026-04-01'`. Não é preciso lembrar que março tem 31 dias.
 

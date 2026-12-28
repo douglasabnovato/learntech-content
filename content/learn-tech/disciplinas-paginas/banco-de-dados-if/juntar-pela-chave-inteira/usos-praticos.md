@@ -5,7 +5,7 @@ A fonte foi lida em 26/12/2026.
 ## 1. A cidade que sumiu do relatório
 O manual do PostgreSQL tem um exemplo curto com medições do tempo e uma tabela de cidades. A cidade de Hayward tem medição, mas não está na tabela de cidades. Com `JOIN`, ela some do resultado, sem erro. Com `LEFT OUTER JOIN`, ela volta, com o lado das cidades vazio.
 
-Num relatório seu, o teste é o mesmo deste capítulo: conte antes e depois. Se o número **caiu**, há linhas sem par, e o `LEFT JOIN` mostra quais são. Se **subiu**, falta uma parte da chave.
+Num relatório seu, o teste é o mesmo deste capítulo: conte antes e depois. Se o número **caiu**, há linhas sem par, e o `LEFT JOIN` mostra quais são. Se **subiu**, ou falta uma parte da chave, ou você juntou duas listas sem relação entre si, como no caso seguinte.
 
 **Fonte:** [PostgreSQL, junção de tabelas, em inglês](https://www.postgresql.org/docs/current/tutorial-join.html)
 
