@@ -18,19 +18,19 @@ O mapa das entregas tem cinco ruas: Depósito–Praça, Depósito–Escola, Pra�
 
 **Resposta:** ele **errou a conta**, porque 15 é ímpar.
 
-### 3. Todos contra todos
-**Enunciado.** Seis times jogam todos contra todos, uma vez só. Quantos jogos são?
+### 3. Uma ronda por dupla
+**Enunciado.** Sete voluntários combinaram que cada dupla possível faz uma ronda juntos, uma vez só. Quantas rondas são?
 
-**Resolução.** Cada um dos 6 times joga com os outros 5. Isso conta cada jogo duas vezes: 6 × 5 ÷ 2.
+**Resolução.** Cada um dos 7 faz ronda com os outros 6. Isso conta cada dupla duas vezes: 7 × 6 ÷ 2.
 
-**Resposta:** são **15 jogos**. Um grafo assim, com todas as ligações, se chama completo.
+**Resposta:** são **21 rondas**. Um grafo assim, com todas as ligações, se chama completo.
 
-### 4. Os jogos que faltam
-**Enunciado.** Dos 15 jogos entre os seis times, 9 já aconteceram. Que grafo mostra os que faltam?
+### 4. As duplas que não se conhecem
+**Enunciado.** Entre os sete voluntários há 21 duplas possíveis, e 8 já se conheciam. O mapa liga quem se conhece. Que grafo liga quem ainda não se conhece?
 
-**Resolução.** Ligue os pares de times que ainda não jogaram. São as ligações que não existem no grafo dos jogos feitos: 15 − 9.
+**Resolução.** Ligue só os pares sem ligação no primeiro mapa: 21 − 8.
 
-**Resposta:** o grafo **complementar**, com 6 ligações.
+**Resposta:** o grafo **complementar**, com 13 ligações.
 
 ### 5. Todas as ruas, uma vez cada
 **Enunciado.** Saindo de um lugar, dá para passar por todas as ruas do pedaço do Depósito, uma vez cada, e voltar ao começo?

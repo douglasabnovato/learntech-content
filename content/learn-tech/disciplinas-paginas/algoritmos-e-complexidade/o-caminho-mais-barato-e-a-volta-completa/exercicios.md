@@ -55,12 +55,12 @@ Os minutos do mapa são: Depósito–Praça 4, Depósito–Escola 9, Praça–Es
 
 **Resposta:** são 120 ÷ 2 = **60 voltas** diferentes.
 
-### 8. Dez lugares
-**Enunciado.** Com 10 lugares, alguém calculou 10! = 3.628.800 voltas. O que essa conta tem de errado?
+### 8. Nove lugares
+**Enunciado.** Com 9 lugares, alguém calculou 9! = 362.880 voltas. O que essa conta tem de errado?
 
-**Resolução.** Ela conta como diferentes a mesma volta começada em outro lugar e a mesma volta no outro sentido. O certo é 9! ÷ 2 = 362.880 ÷ 2.
+**Resolução.** Ela conta como diferentes a mesma volta começada em outro lugar e a mesma volta no outro sentido. O certo é 8! ÷ 2 = 40.320 ÷ 2.
 
-**Resposta:** contou voltas **repetidas**: as diferentes são 181.440.
+**Resposta:** contou voltas **repetidas**: as diferentes são 20.160.
 
 ### 9. Quinze lugares
 **Enunciado.** Com 15 lugares, há 43.589.145.600 voltas. Testando 1 milhão por segundo, quanto tempo leva?
