@@ -2304,6 +2304,64 @@
           "resumo": "Os quatro pilares na vida, e quem perde quando a regra erra."
         }
       ]
+    },
+    {
+      "slug": "sistemas-de-informacao-e-sociedade",
+      "nome": "Sistemas de Informação e Sociedade",
+      "resumo": "Um bairro monta a sua rede de avisos de enchente e descobre que sistema é gente, combinado, rio e direito, e não só computador.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Sistemas de Informação e Sociedade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-caderno-o-radio-e-o-computador",
+          "nome": "O caderno, o rádio e o computador",
+          "resumo": "As quatro partes de um sistema de informação, e onde um aviso se perde."
+        },
+        {
+          "slug": "a-mesma-cheia-quatro-perguntas",
+          "nome": "A mesma cheia, quatro perguntas",
+          "resumo": "O tipo do sistema vem da decisão de quem usa a tela."
+        },
+        {
+          "slug": "quem-tem-escolha",
+          "nome": "Quem tem escolha",
+          "resumo": "As cinco forças de um mercado, e o preço de não conseguir sair."
+        },
+        {
+          "slug": "o-que-precisa-estar-de-pe",
+          "nome": "O que precisa estar de pé",
+          "resumo": "Infraestrutura, dependências e o que se larga primeiro."
+        },
+        {
+          "slug": "o-formulario-pergunta-quem-voce-e",
+          "nome": "O formulário pergunta quem você é",
+          "resumo": "Cor ou raça, nome e dados sensíveis: perguntar sem ferir."
+        },
+        {
+          "slug": "o-que-os-numeros-contam-e-escondem",
+          "nome": "O que os números contam e escondem",
+          "resumo": "Taxa, separação por grupo e a pergunta que a conta não responde."
+        },
+        {
+          "slug": "o-rio-tambem-faz-parte",
+          "nome": "O rio também faz parte",
+          "resumo": "Biodiversidade, água que escorre e tipos de impacto."
+        },
+        {
+          "slug": "o-aparelho-tem-antes-e-depois",
+          "nome": "O aparelho tem antes e depois",
+          "resumo": "O gasto da vida inteira, do minério ao descarte."
+        },
+        {
+          "slug": "direitos-antes-do-cadastro",
+          "nome": "Direitos antes do cadastro",
+          "resumo": "O que cada exigência custa a quem não consegue cumpri-la."
+        },
+        {
+          "slug": "quando-o-sistema-erra-com-alguem",
+          "nome": "Quando o sistema erra com alguém",
+          "resumo": "Motivo, dados, caminho para contestar e quem pode mudar."
+        }
+      ]
     }
   ]
 }

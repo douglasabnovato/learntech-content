@@ -6337,3 +6337,116 @@ describe("Pensamento Computacional", () => {
     }
   });
 });
+
+/* Os números de Sistemas de Informação e Sociedade, refeitos por outro caminho a partir do enunciado. */
+describe("Sistemas de Informação e Sociedade", () => {
+  interface Foto {
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const fim = (slug: string, nome: string, qual = 0) => passos(slug, nome).at(-1)!.saida[qual]!.valor;
+  const regua = (slug: string, nome: string) =>
+    (motorDe(slug).rodar(nome) as unknown as { fotos: { rotulo: string; ys: number[] }[] }).fotos;
+
+  it("o aviso leva 140 minutos, e tirar os combinados poupa mais que trocar o telefone", () => {
+    const minutos = ["dia", "automatica", "combinado", "dois"].map((c) => fim("o-caderno-o-radio-e-o-computador", c));
+    expect(minutos).toEqual([5 + 60 + 35 + 20 * 2, 5 + 60 + 35 + 1, 5 + 20 * 2, 5 + 1].map(String));
+    expect(fim("o-caderno-o-radio-e-o-computador", "previsao")).toBe("40 cm por hora");
+  });
+
+  it("faltam as casas 3 e 6, e uma terceira casa leva a média do Porto a 60", () => {
+    expect(fim("a-mesma-cheia-quatro-perguntas", "falta")).toBe("3 e 6");
+    expect(fim("a-mesma-cheia-quatro-perguntas", "media")).toBe("5 min e 40 min");
+    expect(fim("a-mesma-cheia-quatro-perguntas", "cem")).toBe("60 min");
+    expect(
+      passos("a-mesma-cheia-quatro-perguntas", "ese")
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe),
+    ).toEqual(["60 min", "15 min", "20 min"]);
+  });
+
+  it("no preço que empata, um prazo inteiro ficando custa o mesmo que sair", () => {
+    for (const [cena, sair] of [
+      ["papel", 960],
+      ["arquivo", 120],
+    ] as const)
+      for (const f of regua("quem-tem-escolha", cena)) {
+        const m = Number.parseInt(f.rotulo);
+        expect(f.ys[0]! * m).toBeCloseTo(100 * m + sair);
+      }
+    const empate = regua("quem-tem-escolha", "decide").find((f) => f.ys[0] === f.ys[1]);
+    expect(empate?.rotulo).toContain("150");
+  });
+
+  it("sem energia sobram dois caminhos, e a ordem da fila não muda o total", () => {
+    expect(["energia", "internet", "duas"].map((c) => fim("o-que-precisa-estar-de-pe", c, 1))).toEqual(["2 de 4", "2 de 4", "1 de 4"]);
+    expect([fim("o-que-precisa-estar-de-pe", "cadastro"), fim("o-que-precisa-estar-de-pe", "perigo")]).toEqual(["120", "120"]);
+    expect(fim("o-que-precisa-estar-de-pe", "perigo", 1)).toBe("todas, em 16 s");
+  });
+
+  it("um número escondido volta pelo total, e dois não", () => {
+    const visto = 41 + 28 + 17 + 0 + 6;
+    expect(fim("o-formulario-pergunta-quem-voce-e", "uma")).toBe(String(visto + 3));
+    expect(["uma", "juntar", "duas", "perto"].map((c) => fim("o-formulario-pergunta-quem-voce-e", c, 1))).toEqual([
+      `sim: ${visto + 3 - visto}`,
+      "sim: 3",
+      "não, só a soma",
+      "não",
+    ]);
+  });
+
+  it("as casas somam 100 por grupo, e o rádio no lugar errado aumenta a distância", () => {
+    const S = "o-que-os-numeros-contam-e-escondem";
+    expect(fim(S, "separa")).toBe(`${String((100 * (72 + 12 + 27 + 42)) / 200).replace(".", ",")}%`);
+    expect([fim(S, "separa", 1), fim(S, "baixo"), fim(S, "cima")]).toEqual(["84% e 69%", "90% e 90%", "92% e 72%"]);
+    expect([fim(S, "baixo", 1), fim(S, "cima", 1)]).toEqual(["0 pontos", "20 pontos"]);
+    for (const { itens } of passos(S, "separa")[0]!.fileiras)
+      expect(itens.reduce((t, i) => t + Number(i.nome.split(" de ")[1]), 0)).toBe(100);
+  });
+
+  it("sorteando todos os pares, a chance de espécies diferentes é a da tela", () => {
+    const chance = (vistos: number[]) => {
+      const bichos = vistos.flatMap((n, k) => Array<number>(n).fill(k));
+      let dif = 0;
+      for (const a of bichos) for (const b of bichos) if (a !== b) dif++;
+      return (dif / bichos.length ** 2).toFixed(2).replace(".", ",");
+    };
+    const S = "o-rio-tambem-faz-parte";
+    expect(["mata", "grama", "duas"].map((c) => fim(S, c, 1))).toEqual([chance([25, 25, 25, 25]), chance([85, 5, 5, 5]), chance([50, 50])]);
+    expect(
+      passos(S, "terreno")
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe),
+    ).toEqual(["100 m³", "200 m³", "450 m³"]);
+  });
+
+  it("durar divide a fabricação, e a troca empata em cinco anos ou em um", () => {
+    const S = "o-aparelho-tem-antes-e-depois";
+    expect(regua(S, "celular").map((f) => f.ys[0])).toEqual([65, 35, 25, 20, 17, 15]);
+    const empate = (cena: string) =>
+      regua(S, cena)
+        .filter((f) => f.ys[0] === f.ys[1])
+        .map((f) => f.rotulo);
+    expect([empate("limpa"), empate("suja")]).toEqual([["5 anos"], ["1 ano"]]);
+    expect(regua(S, "sensor").at(-1)!.ys[0]).toBeCloseTo((5 * 24 * 365) / 1000);
+  });
+
+  it("três exigências deixam cinco de oito na chuva, e trocar a ordem não deixa ninguém", () => {
+    const S = "direitos-antes-do-cadastro";
+    expect(["juntas", "uma"].map((c) => fim(S, c, 1))).toEqual(["5 de 8", "1 de 8"]);
+    expect(fim(S, "ordem")).toBe("0 de 8");
+    for (const cena of ["juntas", "uma"]) {
+      const fora = passos(S, cena)
+        .at(-1)!
+        .fileiras[0]!.itens.filter((i) => i.estado === "marcado");
+      expect(fora).toHaveLength(Number.parseInt(fim(S, cena, 1)));
+    }
+  });
+
+  it("a média inventa 2.400 de dívida só para quem parou de trabalhar", () => {
+    const S = "quando-o-sistema-erra-com-alguem";
+    expect(["fausto", "igual", "janeiro"].map((c) => fim(S, c))).toEqual(["R$ 2.400", "R$ 0", "R$ 0"]);
+    expect(["fausto", "igual", "janeiro"].map((c) => fim(S, c, 1))).toEqual(["R$ 0", "R$ 0", "R$ 0"]);
+  });
+});
