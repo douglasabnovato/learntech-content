@@ -118,7 +118,7 @@ void inverter(int* v, int inicio, int fim) {
 **Vetor vazio:** a chamada é com `inicio` 0 e `fim` −1. O caso base resolve.
 
 ### 6. A plaqueta do medidor
-**Enunciado.** O número de um medidor de água é gravado na plaqueta em pares, contados a partir da direita, com um traço entre eles: 7051203 aparece como 7-05-12-03. Escreva uma função recursiva que mostre qualquer número assim.
+**Enunciado.** O número de um medidor de água é gravado na plaqueta em pares, contados a partir da direita, com um traço entre eles: 7051203 aparece como 7-05-12-03. Escreva uma função recursiva que mostre assim qualquer número inteiro não negativo.
 
 **Resolução.**
 1. Caso base: um número menor que 100 não tem traço.
