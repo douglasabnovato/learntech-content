@@ -3,7 +3,7 @@
 A fonte foi lida em 28/12/2026.
 
 ## 1. Um buscador com circuito próprio
-A Microsoft pôs FPGAs nos servidores do buscador Bing. Num teste de 2012, eram 1.632 máquinas. Em 2013, uma parte da conta que ordena os resultados rodou **40 vezes** mais depressa que só com o processador.
+A Microsoft pôs FPGAs nos servidores do buscador Bing. Num teste de 2012, eram 1.632 máquinas. Em 2013, as árvores de decisão, uma parte da conta da busca, rodaram **40 vezes** mais depressa que só com o processador.
 
 Quarenta vezes é o ganho daquela parte, e não da busca inteira. E a graça da FPGA está no resto da história: as mesmas peças, com outra descrição, depois serviram para outros trabalhos, sem trocar o chip.
 

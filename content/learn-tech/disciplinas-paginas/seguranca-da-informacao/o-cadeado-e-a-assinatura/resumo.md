@@ -74,9 +74,9 @@ chave de outra pessoa: false
 Uma assinatura entrega três respostas: veio de quem tem a chave, não mudou, e a pessoa não pode dizer "não fui eu". Essa última vale **enquanto só ela tiver a chave**. A assinatura **não esconde** nada: a receita continua legível.
 
 ## A conta por dentro, em miniatura
-Com números pequenos dá para ver a mágica. É o **RSA**, com valores que qualquer um quebraria. Serve só para entender:
+Com números pequenos dá para ver a mágica. É o [RSA](/disciplinas/teoria-dos-numeros/um-cadeado-aberto-na-praca), com valores que qualquer um quebraria. Serve só para entender:
 
-1. Escolha dois primos: 11 e 17. O produto é **187**, e será público.
+1. Escolha dois [primos](/disciplinas/teoria-dos-numeros/os-tijolos): 11 e 17. O produto é **187**, e será público.
 2. Calcule (11 − 1) × (17 − 1) = 160.
 3. Escolha **3** para a chave pública.
 4. Ache a privada: o número que, vezes 3, dá resto 1 na divisão por 160. É **107**, pois 321 = 2 × 160 + 1.

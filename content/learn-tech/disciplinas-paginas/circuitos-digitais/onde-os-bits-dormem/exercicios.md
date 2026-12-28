@@ -34,7 +34,7 @@ Aqui, K é 2¹⁰ (1.024) e M é 2²⁰ (1.048.576).
 ### 6. Uma limpeza por minuto
 **Enunciado.** Um bloco aguenta 10.000 limpezas, e o programa o limpa uma vez por minuto. Quanto dura?
 
-**Resolução.** `10000/60/24` dá 6,9 dias. Espalhado por 1.000 blocos, quase 19 anos.
+**Resolução.** `10000/60/24` dá 6,9 dias. Espalhado por 1.000 blocos, 19 anos.
 
 ## Escolher
 

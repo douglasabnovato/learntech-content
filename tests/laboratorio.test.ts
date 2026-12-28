@@ -5982,3 +5982,125 @@ describe("Circuitos Digitais", () => {
     expect([fim(d, "chips"), fim(d, "chips", 1)]).toEqual(["8", "2"]);
   });
 });
+
+describe("Teoria dos Números", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const fim = (slug: string, nome: string, qual = 0) => saidas(slug, nome, qual).at(-1)!;
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Teoria dos Números")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são dez demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantas = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantas++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantas).toBeGreaterThan(140);
+  });
+
+  it("os selos somam o valor, o palpite cai no 40, e o passo dos cavalos falha em 2", () => {
+    const d = "dominos";
+    for (const f of passos(d, "selos").slice(1)) expect(nomes(f, 1).reduce((s, n) => s + Number(n), 0)).toBe(Number(f.saida[0]!.valor));
+    expect(saidas(d, "palpite")).toEqual(["1", "2", "3", "21", "40", "40"]);
+    expect(fim(d, "palpite", 1)).toBe("não");
+    expect(saidas(d, "cavalos", 1)).toEqual(["não se usa", "2", "1", "0"]);
+  });
+
+  it("mil dias caem na sexta, o resto nunca é negativo, e quadrado não deixa 2 por 3", () => {
+    const d = "o-que-sobra";
+    expect(
+      passos(d, "dias")
+        .at(-1)!
+        .fileiras[0]!.itens.find((i) => i.estado === "atual")!.nome,
+    ).toBe("sexta");
+    expect([fim(d, "negativo"), fim(d, "negativo", 1)]).toEqual(["−4", "3"]);
+    expect(fim(d, "quadrados")).toBe("0 e 1");
+  });
+
+  it("o 156 é 312 na base 7 e 9C na 16, e os algarismos testam o 9 e o 11", () => {
+    const d = "o-mesmo-numero-outras-roupas";
+    expect(fim(d, "sete", 1)).toBe((156).toString(7));
+    expect(fim(d, "hexa")).toBe("9C");
+    expect([fim(d, "nove"), fim(d, "nove", 1)]).toEqual(["18", String(8523 % 9)]);
+    expect(saidas(d, "onze")).toEqual(["3", "−4", "−2", "−11"]);
+    expect(9273 % 11).toBe(0);
+  });
+
+  it("o ladrilho tem 18, a combinação dá sempre 18, e Fibonacci leva nove divisões", () => {
+    const d = "a-maior-medida-comum";
+    expect(fim(d, "ladrilho", 1)).toBe("18");
+    expect(saidas(d, "volta")).toEqual(["18", "18", "18"]);
+    expect([fim(d, "teimoso"), fim(d, "teimoso", 1)]).toEqual(["9", "5"]);
+  });
+
+  it("o crivo deixa os dez primos até 30, e o produto dos pedaços não muda", () => {
+    const d = "os-tijolos";
+    const ficam = passos(d, "crivo")
+      .at(-1)!
+      .fileiras[0]!.itens.filter((i) => i.estado === "pronto");
+    expect(ficam.map((i) => i.nome).join(" ")).toBe("2 3 5 7 11 13 17 19 23 29");
+    expect(saidas(d, "crivo")).toEqual(["0", "14", "18", "19", "19"]);
+    expect(new Set(saidas(d, "quebra", 1))).toEqual(new Set(["360"]));
+    expect(nomes(passos(d, "quebra").at(-1)!).join(" ")).toBe("2 2 2 3 3 5");
+    expect(nomes(passos(d, "escapa").at(-1)!, 1)).toEqual(["59", "509"]);
+  });
+
+  it("o 105 não se paga, só um par de ingressos existe, e sobram 4 litros", () => {
+    const d = "troco-exato";
+    expect([fim(d, "da", 1), fim(d, "naoda", 1)]).toEqual(["sim", "não"]);
+    expect(new Set(saidas(d, "ingressos"))).toEqual(new Set(["84"]));
+    expect(saidas(d, "ingressos", 1).filter((x) => x === "sim")).toHaveLength(1);
+    expect(nomes(passos(d, "baldes").at(-1)!)).toEqual(["4", "0"]);
+    expect([fim(d, "baldes"), fim(d, "baldes", 1)]).toEqual(["2 vezes", "2 vezes"]);
+  });
+
+  it("7 elevado a 222 termina em 9, e o corte muda o módulo", () => {
+    const d = "a-conta-do-relogio";
+    expect(nomes(passos(d, "ultimo").at(-1)!).join("")).toBe("17931");
+    expect(fim(d, "ultimo", 1)).toBe(String(7n ** 222n % 10n));
+    expect(saidas(d, "tabela", 1)).toEqual(["não tem", "não tem", "5", "4"]);
+    expect(saidas(d, "corte", 1)).toEqual(["sim", "não", "sim"]);
+  });
+
+  it("as potências voltam em 6 e em 3, e a conta rápida acerta", () => {
+    const d = "potencias-que-voltam";
+    expect([fim(d, "tres"), fim(d, "dois")]).toEqual(["6 passos", "3 passos"]);
+    expect(fim(d, "cem")).toBe(String(2n ** 100n % 13n));
+    expect([fim(d, "rapida"), fim(d, "rapida", 1)]).toEqual(["5", String(3n ** 13n % 7n)]);
+    const usadas = passos(d, "rapida")
+      .at(-1)!
+      .fileiras[0]!.itens.filter((i) => i.estado === "pronto");
+    expect(usadas.map((i) => i.detalhe)).toEqual(["a 1", "a 4", "a 8"]);
+  });
+
+  it("três restos deixam só o 23, e as pistas que brigam não deixam nenhum", () => {
+    const d = "tres-pistas-um-numero";
+    expect(saidas(d, "soldados")).toEqual(["105", "35", "7", "1"]);
+    expect(nomes(passos(d, "soldados").at(-1)!)).toEqual(["23"]);
+    expect([fim(d, "mistura"), fim(d, "mistura", 1)]).toEqual(["233", "23"]);
+    expect(saidas(d, "brigam")).toEqual(["…", "9 e 21", "nenhum"]);
+  });
+
+  it("a mensagem volta, a chave d nunca vai à praça, e o mdc abre as duas", () => {
+    const d = "um-cadeado-aberto-na-praca";
+    expect(42n ** 5n % 247n).toBe(74n);
+    expect(nomes(passos(d, "mandar").at(-1)!)).toEqual(["74", "42"]);
+    const fabrica = passos(d, "fabricar").at(-1)!;
+    expect([nomes(fabrica), nomes(fabrica, 1)]).toEqual([
+      ["247", "5"],
+      ["13", "19", "216", "173"],
+    ]);
+    expect([fim(d, "primo"), fim(d, "primo", 1)]).toEqual(["13", "2"]);
+    expect(nomes(passos(d, "livro")[1]!)).toEqual([String(10n ** 5n % 247n), String(20n ** 5n % 247n)]);
+  });
+});

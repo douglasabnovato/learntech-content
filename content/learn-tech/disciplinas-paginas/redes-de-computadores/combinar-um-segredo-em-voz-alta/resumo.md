@@ -2,7 +2,7 @@
 
 Dois desconhecidos conversam numa sala cheia. Todos ouvem cada palavra. No fim, os dois têm um segredo que ninguém mais sabe. Não é truque: é o que o seu navegador faz toda vez que aparece `https`.
 
-**Antes de começar:** senhas e resumos, em [A senha que ninguém lembra](/disciplinas/redes-e-seguranca/a-senha-que-ninguem-lembra-e-a-copia-que-ninguem-testou), e o resto da divisão.
+**Antes de começar:** senhas e resumos, em [A senha que ninguém lembra](/disciplinas/redes-e-seguranca/a-senha-que-ninguem-lembra-e-a-copia-que-ninguem-testou), e o [resto da divisão](/disciplinas/teoria-dos-numeros/o-que-sobra).
 
 ## A ideia central: três perguntas diferentes
 
