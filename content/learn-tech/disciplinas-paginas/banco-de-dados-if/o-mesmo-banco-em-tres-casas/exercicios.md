@@ -5,17 +5,21 @@ O que é do Oracle, do MySQL e do PostgreSQL vem da documentação, e não foi e
 ## Traduzir e carregar
 
 ### 1. Traduza
-**Enunciado.** Escreva com `LEFT JOIN`, para qualquer banco: `SELECT p.nome, r.nome FROM passageiro p, passageiro r WHERE r.id (+) = p.responsavel`
+**Enunciado.** As tabelas `ferramenta` e `emprestimo` estão no começo dos exercícios do [capítulo 2](/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira#exercicios-resolvidos). Escreva com `LEFT JOIN`, para qualquer banco: `SELECT f.nome, e.pessoa FROM ferramenta f, emprestimo e WHERE e.ferramenta (+) = f.id`
 
-**Resolução.** O `(+)` fica do lado que pode faltar, o responsável:
+**Resolução.** O `(+)` fica do lado que pode faltar, o empréstimo:
 ```sql
-SELECT p.nome, r.nome FROM passageiro p LEFT JOIN passageiro r ON r.id = p.responsavel WHERE p.id > 5 ORDER BY p.id;
+SELECT f.nome, e.pessoa FROM ferramenta f LEFT JOIN emprestimo e ON e.ferramenta = f.id ORDER BY f.id, e.pessoa;
 ```
 ```tela
-Eva Lima | Ana Lima
-Fábio Nunes | NULL
+Furadeira | Bia
+Furadeira | Rui
+Serrote | NULL
+Escada | Bia
+Trena | Rui
+Lixadeira | NULL
 ```
-(O `WHERE` só encurtou a lista.)
+(O `ORDER BY` só fixou a ordem da lista.)
 
 ### 2. Em que ordem carregar?
 **Enunciado.** Reserva, passageiro, voo, rota, aeroporto, companhia, aeronave.

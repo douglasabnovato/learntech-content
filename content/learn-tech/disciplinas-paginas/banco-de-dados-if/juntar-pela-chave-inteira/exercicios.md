@@ -1,6 +1,18 @@
 # Juntar pela chave inteira: exercícios resolvidos
 
-As consultas usam o banco de estudo, que está inteiro no fim do [capítulo](/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira).
+As consultas usam o banco de estudo, que está inteiro no fim do [capítulo](/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira). O exercício 4 usa outras duas tabelas, as de um grupo de vizinhos que divide ferramentas:
+
+```sql
+CREATE TABLE ferramenta (id INTEGER PRIMARY KEY, nome TEXT, com_quem TEXT, compra TEXT);
+INSERT INTO ferramenta VALUES
+  (1, 'Furadeira', 'Rui', '2024-08-10'),
+  (2, 'Serrote', NULL, '2023-05-02'),
+  (3, 'Escada', 'Bia', '2024-03-01'),
+  (4, 'Trena', NULL, '2025-01-15'),
+  (5, 'Lixadeira', NULL, '2022-11-20');
+CREATE TABLE emprestimo (ferramenta INTEGER, pessoa TEXT);
+INSERT INTO emprestimo VALUES (1, 'Rui'), (1, 'Bia'), (3, 'Bia'), (4, 'Rui');
+```
 
 ## Quantas linhas eu espero
 
@@ -45,16 +57,18 @@ Teresina | 1
 
 ## Quem ficou de fora
 
-### 4. Quem não viajou?
-**Enunciado.** Liste os passageiros da nossa tabela que não têm reserva.
+### 4. O que nunca saiu do armário?
+**Enunciado.** Liste as ferramentas que nunca foram emprestadas.
 
-**Resolução.** Com `LEFT JOIN`, quem não achou par sai com o lado da reserva vazio:
+**Resolução.** Com `LEFT JOIN`, a ferramenta que não achou par sai com o lado do empréstimo vazio:
 ```sql
-SELECT p.nome FROM passageiro p LEFT JOIN reserva r ON r.passageiro = p.id WHERE r.passageiro IS NULL;
+SELECT f.nome FROM ferramenta f LEFT JOIN emprestimo e ON e.ferramenta = f.id WHERE e.ferramenta IS NULL ORDER BY f.id;
 ```
 ```tela
-Fábio Nunes
+Serrote
+Lixadeira
 ```
+A Trena está no armário, mas já foi emprestada: não entra na lista.
 
 ### 5. O filtro no lugar errado
 **Enunciado.** Você quer todas as companhias e o número de aviões com mais de 90 lugares. Com `WHERE a.lugares > 90`, a Nuvem Branca some. Por quê?
