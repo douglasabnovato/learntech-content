@@ -136,7 +136,7 @@ globalThis.Oficina = (() => {
     },
     base: {
       titulo: "Levar do meio para a base",
-      codigo: ["while (p.top() != x) passar(p, auxiliar);", "p.pop();", "while (!p.empty()) passar(p, auxiliar);", "p.push(x);", "while (!auxiliar.empty()) passar(auxiliar, p);"],
+      codigo: ["while (!p.empty() && p.top() != x)", "  passar(p, auxiliar);", "if (!p.empty()) {", "  p.pop();", "  while (!p.empty()) passar(p, auxiliar);", "  p.push(x);", "}", "while (!auxiliar.empty())", "  passar(auxiliar, p);"],
       rodar(foto) {
         const x = 7;
         let [p, auxiliar] = [[6, 2, x, 3], []];
@@ -147,18 +147,18 @@ globalThis.Oficina = (() => {
           auxiliar = [...auxiliar, valor];
           mostrar(l, texto(valor), {}, { atual: [auxiliar.length - 1] });
         };
-        mostrar(0, "O 7 vai para a base. Antes, é preciso tirar quem está em cima dele. passar tira do topo de uma pilha e põe na outra.", { atual: [3] });
-        while (p.at(-1) !== x) guardar(0, (valor) => `O ${valor} não é o 7: vai para a auxiliar.`);
+        mostrar(0, "O 7 vai para a base. Antes, é preciso tirar quem está em cima dele. A função passar leva o topo de uma pilha para a outra.", { atual: [3] });
+        while (p.at(-1) !== x) guardar(1, (valor) => `O ${valor} não é o 7: vai para a auxiliar.`);
         p = p.slice(0, -1);
-        mostrar(1, "O 7 chegou ao topo e saiu. O valor dele continua em x.");
-        while (p.length > 0) guardar(2, (valor) => `O ${valor} estava embaixo do 7 e também vai para a auxiliar.`);
+        mostrar(3, "O 7 chegou ao topo e saiu. O valor dele continua em x.");
+        while (p.length > 0) guardar(4, (valor) => `O ${valor} estava embaixo do 7 e também vai para a auxiliar.`);
         p = [x];
-        mostrar(3, "A pilha estava vazia: o 7 entra e é a base.", { atual: [0] });
+        mostrar(5, "A pilha estava vazia: o 7 entra e é a base.", { atual: [0] });
         while (auxiliar.length > 0) {
           const valor = auxiliar.at(-1);
           auxiliar = auxiliar.slice(0, -1);
           p = [...p, valor];
-          mostrar(4, auxiliar.length > 0 ? `O ${valor} volta. O último a sair é o primeiro a voltar.` : `O ${valor} volta para o topo. A ordem dos outros é a mesma.`, { atual: [p.length - 1] });
+          mostrar(8, auxiliar.length > 0 ? `O ${valor} volta. O último a sair é o primeiro a voltar.` : `O ${valor} volta para o topo. A ordem dos outros é a mesma.`, { atual: [p.length - 1] });
         }
       },
     },

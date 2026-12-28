@@ -6,7 +6,7 @@
 - Uma pilha guarda o que ainda **espera a sua vez** de ser usado.
 - Com a forma pós-fixada, uma conta não precisa de parênteses.
 - Numa fila circular, um ponteiro só alcança as duas pontas.
-- Com poucos graus de urgência, uma fila para cada grau resolve a prioridade.
+- Com poucos graus de pressa, uma fila para cada grau resolve a prioridade.
 
 ## Contas em texto
 
