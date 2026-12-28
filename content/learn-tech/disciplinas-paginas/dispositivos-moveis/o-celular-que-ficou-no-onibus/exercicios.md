@@ -19,11 +19,11 @@ Depois da perda, só funciona o que foi preparado antes.
 **Resposta:** **risco 0**: ele está em dia.
 
 ### 3. Dois consertos
-**Enunciado.** Um celular está sem antivírus, e o app de outro conversa por HTTP com o servidor. O antivírus resolve os dois?
+**Enunciado.** Um celular está com o sistema atrasado. No outro, a pessoa usa no app a mesma senha do e-mail dela. Atualizar o sistema resolve os dois?
 
-**Resolução.** São problemas diferentes: um é programa ruim no aparelho, o outro é conversa aberta.
+**Resolução.** São problemas diferentes: um é falha conhecida no aparelho, o outro é uma senha que abre duas portas.
 
-**Resposta:** **não resolve: o segundo precisa de HTTPS, no app e no servidor**. Antivírus não cifra conversa.
+**Resposta:** **não resolve: o segundo precisa de uma senha só do app**. Se a do e-mail vazar, a atualização não ajuda.
 
 ## Depois da perda
 
