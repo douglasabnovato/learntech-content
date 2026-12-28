@@ -31,22 +31,55 @@ describe("As contas dos exercícios batem com o que a página mostra", () => {
     );
   });
 
-  it("Banco de Dados: cada consulta das ferramentas e da feira dá a tela escrita embaixo", () => {
-    const banco = new DatabaseSync(":memory:");
-    for (const c of ["juntar-pela-chave-inteira", "contas-vazios-e-datas"]) banco.exec(bloco(ler(`banco-de-dados-if/${c}`), "sql"));
-    for (const [capitulo, n] of [
-      ["juntar-pela-chave-inteira", 4],
-      ["contas-vazios-e-datas", 2],
-      ["contas-vazios-e-datas", 3],
-      ["contas-vazios-e-datas", 7],
-      ["o-mesmo-banco-em-tres-casas", 1],
-    ] as const) {
-      const texto = exercicio(`banco-de-dados-if/${capitulo}`, n);
-      const linhas = banco.prepare(bloco(texto, "sql")).all();
-      const tela = linhas.map((l) => Object.values(l).map((v) => v ?? "NULL").join(" | ")); // prettier-ignore
-      expect(tela.join("\n"), `${capitulo} ${n}`).toBe(bloco(texto, "tela"));
-    }
-    banco.close();
+  it("Banco de Dados (IF): cada consulta das páginas dá, no SQLite, a tela escrita embaixo", () => {
+    type Bloco = { sql: string; tela?: string };
+    const blocos = (texto: string): Bloco[] =>
+      [...texto.matchAll(/```sql\n([\s\S]*?)\n```(?:\n```tela\n([\s\S]*?)\n```)?/g)].map((m) => ({ sql: m[1]!, tela: m[2] }));
+    // Nenhum texto das páginas tem ponto e vírgula entre aspas, e por isso dá para separar assim.
+    const comandos = (sql: string) =>
+      sql
+        .replace(/--[^\n]*/g, "")
+        .split(";")
+        .map((c) => c.trim())
+        .filter(Boolean);
+    const rodar = (banco: DatabaseSync, sql: string) =>
+      comandos(sql).flatMap((comando) => {
+        try {
+          const linhas = banco.prepare(comando);
+          // Em lista, e não em objeto: duas colunas podem ter o mesmo nome.
+          linhas.setReturnArrays(true);
+          return (linhas.all() as unknown as unknown[][]).map((l) => l.map((v) => v ?? "NULL").join(" | "));
+        } catch (e) {
+          return [`ERRO: ${(e as Error).message}`];
+        }
+      });
+    const capitulos = [
+      "a-chave-que-deixou-81-voos-de-fora",
+      "juntar-pela-chave-inteira",
+      "contas-vazios-e-datas",
+      "o-mesmo-banco-em-tres-casas",
+    ].map((c) => `banco-de-dados-if/${c}`);
+    const radio = blocos(ler(capitulos[1]!, "resumo")).find((b) => b.sql.includes("CREATE TABLE exibicao ("))!.sql;
+    const extras = [capitulos[1]!, capitulos[2]!].map((c) => bloco(ler(c), "sql"));
+    let telas = 0;
+    for (const [i, capitulo] of capitulos.entries())
+      for (const arquivo of ["resumo", "exercicios"]) {
+        const banco = new DatabaseSync(":memory:");
+        banco.exec("PRAGMA foreign_keys = ON");
+        if (i > 0) banco.exec(radio);
+        if (i > 0 && arquivo === "exercicios") for (const e of extras) banco.exec(e);
+        for (const b of blocos(ler(capitulo, arquivo))) {
+          if (b.tela === undefined) {
+            // Sem tela embaixo: no capítulo 1 são as tabelas do passo seguinte; nos outros, o banco já carregado.
+            if (i === 0) expect(rodar(banco, b.sql), b.sql).toEqual([]);
+            continue;
+          }
+          telas += 1;
+          expect(rodar(banco, b.sql).join("\n"), `${capitulo}/${arquivo}: ${b.sql}`).toBe(b.tela);
+        }
+        banco.close();
+      }
+    expect(telas).toBe(41);
   });
 
   it("Sistemas Operacionais: pasta, conta, permissões e umask", () => {
