@@ -385,7 +385,7 @@ describe("Algoritmos", () => {
         trocaErrada: " | 8,8 | ",
         mediaErrada: "7.0 | 7,8,7.0 | ",
         mediaCerta: "7.5 | 7,8,7.5 | ",
-        cedulas: " | 3,1,2 | ",
+        caixas: " | 3,2,1 | ",
         conta: "33.33 | 100.0,3,33.333… | ",
         lixo: "21845 | ?,5 | ",
         ler: "24 | 4,6 | ",

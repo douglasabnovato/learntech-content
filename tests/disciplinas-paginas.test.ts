@@ -54,6 +54,45 @@ describe("Disciplinas em páginas", () => {
     ]);
   });
 
+  it("Algoritmos: as contas dos exercícios de caixas, semanas, campeonato e alfabeto fecham", () => {
+    const exercicio = (slug: string, n: number) => {
+      const texto = fs.readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/algoritmos/${slug}/exercicios.md`, "utf8");
+      return texto.split(`### ${n}. `)[1]!.split(/^##+ /m)[0]!;
+    };
+    const ovos = exercicio("dados-entrada-e-saida", 8);
+    let resto = 388;
+    for (const caixa of [30, 12, 6]) {
+      expect(ovos).toContain(`| ${caixa} | ${resto} / ${caixa} = ${Math.floor(resto / caixa)} | ${resto} % ${caixa} = ${resto % caixa} |`);
+      resto %= caixa;
+    }
+    expect(12 * 30 + 2 * 12 + resto).toBe(388);
+
+    const guardar = (meta: number, valor = 10) => {
+      const totais = [0];
+      for (; totais.at(-1)! <= meta; valor += 5) totais.push(totais.at(-1)! + valor);
+      return totais;
+    };
+    const semanas = exercicio("decidir-e-repetir", 17);
+    expect(semanas).toContain(`${guardar(200).length - 1} semanas, total ${guardar(200).at(-1)}\n`);
+    expect(semanas).toContain(`Na 7ª semana, o total ainda é ${guardar(200)[7]}.`);
+    expect(semanas).toContain(`São ${guardar(1000).length - 1} semanas.`);
+    expect(semanas).toContain(`valeria 15, e a conta daria ${guardar(200, 15).length - 1} semanas.`);
+
+    const campeonato = exercicio("matrizes", 7);
+    const jogou = JSON.parse(
+      campeonato
+        .match(/= (\{\{.*\}\});/)![1]!
+        .replaceAll("{", "[")
+        .replaceAll("}", "]"),
+    ) as number[][];
+    const erros = jogou.flatMap((linha, i) => linha.slice(0, i).flatMap((v, j) => (v === jogou[j]![i] ? [] : [`${i} e ${j}`])));
+    expect(campeonato).toContain(`\`\`\`tela\n${erros.join("\n")}\n${erros.length} erro\n`);
+
+    const avesso = (s: string) => [...s].map((c) => String.fromCharCode(219 - c.charCodeAt(0))).join("");
+    expect(exercicio("strings", 11)).toContain(`\`mar\` vira \`${avesso("mar")}\``);
+    expect(avesso(avesso("mar"))).toBe("mar");
+  });
+
   it("Estrutura de Dados I tem os 11 capítulos na ordem, com todos os exercícios", () => {
     expect(l.disciplinas.find((d) => d.slug === "estrutura-de-dados-1")!.capitulos.map((c) => [c.slug, c.respostas])).toEqual([
       ["introducao-e-complexidade", 15],

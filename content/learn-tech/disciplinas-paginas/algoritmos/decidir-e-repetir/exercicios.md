@@ -280,27 +280,27 @@ A soma se aproxima de **1**. O que falta para chegar lá é sempre igual ao últ
 
 **Resposta:** programa `metades.c`.
 
-### 17. Quantos termos até passar de 3?
-**Enunciado.** Em 1 + 1/2 + 1/3 + …, quantos termos são precisos para a soma passar de 3?
+### 17. E se o valor crescer?
+**Enunciado.** Uma pessoa guarda 10 reais na primeira semana e, a cada semana, 5 reais a mais que na anterior. Em qual semana o total passa de 200?
 
-**Resolução.** Não se sabe quantas voltas serão. É um `while`, com um contador:
+**Resolução.** Não se sabe quantas voltas serão. É um `while`, com um contador. No exercício 11, o valor era sempre o mesmo. Aqui ele também muda a cada volta:
 ```c
-double soma = 0;
-int termos = 0;
-while (soma <= 3) {
-    termos = termos + 1;
-    soma = soma + 1.0 / termos;
+int total = 0, semana = 0, valor = 10;
+while (total <= 200) {
+    semana = semana + 1;
+    total = total + valor;
+    valor = valor + 5;
 }
-printf("%d termos, soma %.4f\n", termos, soma);
+printf("%d semanas, total %d\n", semana, total);
 ```
 ```tela
-11 termos, soma 3.0199
+8 semanas, total 220
 ```
 
-Com 10 termos, a soma ainda é 2.9290.
+Na 7ª semana, o total ainda é 175.
 
-**E para passar de 10?** São 12.367 termos. A soma cresce cada vez mais devagar, mas não para de crescer. Por isso o laço sempre termina.
+**E para passar de 1.000?** São 19 semanas. A meta ficou 5 vezes maior, e o tempo não chegou a 3 vezes, porque o valor guardado cresce.
 
-**Com `1 / termos`,** a soma pararia em 1, e o laço nunca acabaria.
+**A ordem das linhas importa.** Se `valor` aumentasse antes de entrar no total, a primeira semana valeria 15, e a conta daria 7 semanas.
 
-**Resposta:** programa `harmonica.c`.
+**Resposta:** programa `crescente.c`.

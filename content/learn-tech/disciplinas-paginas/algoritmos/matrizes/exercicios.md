@@ -95,17 +95,17 @@ for (int i = 0; i < 2; i++) {
 
 **Resposta:** programa `chuva.c`.
 
-### 7. É a mesma dos dois lados?
-**Enunciado.** Numa tabela de distâncias entre cidades, ir de 0 a 2 tem de dar o mesmo que voltar de 2 a 0. Confira se a tabela está certa.
+### 7. Quem já jogou contra quem?
+**Enunciado.** Num campeonato de 4 times, `jogou[i][j]` vale 1 se o time `i` já jogou contra o `j`, e 0 se ainda não. Se o 0 jogou contra o 2, o 2 jogou contra o 0. Ache onde a tabela se contradiz.
 
 **Resposta em C:**
 
 ```c
-int d[3][3] = {{0, 5, 9}, {5, 0, 4}, {9, 3, 0}};
+int jogou[4][4] = {{0, 1, 1, 0}, {1, 0, 0, 1}, {1, 0, 0, 1}, {0, 1, 0, 0}};
 int erros = 0;
-for (int i = 0; i < 3; i++) {
+for (int i = 0; i < 4; i++) {
     for (int j = 0; j < i; j++) {
-        if (d[i][j] != d[j][i]) {
+        if (jogou[i][j] != jogou[j][i]) {
             printf("%d e %d\n", i, j);
             erros++;
         }
@@ -117,11 +117,11 @@ printf("%d erro\n", erros);
 Na tela:
 
 ```tela
-2 e 1
+3 e 2
 1 erro
 ```
 
-**Resolução.** O limite do segundo laço é `j < i`: olha só o que está abaixo da diagonal. Com `j < 3`, cada erro apareceria duas vezes.
+**Resolução.** Cada jogo aparece duas vezes na tabela, uma de cada lado da diagonal. O limite do segundo laço é `j < i`: olha só o que está abaixo dela. Com `j < 4`, cada erro apareceria duas vezes.
 
 ## Mudar de lugar
 

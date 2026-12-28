@@ -60,16 +60,16 @@ globalThis.Laboratorio = (() => {
         passo(3, "A tela mostra a média certa.", {}, { tela: "7.5\n" });
       },
     },
-    cedulas: {
-      titulo: "Separar em notas: / e %",
-      codigo: ["int resto = 93;", "int n50 = resto / 50;", "resto = resto % 50;", "int n20 = resto / 20;", "resto = resto % 20;"],
-      variaveis: ["resto", "n50", "n20"],
+    caixas: {
+      titulo: "Separar em caixas: / e %",
+      codigo: ["int resto = 75;", "int c30 = resto / 30;", "resto = resto % 30;", "int c12 = resto / 12;", "resto = resto % 12;"],
+      variaveis: ["resto", "c30", "c12"],
       rodar(passo) {
-        passo(1, "Quantas notas de 50 e de 20 cabem em 93 reais?", { resto: 93 });
-        passo(2, "Entre inteiros, / diz quantas vezes cabe: o 50 cabe 1 vez no 93.", { n50: 1 });
-        passo(3, "O % dá o que sobra dessa divisão: 93 menos 50 é 43.", { resto: 43 });
-        passo(4, "O 20 cabe 2 vezes no 43.", { n20: 2 });
-        passo(5, "Sobram 3 reais. Confira: 50 + 20 + 20 + 3 é 93.", { resto: 3 });
+        passo(1, "Quantas caixas de 30 e de 12 enchem com 75 ovos?", { resto: 75 });
+        passo(2, "Entre inteiros, / diz quantas vezes cabe: o 30 cabe 2 vezes no 75.", { c30: 2 });
+        passo(3, "O % dá o que sobra dessa divisão: 75 menos 60 é 15.", { resto: 15 });
+        passo(4, "O 12 cabe 1 vez no 15.", { c12: 1 });
+        passo(5, "Sobram 3 ovos. Confira: 30 + 30 + 12 + 3 é 75.", { resto: 3 });
       },
     },
     conta: {

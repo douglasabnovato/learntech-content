@@ -219,7 +219,7 @@ double media = (7 + 8) / 2;     // guarda 7.0
 double certa = (7 + 8) / 2.0;   // guarda 7.5
 ```
 
-O `%` só funciona entre inteiros. Junto com `/`, ele separa um valor em partes. Em 93 reais, `93 / 50` diz que cabe 1 nota de 50, e `93 % 50` diz que sobram 43.
+O `%` só funciona entre inteiros. Junto com `/`, ele separa um valor em partes. Com 75 ovos, `75 / 30` diz que enchem 2 caixas de 30, e `75 % 30` diz que sobram 15.
 
 Dividir um inteiro por zero é erro: o programa costuma parar ali, e nada é garantido.
 
