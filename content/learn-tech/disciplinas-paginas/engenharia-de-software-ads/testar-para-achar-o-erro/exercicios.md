@@ -50,12 +50,12 @@ A oficina guarda a bicicleta de graça por 7 dias. Do 8º em diante, cobra R$ 1 
 
 ## Depois da entrega
 
-### 7. Duas versões
-**Enunciado.** O erro está na versão 1, que a oficina usa. A versão 2 já começou. Onde consertar?
+### 7. Só às vezes
+**Enunciado.** A conta da guarda sai errada de vez em quando, e ninguém sabe quando. Como transformar isso num teste?
 
-**Resolução.** Esperar a 2 deixa a oficina com o erro. Consertar só a 1 traz o erro de volta quando a 2 sair.
+**Resolução.** "De vez em quando" costuma ter um motivo. Anote os dados de cada falha, como o dia da entrada e o da saída, até ver o que se repete.
 
-**Resposta:** **nas duas: primeiro na 1, que se entrega logo**, e depois o mesmo conserto na 2, com o teste junto.
+**Resposta:** **repita no teste os dados de uma falha anotada**. Se ele falhar sempre, o erro deixou de ser "às vezes".
 
 ### 8. Alfa e beta
 **Enunciado.** Um teste acontece com a equipe por perto. No outro, a pessoa usa no lugar dela, sem ninguém ao lado. Qual é o alfa e qual é o beta?

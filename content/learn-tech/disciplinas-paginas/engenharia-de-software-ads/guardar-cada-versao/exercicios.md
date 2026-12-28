@@ -2,21 +2,21 @@
 
 Duas perguntas guiam o capítulo: o que está em uso agora, e como voltar se der errado.
 
-## Duas versões ao mesmo tempo
+## O que está em uso
 
-### 1. Só na nova
-**Enunciado.** A oficina usa a versão 1, que tem um erro. A versão 2 está pela metade. Por que não consertar só na 2?
+### 1. Três pastas parecidas
+**Enunciado.** No computador há `agenda`, `agenda-nova` e `agenda-nova-agora-vai`. Ninguém sabe qual está no balcão. O que faltou fazer no dia da entrega?
 
-**Resolução.** O balcão ficaria com o erro até a 2 terminar. E a 2, pela metade, tem erros que ninguém conhece.
+**Resolução.** Nome de pasta muda, e "nova" envelhece. A entrega precisa de uma marca que não mude.
 
-**Resposta:** **porque a 1 é a que está em uso**. Conserte a 1, entregue, e leve o conserto para a 2.
+**Resposta:** **marcar a entrega com um número**, com `git tag v1.0.0`, e mostrar esse número na tela da agenda.
 
-### 2. Esqueci da outra
-**Enunciado.** Você consertou a versão 1 e esqueceu de levar o conserto para a 2. O que vai acontecer?
+### 2. Piorou depois do conserto
+**Enunciado.** A entrega de sexta corrigiu a conta, mas a agenda agora leva um minuto para abrir. Voltar à entrega de quinta resolve?
 
-**Resolução.** A 2 foi separada antes do conserto, e ainda tem o erro.
+**Resolução.** A de quinta abre depressa, e tem a conta errada. Voltar troca um problema pelo outro.
 
-**Resposta:** **o erro volta no dia em que a 2 for entregue**. Um teste para esse erro, levado para a 2, avisa antes.
+**Resposta:** **resolve a demora e traz a conta errada de volta**. Se voltar, avise o balcão para conferir a conta à mão até a próxima entrega.
 
 ## O número da versão
 
