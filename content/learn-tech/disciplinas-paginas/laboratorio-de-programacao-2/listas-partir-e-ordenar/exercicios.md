@@ -88,36 +88,39 @@ Fazer `anterior->prox = nullptr` sem conferir `anterior` derrubaria o programa n
 
 **Resposta:** 4 + 6 + 7 = **17**. A bolha faria 28.
 
-### 8. A bolha nas duas listas
-**Enunciado.** Ordene pela bolha uma lista contígua e uma encadeada, trocando só os **valores** de lugar.
+### 8. A seleção nas duas listas
+**Enunciado.** Ordene 6, 2, 9, 4 pela seleção, numa lista contígua e numa encadeada, trocando só os **valores** de lugar. Quantas trocas são?
 
-**Resolução.** As duas fazem as mesmas comparações e as mesmas trocas. Muda o jeito de andar:
+**Resolução.** Em cada passada, ache o menor do que falta e troque-o com o primeiro do que falta:
+
+| Passada | Menor | Troca com | Lista |
+|---|---|---|---|
+| 1 | 2 | 6 | 2, 6, 9, 4 |
+| 2 | 4 | 6 | 2, 4, 9, 6 |
+| 3 | 6 | 9 | 2, 4, 6, 9 |
+
+As duas listas fazem as mesmas comparações e as mesmas trocas. Muda o jeito de andar:
 
 | \ | Contígua | Encadeada |
 |---|---|---|
-| Vizinho | `v[i + 1]` | `p->prox` |
-| Fim da passada | índice que diminui | ponteiro para o nó onde a última parou |
+| Seguinte | `v[j + 1]` | `p->prox` |
+| Onde está o menor | um índice | um ponteiro para o nó |
 
 ```cpp
-No* limite = nullptr;
-bool trocou = primeiro != nullptr;
-while (trocou) {
-    trocou = false;
-    No* p = primeiro;
-    while (p->prox != limite) {
-        if (p->valor > p->prox->valor) {
-            std::swap(p->valor, p->prox->valor);
-            trocou = true;
-        }
-        p = p->prox;
+for (No* i = primeiro; i != nullptr; i = i->prox) {
+    No* menor = i;
+    for (No* p = i->prox; p != nullptr; p = p->prox) {
+        if (p->valor < menor->valor) menor = p;
     }
-    limite = p;
+    if (menor != i) std::swap(i->valor, menor->valor);
 }
 ```
 
-O `trocou` começa falso numa lista vazia, para não ler `primeiro->prox`.
+Numa lista vazia, o primeiro `for` nem começa.
 
-A bolha num vetor está no [capítulo 11 de Estrutura de Dados I](/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao).
+**Resposta:** **3** trocas. As comparações são 6, seja qual for a ordem de chegada.
+
+A seleção num vetor está no [capítulo 11 de Estrutura de Dados I](/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao).
 
 ### 9. Trocar valores ou mudar setas?
 **Enunciado.** Cada nó guarda a ficha inteira de um aluno. Qual das duas formas de ordenar é melhor?

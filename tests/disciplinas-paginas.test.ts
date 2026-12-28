@@ -93,6 +93,44 @@ describe("Disciplinas em páginas", () => {
     expect(avesso(avesso("mar"))).toBe("mar");
   });
 
+  it("Laboratório de Programação II: a seleção, a fila da impressora e a pilha terminam como o exercício diz", () => {
+    const exercicio = (slug: string, n: number) => {
+      const texto = fs.readFileSync(`${PASTA}/laboratorio-de-programacao-2/${slug}/exercicios.md`, "utf8");
+      return texto.split(`### ${n}. `)[1]!.split(/^##+ /m)[0]!;
+    };
+    const selecao = exercicio("listas-partir-e-ordenar", 8);
+    const v = [6, 2, 9, 4];
+    let [trocas, comparacoes] = [0, 0];
+    v.forEach((_, i) => {
+      const resto = v.slice(i);
+      const menor = Math.min(...resto);
+      comparacoes += resto.length - 1;
+      if (menor === v[i]) return;
+      const sai = v[i]!;
+      v[v.indexOf(menor)] = sai;
+      v[i] = menor;
+      trocas += 1;
+      expect(selecao).toContain(`| ${trocas} | ${menor} | ${sai} | ${v.join(", ")} |`);
+    });
+    expect(selecao).toContain(`**${trocas}** trocas. As comparações são ${comparacoes},`);
+
+    const impressora = exercicio("pilhas-e-filas-em-uso", 8);
+    const chegada = [...impressora.split("**Resolução.**")[0]!.matchAll(/([A-E]) com (?:grau )?(\d)/g)].map(([, nome, grau]) => ({
+      nome,
+      grau: Number(grau),
+    }));
+    expect(chegada).toHaveLength(5);
+    const saida = [...chegada].sort((a, b) => b.grau - a.grau).map((x) => x.nome);
+    expect(impressora).toContain(`**Resposta:** ${saida.join(", ")}.`);
+
+    const base = exercicio("pilhas-e-filas-em-uso", 10);
+    const pilha = base
+      .match(/a pilha é ([\d, ]+)\./)![1]!
+      .split(", ")
+      .map(Number);
+    expect(base).toContain(`fica **${[1, ...pilha.filter((x) => x !== 1)].join(", ")}**`);
+  });
+
   it("Estrutura de Dados I tem os 11 capítulos na ordem, com todos os exercícios", () => {
     expect(l.disciplinas.find((d) => d.slug === "estrutura-de-dados-1")!.capitulos.map((c) => [c.slug, c.respostas])).toEqual([
       ["introducao-e-complexidade", 15],

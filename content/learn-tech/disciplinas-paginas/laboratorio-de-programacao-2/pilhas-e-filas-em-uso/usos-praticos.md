@@ -24,7 +24,7 @@ O Linux tem um tipo de agenda para tarefas de tempo real, com prioridades de 1 a
 **Fonte:** [Linux, sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html)
 
 ## 3. Uma fila de duas pontas, em Python
-O `deque` do Python aceita entradas e saídas nas duas pontas, com custo de cerca de O(1) em qualquer uma. O `append` põe no fim, e o `appendleft` põe na frente: é o nosso `furar`.
+O `deque` do Python aceita entradas e saídas nas duas pontas, com custo de cerca de O(1) em qualquer uma. O `append` põe no fim, e o `appendleft` põe na frente: é o nosso `porNaFrente`.
 
 A documentação compara com a lista comum da linguagem. Nela, mexer na frente obriga a deslocar todos os outros valores, com custo O(n).
 

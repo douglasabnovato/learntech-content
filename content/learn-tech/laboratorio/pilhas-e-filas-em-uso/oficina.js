@@ -85,22 +85,22 @@ globalThis.Oficina = (() => {
         mostrar(5, "A conta acabou. O que está na pilha sai do topo para a base.", partes.length, {}, { atual: de(antes, saida.length) });
       },
     },
-    furar: {
-      titulo: "Furar a fila sem andar",
+    frente: {
+      titulo: "Pôr na frente sem andar",
       codigo: ["No* novo = new No{x, nullptr};", "novo->prox = ultimo->prox;", "ultimo->prox = novo;"],
       rodar(foto) {
         const v = [4, 8, 1];
-        foto(0, "A seta do último volta para o primeiro. O 9 vai entrar na frente de todos.", [circular("Fila", v, {}, { 2: "ultimo" }), fileira("Nó novo", [9], { atual: [0] })]);
+        foto(0, "A seta do último volta para o primeiro. O 9 travou na impressora e volta para a frente de todos.", [circular("Fila", v, {}, { 2: "ultimo" }), fileira("Nó novo", [9], { atual: [0] })]);
         foto(1, "O 9 aponta para o 4, que era o primeiro. O endereço dele estava na seta do último.", [circular("Fila", v, { lidas: [0] }, { 2: "ultimo" }), fileira("Nó novo, com a seta para o 4", [9], { atual: [0] })]);
         foto(2, "A seta do último passa a levar ao 9. Foram duas setas, seja a fila de 3 ou de 3 mil.", [circular("Fila", [9, ...v], { atual: [0] }, { 3: "ultimo" })]);
       },
     },
     entrar: {
-      titulo: "Entrar no fim: furar e andar um",
-      codigo: ["void entrar(T valor) {", "  furar(valor);", "  ultimo = ultimo->prox;", "}"],
+      titulo: "Entrar no fim: pôr na frente e andar um",
+      codigo: ["void entrar(T valor) {", "  porNaFrente(valor);", "  ultimo = ultimo->prox;", "}"],
       rodar(foto) {
         foto(0, "Agora o 9 vai entrar no fim, como manda a fila.", [circular("Fila", [4, 8, 1], {}, { 2: "ultimo" })]);
-        foto(1, "Primeiro, ele fura a fila: fica entre o último e o primeiro.", [circular("Fila", [9, 4, 8, 1], { atual: [0] }, { 3: "ultimo" })]);
+        foto(1, "Primeiro, ele entra na frente: fica entre o último e o primeiro.", [circular("Fila", [9, 4, 8, 1], { atual: [0] }, { 3: "ultimo" })]);
         foto(2, "Depois, ultimo anda um nó e para no 9. O círculo é o mesmo: mudou só onde ele começa.", [circular("Fila", [4, 8, 1, 9], { atual: [3] }, { 3: "ultimo" })]);
       },
     },
@@ -115,13 +115,13 @@ globalThis.Oficina = (() => {
     },
     graus: {
       titulo: "Uma fila para cada grau",
-      empilhar: true,  // um grau embaixo do outro: a linha é a urgência, e a coluna, a chegada
-      codigo: ["bool entrar(nome, grau) {", "  // entra na fila do seu grau", "}", "chamar() {", "  // do maior grau para o menor:", "  // o primeiro da fila que tem gente", "}"],
+      empilhar: true,  // um grau embaixo do outro: a linha é a pressa, e a coluna, a chegada
+      codigo: ["bool entrar(nome, grau) {", "  // entra na fila do seu grau", "}", "proximo() {", "  // do maior grau para o menor:", "  // o primeiro da fila com trabalho", "}"],
       rodar(foto) {
         const filas = { 3: [], 2: [], 1: [] };
         const graus = [3, 2, 1];
         const mostrar = (l, t, grau, i) => foto(l, t, graus.map((g) => fileira(`Grau ${g}`, filas[g], g === grau ? { atual: [i] } : {}, { 0: "sai" })));
-        mostrar(0, "Três graus de urgência. O 3 é atendido antes de todos.");
+        mostrar(0, "A impressora tem três graus de pressa. O 3 sai antes.");
         for (const [nome, grau] of [["A", 2], ["B", 3], ["C", 2], ["D", 3]]) {
           filas[grau] = [...filas[grau], nome];
           mostrar(1, `${nome} chega com grau ${grau} e entra no fim da fila ${grau}.`, grau, filas[grau].length - 1);
@@ -130,31 +130,35 @@ globalThis.Oficina = (() => {
           const grau = graus.find((g) => filas[g].length > 0);
           const [nome, ...resto] = filas[grau];
           filas[grau] = resto;
-          mostrar(5, vez < 2 ? `Chama ${nome}: grau ${grau}, o mais antigo.` : `Ninguém mais no 3. Chama ${nome}, que chegou antes de ${resto[0]}.`);
+          mostrar(5, vez < 2 ? `Sai ${nome}: grau ${grau}, o mais antigo.` : `Nada mais no 3. Sai ${nome}, que chegou antes de ${resto[0]}.`);
         }
       },
     },
-    meio: {
-      titulo: "Tirar do meio da pilha",
-      codigo: ["while (p.top() != x) {", "  auxiliar.push(p.top());  p.pop();", "}", "p.pop();", "while (!auxiliar.empty()) {", "  p.push(auxiliar.top());", "  auxiliar.pop();", "}"],
+    base: {
+      titulo: "Levar do meio para a base",
+      codigo: ["while (p.top() != x) passar(p, auxiliar);", "p.pop();", "while (!p.empty()) passar(p, auxiliar);", "p.push(x);", "while (!auxiliar.empty()) passar(auxiliar, p);"],
       rodar(foto) {
-        const x = 5;
-        let [p, auxiliar] = [[1, 6, 5, 2, 9], []];
+        const x = 7;
+        let [p, auxiliar] = [[6, 2, x, 3], []];
         const mostrar = (l, t, marcaP = {}, marcaA = {}) => foto(l, t, [pilha("Pilha", p, marcaP), pilha("Auxiliar", auxiliar, marcaA)], { x });
-        mostrar(0, "Para tirar o 5, é preciso tirar antes quem está em cima dele.", { atual: [4] });
-        while (p.at(-1) !== x) {
+        const guardar = (l, texto) => {
           const valor = p.at(-1);
           p = p.slice(0, -1);
           auxiliar = [...auxiliar, valor];
-          mostrar(1, `O ${valor} não é o 5: vai para a auxiliar.`, {}, { atual: [auxiliar.length - 1] });
-        }
+          mostrar(l, texto(valor), {}, { atual: [auxiliar.length - 1] });
+        };
+        mostrar(0, "O 7 vai para a base. Antes, é preciso tirar quem está em cima dele. passar tira do topo de uma pilha e põe na outra.", { atual: [3] });
+        while (p.at(-1) !== x) guardar(0, (valor) => `O ${valor} não é o 7: vai para a auxiliar.`);
         p = p.slice(0, -1);
-        mostrar(3, "O 5 chegou ao topo e saiu.");
+        mostrar(1, "O 7 chegou ao topo e saiu. O valor dele continua em x.");
+        while (p.length > 0) guardar(2, (valor) => `O ${valor} estava embaixo do 7 e também vai para a auxiliar.`);
+        p = [x];
+        mostrar(3, "A pilha estava vazia: o 7 entra e é a base.", { atual: [0] });
         while (auxiliar.length > 0) {
           const valor = auxiliar.at(-1);
           auxiliar = auxiliar.slice(0, -1);
           p = [...p, valor];
-          mostrar(5, auxiliar.length > 0 ? `O ${valor} volta. Foi o último a sair e é o primeiro a voltar.` : `O ${valor} volta para o topo. A ordem dos outros é a mesma.`, { atual: [p.length - 1] });
+          mostrar(4, auxiliar.length > 0 ? `O ${valor} volta. O último a sair é o primeiro a voltar.` : `O ${valor} volta para o topo. A ordem dos outros é a mesma.`, { atual: [p.length - 1] });
         }
       },
     },

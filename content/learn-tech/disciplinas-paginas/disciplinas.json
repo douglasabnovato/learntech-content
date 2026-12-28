@@ -214,7 +214,7 @@
         {
           "slug": "pilhas-e-filas-em-uso",
           "nome": "Pilhas e filas em uso",
-          "resumo": "Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência."
+          "resumo": "Calcular contas escritas em texto, pôr um trabalho na frente da fila com duas setas e atender por grau de pressa."
         },
         {
           "slug": "arvores-mudar-medir-achar",

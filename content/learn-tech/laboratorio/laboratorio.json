@@ -349,7 +349,7 @@
         {
           "slug": "pilhas-e-filas-em-uso",
           "nome": "Pilhas e filas em uso",
-          "resumo": "Contas sem parênteses, a fila circular e uma fila para cada grau de urgência.",
+          "resumo": "Contas sem parênteses, a fila circular e uma fila para cada grau de pressa.",
           "motor": "Oficina",
           "texto": {
             "nome": "Pilhas e filas em uso",

@@ -642,10 +642,11 @@ describe("Laboratório de Programação II", () => {
     const cinco = "pilhas-e-filas-em-uso";
     expect(faixas(cinco, "calcular")).toMatchObject({ Pilha: "12" });
     expect(faixas(cinco, "traduzir")).toMatchObject({ Saída: "8 2 - 3 4 * -" });
-    expect(fim(cinco, "furar").faixas![0]).toMatchObject({ depois: 9 });
-    expect(faixas(cinco, "furar")).toEqual({ Fila: "9 4 8 1" });
+    expect(fim(cinco, "frente").faixas![0]).toMatchObject({ depois: 9 });
+    expect(faixas(cinco, "frente")).toEqual({ Fila: "9 4 8 1" });
     expect(faixas(cinco, "entrar")).toEqual({ Fila: "4 8 1 9" });
-    expect(faixas(cinco, "meio")).toMatchObject({ Pilha: "1 6 2 9" });
+    expect(faixas(cinco, "graus")).toEqual({ "Grau 3: vazia": "", "Grau 2": "C", "Grau 1: vazia": "" });
+    expect(faixas(cinco, "base")).toMatchObject({ Pilha: "7 6 2 3" });
   });
 
   it("as árvores mudam sem perder ninguém, menos na cena de erro", () => {

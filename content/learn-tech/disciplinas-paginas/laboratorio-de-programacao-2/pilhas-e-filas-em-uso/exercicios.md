@@ -76,7 +76,7 @@ As três são recusadas. Um número com sinal, como -3, também é: aqui, o `-` 
 ## Filas
 
 ### 6. Seguir a fila circular
-**Enunciado.** Numa fila vazia: entram 4 e 8, o 1 fura a fila, sai um, entra o 9. Como ela termina?
+**Enunciado.** A fila de uma impressora está vazia. Entram os trabalhos 4 e 8. O 1, que tinha saído, travou no papel e volta para a frente. Sai um, e entra o 9. Como a fila termina?
 
 **Resolução.**
 
@@ -84,11 +84,11 @@ As três são recusadas. Um número com sinal, como -3, também é: aqui, o `-` 
 |---|---|---|
 | entra 4 | 4 | 4 |
 | entra 8 | 4, 8 | 8 |
-| 1 fura | 1, 4, 8 | 8 |
+| 1 volta para a frente | 1, 4, 8 | 8 |
 | sai o 1 | 4, 8 | 8 |
 | entra 9 | 4, 8, 9 | 9 |
 
-**Resposta:** 4, 8, 9. Quem fura não muda o último, a não ser que a fila esteja vazia. Classe `Fila`.
+**Resposta:** 4, 8, 9. Pôr na frente não muda o último, a não ser que a fila esteja vazia. Classe `Fila`.
 
 ### 7. Duas filas, um balcão
 **Enunciado.** Na fila do balcão estão as senhas 4, 7, 2. Na da internet, 7, 6, 4, 9. O atendente chama uma de cada, começando pelo balcão. Quem está nas duas é atendido uma vez só: na segunda vez, a senha é descartada, e a vez passa para a outra fila. Em que ordem as pessoas são atendidas?
@@ -106,12 +106,12 @@ As três são recusadas. Um número com sinal, como -3, também é: aqui, o `-` 
 
 Sem o conjunto, seria preciso procurar entre os atendidos a cada senha, e o custo cresceria com o quadrado da quantidade.
 
-### 8. Atender por grau
-**Enunciado.** Chegam, nesta ordem: A com grau 2, B com 5, C com 2, D com 5 e E com 1. Em que ordem saem?
+### 8. O que imprime primeiro?
+**Enunciado.** Cinco arquivos chegam à impressora, com graus de pressa de 1 a 3. Na ordem: A com grau 1, B com 3, C com 1, D com 3 e E com 2. Em que ordem saem?
 
-**Resolução.** A fila 5 tem B e D. A fila 2 tem A e C. A fila 1 tem E.
+**Resolução.** A fila 3 tem B e D. A fila 2 tem E. A fila 1 tem A e C.
 
-**Resposta:** B, D, A, C, E. Classe `FilaPorGrau`.
+**Resposta:** B, D, E, A, C. Classe `FilaPorGrau`.
 
 ### 9. Desistir da espera
 **Enunciado.** Alguém do meio da fila vai embora. Como tirá-lo só com `entrar` e `sair`?
@@ -127,12 +127,16 @@ O [exercício 15 do capítulo 7 de Estrutura de Dados I](/disciplinas/estrutura-
 
 ## Pilhas
 
-### 10. Tirar do meio
-**Enunciado.** Da base para o topo, a pilha é 5, 6, 2, 5, 9. Tire um 5. Qual deles sai?
+### 10. Do meio para a base
+**Enunciado.** Da base para o topo, a pilha é 3, 8, 1, 8, 4. Leve o 1 para a base, sem mudar a ordem dos outros.
 
-**Resolução.** O 9 vai para a auxiliar. O topo agora é um 5, e ele sai. O 9 volta.
+**Resolução.** Use uma pilha auxiliar:
+1. O 4 e o 8 vão para a auxiliar. O 1 chega ao topo, sai e fica guardado.
+2. O outro 8 e o 3 também vão para a auxiliar. A pilha está vazia.
+3. O 1 entra: agora ele é a base.
+4. Os outros voltam: 3, 8, 8 e 4.
 
-**Resposta:** sai o 5 **mais perto do topo**. Fica 5, 6, 2, 9. Função `tirarDaPilha`.
+**Resposta:** fica **1, 3, 8, 8, 4**. Função `levarParaBase`.
 
 ### 11. Desfazer e refazer
 **Enunciado.** Um editor de texto tem os botões desfazer e refazer. Que estruturas usar?
