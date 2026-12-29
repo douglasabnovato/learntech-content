@@ -299,9 +299,31 @@ describe("Disciplinas em páginas", () => {
     expect(internos).toBeGreaterThan(200);
   });
 
+  it("Ler em inglês: todo trecho em outra língua leva a marca de idioma", () => {
+    /* Neste curso, o itálico é de outra língua. Sem a marca, o leitor de tela lê o inglês com voz de português. */
+    const emPortugues = new Set(["O Pequeno Príncipe"]);
+    const semMarca = (html: string) =>
+      [
+        ...html
+          .replace(/<pre[\s\S]*?<\/pre>/g, "")
+          .replace(/<span lang="(en|fr)">[\s\S]*?<\/span>/g, "")
+          .matchAll(/<em>([\s\S]*?)<\/em>/g),
+      ]
+        .map((m) => m[1]!)
+        .filter((x) => !emPortugues.has(x));
+    expect(semMarca('<em>must</em> e <span lang="en"><em>may</em></span>')).toEqual(["must"]);
+    const doCurso = capitulos.filter(({ d }) => d.slug === "ler-em-ingles");
+    expect(doCurso).toHaveLength(2);
+    for (const { onde } of doCurso) {
+      const html = porArquivo.get(`${onde}/index.html`)!;
+      expect(html, onde).toContain('<span lang="en">');
+      expect(semMarca(html), onde).toEqual([]);
+    }
+  });
+
   it("os endereços do sitemap são os das páginas, e o convite leva a cada disciplina", () => {
     const enderecos = enderecosDasDisciplinas(l);
-    expect(enderecos).toHaveLength(445);
+    expect(enderecos).toHaveLength(448);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
@@ -351,6 +373,7 @@ describe("Disciplinas em páginas", () => {
       { nome: "Engenharia de Usabilidade", capitulos: 6, exercicios: 48 },
       { nome: "Estrutura de Dados em Python", capitulos: 7, exercicios: 63 },
       { nome: "Falar e escrever no trabalho", capitulos: 5, exercicios: 45 },
+      { nome: "Ler em inglês", capitulos: 2, exercicios: 18 },
       { nome: "Inteligência Artificial para Devs", capitulos: 10, exercicios: 90 },
       { nome: "Matemática e Lógica", capitulos: 7, exercicios: 63 },
       { nome: "Teoria dos Números", capitulos: 10, exercicios: 80 },

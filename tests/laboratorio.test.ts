@@ -6531,3 +6531,49 @@ describe("os números de Tempo, Mudança e Carreira", () => {
     expect([empate("meses"), empate("descarte"), empate("quem")]).toEqual([["15 meses"], ["R$ 240"], ["5 min"]]);
   });
 });
+
+describe("os números de Ler em inglês", () => {
+  const passos = (slug: string, cena: string) =>
+    (
+      motorDe(slug).rodar(cena) as unknown as {
+        fotos: { texto: string; fileiras: { itens: { nome: string; detalhe: string; estado: string }[] }[]; saida: { valor: string }[] }[];
+      }
+    ).fotos;
+  const D = "ler-documentacao-em-ingles";
+  const L = "um-livro-curto-em-outra-lingua";
+  const fim = (slug: string, cena: string) =>
+    passos(slug, cena)
+      .at(-1)!
+      .saida.map((s) => s.valor);
+
+  it("a função inventada completa com zeros e nunca corta", () => {
+    const sai = passos(D, "exemplo")
+      .at(-1)!
+      .fileiras.map((f) => f.itens[1]!.nome);
+    const pad = (t: string, n: number) => "0".repeat(Math.max(0, n - t.length)) + t;
+    expect(sai).toEqual([pad("7", 3), pad("42", 5), pad("1234", 2)].map((t) => `“${t}”`));
+  });
+
+  it("três perguntas abrem três partes da página", () => {
+    expect(fim(D, "titulo")).toEqual(["3", "3"]);
+  });
+
+  it("três palavras novas, quatro encontros: três seguem, e um vai ao dicionário", () => {
+    const novas = new Set(
+      passos(L, "seguir")
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.nome),
+    );
+    expect([novas.size, ...fim(L, "seguir")]).toEqual([3, "3", "1"]);
+  });
+
+  it("dois cartões e uma palavra que passa", () => {
+    expect(fim(L, "guardar")).toEqual(["2", "1"]);
+  });
+
+  it("numa página de 300 palavras, só 3 novas passam dos 98%", () => {
+    const pc = [18, 9, 3].map((n) => ((300 - n) / 300) * 100);
+    expect(fim(L, "serve")).toEqual([pc.map((p) => `${Math.round(p)}%`).join(", ")]);
+    expect(pc.filter((p) => p >= 98)).toHaveLength(1);
+  });
+});
