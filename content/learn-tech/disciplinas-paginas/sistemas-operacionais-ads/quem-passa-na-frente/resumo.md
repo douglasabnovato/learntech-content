@@ -4,7 +4,7 @@ São 18h55. O computador da associação está fazendo a cópia de segurança, q
 
 O revezamento simples está em [Um processador e vinte programas](/disciplinas/sistemas-operacionais-if/um-processador-e-vinte-programas). Aqui, os casos em que os programas **não** são iguais.
 
-**Para quem é.** Primeira leitura.
+**Para quem é.** Primeira leitura. Para ir mais fundo: [Quem é o próximo, e quem nunca é](/disciplinas/sistemas-operacionais/quem-e-o-proximo-e-quem-nunca-e), com o envelhecimento, o sorteio e a sonda que reiniciava em Marte.
 
 ## A ideia central: escolha o que quer melhorar
 Não há fila boa para tudo.

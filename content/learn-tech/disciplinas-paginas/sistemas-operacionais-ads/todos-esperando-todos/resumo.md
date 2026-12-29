@@ -4,7 +4,7 @@ Para dar a palestra, é preciso o projetor e a chave da sala. Ana pegou a chave 
 
 Isso é um **impasse** (*deadlock*). No [capítulo 3](/disciplinas/sistemas-operacionais-ads/dois-ao-mesmo-tempo), a tranca resolvia. Com duas trancas, ela cria um problema novo.
 
-**Para quem é.** Primeira leitura, depois do capítulo 3.
+**Para quem é.** Primeira leitura, depois do capítulo 3. Para ir mais fundo: [Você primeiro. Não, você primeiro](/disciplinas/sistemas-operacionais/voce-primeiro-nao-voce-primeiro), com a conta do banqueiro e como sair do impasse.
 
 ## A ideia central: quatro condições, e basta quebrar uma
 O impasse só acontece com as quatro juntas:

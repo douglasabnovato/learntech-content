@@ -4,7 +4,7 @@ A secretaria salvou `ata.txt`. Para ela, é um papel numa pasta. Para o disco, n
 
 Caminhos, cópias e os dois nomes para um arquivo estão em [Onde eu estou?](/disciplinas/sistemas-operacionais-if/onde-eu-estou). Aqui, o que há por baixo.
 
-**Para quem é.** Primeira leitura.
+**Para quem é.** Primeira leitura. Para ir mais fundo: [O nome não é o arquivo](/disciplinas/sistemas-operacionais/o-nome-nao-e-o-arquivo), com um disco de faz de conta que mostra cada operação por dentro.
 
 ## A ideia central: três anotações
 | Anotação | Responde |

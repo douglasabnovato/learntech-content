@@ -722,6 +722,64 @@
       ]
     },
     {
+      "slug": "sistemas-operacionais",
+      "nome": "Sistemas Operacionais",
+      "resumo": "O que acontece quando vários programas querem a mesma coisa: pedidos ao núcleo, prioridade, corridas, impasses, memória, arquivos e aparelhos.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Sistemas Operacionais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "pedir-ao-dono-da-casa",
+          "nome": "Pedir ao dono da casa",
+          "resumo": "Todo programa útil passa a vida pedindo ao núcleo. Quanto custa cada pedido, e o que a cópia de um processo não vê."
+        },
+        {
+          "slug": "quem-e-o-proximo-e-quem-nunca-e",
+          "nome": "Quem é o próximo, e quem nunca é",
+          "resumo": "Prioridade resolve um problema e cria outro. O envelhecimento em números, o sorteio e a sonda que reiniciava em Marte."
+        },
+        {
+          "slug": "um-mais-um-deu-um",
+          "nome": "Um mais um deu um",
+          "resumo": "Duas somas, um resultado perdido. Todas as ordens possíveis, a tranca, o monitor e as mensagens."
+        },
+        {
+          "slug": "voce-primeiro-nao-voce-primeiro",
+          "nome": "Você primeiro. Não, você primeiro",
+          "resumo": "Quatro condições fazem um impasse, e basta tirar uma. Como achar o círculo, sair dele e a conta do banqueiro."
+        },
+        {
+          "slug": "quem-sai-para-o-proximo-entrar",
+          "nome": "Quem sai para o próximo entrar",
+          "resumo": "Mais memória e mais faltas: acontece. As regras de troca de página comparadas com a melhor possível."
+        },
+        {
+          "slug": "o-nome-nao-e-o-arquivo",
+          "nome": "O nome não é o arquivo",
+          "resumo": "Pasta, nó e blocos são três coisas. O que muda ao criar, dar outro nome e apagar, e como gravar sem susto."
+        },
+        {
+          "slug": "como-se-monta-um-sistema",
+          "nome": "Como se monta um sistema",
+          "resumo": "Lote, tela, prazo e bolso pedem sistemas diferentes. A conta do tempo real e o preço de separar o núcleo."
+        },
+        {
+          "slug": "um-pedaco-para-cada-parte",
+          "nome": "Um pedaço para cada parte",
+          "resumo": "Código, dados e pilha com base, limite e permissão próprios. Os buracos na memória e o preço de trocar com o disco."
+        },
+        {
+          "slug": "a-tabela-que-nao-cabe",
+          "nome": "A tabela que não cabe",
+          "resumo": "A tabela de páginas pode ser maior que a memória. Vários níveis, a TLB, o tamanho da página e quantos quadros dar a cada um."
+        },
+        {
+          "slug": "quem-fala-com-o-aparelho",
+          "nome": "Quem fala com o aparelho",
+          "resumo": "Do programa ao metal, cada camada esconde uma diferença. A tecla, a área de espera e a fila do disco."
+        }
+      ]
+    },
+    {
       "slug": "sistemas-distribuidos",
       "nome": "Sistemas Distribuídos",
       "resumo": "Como muitos computadores parecem um só: repetir sem estrago, escolher quem manda, concordar sobre a hora, guardar cópias e provar quem é.",

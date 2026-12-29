@@ -6119,3 +6119,131 @@ describe("Teoria dos Números", () => {
     expect(nomes(passos(d, "livro")[1]!)).toEqual([String(10n ** 5n % 247n), String(20n ** 5n % 247n)]);
   });
 });
+
+describe("Sistemas Operacionais", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const fim = (slug: string, nome: string, qual = 0) => saidas(slug, nome, qual).at(-1)!;
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Sistemas Operacionais")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são dez demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantas = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantas++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantas).toBeGreaterThan(230);
+  });
+
+  it("juntar antes de pedir poupa a porta, e a cópia não muda o original", () => {
+    const d = "pedir-ao-dono-da-casa";
+    expect(saidas(d, "porta", 1)).toEqual(["1.048.576", "10.486", "256", "16"]);
+    expect(passos(d, "copia").map((f) => nomes(f)[0])).toEqual(["1", "1", "1", "1", "1"]);
+    expect(nomes(passos(d, "copia")[2]!, 1)).toEqual(["2"]);
+    expect(saidas(d, "encerrar")).toEqual(["ainda não", "sim", "não"]);
+  });
+
+  it("o C começa em 16 sem envelhecer e em 12 envelhecendo", () => {
+    const d = "quem-e-o-proximo-e-quem-nunca-e";
+    expect(nomes(passos(d, "fixa").at(-1)!, 1).join("")).toBe("AABBDDDDAABBAABBCCCC");
+    expect(nomes(passos(d, "envelhece").at(-1)!, 1).join("")).toBe("AABBDDDDAABBCCAABBCC");
+    expect([fim(d, "fixa", 1), fim(d, "envelhece", 1)]).toEqual(["16", "12"]);
+    const doC = passos(d, "envelhece").map((f) => f.fileiras[0]!.itens.find((i) => i.nome === "C")!.detalhe.replace("prioridade ", ""));
+    expect(doC.join(" ")).toBe("1 1 2 2 3 3 4 1 1 2 acabou");
+    expect(passos(d, "sorteio")[1]!.fileiras[0]!.itens.map((i) => i.detalhe)).toEqual(["5 vezes", "1 vez", "4 vezes"]);
+    expect([1, 2, 3].map((k) => fim(d, "sorteio", k))).toEqual(["50%", "30%", "20%"]);
+    expect(saidas(d, "marte")).toEqual(["simples", "simples", "média", "simples", "importante"]);
+  });
+
+  it("sem tranca, duas somas dão 1; com ela, 2; e só 2 de 20 ordens acertam", () => {
+    const d = "um-mais-um-deu-um";
+    expect([fim(d, "ruim"), fim(d, "tranca")]).toEqual(["1", "2"]);
+    expect(
+      saidas(d, "tranca", 1)
+        .map((x) => x!.at(-1))
+        .join(""),
+    ).toBe("m11111m2222m");
+    expect([saidas(d, "todas"), saidas(d, "todas", 1)]).toEqual([
+      ["20", "1.680"],
+      ["2", "6"],
+    ]);
+    for (const f of passos(d, "fila")) expect(Number(f.saida[0]!.valor) + Number(f.saida[1]!.valor)).toBe(3);
+    expect(saidas(d, "aviso", 1)).toEqual(["não", "não", "não", "sim", "não"]);
+  });
+
+  it("a ordem trocada trava, a combinada não, e o banqueiro acha Q, P, R", () => {
+    const d = "voce-primeiro-nao-voce-primeiro";
+    expect(saidas(d, "trocada", 1)).toEqual(["não", "não", "não", "não", "sim"]);
+    expect([fim(d, "combinada"), fim(d, "combinada", 1)]).toEqual(["2", "não"]);
+    expect([saidas(d, "encerrar"), saidas(d, "encerrar", 1)]).toEqual([
+      ["0", "2", "5", "4"],
+      ["sim", "sim", "não", "não"],
+    ]);
+    const ordem = passos(d, "segura").flatMap((f) => f.fileiras[0]!.itens.filter((i) => i.estado === "atual").map((i) => i.nome));
+    expect(ordem).toEqual(["Q", "P", "R"]);
+    expect([fim(d, "segura", 1), fim(d, "insegura", 1)]).toEqual(["sim", "não"]);
+  });
+
+  it("mais memória dá mais faltas na fila, e quatro páginas em volta fazem um degrau", () => {
+    const d = "quem-sai-para-o-proximo-entrar";
+    expect([fim(d, "tres", 1), fim(d, "quatro", 1)]).toEqual(["9", "10"]);
+    expect(saidas(d, "favorito", 1)).toEqual(["10", "9", "8", "7"]);
+    expect(nomes(passos(d, "degrau").at(-1)!)).toEqual(["40", "40", "4", "4"]);
+  });
+
+  it("apagar os dois nomes solta os blocos e deixa o texto lá", () => {
+    const d = "o-nome-nao-e-o-arquivo";
+    const p = passos(d, "nomes");
+    expect(saidas(d, "nomes")).toEqual(["0", "2", "2", "2", "0", "1"]);
+    expect(nomes(p[4]!, 2).slice(0, 2)).toEqual(['"bom "', '"dia"']);
+    expect(p[4]!.fileiras[1]!.itens).toHaveLength(0);
+    expect(nomes(p[5]!, 2).slice(0, 2)).toEqual(['"oi"', '"dia"']);
+    expect(saidas(d, "porcima")[0]).toBe("perde os dois");
+  });
+
+  it("a regra fixa perde um prazo, a do prazo não perde, e separar custa 8 trocas", () => {
+    const d = "como-se-monta-um-sistema";
+    const letras = (c: string) => nomes(passos(d, c).at(-1)!).join("").replaceAll("…", ".");
+    expect(letras("fixa")).toBe("AABBBAABBBAAB.BAABBBAABBBAABBBAABB.");
+    expect(letras("prazo")).toBe("AABBBBAABBBBAABAABBBAABBBBAABBAABB.");
+    expect([fim(d, "fixa", 1), fim(d, "prazo", 1)]).toEqual(["1", "0"]);
+    expect(saidas(d, "lote")).toEqual(["…", "20", "…", "29"]);
+    expect(saidas(d, "nucleo", 1)).toEqual(["2", "8", "8", "2", "8"]);
+  });
+
+  it("cada pedido errado cai pelo motivo certo, e juntar os buracos faz caber", () => {
+    const d = "um-pedaco-para-cada-parte";
+    expect(saidas(d, "traduzir", 1)).toEqual(["1450", "4899", "erro: passou do limite", "erro: não pode", "erro: segmento não existe"]);
+    expect(saidas(d, "buracos", 1)).toEqual(["não", "não", "não", "sim"]);
+    expect([fim(d, "buracos"), fim(d, "buracos", 2)]).toEqual(["450", "350"]);
+    expect(saidas(d, "dividir", 1)).toEqual(["1.700", "17.000", "8.900"]);
+    expect(saidas(d, "disco", 1)).toEqual(["2", "4", "0,2"]);
+  });
+
+  it("o endereço volta inteiro, e a coluna perde um milhão de traduções", () => {
+    const d = "a-tabela-que-nao-cabe";
+    expect(nomes(passos(d, "cortar").at(-1)!)).toEqual(["1", "3", "37"]);
+    expect(fim(d, "cortar")).toBe("4.206.629");
+    expect(saidas(d, "niveis", 1)).toEqual(["4.096 KB", "4 KB", "8 KB", "16 KB"]);
+    expect(saidas(d, "tlb", 1)).toEqual(["1.954", "1.000.000", "2.938", "4"]);
+    expect(nomes(passos(d, "tamanho").at(-1)!)).toEqual(["8.704", "5.120", "4.096", "5.120", "32.896"]);
+    expect(saidas(d, "quadros", 2)).toEqual(["42", "6", "44"]);
+  });
+
+  it("o elevador anda menos, a 95 passa fome com o mais perto, e 4 lugares perdem um", () => {
+    const d = "quem-fala-com-o-aparelho";
+    expect(["chegada", "perto", "elevador", "subida"].map((c) => fim(d, c, 1))).toEqual(["295", "145", "131", "165"]);
+    expect([fim(d, "fomeperto", 1), fim(d, "fomeelevador", 1)]).toEqual(["8", "1"]);
+    expect([fim(d, "area4", 1), fim(d, "area6", 1)]).toEqual(["1", "0"]);
+  });
+});

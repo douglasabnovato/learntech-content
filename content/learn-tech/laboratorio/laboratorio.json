@@ -1244,6 +1244,111 @@
       ]
     },
     {
+      "nome": "Sistemas Operacionais",
+      "demonstracoes": [
+        {
+          "slug": "pedir-ao-dono-da-casa",
+          "nome": "Pedir ao dono da casa",
+          "resumo": "Conte quantas vezes um programa bate na porta do núcleo e veja uma cópia nascer e acabar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Pedir ao dono da casa",
+            "caminho": "/disciplinas/sistemas-operacionais/pedir-ao-dono-da-casa"
+          }
+        },
+        {
+          "slug": "quem-e-o-proximo-e-quem-nunca-e",
+          "nome": "Quem é o próximo, e quem nunca é",
+          "resumo": "Veja o último da fila esperar, envelhecer e, enfim, rodar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem é o próximo, e quem nunca é",
+            "caminho": "/disciplinas/sistemas-operacionais/quem-e-o-proximo-e-quem-nunca-e"
+          }
+        },
+        {
+          "slug": "um-mais-um-deu-um",
+          "nome": "Um mais um deu um",
+          "resumo": "Some 1 mais 1 em duas linhas, perca uma soma e conserte com a tranca.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um mais um deu um",
+            "caminho": "/disciplinas/sistemas-operacionais/um-mais-um-deu-um"
+          }
+        },
+        {
+          "slug": "voce-primeiro-nao-voce-primeiro",
+          "nome": "Você primeiro. Não, você primeiro",
+          "resumo": "Feche um círculo de esperas, abra-o e descubra se um empréstimo é seguro.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Você primeiro. Não, você primeiro",
+            "caminho": "/disciplinas/sistemas-operacionais/voce-primeiro-nao-voce-primeiro"
+          }
+        },
+        {
+          "slug": "quem-sai-para-o-proximo-entrar",
+          "nome": "Quem sai para o próximo entrar",
+          "resumo": "Ponha mais memória e veja as faltas aumentarem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem sai para o próximo entrar",
+            "caminho": "/disciplinas/sistemas-operacionais/quem-sai-para-o-proximo-entrar"
+          }
+        },
+        {
+          "slug": "o-nome-nao-e-o-arquivo",
+          "nome": "O nome não é o arquivo",
+          "resumo": "Apague um arquivo e ache o conteúdo ainda no disco.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O nome não é o arquivo",
+            "caminho": "/disciplinas/sistemas-operacionais/o-nome-nao-e-o-arquivo"
+          }
+        },
+        {
+          "slug": "como-se-monta-um-sistema",
+          "nome": "Como se monta um sistema",
+          "resumo": "Perca um prazo com 97% de uso e cumpra todos só mudando a regra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Como se monta um sistema",
+            "caminho": "/disciplinas/sistemas-operacionais/como-se-monta-um-sistema"
+          }
+        },
+        {
+          "slug": "um-pedaco-para-cada-parte",
+          "nome": "Um pedaço para cada parte",
+          "resumo": "Traduza endereços por partes e veja 450 livres recusarem 300.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um pedaço para cada parte",
+            "caminho": "/disciplinas/sistemas-operacionais/um-pedaco-para-cada-parte"
+          }
+        },
+        {
+          "slug": "a-tabela-que-nao-cabe",
+          "nome": "A tabela que não cabe",
+          "resumo": "Ande por linha e por coluna e conte um milhão de traduções perdidas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A tabela que não cabe",
+            "caminho": "/disciplinas/sistemas-operacionais/a-tabela-que-nao-cabe"
+          }
+        },
+        {
+          "slug": "quem-fala-com-o-aparelho",
+          "nome": "Quem fala com o aparelho",
+          "resumo": "Compare quatro ordens para o mesmo disco e veja quem fica esperando.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem fala com o aparelho",
+            "caminho": "/disciplinas/sistemas-operacionais/quem-fala-com-o-aparelho"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Sistemas Distribuídos",
       "demonstracoes": [
         {

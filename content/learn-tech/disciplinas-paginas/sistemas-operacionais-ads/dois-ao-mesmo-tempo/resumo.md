@@ -2,7 +2,7 @@
 
 A associação tinha 10 cadeiras no estoque. Ana registrou a chegada de 5. No mesmo segundo, Beto registrou a saída de 3. O certo seria 12. O sistema mostra 7. Ninguém errou a conta.
 
-**Para quem é.** Primeira leitura, para quem já escreveu um programa pequeno.
+**Para quem é.** Primeira leitura, para quem já escreveu um programa pequeno. Para ir mais fundo: [Um mais um deu um](/disciplinas/sistemas-operacionais/um-mais-um-deu-um), em que todas as ordens são testadas.
 
 ## A ideia central: ler, calcular e gravar são três passos
 "Somar 5 ao estoque" parece uma coisa só. São três, e outra pessoa cabe no meio:
