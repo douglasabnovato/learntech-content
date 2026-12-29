@@ -3259,6 +3259,111 @@
       ]
     },
     {
+      "nome": "Teoria dos Números",
+      "demonstracoes": [
+        {
+          "slug": "dominos",
+          "nome": "Dominós",
+          "resumo": "Pague com selos de 4 e 5 e veja quarenta acertos não provarem nada.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Dominós",
+            "caminho": "/disciplinas/teoria-dos-numeros/dominos"
+          }
+        },
+        {
+          "slug": "o-que-sobra",
+          "nome": "O que sobra",
+          "resumo": "Ache o dia da semana daqui a mil dias e o resto de um número negativo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que sobra",
+            "caminho": "/disciplinas/teoria-dos-numeros/o-que-sobra"
+          }
+        },
+        {
+          "slug": "o-mesmo-numero-outras-roupas",
+          "nome": "O mesmo número, outras roupas",
+          "resumo": "Escreva o 156 em outras bases e tire os noves de um número.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mesmo número, outras roupas",
+            "caminho": "/disciplinas/teoria-dos-numeros/o-mesmo-numero-outras-roupas"
+          }
+        },
+        {
+          "slug": "a-maior-medida-comum",
+          "nome": "A maior medida comum",
+          "resumo": "Ache o maior ladrilho com poucas divisões e escreva o mdc como combinação.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A maior medida comum",
+            "caminho": "/disciplinas/teoria-dos-numeros/a-maior-medida-comum"
+          }
+        },
+        {
+          "slug": "os-tijolos",
+          "nome": "Os tijolos",
+          "resumo": "Risque os múltiplos até sobrarem só os primos e quebre o 360.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Os tijolos",
+            "caminho": "/disciplinas/teoria-dos-numeros/os-tijolos"
+          }
+        },
+        {
+          "slug": "troco-exato",
+          "nome": "Troco exato",
+          "resumo": "Descubra em uma conta se há troco exato e meça 4 litros com dois baldes.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Troco exato",
+            "caminho": "/disciplinas/teoria-dos-numeros/troco-exato"
+          }
+        },
+        {
+          "slug": "a-conta-do-relogio",
+          "nome": "A conta do relógio",
+          "resumo": "Ache o último algarismo de um número de 188 algarismos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A conta do relógio",
+            "caminho": "/disciplinas/teoria-dos-numeros/a-conta-do-relogio"
+          }
+        },
+        {
+          "slug": "potencias-que-voltam",
+          "nome": "Potências que voltam",
+          "resumo": "Veja as potências voltarem ao 1 e reduza um expoente enorme.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Potências que voltam",
+            "caminho": "/disciplinas/teoria-dos-numeros/potencias-que-voltam"
+          }
+        },
+        {
+          "slug": "tres-pistas-um-numero",
+          "nome": "Três pistas, um número",
+          "resumo": "Descubra um número até 104 só com os restos por 3, 5 e 7.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Três pistas, um número",
+            "caminho": "/disciplinas/teoria-dos-numeros/tres-pistas-um-numero"
+          }
+        },
+        {
+          "slug": "um-cadeado-aberto-na-praca",
+          "nome": "Um cadeado aberto na praça",
+          "resumo": "Fabrique chaves de brinquedo, mande um número e quebre duas chaves de uma vez.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um cadeado aberto na praça",
+            "caminho": "/disciplinas/teoria-dos-numeros/um-cadeado-aberto-na-praca"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Padrões de Projeto em Java",
       "demonstracoes": [
         {

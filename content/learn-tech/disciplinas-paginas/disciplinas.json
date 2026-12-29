@@ -1892,6 +1892,64 @@
       ]
     },
     {
+      "slug": "teoria-dos-numeros",
+      "nome": "Teoria dos Números",
+      "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Introdução à Teoria dos Números do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "dominos",
+          "nome": "Dominós",
+          "resumo": "Quatro contas e uma frase provam infinitos casos. As três formas da indução, e por que observar não basta."
+        },
+        {
+          "slug": "o-que-sobra",
+          "nome": "O que sobra",
+          "resumo": "O resto da divisão responde o que o resultado esconde: o dia da semana, o par, o quadrado impossível."
+        },
+        {
+          "slug": "o-mesmo-numero-outras-roupas",
+          "nome": "O mesmo número, outras roupas",
+          "resumo": "Por que somar os algarismos testa o 9, e não o 7? A resposta está na base em que se escreve."
+        },
+        {
+          "slug": "a-maior-medida-comum",
+          "nome": "A maior medida comum",
+          "resumo": "O maior ladrilho que cabe sem cortar, com uma receita de mais de dois mil anos. E o mdc escrito como combinação."
+        },
+        {
+          "slug": "os-tijolos",
+          "nome": "Os tijolos",
+          "resumo": "Todo número se quebra em primos de um jeito só. Como achá-los, por que nunca acabam e o palpite que falhou."
+        },
+        {
+          "slug": "troco-exato",
+          "nome": "Troco exato",
+          "resumo": "Uma conta de um segundo diz se há solução inteira. Outra acha todas. E o maior valor que nunca se paga."
+        },
+        {
+          "slug": "a-conta-do-relogio",
+          "nome": "A conta do relógio",
+          "resumo": "Num relógio, 15 e 3 são o mesmo lugar. Fazer contas assim acha o último algarismo de um número gigante."
+        },
+        {
+          "slug": "potencias-que-voltam",
+          "nome": "Potências que voltam",
+          "resumo": "Multiplique sem parar e, módulo um primo, você volta ao 1. Fermat, Wilson, Euler e a potência grande com poucas contas."
+        },
+        {
+          "slug": "tres-pistas-um-numero",
+          "nome": "Três pistas, um número",
+          "resumo": "Só com os restos por 3, 5 e 7 se descobre um número até 104. O teorema do resto chinês, com a tabela que o prova."
+        },
+        {
+          "slug": "um-cadeado-aberto-na-praca",
+          "nome": "Um cadeado aberto na praça",
+          "resumo": "O RSA inteiro, com números de brinquedo: fabricar as chaves, cifrar, decifrar, entender por que volta e por onde quebra."
+        }
+      ]
+    },
+    {
       "slug": "padroes-de-projeto-em-java",
       "nome": "Padrões de Projeto em Java",
       "resumo": "Uma brinquedoteca de bairro mostra os padrões clássicos pelo problema que cada um resolve, e quando é melhor não usar.",
