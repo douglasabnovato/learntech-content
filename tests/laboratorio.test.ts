@@ -6623,3 +6623,231 @@ describe("os números de Ler em inglês", () => {
     expect(pc.filter((p) => p >= 98)).toHaveLength(1);
   });
 });
+
+describe("Probabilidade", () => {
+  type Foto = { rotulo: string; texto: string; conta: string[]; barras: { valor: string }[]; ys: number[] };
+  const regua = (slug: string, cena: string) => (motorDe(slug).rodar(cena) as unknown as { fotos: Foto[] }).fotos;
+  const em = (slug: string, cena: string, rotulo: string) => {
+    const foto = regua(slug, cena).find((f) => f.rotulo === rotulo);
+    if (!foto) throw new Error(`${slug}/${cena}: não há "${rotulo}"`);
+    return foto;
+  };
+  const texto = (slug: string) =>
+    fs.readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/probabilidade/${slug}/resumo.md`, "utf8").replace(/\r\n/g, "\n");
+  const pt = (n: number, casas = 1) => n.toFixed(casas).replace(".", ",");
+  const dados = [1, 2, 3, 4, 5, 6];
+  const pares = dados.flatMap((a) => dados.map((b) => [a, b] as const));
+  // Sorteio com semente, para comparar a conta com muitas repetições.
+  const sorteador = (semente: number) => {
+    let a = semente;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+    };
+  };
+
+  it("cada passo cabe na tela, e as barras cabem no trilho", () => {
+    const paginas: [string, string[]][] = [
+      ["vinte-e-tres-pessoas-numa-sala", ["sala", "dados", "codigo"]],
+      ["sabendo-disso-muda", ["casos", "muitas", "serie"]],
+      ["o-teste-deu-positivo", ["antes", "falso", "seguidos"]],
+      ["quanto-da-em-media", ["figurinhas", "rifa", "chapeu"]],
+      ["quanto-isso-balanca", ["onibus", "tarefas", "longe"]],
+      ["quatro-moldes", ["aviao", "pedidos", "copias"]],
+      ["o-onibus-que-nunca-chega", ["ponto", "memoria", "pacote"]],
+      ["somando-muitos", ["moedas", "dados", "pesquisa"]],
+      ["uma-familia-de-curvas", ["loja", "fila", "peca"]],
+      ["transformar-o-acaso", ["area", "fabrica", "maior"]],
+    ];
+    let vistas = 0;
+    for (const [slug, cenas] of paginas)
+      for (const cena of cenas) {
+        const r = motorDe(slug).rodar(cena) as unknown as { inicio: number; fotos: (Foto & { barras: { largura: number }[] })[] };
+        expect(r.inicio, `${slug}/${cena}`).toBeGreaterThanOrEqual(0);
+        for (const f of r.fotos) {
+          vistas++;
+          expect(`${f.rotulo}. ${f.texto}`.length, f.texto).toBeLessThanOrEqual(135);
+          for (const c of f.conta) expect(c.length, c).toBeLessThanOrEqual(36);
+          for (const b of f.barras) expect(b.largura >= 0 && b.largura <= 1.0001, `${slug}/${cena} ${f.rotulo}`).toBe(true);
+          expect(JSON.stringify(f)).not.toMatch(/NaN|undefined|null/);
+        }
+      }
+    expect(vistas).toBeGreaterThan(900);
+  });
+
+  it("a sala diz a mesma chance que a tabela do capítulo, e só passa de metade com 23", () => {
+    const S = "vinte-e-tres-pessoas-numa-sala";
+    const linhas = [...texto(S).matchAll(/^\| \**(\d+)\** \| \**([\d,]+%)\** \|$/gm)];
+    expect(linhas).toHaveLength(5);
+    for (const [, n, chance] of linhas) expect(em(S, "sala", `${n} pessoas`).barras[0]!.valor).toBe(chance);
+    expect(regua(S, "sala").find((f) => f.ys[0]! > 50)!.rotulo).toBe("23 pessoas");
+    expect(regua(S, "codigo").find((f) => f.ys[0]! >= 50)!.rotulo).toBe("119 pedidos");
+    expect(regua(S, "dados").map((f) => f.ys[0])).toEqual(
+      [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((s) => pares.filter(([a, b]) => a + b === s).length),
+    );
+  });
+
+  it("trocar de porta ganha em dois de três, também jogando de verdade", () => {
+    const S = "sabendo-disso-muda";
+    expect(regua(S, "casos").at(-1)!.conta).toEqual(["casos vistos: 3 de 3", "ficar ganhou: 1", "trocar ganhou: 2"]);
+    const s = sorteador(5);
+    for (const portas of [3, 10]) {
+      let ganhou = 0;
+      for (let i = 0; i < 40000; i++) {
+        const carro = Math.floor(s() * portas);
+        const escolha = Math.floor(s() * portas);
+        // Fica fechada, além da escolhida, a do carro. Se a escolhida é a do carro, uma vazia qualquer.
+        const outra = carro === escolha ? (escolha + 1) % portas : carro;
+        if (outra === carro) ganhou++;
+      }
+      expect(Math.abs((100 * ganhou) / 40000 - em(S, "muitas", `${portas} portas`).ys[0]!)).toBeLessThan(1);
+    }
+    expect(texto(S)).toContain(`**${em(S, "serie", "100 peças").barras[1]!.valor}**`);
+  });
+
+  it("o positivo vale 15,4%, e o segundo parte daí", () => {
+    const S = "o-teste-deu-positivo";
+    expect(em(S, "antes", "1 em 100").conta).toEqual(["doentes com positivo: 90", "saudáveis com positivo: 495", "90 em 585 = 15,4%"]);
+    expect(em(S, "falso", "5,0% de alarme falso").conta).toEqual(em(S, "antes", "1 em 100").conta);
+    for (const v of [em(S, "seguidos", "2 positivos").barras[0]!.valor, em(S, "antes", "20 em 100").barras[0]!.valor])
+      expect(texto(S)).toContain(`**${v}**`);
+    expect(em(S, "seguidos", "3 positivos").ys[0]).toBeCloseTo((100 * 0.01 * 0.9 ** 3) / (0.01 * 0.9 ** 3 + 0.99 * 0.05 ** 3), 9);
+  });
+
+  it("o álbum, a rifa e o chapéu batem com a lista completa dos casos", () => {
+    const S = "quanto-da-em-media";
+    expect(texto(S)).toContain(`**${em(S, "figurinhas", "Álbum de 6").barras[0]!.valor} pacotes**`);
+    expect(Math.round(em(S, "figurinhas", "Álbum de 50").ys[0]!)).toBe(225);
+    const ordens = (l: number[]): number[][] =>
+      l.length ? l.flatMap((x, i) => ordens(l.filter((_, j) => j !== i)).map((r) => [x, ...r])) : [[]];
+    for (const n of [2, 3, 4, 5, 6]) {
+      const todas = ordens(dados.slice(0, n)).map((o) => o.filter((x, i) => x === i + 1).length);
+      expect(todas.reduce((a, b) => a + b, 0) / todas.length).toBe(1);
+      expect(em(S, "chapeu", `${n} pessoas`).barras[2]!.valor).toBe(`${pt((100 * todas.filter((x) => x === 0).length) / todas.length)}%`);
+    }
+    for (const f of regua(S, "rifa")) expect(f.ys[1]! - f.ys[0]!).toBe((3 * f.ys[1]!) / 5);
+  });
+
+  it("o balanço muda sem a média, e a normal fica abaixo do pior caso", () => {
+    const S = "quanto-isso-balanca";
+    expect(em(S, "onibus", "0 ou 20 min").conta).toEqual(["média: 10 min", "variância: 100", "desvio: 10 min"]);
+    expect(em(S, "tarefas", "100 tarefas").ys).toEqual([10, 100]);
+    for (const f of regua(S, "longe")) expect(f.ys[1]!).toBeLessThan(f.ys[0]!);
+    expect(["1 desvio ou mais", "2 desvios ou mais", "3 desvios ou mais"].map((r) => pt(em(S, "longe", r).ys[1]!))).toEqual([
+      "31,7",
+      "4,6",
+      "0,3",
+    ]);
+    for (const [k, p] of [
+      ["2", "25,0%"],
+      ["3", "11,1%"],
+      ["5", "4,0%"],
+    ])
+      expect(em(S, "longe", `${k} desvios ou mais`).barras[0]!.valor).toBe(p);
+  });
+
+  it("os moldes dizem o mesmo que o capítulo", () => {
+    const S = "quatro-moldes";
+    const linhas = [...texto(S).matchAll(/^\| \**(10\d)\** \| \**([\d,]+)%\** \|$/gm)];
+    expect(linhas).toHaveLength(3);
+    for (const [, n, p] of linhas) expect(pt(em(S, "aviao", `${n} vendidos`).ys[0]!, p!.split(",")[1]!.length)).toBe(p);
+    expect(em(S, "aviao", "105 vendidos").barras[1]!.valor).toBe("5,5");
+    expect([em(S, "pedidos", "0 pedidos").barras[0]!.valor, em(S, "pedidos", "8 pedidos").barras[1]!.valor]).toEqual(["1,8%", "5,1%"]);
+    expect(["6 testadas", "18 testadas", "10 testadas", "37 testadas"].map((r) => em(S, "copias", r).barras[0]!.valor)).toEqual([
+      "50,7%",
+      "8,0%",
+      "30,0%",
+      "0,0%",
+    ]);
+  });
+
+  it("as contas escritas nos exercícios e nos usos dos moldes dão o número que está ali", () => {
+    const pagina = (nome: string) =>
+      fs.readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/probabilidade/quatro-moldes/${nome}.md`, "utf8").replace(/\r\n/g, "\n");
+    // Jeitos de escolher k entre n, contados um a um pelo triângulo de Pascal.
+    const jeitos = (n: number, k: number): number => {
+      let linha = [1];
+      for (let i = 0; i < n; i++) linha = [1, ...linha.slice(1).map((v, j) => v + linha[j]!), 1];
+      return linha[k] ?? 0;
+    };
+    const acertos = (k: number) => 100 * jeitos(10, k) * 0.2 ** k * 0.8 ** (10 - k);
+    const nenhumaRuim = (n: number, ruins: number, testadas: number) => (100 * jeitos(n - ruins, testadas)) / jeitos(n, testadas);
+    const [ex, usos] = [pagina("exercicios"), pagina("usos-praticos")];
+    const ate4 = [0, 1, 2, 3, 4].map(acertos);
+    const soma = ate4.reduce((a, b) => a + b);
+    expect(ex).toContain(
+      `${ate4
+        .slice(0, 4)
+        .map((v) => `${pt(v)}%`)
+        .join(", ")} e ${pt(ate4[4]!)}%. Somam ${pt(soma)}%`,
+    );
+    expect(ex).toContain(`a resposta: **${pt(100 - soma)}%**`);
+    expect(ex).toContain(`45 × 0,04 × 0,168 = **${pt(acertos(2))}%**`);
+    expect(ex).toContain(`0,0498 × 27 ÷ 6 = **${pt((100 * Math.exp(-3) * 27) / 6)}%**`);
+    expect(ex).toContain(`dez frações. Dá **${pt(nenhumaRuim(40, 4, 10))}%**`);
+    expect(texto("quatro-moldes")).toContain(`32/36 × 31/35 = **${pt(nenhumaRuim(40, 4, 6))}%**`);
+    expect(usos).toContain("com 5 ruins em 36, testar 4 e não achar nenhuma acontece em mais de metade das vezes");
+    expect(pt(nenhumaRuim(36, 5, 4))).toBe("53,4");
+    const mudas = [20, 21, 22, 23, 24, 25].reduce((s, k) => s + 100 * jeitos(25, k) * 0.9 ** k * 0.1 ** (25 - k), 0);
+    expect(usos).toContain("Com 25 mudas, sobram ou bastam em mais de 95% das vezes");
+    expect(mudas).toBeGreaterThan(95);
+    expect(texto("o-onibus-que-nunca-chega")).toContain(`exp(−1) = **${pt(100 * Math.exp(-1))}%**`);
+  });
+
+  it("a espera cresce com a mesma média, e a sem aviso não lembra", () => {
+    const S = "o-onibus-que-nunca-chega";
+    for (const d of [0, 5, 9]) {
+      // Chega a cada décimo de minuto e espera o próximo ônibus.
+      const [curto, ciclo] = [10 - d, 20];
+      let soma = 0;
+      for (let i = 0; i < 200; i++) {
+        const t = i / 10 + 0.05;
+        soma += (t < curto ? curto : ciclo) - t;
+      }
+      expect(soma / 200).toBeCloseTo(regua(S, "ponto")[d]!.ys[0]!, 9);
+    }
+    expect(new Set(regua(S, "memoria").map((f) => f.barras[0]!.valor))).toEqual(new Set(["36,8%"]));
+    expect(pt(em(S, "pacote", "Média de 1.012 g").ys[0]!)).toBe("6,7");
+    expect(regua(S, "pacote").find((f) => f.ys[0]! < 1)!.rotulo).toBe("Média de 1.019 g");
+  });
+
+  it("em caras a distância cresce, em parte encolhe, e a pesquisa só decide depois de 2.401", () => {
+    const S = "somando-muitos";
+    const m = regua(S, "moedas");
+    for (let i = 1; i < m.length; i++) expect(m[i]!.ys[0]! > m[i - 1]!.ys[0]! && m[i]!.ys[1]! < m[i - 1]!.ys[1]!).toBe(true);
+    expect(pt(m[0]!.ys[0]!, 0)).toBe("4");
+    const d = regua(S, "dados");
+    expect(d.reduce((s, f) => s + f.ys[0]!, 0)).toBeCloseTo(100, 6);
+    expect(pt(d.filter((_, i) => i >= 20 && i <= 30).reduce((s, f) => s + f.ys[0]!, 0))).toBe("68,7");
+    expect(d.reduce((s, f, i) => s + (f.ys[0]! / 100) * (i + 10) ** 2, 0) - 35 ** 2).toBeCloseTo((10 * 35) / 12, 6);
+    const decide = regua(S, "pesquisa").filter((f) => f.barras[1]!.valor === "sim");
+    expect(decide[0]!.rotulo).toBe("2.500 pessoas");
+    expect(["100", "1.000", "4.000"].map((n) => em(S, "pesquisa", `${n} pessoas`).barras[0]!.valor)).toEqual(["9,8", "3,1", "1,5"]);
+  });
+
+  it("mais notas, menos dúvida, e só na forma 1 a idade não importa", () => {
+    const S = "uma-familia-de-curvas";
+    expect(em(S, "loja", "0 avaliações").conta).toEqual(["boas: 0, ruins: 0", "Beta (1, 1)", "50,0%, desvio de 28,9"]);
+    const larguras = regua(S, "loja").map((f) => f.ys[0]! - f.ys[1]!);
+    for (let i = 1; i < larguras.length; i++) expect(larguras[i]!).toBeLessThan(larguras[i - 1]!);
+    expect(em(S, "fila", "3 pessoas").conta).toEqual(["média: 30 min", "variância: 300", "desvio: 17,3 min"]);
+    for (const f of regua(S, "peca")) {
+      const k = Number(f.rotulo.replace("Forma ", "").replace(",", "."));
+      expect(Math.sign(Number((f.ys[0]! - f.ys[1]!).toFixed(9))), f.rotulo).toBe(Math.sign(k - 1));
+    }
+  });
+
+  it("metade dos lados dá um quarto da área, e a fábrica tem média 10", () => {
+    const S = "transformar-o-acaso";
+    expect(em(S, "area", "Lado 0,50").conta).toEqual(["área: 0,2500", "sorteios até aqui: 50%"]);
+    const maior = regua(S, "maior").map((f) => f.ys[0]!);
+    expect(maior).toEqual(dados.map((m) => pares.filter(([a, b]) => Math.max(a, b) === m).length));
+    expect(pt(maior.reduce((s, n, i) => s + n * (i + 1), 0) / 36, 2)).toBe("4,47");
+    for (const f of regua(S, "fabrica")) {
+      const u = Number(f.rotulo.replace("Sorteio ", "").replace(",", "."));
+      expect(1 - Math.exp(-f.ys[0]! / 10)).toBeCloseTo(u, 9);
+    }
+  });
+});

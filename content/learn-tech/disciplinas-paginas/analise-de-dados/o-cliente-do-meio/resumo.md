@@ -2,7 +2,7 @@
 
 "Nosso cliente gasta 41 reais", anunciou o Caio. A Dona Nair passou o dia no balcão procurando essa pessoa. Quase todo mundo gastou menos de vinte. Uma escola tinha comprado 300 reais em cartolina, e a média foi atrás dela.
 
-**Para quem é.** Quem usa média para tudo.
+**Para quem é.** Quem usa média para tudo. **Para ir mais fundo:** a média e a variação como contas de chance, em [Quanto dá em média](/disciplinas/probabilidade/quanto-da-em-media) e em [Quanto isso balança](/disciplinas/probabilidade/quanto-isso-balanca).
 
 ## A ideia central: um número para o centro, outro para o espalhamento
 Resumir é perder informação de propósito. Para perder pouco, são precisos pelo menos **dois** números: onde fica o meio e quanto os valores se afastam dele, o que os livros chamam de **dispersão**.

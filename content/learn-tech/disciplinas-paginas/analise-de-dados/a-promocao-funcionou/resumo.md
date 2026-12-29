@@ -2,7 +2,7 @@
 
 A Dona Nair pôs um expositor de canetas ao lado do caixa. Na primeira semana, as vendas de canetas subiram. "Funcionou!" Na segunda, caíram. "Parou de funcionar!" A Selma propôs: "E se a gente sorteasse em que dias ele fica?" Promoção, expositor ou preço novo: a dúvida é a mesma.
 
-**Para quem é.** Quem mudou algo e quer saber se fez diferença.
+**Para quem é.** Quem mudou algo e quer saber se fez diferença. **Para ir mais fundo:** o teste que dá positivo por engano, em [O teste deu positivo](/disciplinas/probabilidade/o-teste-deu-positivo).
 
 ## A ideia central: imaginar que não fez nada
 Para saber se algo funcionou, supõe-se o contrário: o expositor **não muda nada**, e a diferença que se vê é obra do acaso. É a **hipótese nula**. Aí se pergunta: num mundo assim, uma diferença deste tamanho seria comum ou rara?

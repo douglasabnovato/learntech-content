@@ -2,7 +2,7 @@
 
 "Fiz uma pesquisa", contou o Caio. "Oito em cada dez clientes querem comprar pela internet." Ele perguntou na página da loja, na internet. A Dona Nair perguntou às vinte primeiras pessoas do balcão. Quatro queriam. As duas pesquisas erraram, e a menor errou menos.
 
-**Para quem é.** Quem vai fazer uma pesquisa, ou decidir com base numa.
+**Para quem é.** Quem vai fazer uma pesquisa, ou decidir com base numa. **Para ir mais fundo:** por que a proporção se aproxima do valor certo, em [Somando muitos](/disciplinas/probabilidade/somando-muitos).
 
 ## A ideia central: quem entra importa mais que quantos
 Queremos saber algo de **todos** os clientes, a **população**. Perguntamos a alguns, a **amostra**. Há dois erros, muito diferentes:

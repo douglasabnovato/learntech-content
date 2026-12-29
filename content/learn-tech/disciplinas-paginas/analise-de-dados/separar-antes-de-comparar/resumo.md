@@ -2,7 +2,7 @@
 
 O Jonas atende de manhã, e a Selma ajuda à tarde. No fim do mês, o Caio comparou: de cada dez pessoas que entram, a Selma vende para seis, e o Jonas, para quatro. "O Jonas precisa melhorar." A Dona Nair perguntou: "Quem entra de manhã?" De manhã entra criança perguntando preço. De tarde, mãe com lista.
 
-**Para quem é.** Quem compara lojas, turmas, pessoas ou campanhas.
+**Para quem é.** Quem compara lojas, turmas, pessoas ou campanhas. **Para ir mais fundo:** como uma informação muda a chance, em [Sabendo disso, muda?](/disciplinas/probabilidade/sabendo-disso-muda).
 
 ## A ideia central: comparar iguais com iguais
 Uma diferença entre dois totais pode vir de duas coisas: do que se quer medir, ou da **mistura** de cada grupo. Para saber, separe pelo que mudaria o resultado e compare **dentro** de cada parte.

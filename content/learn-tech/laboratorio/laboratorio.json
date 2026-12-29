@@ -3469,6 +3469,111 @@
       ]
     },
     {
+      "nome": "Probabilidade",
+      "demonstracoes": [
+        {
+          "slug": "vinte-e-tres-pessoas-numa-sala",
+          "nome": "Vinte e três pessoas numa sala",
+          "resumo": "Encha uma sala e veja a chance de dois aniversários iguais passar de metade com 23 pessoas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Vinte e três pessoas numa sala",
+            "caminho": "/disciplinas/probabilidade/vinte-e-tres-pessoas-numa-sala"
+          }
+        },
+        {
+          "slug": "sabendo-disso-muda",
+          "nome": "Sabendo disso, muda?",
+          "resumo": "Percorra os três casos das portas e descubra em quantos deles trocar ganha.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Sabendo disso, muda?",
+            "caminho": "/disciplinas/probabilidade/sabendo-disso-muda"
+          }
+        },
+        {
+          "slug": "o-teste-deu-positivo",
+          "nome": "O teste deu positivo",
+          "resumo": "Dê positivo num teste bom e descubra por que a chance de estar doente é de só 15%.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O teste deu positivo",
+            "caminho": "/disciplinas/probabilidade/o-teste-deu-positivo"
+          }
+        },
+        {
+          "slug": "quanto-da-em-media",
+          "nome": "Quanto dá em média",
+          "resumo": "Complete um álbum de 50 figurinhas e veja quanto custa a última.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto dá em média",
+            "caminho": "/disciplinas/probabilidade/quanto-da-em-media"
+          }
+        },
+        {
+          "slug": "quanto-isso-balanca",
+          "nome": "Quanto isso balança",
+          "resumo": "Mude o balanço de uma linha de ônibus sem mexer na média e veja com quanto tempo sair.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto isso balança",
+            "caminho": "/disciplinas/probabilidade/quanto-isso-balanca"
+          }
+        },
+        {
+          "slug": "quatro-moldes",
+          "nome": "Quatro moldes",
+          "resumo": "Venda lugares a mais num avião de 100 e veja quando o risco dispara.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quatro moldes",
+            "caminho": "/disciplinas/probabilidade/quatro-moldes"
+          }
+        },
+        {
+          "slug": "o-onibus-que-nunca-chega",
+          "nome": "O ônibus que nunca chega",
+          "resumo": "Alterne os intervalos de um ônibus e veja a espera dobrar sem a média mudar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O ônibus que nunca chega",
+            "caminho": "/disciplinas/probabilidade/o-onibus-que-nunca-chega"
+          }
+        },
+        {
+          "slug": "somando-muitos",
+          "nome": "Somando muitos",
+          "resumo": "Jogue cinco mil moedas e veja a distância crescer em caras e encolher em parte.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Somando muitos",
+            "caminho": "/disciplinas/probabilidade/somando-muitos"
+          }
+        },
+        {
+          "slug": "uma-familia-de-curvas",
+          "nome": "Uma família de curvas",
+          "resumo": "Dê duzentas notas a uma loja e veja o desvio cair de 29 para 3 pontos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma família de curvas",
+            "caminho": "/disciplinas/probabilidade/uma-familia-de-curvas"
+          }
+        },
+        {
+          "slug": "transformar-o-acaso",
+          "nome": "Transformar o acaso",
+          "resumo": "Sorteie o lado de um quadrado e descubra que metade das áreas fica abaixo de 1/4.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Transformar o acaso",
+            "caminho": "/disciplinas/probabilidade/transformar-o-acaso"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Padrões de Projeto em Java",
       "demonstracoes": [
         {
