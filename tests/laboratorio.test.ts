@@ -4,6 +4,7 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import vm from "node:vm";
 import { gzipSync } from "node:zlib";
 import { afterAll, describe, it, expect } from "vitest";
@@ -3041,38 +3042,83 @@ describe("Banco de Dados (IF)", () => {
         }
   });
 
-  it("chave: entram 5, 7 e 8 voos, e a chave não vê duas reservas que se cruzam", () => {
-    expect(grade(chave, "voos")).toEqual(["11001011", "11011111", "11111111"]);
-    expect(cena(chave, "chaves")[0]!.lista!.itens.map((x) => x.n)).toEqual([5, 7, 8, 8]);
+  // O banco da rádio, lido do fim do capítulo 2: as demonstrações repetem os dados dele.
+  const radio = () => {
+    const md = fs.readFileSync(
+      path.resolve(__dirname, "../content/learn-tech/disciplinas-paginas/banco-de-dados-if", junta, "resumo.md"),
+      "utf8",
+    );
+    const banco = new DatabaseSync(":memory:");
+    banco.exec([...md.matchAll(/```sql\r?\n([\s\S]*?)\r?\n```/g)].map((m) => m[1]!).find((s) => s.includes("CREATE TABLE exibicao ("))!);
+    return (sql: string) =>
+      banco
+        .prepare(sql)
+        .all()
+        .map((l) => Object.values(l));
+  };
+  const um = (sql: string) => Number(radio()(sql)[0]![0]);
+
+  it("chave: entram 4, 8 e 9 exibições, e a chave não vê duas reservas que se cruzam", () => {
+    expect(grade(chave, "exibicoes")).toEqual(["101010100", "101111111", "111111111"]);
+    const itens = cena(chave, "chaves")[0]!.lista!.itens.map((x) => x.n);
+    expect(itens).toEqual([4, 8, 9, 9]);
+    expect(
+      ["programa", "programa, dia", "programa, dia, hora"].map((c) => um(`SELECT COUNT(*) FROM (SELECT DISTINCT ${c} FROM exibicao)`)),
+    ).toEqual(itens.slice(0, 3));
+    expect(cena(chave, "exibicoes").map((f) => f.rotulo)).toEqual(
+      radio()(
+        "SELECT p.nome || ', dia ' || CAST(substr(e.dia, 9) AS INTEGER) || ', ' || e.hora FROM exibicao e JOIN programa p ON p.id = e.programa ORDER BY e.dia, e.hora",
+      ).map((l) => l[0]),
+    );
     expect(grade(chave, "quadra")).toEqual(["0001000", "0011100"]);
     for (const f of cena(chave, "mudar")) expect(f.ys).toEqual([f.valor + 1, 1]);
   });
 
-  it("junção: 80, 28, 14 e 10 linhas, e os pares de 20 passageiros são 190", () => {
-    expect(cena(junta, "condicao")[0]!.lista!.itens.map((x) => x.n)).toEqual([80, 28, 14, 10]);
-    expect(cena(junta, "reservas").map((f) => f.ys[0])).toEqual([0, 4, 8, 12, 13, 17, 21, 22, 23, 27, 28]);
-    expect(cena(junta, "lugares").map((f) => f.ys[0])).toEqual([4, 8, 12, 16]);
+  it("junção: 99, 31, 14 e 11 linhas, e os pares de 20 participantes são 190", () => {
+    const itens = cena(junta, "condicao")[0]!.lista!.itens.map((x) => x.n);
+    expect(itens).toEqual([99, 31, 14, 11]);
+    const on = [
+      "1",
+      "e.programa = a.programa",
+      "e.programa = a.programa AND e.dia = a.dia",
+      "e.programa = a.programa AND e.dia = a.dia AND e.hora = a.hora",
+    ];
+    expect(on.map((c) => um(`SELECT COUNT(*) FROM participacao a JOIN exibicao e ON ${c}`))).toEqual(itens);
+    expect(cena(junta, "participacoes").map((f) => f.ys)).toEqual([0, 4, 8, 12, 14, 16, 20, 21, 25, 27, 29, 31].map((n, i) => [n, i]));
+    expect(cena(junta, "ouvintes").map((f) => f.ys)).toEqual([120, 240, 360, 480].map((n) => [n, 120]));
     expect(cena(junta, "juntos").at(-1)!.ys).toEqual([400, 190]);
   });
 
-  it("vazio: 17,5 ou 14, 7.500 ou 4.300, e o BETWEEN perde dois voos", () => {
-    expect(cena(vazio, "media").at(-1)!.ys).toEqual([17.5, 14]);
-    expect(cena(vazio, "total").at(-1)!.ys).toEqual([7500, 4300]);
-    expect(grade(vazio, "estado")).toEqual(["1100000", "0011100", "0000011"]);
-    expect(grade(vazio, "datas")).toEqual(["11100000", "11111000"]);
+  it("vazio: 22,2 ou 18,2, os 160 que não avisam, e o BETWEEN perde duas exibições", () => {
+    expect(cena(vazio, "media").at(-1)!.conta).toEqual(["pulando: 200 ÷ 9 ≈ 22,2", "como zero: 200 ÷ 11 ≈ 18,2"]);
+    expect(cena(vazio, "media").at(-1)!.ys).toEqual([
+      um("SELECT AVG(minutos) FROM participacao"),
+      um("SELECT SUM(minutos) * 1.0 / COUNT(*) FROM participacao"),
+    ]);
+    expect(cena(vazio, "total").map((f) => f.ys)).toEqual(
+      [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((v) => [um("SELECT SUM(valor) FROM anuncio") + v, 160]),
+    );
+    expect(grade(vazio, "lugar")).toEqual(["111111000", "000000011", "000000100"]);
+    expect(radio()("SELECT transmitido FROM exibicao ORDER BY dia, hora").map((l) => `transmitido: ${l[0] ?? "vazio (NULL)"}`)).toEqual(
+      cena(vazio, "lugar").map((f) => f.conta[0]),
+    );
+    expect(grade(vazio, "datas")).toEqual(["111000000", "111110000"]);
   });
 
   it("casas: o vazio volta do CSV, e os três números pegam três dos quatro defeitos", () => {
     expect(grade(casas, "bancos")).toEqual(["1000", "1011", "1110"]);
     expect(cena(casas, "csv").map((f) => f.conta[1])).toEqual([
-      "no arquivo: Juiz de Fora",
-      'no arquivo: "São Paulo, centro"',
+      "no arquivo: Morro da Antena",
+      'no arquivo: "Praça da Feira, coreto"',
       'no arquivo: "Bar do ""Zé"""',
       "no arquivo: (nada)",
       'no arquivo: ""',
     ]);
     expect(grade(casas, "prova")).toEqual(["01000", "01100", "00010"]);
-    expect(cena(casas, "virgula").map((f) => f.ys[1])).toEqual([2, 5, 6, 7, 9, 10, 10]);
+    const prova = radio()("SELECT COUNT(*), SUM(ouvintes), COUNT(*) - COUNT(ouvintes) FROM exibicao")[0]!.join(" | ");
+    expect(cena(casas, "prova")[0]!.conta).toEqual([`origem:  ${prova}`, `destino: ${prova}`]);
+    expect(cena(casas, "virgula").map((f) => f.ys)).toEqual([2, 5, 7, 9, 11, 11].map((n, i) => [11 * (i + 1), n]));
+    expect(um("SELECT COUNT(*) FROM pessoa, participacao")).toBe(66);
   });
 });
 

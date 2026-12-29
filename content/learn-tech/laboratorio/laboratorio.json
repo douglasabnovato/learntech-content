@@ -1789,7 +1789,7 @@
         {
           "slug": "a-chave-que-deixou-81-voos-de-fora",
           "nome": "A chave que deixou 81 voos de fora",
-          "resumo": "Acrescente colunas à chave e veja quais voos entram na tabela.",
+          "resumo": "Acrescente colunas à chave e veja quais exibições entram na tabela.",
           "motor": "Contas",
           "texto": {
             "nome": "A chave que deixou 81 voos de fora",
@@ -1799,7 +1799,7 @@
         {
           "slug": "juntar-pela-chave-inteira",
           "nome": "Juntar pela chave inteira",
-          "resumo": "Tire uma coluna da condição e veja dez reservas virarem 28 linhas.",
+          "resumo": "Tire uma coluna da condição e veja onze participações virarem 31 linhas.",
           "motor": "Contas",
           "texto": {
             "nome": "Juntar pela chave inteira",

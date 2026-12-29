@@ -43,15 +43,15 @@ Mar | 5
 Sol | NULL
 ```
 
-### 4. Desconto de verdade
-**Enunciado.** Qual a diferença entre `WHERE desconto = 0` e `WHERE COALESCE(desconto, 0) = 0`?
+### 4. Zero de verdade
+**Enunciado.** Na tabela de participações, qual a diferença entre `WHERE minutos = 0` e `WHERE COALESCE(minutos, 0) = 0`?
 
-**Resolução.** A segunda inclui quem não informou: 3 e 5.
+**Resolução.** A primeira acha quem foi e não falou: 1 linha. A segunda inclui aquelas em que ninguém anotou o tempo: 3.
 ```sql
-SELECT SUM(desconto = 0), SUM(COALESCE(desconto, 0) = 0) FROM reserva;
+SELECT SUM(CASE WHEN minutos = 0 THEN 1 ELSE 0 END), SUM(CASE WHEN COALESCE(minutos, 0) = 0 THEN 1 ELSE 0 END) FROM participacao;
 ```
 ```tela
-3 | 5
+1 | 3
 ```
 
 ### 5. Nota média
@@ -62,7 +62,7 @@ SELECT SUM(desconto = 0), SUM(COALESCE(desconto, 0) = 0) FROM reserva;
 ## Datas e ordem
 
 ### 6. O mês de março
-**Enunciado.** Escreva a condição para "março de 2026" que funcione com hora.
+**Enunciado.** Escreva a condição para "março de 2026" que funcione com hora. A coluna `quando` guarda dia e hora.
 
 **Resolução.** `quando >= '2026-03-01' AND quando < '2026-04-01'`. Não é preciso lembrar que março tem 31 dias.
 
@@ -82,10 +82,10 @@ A Escada, comprada exatamente em 1º de março de 2024, completou 2 anos nesse d
 ### 8. Ordem estranha
 **Enunciado.** Uma lista de valores formatados como texto saiu assim: 1000, 220, 300. O que houve?
 
-**Resolução.** Texto ordena letra por letra, e "1" vem antes de "2". Ordene pelo número e formate só para mostrar.
+**Resolução.** Texto ordena letra por letra, e "1" vem antes de "2". Ordene pelo número e formate só para mostrar. O nome `lista`, depois dos parênteses, é um apelido: o MySQL recusa a subconsulta sem ele.
 ```sql
-SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY x;
-SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY CAST(x AS INTEGER);
+SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY x;
+SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY CAST(x AS INTEGER);
 ```
 ```tela
 1000

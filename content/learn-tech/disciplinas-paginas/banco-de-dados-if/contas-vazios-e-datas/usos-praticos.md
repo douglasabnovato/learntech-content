@@ -10,9 +10,9 @@ O manual do SQLite diz com clareza: `avg()` é a média dos valores **não vazio
 **Fonte:** [SQLite, funções de agregação, em inglês](https://www.sqlite.org/lang_aggfunc.html)
 
 ## 2. O fechamento que perde o último dia
-**Exemplo nosso.** O relatório de março usa `BETWEEN '2026-03-01' AND '2026-03-31'`, e a coluna guarda dia e hora. As vendas do dia 31 depois da meia-noite ficam de fora, e a diferença só aparece na conferência com o caixa.
+**Exemplo nosso.** O relatório de março usa `BETWEEN '2026-03-01' AND '2026-03-31'`, e a coluna guarda dia e hora. O período acaba à zero hora do dia 31, e quase todas as vendas desse dia ficam de fora. Não há erro, e a diferença só aparece na conferência com o caixa.
 
-Escreva do começo do mês até **antes** do começo do outro: `>= '2026-03-01' AND < '2026-04-01'`. A mesma forma serve para o dia, a semana e o ano.
+Escreva do começo do mês até **antes** do começo do outro: `quando >= '2026-03-01' AND quando < '2026-04-01'`. A mesma forma serve para o dia, a semana e o ano.
 
 ## 3. "Não tem" ou "não perguntei"?
 **Exemplo nosso.** Na ficha de uma excursão, o campo "alergias" está vazio em 12 das 40 fichas. A cozinha precisa saber: são 12 pessoas sem alergia, ou 12 que ninguém perguntou?
