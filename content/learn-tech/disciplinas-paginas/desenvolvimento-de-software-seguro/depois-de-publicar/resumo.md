@@ -2,7 +2,7 @@
 
 "Oi, sou estudante. Dá para ler recado que ainda não foi ao ar, trocando o número no endereço. Não sei para quem mandar isto." A mensagem ficou onze dias na caixa de pedidos de música, entre um forró e um parabéns. O estudante fez tudo certo. Faltou uma porta com o nome dele.
 
-**Para quem é.** Quem tem um sistema no ar e quer que ele continue bem. **Para ir mais fundo:** avisar as pessoas quando vazam dados, em [Uma regra que dá para cumprir](/disciplinas/redes-e-seguranca/uma-regra-que-da-para-cumprir).
+**Para quem é.** Quem tem um sistema no ar e quer que ele continue bem. **Para ir mais fundo:** avisar as pessoas quando vazam dados, em [Uma regra que dá para cumprir](/disciplinas/redes-e-seguranca/uma-regra-que-da-para-cumprir); religar os serviços e ensaiar, em [E se parar tudo?](/disciplinas/seguranca-da-informacao/e-se-parar-tudo).
 
 ## A ideia central: o defeito vai aparecer, então prepare a chegada
 Publicar não encerra o trabalho. O código fica igual, e o mundo muda: alguém descobre um defeito novo numa biblioteca velha. O que diferencia as equipes é o tempo entre **alguém saber** e **ninguém mais poder usar**.

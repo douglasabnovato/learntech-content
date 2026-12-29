@@ -2,7 +2,7 @@
 
 O Rui escreveu 900 linhas para o site da rádio. A pasta do projeto tinha 41 mil arquivos. O resto veio junto com um calendário, um botão de som e uma biblioteca de datas. "Eu confio no que escrevi", ele disse. Restava descobrir quem escreveu os outros.
 
-**Para quem é.** Quem usa bibliotecas, ou seja, todo mundo.
+**Para quem é.** Quem usa bibliotecas, ou seja, todo mundo. **Para ir mais fundo:** o que faz um resumo de arquivo, em [O cadeado e a assinatura](/disciplinas/seguranca-da-informacao/o-cadeado-e-a-assinatura).
 
 ## A ideia central: instalar é dar a chave
 Um pacote instalado roda com os **seus** poderes: lê seus arquivos, usa sua rede, vê as chaves do ambiente. Alguns rodam já na instalação, antes de você chamar qualquer coisa. E ele traz os amigos dele, e os amigos dos amigos.

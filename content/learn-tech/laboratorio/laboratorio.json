@@ -1139,6 +1139,141 @@
       ]
     },
     {
+      "nome": "Sistemas Distribuídos",
+      "demonstracoes": [
+        {
+          "slug": "muitos-que-parecem-um",
+          "nome": "Muitos que parecem um",
+          "resumo": "Espalhe uma pergunta por oito bibliotecas, ligue cópias e compare levar o dado ou o programa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Muitos que parecem um",
+            "caminho": "/disciplinas/sistemas-distribuidos/muitos-que-parecem-um"
+          }
+        },
+        {
+          "slug": "um-bit-contra-a-repeticao",
+          "nome": "Um bit contra a repetição",
+          "resumo": "Repita uma mensagem sem marca, com um bit, e solte uma cópia velha.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Um bit contra a repetição",
+            "caminho": "/disciplinas/sistemas-distribuidos/um-bit-contra-a-repeticao"
+          }
+        },
+        {
+          "slug": "a-vez-passa-de-mao-em-mao",
+          "nome": "A vez passa de mão em mão",
+          "resumo": "Rode a ficha, peça a vez a todos e acorde o dono que dormiu.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "A vez passa de mão em mão",
+            "caminho": "/disciplinas/sistemas-distribuidos/a-vez-passa-de-mao-em-mao"
+          }
+        },
+        {
+          "slug": "quem-manda-quando-o-chefe-some",
+          "nome": "Quem manda quando o chefe some",
+          "resumo": "Eleja o maior número, passe a lista em roda e corte o cabo entre as salas.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Quem manda quando o chefe some",
+            "caminho": "/disciplinas/sistemas-distribuidos/quem-manda-quando-o-chefe-some"
+          }
+        },
+        {
+          "slug": "que-horas-sao-depende",
+          "nome": "Que horas são? Depende",
+          "resumo": "Some 1 a cada acontecimento, compare vetores e acerte três relógios.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Que horas são? Depende",
+            "caminho": "/disciplinas/sistemas-distribuidos/que-horas-sao-depende"
+          }
+        },
+        {
+          "slug": "tres-copias-tres-opinioes",
+          "nome": "Três cópias, três opiniões",
+          "resumo": "Escolha de quantas cópias ler e quantas máquinas ligar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Três cópias, três opiniões",
+            "caminho": "/disciplinas/sistemas-distribuidos/tres-copias-tres-opinioes"
+          }
+        },
+        {
+          "slug": "metade-feito",
+          "nome": "Metade feito",
+          "resumo": "Desfaça a viagem, cobre com e sem chave e derrube os pontos salvos.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Metade feito",
+            "caminho": "/disciplinas/sistemas-distribuidos/metade-feito"
+          }
+        },
+        {
+          "slug": "chamar-de-longe",
+          "nome": "Chamar de longe",
+          "resumo": "Perca a ida, perca a volta e abra os bytes na ordem errada.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Chamar de longe",
+            "caminho": "/disciplinas/sistemas-distribuidos/chamar-de-longe"
+          }
+        },
+        {
+          "slug": "deixe-recado",
+          "nome": "Deixe recado",
+          "resumo": "Espalhe um boato, aumente a fila e escolha a reserva de um áudio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Deixe recado",
+            "caminho": "/disciplinas/sistemas-distribuidos/deixe-recado"
+          }
+        },
+        {
+          "slug": "quem-guarda-este-nome",
+          "nome": "Quem guarda este nome?",
+          "resumo": "Ache a casa 45 no anel, use atalhos e tire um computador.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Quem guarda este nome?",
+            "caminho": "/disciplinas/sistemas-distribuidos/quem-guarda-este-nome"
+          }
+        },
+        {
+          "slug": "o-que-se-pode-ver",
+          "nome": "O que se pode ver",
+          "resumo": "Procure a fila única de uma história e troque de cópia no caminho.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "O que se pode ver",
+            "caminho": "/disciplinas/sistemas-distribuidos/o-que-se-pode-ver"
+          }
+        },
+        {
+          "slug": "a-pasta-que-mora-longe",
+          "nome": "A pasta que mora longe",
+          "resumo": "Perca metade da lista, devolva com a versão e siga uma página com validade.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "A pasta que mora longe",
+            "caminho": "/disciplinas/sistemas-distribuidos/a-pasta-que-mora-longe"
+          }
+        },
+        {
+          "slug": "provar-quem-e-sem-mandar-a-senha",
+          "nome": "Provar quem é sem mandar a senha",
+          "resumo": "Siga o bilhete de Ana e tente entrar de cinco jeitos.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Provar quem é sem mandar a senha",
+            "caminho": "/disciplinas/sistemas-distribuidos/provar-quem-e-sem-mandar-a-senha"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Algoritmos (IF)",
       "demonstracoes": [
         {
@@ -1249,6 +1384,166 @@
           "texto": {
             "nome": "O sistema em movimento",
             "caminho": "/disciplinas/analise-de-sistemas-if/o-sistema-em-movimento"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Introdução à Análise de Sistemas",
+      "demonstracoes": [
+        {
+          "slug": "um-relatorio-que-ninguem-usa",
+          "nome": "Um relatório que ninguém usa",
+          "resumo": "Baixe o estoque dia a dia, confira o que foi digitado e mude o prazo sem avisar.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Um relatório que ninguém usa",
+            "caminho": "/disciplinas/introducao-a-analise-de-sistemas/um-relatorio-que-ninguem-usa"
+          }
+        },
+        {
+          "slug": "comprar-adaptar-ou-fazer",
+          "nome": "Comprar, adaptar ou fazer",
+          "resumo": "Mude as pessoas, os meses e um peso, e veja a melhor saída trocar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Comprar, adaptar ou fazer",
+            "caminho": "/disciplinas/introducao-a-analise-de-sistemas/comprar-adaptar-ou-fazer"
+          }
+        },
+        {
+          "slug": "a-impressora-parou-de-novo",
+          "nome": "A impressora parou de novo",
+          "resumo": "Ponha a fila em ordem, some o mês por causa e teste o rolo reserva.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "A impressora parou de novo",
+            "caminho": "/disciplinas/introducao-a-analise-de-sistemas/a-impressora-parou-de-novo"
+          }
+        },
+        {
+          "slug": "quanto-vale-um-nove",
+          "nome": "Quanto vale um nove",
+          "resumo": "Traduza cada nove em minutos, some peças e conserte mais depressa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto vale um nove",
+            "caminho": "/disciplinas/introducao-a-analise-de-sistemas/quanto-vale-um-nove"
+          }
+        },
+        {
+          "slug": "quem-mexeu",
+          "nome": "Quem mexeu?",
+          "resumo": "Junte mudanças num dia só e mostre a versão nova a poucos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem mexeu?",
+            "caminho": "/disciplinas/introducao-a-analise-de-sistemas/quem-mexeu"
+          }
+        },
+        {
+          "slug": "a-fila-nao-avisa-antes-de-explodir",
+          "nome": "A fila não avisa antes de explodir",
+          "resumo": "Aumente as chegadas, acelere o atendimento e escolha o tamanho do lote.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A fila não avisa antes de explodir",
+            "caminho": "/disciplinas/introducao-a-analise-de-sistemas/a-fila-nao-avisa-antes-de-explodir"
+          }
+        },
+        {
+          "slug": "siga-o-papel",
+          "nome": "Siga o papel",
+          "resumo": "Ache três buracos no desenho, feche cada um e calcule o dígito.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Siga o papel",
+            "caminho": "/disciplinas/introducao-a-analise-de-sistemas/siga-o-papel"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Engenharia de Software",
+      "demonstracoes": [
+        {
+          "slug": "treze-dias-e-meio",
+          "nome": "Treze dias e meio, com 4% de chance",
+          "resumo": "Escolha o prazo, junte tarefas e aumente um pior caso.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Treze dias e meio, com 4% de chance",
+            "caminho": "/disciplinas/engenharia-de-software/treze-dias-e-meio"
+          }
+        },
+        {
+          "slug": "de-que-tamanho-e-um-programa",
+          "nome": "De que tamanho é um programa?",
+          "resumo": "Passe de pontos a horas, some relatórios e dobre o tamanho.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "De que tamanho é um programa?",
+            "caminho": "/disciplinas/engenharia-de-software/de-que-tamanho-e-um-programa"
+          }
+        },
+        {
+          "slug": "se-eu-mudar-isto-o-que-quebra",
+          "nome": "Se eu mudar isto, o que quebra?",
+          "resumo": "Ache os furos, siga uma mudança e confira o que está no ar.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Se eu mudar isto, o que quebra?",
+            "caminho": "/disciplinas/engenharia-de-software/se-eu-mudar-isto-o-que-quebra"
+          }
+        },
+        {
+          "slug": "todos-os-testes-passaram-e-dai",
+          "nome": "Todos os testes passaram. E daí?",
+          "resumo": "Estrague o código, teste as beiradas e combine opções em pares.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Todos os testes passaram. E daí?",
+            "caminho": "/disciplinas/engenharia-de-software/todos-os-testes-passaram-e-dai"
+          }
+        },
+        {
+          "slug": "dois-leitores-valem-uma-conta",
+          "nome": "Dois leitores valem uma conta",
+          "resumo": "Mude os defeitos em comum e veja quantos ainda faltam.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Dois leitores valem uma conta",
+            "caminho": "/disciplinas/engenharia-de-software/dois-leitores-valem-uma-conta"
+          }
+        },
+        {
+          "slug": "solucoes-com-nome-proprio",
+          "nome": "Soluções com nome próprio",
+          "resumo": "Cobre por tabela, avise sem conhecer e traduza num lugar só.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "Soluções com nome próprio",
+            "caminho": "/disciplinas/engenharia-de-software/solucoes-com-nome-proprio"
+          }
+        },
+        {
+          "slug": "mexer-no-que-ninguem-quer-tocar",
+          "nome": "Mexer no que ninguém quer tocar",
+          "resumo": "Compare o antigo e o novo, e amplie os casos até a surpresa aparecer.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Mexer no que ninguém quer tocar",
+            "caminho": "/disciplinas/engenharia-de-software/mexer-no-que-ninguem-quer-tocar"
+          }
+        },
+        {
+          "slug": "a-forma-do-predio-inteiro",
+          "nome": "A forma do prédio inteiro",
+          "resumo": "Passe linhas pelos filtros, tire um deles e troque a fila por um aviso.",
+          "motor": "Oficina",
+          "texto": {
+            "nome": "A forma do prédio inteiro",
+            "caminho": "/disciplinas/engenharia-de-software/a-forma-do-predio-inteiro"
           }
         }
       ]
@@ -2674,6 +2969,641 @@
           "texto": {
             "nome": "O acento que muda o pedido",
             "caminho": "/disciplinas/falar-e-escrever-no-trabalho/o-acento-que-muda-o-pedido"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Inteligência Artificial para Devs",
+      "demonstracoes": [
+        {
+          "slug": "regra-escrita-ou-exemplo-mostrado",
+          "nome": "Regra escrita ou exemplo mostrado",
+          "resumo": "Mova o corte de peso até o programa parar de errar e veja o que ele não alcança.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Regra escrita ou exemplo mostrado",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/regra-escrita-ou-exemplo-mostrado"
+          }
+        },
+        {
+          "slug": "aprender-com-exemplos",
+          "nome": "Aprender com exemplos",
+          "resumo": "Mude a escala do peso e veja um pote transparente deixar de ser alumínio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Aprender com exemplos",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/aprender-com-exemplos"
+          }
+        },
+        {
+          "slug": "decorou-ou-aprendeu",
+          "nome": "Decorou ou aprendeu?",
+          "resumo": "Aumente os vizinhos e veja o acerto do treino cair e o da validação subir.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Decorou ou aprendeu?",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/decorou-ou-aprendeu"
+          }
+        },
+        {
+          "slug": "juntar-sem-ninguem-dizer-o-nome",
+          "nome": "Juntar sem ninguém dizer o nome",
+          "resumo": "Siga os centros de três grupos em dois começos diferentes e compare o aperto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Juntar sem ninguém dizer o nome",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/juntar-sem-ninguem-dizer-o-nome"
+          }
+        },
+        {
+          "slug": "tentar-errar-e-ajustar",
+          "nome": "Tentar, errar e ajustar",
+          "resumo": "Escolha quanta curiosidade o programa tem e veja quantos sacos ele junta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Tentar, errar e ajustar",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/tentar-errar-e-ajustar"
+          }
+        },
+        {
+          "slug": "um-neuronio",
+          "nome": "Um neurônio",
+          "resumo": "Mude só o viés e veja a mesma soma virar “ou”, virar “e” e virar nunca.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um neurônio",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/um-neuronio"
+          }
+        },
+        {
+          "slug": "varios-neuronios",
+          "nome": "Vários neurônios",
+          "resumo": "Treine três neurônios e veja quatro respostas se separarem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Vários neurônios",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/varios-neuronios"
+          }
+        },
+        {
+          "slug": "olhar-por-uma-janelinha",
+          "nome": "Olhar por uma janelinha",
+          "resumo": "Ande com uma janela de três por três sobre a foto e veja a borda aparecer na conta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Olhar por uma janelinha",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/olhar-por-uma-janelinha"
+          }
+        },
+        {
+          "slug": "texto-e-voz-viram-numeros",
+          "nome": "Texto e voz viram números",
+          "resumo": "Some a nota de cada palavra e veja um recado escolher a pasta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Texto e voz viram números",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/texto-e-voz-viram-numeros"
+          }
+        },
+        {
+          "slug": "antes-de-por-no-ar",
+          "nome": "Antes de pôr no ar",
+          "resumo": "Mude o corte da urgência e veja que bairro fica sem aviso.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Antes de pôr no ar",
+            "caminho": "/disciplinas/inteligencia-artificial-para-devs/antes-de-por-no-ar"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Matemática e Lógica",
+      "demonstracoes": [
+        {
+          "slug": "quem-esta-em-cada-lista",
+          "nome": "Quem está em cada lista",
+          "resumo": "Junte duas listas nome a nome e veja por que 4 mais 3 dá 5.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem está em cada lista",
+            "caminho": "/disciplinas/matematica-e-logica/quem-esta-em-cada-lista"
+          }
+        },
+        {
+          "slug": "contar-sem-listar",
+          "nome": "Contar sem listar",
+          "resumo": "Mude um código de fichas e veja quando ele dá para a festa toda.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Contar sem listar",
+            "caminho": "/disciplinas/matematica-e-logica/contar-sem-listar"
+          }
+        },
+        {
+          "slug": "ler-um-grafico",
+          "nome": "Ler um gráfico",
+          "resumo": "Mova o preço do pastel e ache onde o lucro é maior.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Ler um gráfico",
+            "caminho": "/disciplinas/matematica-e-logica/ler-um-grafico"
+          }
+        },
+        {
+          "slug": "uma-entrada-uma-saida",
+          "nome": "Uma entrada, uma saída",
+          "resumo": "Troque o número que embaralha os dígitos e veja quando o código deixa de ter volta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma entrada, uma saída",
+            "caminho": "/disciplinas/matematica-e-logica/uma-entrada-uma-saida"
+          }
+        },
+        {
+          "slug": "o-argumento-se-sustenta",
+          "nome": "O argumento se sustenta?",
+          "resumo": "Teste quatro argumentos contra todas as situações e veja dois deles caírem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O argumento se sustenta?",
+            "caminho": "/disciplinas/matematica-e-logica/o-argumento-se-sustenta"
+          }
+        },
+        {
+          "slug": "todos-algum-nenhum",
+          "nome": "Todos, algum, nenhum",
+          "resumo": "Percorra uma lista e veja quando dá para parar antes do fim.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Todos, algum, nenhum",
+            "caminho": "/disciplinas/matematica-e-logica/todos-algum-nenhum"
+          }
+        },
+        {
+          "slug": "por-que-e-sempre-assim",
+          "nome": "Por que é sempre assim?",
+          "resumo": "Teste uma fórmula que acerta 39 vezes seguidas e veja o que vem depois.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Por que é sempre assim?",
+            "caminho": "/disciplinas/matematica-e-logica/por-que-e-sempre-assim"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Padrões de Projeto em Java",
+      "demonstracoes": [
+        {
+          "slug": "um-nome-para-a-solucao",
+          "nome": "Um nome para a solução que volta",
+          "resumo": "Ponha extras num brinquedo e veja as classes dobrarem a cada um.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um nome para a solução que volta",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/um-nome-para-a-solucao"
+          }
+        },
+        {
+          "slug": "quem-cria-o-brinquedo",
+          "nome": "Quem cria o brinquedo",
+          "resumo": "Passe o mesmo roteiro por dois balcões e veja o que cada um cria.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem cria o brinquedo",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/quem-cria-o-brinquedo"
+          }
+        },
+        {
+          "slug": "montar-aos-poucos",
+          "nome": "Montar aos poucos, copiar o pronto",
+          "resumo": "Copie um kit de festa de dois jeitos e veja quando o original muda.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Montar aos poucos, copiar o pronto",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/montar-aos-poucos"
+          }
+        },
+        {
+          "slug": "embrulhar-sem-abrir",
+          "nome": "Embrulhar sem abrir",
+          "resumo": "Ponha os mesmos extras em outra ordem e veja o preço mudar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Embrulhar sem abrir",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/embrulhar-sem-abrir"
+          }
+        },
+        {
+          "slug": "um-balcao-na-frente",
+          "nome": "Um balcão na frente, uma caixa dentro da outra",
+          "resumo": "Conte as peças de uma doação com caixas dentro de caixas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um balcão na frente, uma caixa dentro da outra",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/um-balcao-na-frente"
+          }
+        },
+        {
+          "slug": "separar-para-nao-multiplicar",
+          "nome": "Separar para não multiplicar",
+          "resumo": "Acrescente meios de aviso e veja multiplicar perder para somar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Separar para não multiplicar",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/separar-para-nao-multiplicar"
+          }
+        },
+        {
+          "slug": "o-pedido-vira-objeto",
+          "nome": "O pedido vira objeto",
+          "resumo": "Desfaça e refaça uma baixa e veja o que a ação seguinte apaga.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O pedido vira objeto",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/o-pedido-vira-objeto"
+          }
+        },
+        {
+          "slug": "um-de-cada-vez",
+          "nome": "Um de cada vez",
+          "resumo": "Tire um item da lista no meio do laço e descubra quem ninguém viu.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um de cada vez",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/um-de-cada-vez"
+          }
+        },
+        {
+          "slug": "o-roteiro-e-a-visita",
+          "nome": "O roteiro fixo e a visita",
+          "resumo": "Feche duas salas com o mesmo roteiro e veja só um passo mudar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O roteiro fixo e a visita",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/o-roteiro-e-a-visita"
+          }
+        },
+        {
+          "slug": "de-quem-e-esta-tarefa",
+          "nome": "De quem é esta tarefa",
+          "resumo": "Procure quem já tem os dados do atraso e entregue a conta a ele.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "De quem é esta tarefa",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/de-quem-e-esta-tarefa"
+          }
+        },
+        {
+          "slug": "da-tela-ao-banco",
+          "nome": "Da tela ao banco",
+          "resumo": "Mande cinco pedidos pela mesma porta e veja onde cada um para.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Da tela ao banco",
+            "caminho": "/disciplinas/padroes-de-projeto-em-java/da-tela-ao-banco"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Modelagem de Sistemas em UML",
+      "demonstracoes": [
+        {
+          "slug": "cada-coisa-na-sua-gaveta",
+          "nome": "Cada coisa na sua gaveta",
+          "resumo": "Siga as setas entre os pacotes, ache a volta e veja quem sente uma mudança.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Cada coisa na sua gaveta",
+            "caminho": "/disciplinas/modelagem-de-sistemas-em-uml/cada-coisa-na-sua-gaveta"
+          }
+        },
+        {
+          "slug": "trocar-sem-abrir",
+          "nome": "Trocar sem abrir",
+          "resumo": "Encaixe as peças, teste três sócios e descubra qual peça não cumpre o combinado.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Trocar sem abrir",
+            "caminho": "/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir"
+          }
+        },
+        {
+          "slug": "onde-isso-roda",
+          "nome": "Onde isso roda?",
+          "resumo": "Derrube o banco, as mensagens ou a internet e veja que tarefas param.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Onde isso roda?",
+            "caminho": "/disciplinas/modelagem-de-sistemas-em-uml/onde-isso-roda"
+          }
+        },
+        {
+          "slug": "do-pedido-ao-modelo",
+          "nome": "Do pedido ao modelo",
+          "resumo": "Leve um lote de sementes por seus estados e veja o que o desenho não conta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do pedido ao modelo",
+            "caminho": "/disciplinas/modelagem-de-sistemas-em-uml/do-pedido-ao-modelo"
+          }
+        },
+        {
+          "slug": "do-modelo-ao-projeto",
+          "nome": "Do modelo ao projeto",
+          "resumo": "Siga um empréstimo mensagem por mensagem e descubra como um pacote some do registro.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Do modelo ao projeto",
+            "caminho": "/disciplinas/modelagem-de-sistemas-em-uml/do-modelo-ao-projeto"
+          }
+        },
+        {
+          "slug": "cinco-perguntas-antes-de-mexer",
+          "nome": "Cinco perguntas antes de mexer",
+          "resumo": "Faça três mudanças em dois desenhos e conte o que cada uma obriga a abrir.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Cinco perguntas antes de mexer",
+            "caminho": "/disciplinas/modelagem-de-sistemas-em-uml/cinco-perguntas-antes-de-mexer"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sistemas Operacionais (ADS)",
+      "demonstracoes": [
+        {
+          "slug": "quem-pode-mexer-na-maquina",
+          "nome": "Quem pode mexer na máquina",
+          "resumo": "Faça pedidos ao núcleo e descubra por que uma mensagem some quando o programa cai.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem pode mexer na máquina",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/quem-pode-mexer-na-maquina"
+          }
+        },
+        {
+          "slug": "um-programa-muitos-processos",
+          "nome": "Um programa, muitos processos",
+          "resumo": "Siga a vida de um processo, copie um pai e veja de onde vem o zumbi.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um programa, muitos processos",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/um-programa-muitos-processos"
+          }
+        },
+        {
+          "slug": "dois-ao-mesmo-tempo",
+          "nome": "Dois ao mesmo tempo",
+          "resumo": "Misture os passos de duas pessoas, veja cinco cadeiras sumirem e ponha uma tranca.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Dois ao mesmo tempo",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/dois-ao-mesmo-tempo"
+          }
+        },
+        {
+          "slug": "todos-esperando-todos",
+          "nome": "Todos esperando todos",
+          "resumo": "Trave duas pessoas com uma chave e um projetor, e destrave de três jeitos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Todos esperando todos",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/todos-esperando-todos"
+          }
+        },
+        {
+          "slug": "quem-passa-na-frente",
+          "nome": "Quem passa na frente",
+          "resumo": "Atenda a mesma fila em duas regras e solte uma tarefa importante presa atrás de outra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem passa na frente",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/quem-passa-na-frente"
+          }
+        },
+        {
+          "slug": "onde-cabe",
+          "nome": "Onde cabe?",
+          "resumo": "Guarde os mesmos pedidos em duas regras e veja 270 livres não bastarem para 100.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Onde cabe?",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/onde-cabe"
+          }
+        },
+        {
+          "slug": "mais-memoria-do-que-existe",
+          "nome": "Mais memória do que existe",
+          "resumo": "Atenda 12 pedidos com três lugares na mesa e compare duas regras de troca.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Mais memória do que existe",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/mais-memoria-do-que-existe"
+          }
+        },
+        {
+          "slug": "onde-o-arquivo-mora",
+          "nome": "Onde o arquivo mora",
+          "resumo": "Ache o quinto pedaço de um arquivo e corte a luz no meio de um salvamento.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Onde o arquivo mora",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/onde-o-arquivo-mora"
+          }
+        },
+        {
+          "slug": "enquanto-todos-dormem",
+          "nome": "Enquanto todos dormem",
+          "resumo": "Deixe uma cópia automática mentir, faça outra que confere e leia uma regra traiçoeira.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Enquanto todos dormem",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/enquanto-todos-dormem"
+          }
+        },
+        {
+          "slug": "um-computador-dentro-do-outro",
+          "nome": "Um computador dentro do outro",
+          "resumo": "Conte quantos alunos cabem em cada jeito e veja até onde vai cada estrago.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um computador dentro do outro",
+            "caminho": "/disciplinas/sistemas-operacionais-ads/um-computador-dentro-do-outro"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Paradigmas em Python",
+      "demonstracoes": [
+        {
+          "slug": "o-mesmo-problema-de-tres-jeitos",
+          "nome": "O mesmo problema de três jeitos",
+          "resumo": "Some a caderneta de uma cantina em três estilos e veja o que cada um protege.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mesmo problema de três jeitos",
+            "caminho": "/disciplinas/paradigmas-em-python/o-mesmo-problema-de-tres-jeitos"
+          }
+        },
+        {
+          "slug": "a-etiqueta-e-o-valor",
+          "nome": "A etiqueta e o valor",
+          "resumo": "Ponha café numa lista e descubra por que a outra mudou.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A etiqueta e o valor",
+            "caminho": "/disciplinas/paradigmas-em-python/a-etiqueta-e-o-valor"
+          }
+        },
+        {
+          "slug": "uma-caixa-dentro-da-outra",
+          "nome": "Uma caixa dentro da outra",
+          "resumo": "Pese uma mudança com caixas dentro de caixas e veja uma função que nunca para.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma caixa dentro da outra",
+            "caminho": "/disciplinas/paradigmas-em-python/uma-caixa-dentro-da-outra"
+          }
+        },
+        {
+          "slug": "quem-descobre-avisa",
+          "nome": "Quem descobre avisa",
+          "resumo": "Importe uma lista com quatro linhas erradas sem parar no meio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem descobre avisa",
+            "caminho": "/disciplinas/paradigmas-em-python/quem-descobre-avisa"
+          }
+        },
+        {
+          "slug": "a-regra-na-porta",
+          "nome": "A regra na porta",
+          "resumo": "Encha uma caixa d'água, tente quebrar a regra e tire a porta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A regra na porta",
+            "caminho": "/disciplinas/paradigmas-em-python/a-regra-na-porta"
+          }
+        },
+        {
+          "slug": "todo-x-e-um-y",
+          "nome": "Todo X é um Y?",
+          "resumo": "Some ingressos sem perguntar o tipo e veja um quadrado quebrar a conta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Todo X é um Y?",
+            "caminho": "/disciplinas/paradigmas-em-python/todo-x-e-um-y"
+          }
+        },
+        {
+          "slug": "a-conta-longe-do-mundo",
+          "nome": "A conta longe do mundo",
+          "resumo": "Peça cinco números a uma lista sem fim e veja três botões dizerem o mesmo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A conta longe do mundo",
+            "caminho": "/disciplinas/paradigmas-em-python/a-conta-longe-do-mundo"
+          }
+        },
+        {
+          "slug": "o-contador-que-perde-visitas",
+          "nome": "O contador que perde visitas",
+          "resumo": "Misture os passos de duas tarefas e perca uma visita sem nenhum erro na tela.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O contador que perde visitas",
+            "caminho": "/disciplinas/paradigmas-em-python/o-contador-que-perde-visitas"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Segurança da Informação",
+      "demonstracoes": [
+        {
+          "slug": "o-que-vale-a-pena-proteger",
+          "nome": "O que vale a pena proteger",
+          "resumo": "Dê notas ao que a clínica guarda e descubra que defesa cada coisa pede.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que vale a pena proteger",
+            "caminho": "/disciplinas/seguranca-da-informacao/o-que-vale-a-pena-proteger"
+          }
+        },
+        {
+          "slug": "a-porta-o-cracha-e-a-senha",
+          "nome": "A porta, o crachá e a senha",
+          "resumo": "Confira um técnico, quatro pedidos de acesso e quem tenta adivinhar a senha.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A porta, o crachá e a senha",
+            "caminho": "/disciplinas/seguranca-da-informacao/a-porta-o-cracha-e-a-senha"
+          }
+        },
+        {
+          "slug": "por-onde-entram",
+          "nome": "Por onde entram",
+          "resumo": "Corte um endereço até sobrar o dono e siga um pedido de dinheiro com pressa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Por onde entram",
+            "caminho": "/disciplinas/seguranca-da-informacao/por-onde-entram"
+          }
+        },
+        {
+          "slug": "o-cadeado-e-a-assinatura",
+          "nome": "O cadeado e a assinatura",
+          "resumo": "Assine uma receita com números pequenos e tente trocar a dose no caminho.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O cadeado e a assinatura",
+            "caminho": "/disciplinas/seguranca-da-informacao/o-cadeado-e-a-assinatura"
+          }
+        },
+        {
+          "slug": "as-defesas-do-dia-a-dia",
+          "nome": "As defesas do dia a dia",
+          "resumo": "Compare duas políticas de rede, três semanas de cópias e um registro que avisa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "As defesas do dia a dia",
+            "caminho": "/disciplinas/seguranca-da-informacao/as-defesas-do-dia-a-dia"
+          }
+        },
+        {
+          "slug": "quanto-risco-da-para-aceitar",
+          "nome": "Quanto risco dá para aceitar",
+          "resumo": "Veja onde cada cuidado mexe e por que a enchente não pode ficar no fim da lista.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto risco dá para aceitar",
+            "caminho": "/disciplinas/seguranca-da-informacao/quanto-risco-da-para-aceitar"
+          }
+        },
+        {
+          "slug": "para-que-serve-a-norma",
+          "nome": "Para que serve a norma",
+          "resumo": "Passe cinco cuidados pelo crivo e descubra quais só existem na conversa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Para que serve a norma",
+            "caminho": "/disciplinas/seguranca-da-informacao/para-que-serve-a-norma"
+          }
+        },
+        {
+          "slug": "e-se-parar-tudo",
+          "nome": "E se parar tudo?",
+          "resumo": "Religue a clínica com uma pessoa, com duas e com uma máquina de reserva.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "E se parar tudo?",
+            "caminho": "/disciplinas/seguranca-da-informacao/e-se-parar-tudo"
           }
         }
       ]

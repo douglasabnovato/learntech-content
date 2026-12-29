@@ -38,7 +38,7 @@ A [demonstração](/laboratorio/combinar-um-segredo-em-voz-alta) combina o segre
 ## A assinatura e quem a garante
 Cada site tem um par de chaves. O que a **privada** assina, qualquer um confere com a **pública**. Se um byte muda, a conferência falha.
 
-Resta saber se aquela chave pública é mesmo do site. Quem afirma é o **certificado**: um documento com o nome e a chave, assinado por uma autoridade em que o seu computador já confia.
+Resta saber se aquela chave pública é mesmo do site. Quem afirma é o **certificado**: um documento com o nome e a chave, assinado por uma autoridade em que o seu computador já confia. Quem assina, e quando não confiar, está em [O cadeado e a assinatura](/disciplinas/seguranca-da-informacao/o-cadeado-e-a-assinatura).
 
 No [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html), tudo cabe numa ida e volta:
 

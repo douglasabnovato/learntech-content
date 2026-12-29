@@ -2,7 +2,7 @@
 
 O parque contratou o grupo, e emprestou seis celulares. Na terceira semana, um ficou no banco do ônibus. Nele havia o mapa dos ninhos e os telefones de quarenta voluntários. "Tinha senha?", perguntou a Iara. Ninguém sabia. "Dá para apagar de longe?" Ninguém sabia. "Quem estava com ele?" Silêncio.
 
-**Para quem é.** Quem cuida de aparelhos de uma equipe, ou faz um app para eles.
+**Para quem é.** Quem cuida de aparelhos de uma equipe, ou faz um app para eles. **Para ir mais fundo:** quanto risco aceitar, em [Quanto risco dá para aceitar](/disciplinas/seguranca-da-informacao/quanto-risco-da-para-aceitar); a continuidade do trabalho, em [E se parar tudo?](/disciplinas/seguranca-da-informacao/e-se-parar-tudo).
 
 ## A ideia central: a regra vem antes da perda
 Depois que o aparelho some, só funciona o que foi preparado **antes**. Quando são muitos, a preparação não cabe em mãos: usa-se um sistema de **gestão de dispositivos móveis**, o **MDM** (*mobile device management*). Ele costuma permitir:

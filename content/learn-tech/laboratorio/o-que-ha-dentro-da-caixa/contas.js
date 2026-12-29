@@ -39,7 +39,7 @@ globalThis.Contas = (() => {
         return {
           texto: `${numero(n)} endereços: dá para ${tamanho(n)}. ${v === 32 ? "Com 64 fios, a conta vai muito além." : `Com mais um fio, ${numero(2 * n)}.`}`,
           conta: [`2 elevado a ${v} = ${numero(n)}`, `um byte por endereço: ${tamanho(n)}`].map(inteira),
-          barras: [barra("Do que 32 fios alcançam", n, 2 ** 32, `${v === 32 ? "tudo" : `1 parte em ${numero(2 ** (32 - v))}`}`)],
+          barras: [barra("Do que 32 fios alcançam", n, 2 ** 32, `${v === 32 ? "tudo" : `1 em ${numero(2 ** (32 - v))}`}`)],
           ys: [n],
         };
       },

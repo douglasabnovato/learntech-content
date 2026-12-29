@@ -8,7 +8,7 @@ O Seu Anselmo está ali, na frente dela, fazendo que não com a cabeça.
 
 A Tainá adora: é um intermediário perfeito. Quem liga nunca fala com ele, não sabe onde ele está, e a recepcionista já decora as respostas de sempre.
 
-**Para quem é.** Para quem vai pôr um sistema no ar ou cuidar de uma rede pequena. **Para ir mais fundo:** as perguntas do SNMP, em [A conversa por trás do botão](/disciplinas/redes-de-computadores/a-conversa-por-tras-do-botao).
+**Para quem é.** Para quem vai pôr um sistema no ar ou cuidar de uma rede pequena. **Para ir mais fundo:** as perguntas do SNMP, em [A conversa por trás do botão](/disciplinas/redes-de-computadores/a-conversa-por-tras-do-botao); a política "na dúvida, não" e a área separada, em [As defesas do dia a dia](/disciplinas/seguranca-da-informacao/as-defesas-do-dia-a-dia).
 
 ## A ideia central: de que lado está o intermediário?
 

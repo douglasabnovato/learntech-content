@@ -2,7 +2,7 @@
 
 A Rádio Girassol é a rádio comunitária do bairro. A Dalva apresenta, e o Rui cuida do site, onde os ouvintes mandam recados e pedem música. Num sábado, dois problemas chegaram juntos. Um: o relógio da página atrasava um minuto. Outro: quem mexesse num número do endereço lia recados que ainda não tinham ido ao ar. Os dois são defeitos. Só um deles deixa alguém entrar.
 
-**Para quem é.** Quem já escreve programas e quer que eles aguentem gente mal-intencionada.
+**Para quem é.** Quem já escreve programas e quer que eles aguentem gente mal-intencionada. **Para ir mais fundo:** ameaça, ponto fraco e golpes, em [Por onde entram](/disciplinas/seguranca-da-informacao/por-onde-entram).
 
 ## A ideia central: o que o defeito deixa fazer?
 Um defeito vira **vulnerabilidade** quando deixa alguém fazer o que não devia: ler, mudar, apagar, parar ou mandar. A pergunta não é "está errado?", e sim "**quem ganha o quê com esse erro?**".

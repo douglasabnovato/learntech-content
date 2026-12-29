@@ -6,7 +6,7 @@ O sensor da câmara mandava a temperatura para o celular do Ravi. Depois, a Dona
 
 A solução foi a placa parar de saber quem escuta.
 
-**Para quem é.** Para quem vai ligar vários aparelhos e vários programas sem amarrar um no outro.
+**Para quem é.** Para quem vai ligar vários aparelhos e vários programas sem amarrar um no outro. **Para ir mais fundo:** [Deixe recado](/disciplinas/sistemas-distribuidos/deixe-recado), sobre filas, ordem e avisos a um grupo.
 
 ## A ideia central: publicar num assunto, e não para alguém
 No **MQTT**, os aparelhos não falam entre si. Todos falam com um programa no meio, o **intermediário** (*broker*). Quem tem notícia **publica** num assunto. Quem quer notícia **assina** o assunto. A placa da câmara não sabe quantos escutam, e não precisa saber.
