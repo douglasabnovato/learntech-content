@@ -2261,6 +2261,49 @@
           "resumo": "Impacto, ordem de religar, quatro planos e ensaio."
         }
       ]
+    },
+    {
+      "slug": "pensamento-computacional",
+      "nome": "Pensamento Computacional",
+      "resumo": "Um robô ao pé da letra, uma praça, uma escala de limpeza e um desenho de pixels: pensar em passos, sem precisar saber programar.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Pensamento Computacional do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "rapido-e-sem-juizo",
+          "nome": "Rápido e sem juízo",
+          "resumo": "O que o computador faz, o que ele não faz, e o que é um algoritmo."
+        },
+        {
+          "slug": "partir-o-problema",
+          "nome": "Partir o problema e escolher o que importa",
+          "resumo": "Decomposição, abstração e a parte que se esquece."
+        },
+        {
+          "slug": "achar-o-que-se-repete",
+          "nome": "Achar o que se repete e escrever o passo a passo",
+          "resumo": "Do caso para a regra, com teste de mesa e pontas."
+        },
+        {
+          "slug": "do-clique-ao-resultado",
+          "nome": "Do clique ao resultado",
+          "resumo": "Programa, processador, memória, armazenamento e bytes."
+        },
+        {
+          "slug": "uma-imagem-e-uma-tabela",
+          "nome": "Uma imagem é uma tabela de números",
+          "resumo": "Pixel, linha, coluna e as três luzes da tela."
+        },
+        {
+          "slug": "mandar-repetir-e-mandar-escolher",
+          "nome": "Mandar repetir e mandar escolher",
+          "resumo": "Variável, expressão, for e if, sobre pixels."
+        },
+        {
+          "slug": "fora-da-computacao",
+          "nome": "Fora da computação",
+          "resumo": "Os quatro pilares na vida, e quem perde quando a regra erra."
+        }
+      ]
     }
   ]
 }
