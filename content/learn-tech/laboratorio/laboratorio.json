@@ -3997,6 +3997,111 @@
           }
         }
       ]
+    },
+    {
+      "nome": "Sistemas de Informação e Sociedade",
+      "demonstracoes": [
+        {
+          "slug": "o-caderno-o-radio-e-o-computador",
+          "nome": "O caderno, o rádio e o computador",
+          "resumo": "Siga um aviso da régua do rio até a porta e veja onde ele perde mais de duas horas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O caderno, o rádio e o computador",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/o-caderno-o-radio-e-o-computador"
+          }
+        },
+        {
+          "slug": "a-mesma-cheia-quatro-perguntas",
+          "nome": "A mesma cheia, quatro perguntas",
+          "resumo": "Leia a mesma lista de avisos como quem liga, quem coordena e quem compra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A mesma cheia, quatro perguntas",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/a-mesma-cheia-quatro-perguntas"
+          }
+        },
+        {
+          "slug": "quem-tem-escolha",
+          "nome": "Quem tem escolha",
+          "resumo": "Mude o prazo e o custo de sair, e veja até onde o preço pode subir.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem tem escolha",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/quem-tem-escolha"
+          }
+        },
+        {
+          "slug": "o-que-precisa-estar-de-pe",
+          "nome": "O que precisa estar de pé",
+          "resumo": "Corte a energia, a internet ou uma pessoa e veja que caminhos sobram.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que precisa estar de pé",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/o-que-precisa-estar-de-pe"
+          }
+        },
+        {
+          "slug": "o-formulario-pergunta-quem-voce-e",
+          "nome": "O formulário pergunta quem você é",
+          "resumo": "Esconda um número de uma tabela e descubra se alguém consegue achá-lo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O formulário pergunta quem você é",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/o-formulario-pergunta-quem-voce-e"
+          }
+        },
+        {
+          "slug": "o-que-os-numeros-contam-e-escondem",
+          "nome": "O que os números contam e escondem",
+          "resumo": "Separe um total por grupo e por rua, e veja o que cada conserto muda.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que os números contam e escondem",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/o-que-os-numeros-contam-e-escondem"
+          }
+        },
+        {
+          "slug": "o-rio-tambem-faz-parte",
+          "nome": "O rio também faz parte",
+          "resumo": "Compare dois trechos com quatro espécies e a mesma chuva em três chãos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O rio também faz parte",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/o-rio-tambem-faz-parte"
+          }
+        },
+        {
+          "slug": "o-aparelho-tem-antes-e-depois",
+          "nome": "O aparelho tem antes e depois",
+          "resumo": "Mude os anos de uso e veja quando vale ficar com o velho.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O aparelho tem antes e depois",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/o-aparelho-tem-antes-e-depois"
+          }
+        },
+        {
+          "slug": "direitos-antes-do-cadastro",
+          "nome": "Direitos antes do cadastro",
+          "resumo": "Some exigências na porta de um abrigo e veja quem fica na chuva.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Direitos antes do cadastro",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/direitos-antes-do-cadastro"
+          }
+        },
+        {
+          "slug": "quando-o-sistema-erra-com-alguem",
+          "nome": "Quando o sistema erra com alguém",
+          "resumo": "Veja como a média de um ano inventa uma dívida que não existe.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando o sistema erra com alguém",
+            "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade/quando-o-sistema-erra-com-alguem"
+          }
+        }
+      ]
     }
   ]
 }
