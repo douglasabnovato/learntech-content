@@ -2362,6 +2362,44 @@
           "resumo": "Motivo, dados, caminho para contestar e quem pode mudar."
         }
       ]
+    },
+    {
+      "slug": "tempo-mudanca-e-carreira",
+      "nome": "Tempo, Mudança e Carreira",
+      "resumo": "Uma gráfica de bairro e um aprendiz: escolher o que cabe no dia, mudar com as pessoas, achar um caminho, contratar com respeito, inovar pequeno e ver quem paga.",
+      "origem": "Conteúdo criado a partir do estudo dos cursos complementares do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio. O texto, os exemplos, o código e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-dia-nao-cabe",
+          "nome": "O dia não cabe",
+          "resumo": "Urgente faz barulho, importante não: escolher, somar e proteger o tempo."
+        },
+        {
+          "slug": "ninguem-pediu-esta-mudanca",
+          "nome": "Ninguém pediu esta mudança",
+          "resumo": "A resistência é informação: ouvir, começar pequeno e medir."
+        },
+        {
+          "slug": "para-onde-eu-vou-daqui",
+          "nome": "Para onde eu vou daqui?",
+          "resumo": "Carreira como uma sequência de testes pequenos, com os pesos à vista."
+        },
+        {
+          "slug": "o-que-a-tela-conta-de-voce",
+          "nome": "O que a tela conta de você",
+          "resumo": "Escolher uma pessoa com pistas que falam do trabalho, e não da vida dela."
+        },
+        {
+          "slug": "a-ideia-que-ja-existia",
+          "nome": "A ideia que já existia",
+          "resumo": "Inovar é pôr algo novo em uso, com valor para alguém."
+        },
+        {
+          "slug": "quem-paga-a-conta-da-decisao",
+          "nome": "Quem paga a conta da decisão?",
+          "resumo": "Preço não é custo: a conta inteira inclui quem não estava na sala."
+        }
+      ]
     }
   ]
 }

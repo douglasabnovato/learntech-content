@@ -6465,3 +6465,69 @@ describe("Sistemas de Informação e Sociedade", () => {
     expect(["fausto", "igual", "janeiro"].map((c) => fim(S, c, 1))).toEqual(["R$ 0", "R$ 0", "R$ 0"]);
   });
 });
+
+describe("os números de Tempo, Mudança e Carreira", () => {
+  const passos = (slug: string, cena: string) =>
+    (
+      motorDe(slug).rodar(cena) as unknown as {
+        fotos: { texto: string; fileiras: { itens: { nome: string; detalhe: string; estado: string }[] }[]; saida: { valor: string }[] }[];
+      }
+    ).fotos;
+  const regua = (slug: string, cena: string) =>
+    (motorDe(slug).rodar(cena) as unknown as { fotos: { rotulo: string; ys: number[] }[] }).fotos;
+  const fim = (slug: string, cena: string, n = 0) => String(passos(slug, cena).at(-1)!.saida[n]!.valor);
+
+  it("300 minutos: a ordem decide o que cabe", () => {
+    const S = "o-dia-nao-cabe";
+    expect(["importancia", "chegada", "interrupcao"].map((c) => fim(S, c))).toEqual(["30 min", "45 min", "0 min"]);
+    const depois = (c: string) =>
+      passos(S, c)
+        .at(-1)!
+        .fileiras[0]!.itens.filter((i) => i.estado === "marcado")
+        .map((i) => i.nome);
+    expect(depois("importancia")).toEqual(["mensagens", "vitrine"]);
+    expect(depois("chegada")).toEqual(["convite"]);
+    expect(depois("interrupcao")).toEqual(["estudar", "vitrine"]);
+    expect([fim(S, "historia"), fim(S, "historia", 1)]).toEqual(["130 min", "20 min"]);
+  });
+
+  it("anotar piora na primeira semana e volta ao tempo de antes na quarta", () => {
+    const S = "ninguem-pediu-esta-mudanca";
+    const horas = [40 * 3, 38 * 7, 41 * 5, 42 * 3].map((m) => (m / 60).toFixed(1).replace(".", ","));
+    const ditas = passos(S, "piora")
+      .slice(1, 5)
+      .map((f) => f.saida[0]!.valor.replace("≈ ", ""));
+    expect(ditas).toEqual(horas);
+    const onde = passos(S, "dois")[2]!.fileiras[0]!.itens.map((i) => i.detalhe);
+    expect(onde.filter((o) => o !== "só no computador")).toHaveLength(4);
+    expect(onde.filter((o) => o !== "só no caderno")).toHaveLength(4);
+  });
+
+  it("o peso de trabalhar perto troca quem fica na frente", () => {
+    const S = "para-onde-eu-vou-daqui";
+    expect(regua(S, "perto").map((f) => f.ys)).toEqual([1, 2, 3, 4, 5].map((p) => [21 + 2 * p, 14 + 4 * p]));
+    expect(regua(S, "falta").map((f) => f.ys[0])).toEqual([23, 25, 27, 29, 31]);
+  });
+
+  it("mudar o peso depois troca a pessoa, e 90% de acerto escondem 40% de erro", () => {
+    const S = "o-que-a-tela-conta-de-voce";
+    const dois = passos(S, "peso");
+    expect([dois[1]!.saida[1]!.valor, dois[3]!.saida[1]!.valor]).toEqual(["32,3 e 32,7", "42,3 e 34,7"]);
+    expect([fim(S, "triagem"), fim(S, "triagem", 1)]).toEqual(["10%", "2,5% e 40%"]);
+  });
+
+  it("sobram 4.950 etiquetas, e uma pessoa muda a porcentagem", () => {
+    const S = "a-ideia-que-ja-existia";
+    expect(fim(S, "folha", 1)).toBe((5 * 1000 - 5 * 10).toLocaleString("pt-BR"));
+    expect(["abrir", "tres", "uso"].map((c) => fim(S, c))).toEqual(["1", "50% ou 75%", "2"]);
+  });
+
+  it("a tinta barata empata em 15 meses, ou com o descarte a 240", () => {
+    const S = "quem-paga-a-conta-da-decisao";
+    const empate = (c: string) =>
+      regua(S, c)
+        .filter((f) => f.ys[0] === f.ys[1])
+        .map((f) => f.rotulo);
+    expect([empate("meses"), empate("descarte"), empate("quem")]).toEqual([["15 meses"], ["R$ 240"], ["5 min"]]);
+  });
+});
