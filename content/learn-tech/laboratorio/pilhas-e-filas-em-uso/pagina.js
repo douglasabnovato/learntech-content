@@ -70,7 +70,7 @@ function desenhar() {
 }
 
 // As partes do desenho que podem mudar de um passo para o outro.
-const partes = () => ["dentro", "fora"].flatMap((id) => [...$(id).querySelectorAll("li, svg, table")]);
+const partes = () => ["dentro", "fora"].flatMap((id) => [...$(id).querySelectorAll("li, svg, table, .grupo")]);
 const fotografar = () => partes().map((e) => e.outerHTML);
 
 /* No celular, o passo fica preso embaixo e pode cobrir o que acabou de mudar. A página rola só o que falta.

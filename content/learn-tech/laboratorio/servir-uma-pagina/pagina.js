@@ -10,14 +10,20 @@ function criar(tag, texto = "", classe = "") {
   return e;
 }
 
+// Texto em outro idioma leva a marca, para o leitor de tela trocar de voz.
+function noIdioma(e, lang) {
+  if (lang) e.lang = lang;
+  return e;
+}
+
 function desenharFileira({ nome, itens }) {
   const bloco = criar("div", "", "fileira");
   const titulo = criar("p", nome);
   const lista = criar("ul");
   lista.setAttribute("aria-label", nome);
-  for (const { nome: texto, detalhe, estado } of itens) {
+  for (const { nome: texto, detalhe, estado, lang } of itens) {
     const li = criar("li", "", estado);
-    li.append(criar("b", texto));
+    li.append(noIdioma(criar("b", texto), lang));
     if (detalhe) li.append(criar("small", detalhe));
     lista.append(li);
   }
@@ -26,9 +32,9 @@ function desenharFileira({ nome, itens }) {
   return bloco;
 }
 
-function desenharSaida({ nome, valor }) {
+function desenharSaida({ nome, valor, lang }) {
   const li = criar("li");
-  li.append(criar("span", nome), criar("strong", valor));
+  li.append(criar("span", nome), noIdioma(criar("strong", valor), lang));
   return li;
 }
 
@@ -111,6 +117,17 @@ function acompanhar(antes) {
   else if (falta > 0) scrollBy({ top: Math.min(falta, topo), behavior: "instant" });
 }
 
+/* O último passo tira a conclusão. Se a frase cita o número de uma conta e o painel cobre essa conta, a página rola até ela. */
+function mostrarCitadas() {
+  const passo = document.querySelector(".passo");
+  if (atual !== cena.fotos.length - 1 || getComputedStyle(passo).position !== "sticky") return;
+  const numeros = (texto) => texto.match(/\d+(?:[.,]\d+)*/g) ?? [];
+  const ditos = numeros(cena.fotos[atual].texto);
+  const contas = [...$("fora").querySelectorAll("li")].filter((li) => li.getClientRects().length && numeros(li.lastElementChild?.textContent ?? "").some((v) => ditos.includes(v)));
+  const falta = Math.max(...contas.map((li) => li.getBoundingClientRect().bottom)) + 8 - passo.getBoundingClientRect().top;
+  if (falta > 0) scrollBy({ top: falta, behavior: "instant" });
+}
+
 function ir(n) {
   const novo = Math.min(Math.max(n, 0), cena.fotos.length - 1);
   if (novo === atual) return;
@@ -118,6 +135,7 @@ function ir(n) {
   const antes = fotografar();
   desenhar();
   acompanhar(antes);
+  mostrarCitadas();
 }
 
 function abrir(nome) {

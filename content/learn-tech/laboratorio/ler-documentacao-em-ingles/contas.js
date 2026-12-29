@@ -1,13 +1,14 @@
 // Quatro hábitos de quem lê documentação: o título certo, o exemplo antes, a palavra que manda e o erro em partes. Sem tela.
 globalThis.Contas = (() => {
   const { motor, item, conta } = Passos;
+  const EN = { lang: "en" };
   return motor({
     titulo: {
       titulo: "Em que parte entrar?",
       codigo: ["diga a sua pergunta", "leia só os títulos", "entre em um"],
       rodar(foto) {
         const P = ["Example", "Parameters", "Returns", "Throws"]; const feitos = [];
-        const ver = (l, x, i, pergunta, parte) => foto(l, x, [{ nome: "Títulos da página de uma função", itens: P.map((p, k) => item(p, feitos.includes(k) ? "aberta" : "", k === i ? "atual" : feitos.includes(k) ? "pronto" : "")) }], [conta("Pergunta", pergunta), conta("Entrar em", parte)]);
+        const ver = (l, x, i, pergunta, parte) => foto(l, x, [{ nome: "Títulos da página de uma função", itens: P.map((p, k) => item(p, feitos.includes(k) ? "aberta" : "", k === i ? "atual" : feitos.includes(k) ? "pronto" : "", EN)) }], [conta("Pergunta", pergunta), conta("Entrar em", parte, parte === "…" ? {} : EN)]);
         const abre = (x, i, pergunta) => { feitos.push(i); ver(2, x, i, pergunta, P[i]); };
         ver(0, "Uma página inventada, com quatro títulos. A sua pergunta: quantos valores eu passo para esta função?", -1, "o que entra?", "…");
         ver(1, "Leia só os títulos. Em qual deles entrar?", -1, "o que entra?", "…");
@@ -16,7 +17,7 @@ globalThis.Contas = (() => {
         abre("Returns: o que sai.", 2, "o que sai?");
         ver(1, "E se o valor for errado? Em que título está o que acontece?", -1, "quando falha?", "…");
         abre("Throws: quando falha, e com que tipo de erro.", 3, "quando falha?");
-        foto(undefined, "Três perguntas, três partes curtas. Ninguém precisou ler a página inteira.", [{ nome: "Títulos da página de uma função", itens: P.map((p, k) => item(p, feitos.includes(k) ? "aberta" : "", feitos.includes(k) ? "pronto" : "")) }], [conta("Perguntas", feitos.length), conta("Partes abertas", feitos.length)]);
+        foto(undefined, "Três perguntas, três partes curtas. Ninguém precisou ler a página inteira.", [{ nome: "Títulos da página de uma função", itens: P.map((p, k) => item(p, feitos.includes(k) ? "aberta" : "", feitos.includes(k) ? "pronto" : "", EN)) }], [conta("Perguntas", feitos.length), conta("Partes abertas", feitos.length)]);
       },
     },
     exemplo: {
@@ -39,7 +40,7 @@ globalThis.Contas = (() => {
       codigo: ["ache a palavra", "ela obriga?", "e se eu não fizer?", "tem exceção?"],
       rodar(foto) {
         const P = [["must", "tem de"], ["should", "é recomendado"], ["may", "pode"], ["unless", "a não ser que"]];
-        const ver = (l, x, i, n, a, b) => foto(l, x, [{ nome: "Palavras curtas da documentação", itens: P.map(([p, d], k) => item(p, k < n ? d : "…", k === i ? "atual" : k < n ? "pronto" : "")) }], [conta("Obriga", a), conta("Recomenda", b)]);
+        const ver = (l, x, i, n, a, b) => foto(l, x, [{ nome: "Palavras curtas da documentação", itens: P.map(([p, d], k) => item(p, k < n ? d : "…", k === i ? "atual" : k < n ? "pronto" : "", EN)) }], [conta("Obriga", a, a === "…" ? {} : EN), conta("Recomenda", b, b === "…" ? {} : EN)]);
         ver(0, "Quatro palavras curtas, que mudam a frase inteira. Qual delas obriga?", -1, 0, "…", "…");
         ver(1, "must: tem de. Esta obriga.", 0, 1, "must", "…");
         ver(2, "should: é recomendado. Dá para não fazer, com um bom motivo.", 1, 2, "must", "should");
@@ -54,7 +55,7 @@ globalThis.Contas = (() => {
       codigo: ["que tipo de problema?", "o que queria, o que chegou?", "onde percebeu, quem chamou?"],
       rodar(foto) {
         const M = [["ImageError", "o tipo"], ["expected number", "o que queria"], ["received “big”", "o que chegou"], ["image.js, linha 8", "onde percebeu"], ["app.js, linha 3", "quem chamou"]];
-        const ver = (l, x, i, n, a, b) => foto(l, x, [{ nome: "Mensagem inventada, em pedaços", itens: M.map(([p, d], k) => item(p, k < n ? d : "…", i.includes(k) ? "atual" : k < n ? "pronto" : "")) }], [conta("Procurar por", a), conta("Quem chamou", b)]);
+        const ver = (l, x, i, n, a, b) => foto(l, x, [{ nome: "Mensagem inventada, em pedaços", itens: M.map(([p, d], k) => item(p, k < n ? d : "…", i.includes(k) ? "atual" : k < n ? "pronto" : "", /^(expected|received)/.test(p) ? EN : {})) }], [conta("Procurar por", a), conta("Quem chamou", b)]);
         ver(0, "Uma mensagem de erro, cortada em cinco. Que pedaço diz o tipo do problema?", [], 0, "…", "…");
         ver(0, "O primeiro: é um problema com imagem. E que pedaço diz o valor que chegou errado?", [0], 1, "…", "…");
         ver(1, "expected é o que ele queria: um número. received é o que chegou: o texto “big”.", [1, 2], 3, "“big”", "…");

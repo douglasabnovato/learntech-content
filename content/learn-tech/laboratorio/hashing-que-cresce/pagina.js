@@ -64,7 +64,7 @@ function desenhar() {
 }
 
 // As partes do desenho que podem mudar de um passo para o outro.
-const partes = () => ["dentro", "fora"].flatMap((id) => [...$(id).querySelectorAll("li, svg")]);
+const partes = () => ["dentro", "fora"].flatMap((id) => [...$(id).querySelectorAll("li, svg, .fileira")]);
 const fotografar = () => partes().map((e) => e.outerHTML);
 
 /* O passo fica preso embaixo e pode cobrir o que acabou de mudar. A página rola só o que falta.
@@ -89,6 +89,17 @@ function acompanhar(antes) {
   }
 }
 
+/* O último passo tira a conclusão. Se a frase cita o número de uma conta e o painel cobre essa conta, a página rola até ela. */
+function mostrarCitadas() {
+  const passo = document.querySelector(".passo");
+  if (atual !== cena.fotos.length - 1 || getComputedStyle(passo).position !== "sticky") return;
+  const numeros = (texto) => texto.match(/\d+(?:[.,]\d+)*/g) ?? [];
+  const ditos = numeros(cena.fotos[atual].texto);
+  const contas = [...$("fora").querySelectorAll("li")].filter((li) => li.getClientRects().length && numeros(li.lastElementChild?.textContent ?? "").some((v) => ditos.includes(v)));
+  const falta = Math.max(...contas.map((li) => li.getBoundingClientRect().bottom)) + 8 - passo.getBoundingClientRect().top;
+  if (falta > 0) scrollBy({ top: falta, behavior: "instant" });
+}
+
 function ir(n) {
   const novo = Math.min(Math.max(n, 0), cena.fotos.length - 1);
   if (novo === atual) return;
@@ -96,6 +107,7 @@ function ir(n) {
   const antes = fotografar();
   desenhar();
   acompanhar(antes);
+  mostrarCitadas();
 }
 
 function abrir(nome) {

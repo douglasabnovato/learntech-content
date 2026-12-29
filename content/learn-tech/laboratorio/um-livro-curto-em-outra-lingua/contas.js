@@ -1,13 +1,14 @@
 // Três decisões de quem lê em outra língua: parar ou seguir, que palavra guardar e se o livro serve. Sem tela.
 globalThis.Contas = (() => {
   const { motor, item, conta } = Passos;
+  const EN = { lang: "en" };
   return motor({
     seguir: {
       titulo: "Sigo, marco ou volto?",
       codigo: ["a frase faz sentido? siga", "a palavra voltou? marque", "perdeu a história? volte"],
       rodar(foto) {
         const P = [["lantern", "siga"], ["foggy", "siga"], ["lantern", "marque"], ["latch", "volte"]];
-        const ver = (l, x, i, n, a, b) => foto(l, x, [{ nome: "Palavras novas, na ordem da história", itens: P.map(([p, d], k) => item(p, k < n ? d : "…", k === i ? "atual" : k < n ? (d === "siga" ? "pronto" : "marcado") : "")) }], [conta("Seguiu sem parar", a), conta("Foi ao dicionário", b)]);
+        const ver = (l, x, i, n, a, b) => foto(l, x, [{ nome: "Palavras novas, na ordem da história", itens: P.map(([p, d], k) => item(p, k < n ? d : "…", k === i ? "atual" : k < n ? (d === "siga" ? "pronto" : "marcado") : "", EN)) }], [conta("Seguiu sem parar", a), conta("Foi ao dicionário", b)]);
         ver(0, "Uma história nossa, contada em português, com três palavras novas em inglês. Uma delas volta.", -1, 0, 0, 0);
         ver(0, "“Ana acendeu a lantern e saiu no escuro.” Parar ou seguir?", 0, 0, 0, 0);
         ver(0, "Siga: é algo que dá luz, e a história continua clara.", 0, 1, 1, 0);
@@ -25,7 +26,7 @@ globalThis.Contas = (() => {
       codigo: ["quantas vezes apareceu?", "sem ela, dá para entender?", "guarde com a frase"],
       rodar(foto) {
         const P = [["bridge", 3, "guardar"], ["owl", 1, "deixar"], ["spell", 1, "guardar"]];
-        const ver = (l, x, i, n) => { const v = P.slice(0, n); foto(l, x, [{ nome: "Palavras novas de um conto", itens: P.map(([p, q, d], k) => item(p, k < n ? `${q} ${q === 1 ? "vez" : "vezes"}, ${d}` : `${q} ${q === 1 ? "vez" : "vezes"}`, k === i ? "atual" : k < n ? (d === "guardar" ? "pronto" : "marcado") : "")) }], [conta("Guardar", v.filter((y) => y[2] === "guardar").length), conta("Deixar passar", v.filter((y) => y[2] === "deixar").length)]); };
+        const ver = (l, x, i, n) => { const v = P.slice(0, n); foto(l, x, [{ nome: "Palavras novas de um conto", itens: P.map(([p, q, d], k) => item(p, k < n ? `${q} ${q === 1 ? "vez" : "vezes"}, ${d}` : `${q} ${q === 1 ? "vez" : "vezes"}`, k === i ? "atual" : k < n ? (d === "guardar" ? "pronto" : "marcado") : "", EN)) }], [conta("Guardar", v.filter((y) => y[2] === "guardar").length), conta("Deixar passar", v.filter((y) => y[2] === "deixar").length)]); };
         ver(0, "Um conto inventado, com três palavras novas. Qual merece cartão só por ter voltado?", -1, 0);
         ver(0, "bridge, ponte, apareceu três vezes. Quem volta merece cartão.", 0, 1);
         ver(1, "owl só apareceu uma vez, pousada num galho, e a história seguiu. Vale um cartão?", 1, 1);

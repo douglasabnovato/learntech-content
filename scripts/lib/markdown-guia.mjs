@@ -28,26 +28,34 @@ export const slugDe = (s) =>
 const LINK_SEGURO =
   /^(https:\/\/|tel:(188|190|192|193)$|#[\w-]+$|\/[a-z0-9-]+(\/[\w-]+(\.[\w-]+)*)*(#[\w-]+)?$|[a-z0-9-]+(\/[a-z0-9-]+)*\.(html|csv)(#[\w-]+)?$)/;
 
+/* Estes dois sinais guardam lugar durante a conversão. Escritos no texto, puxariam um trecho guardado de outro ponto. */
+const semReservado = (texto) => {
+  if (/[\uE000\uE001]/.test(texto)) throw new Error("caractere reservado no texto (U+E000 ou U+E001)");
+  return texto;
+};
+
 export function linha(texto) {
+  semReservado(texto);
   const guardados = [];
   const guardar = (html) => `\uE000${guardados.push(html) - 1}\uE000`;
   let s = texto.replace(/(`+)(.+?)\1/g, (_, _c, codigo) => guardar(`<code>${escapar(codigo.trim())}</code>`));
   s = escapar(s);
   const marcarIdioma = (t) =>
     t.replace(MARCA, (_, trecho, lang) => {
-      if (!IDIOMAS.includes(lang)) throw new Error(`idioma não aceito: ${lang || "vazio"}`);
+      if (!IDIOMAS.includes(lang)) throw new Error(`idioma não aceito: ${lang || "vazio"}. Se é código, como [0-9]{2}, use crase`);
       return `${guardar(`<span lang="${lang}">`)}${trecho}${guardar("</span>")}`;
     });
-  /* Antes dos links, a marca que está dentro do rótulo. Depois, a que tem um link dentro. */
+  /* O endereço tem limite: sem ele, um texto com muitos "](" sem fechar custa o quadrado do tamanho.
+     Antes dos links, a marca que está dentro do rótulo. Depois, a que tem um link dentro. */
   s = marcarIdioma(s);
-  s = s.replace(/\[([^[\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
+  s = s.replace(/\[([^[\]]+)\]\(([^)\s]{1,2048})\)/g, (_, rotulo, url) => {
     if (!LINK_SEGURO.test(url)) throw new Error(`link não aceito no guia: ${url}`);
     const fora = url.startsWith("https://");
     const aviso = fora ? '<span class="sr-only"> (abre em nova aba)</span>' : "";
     return `${guardar(`<a href="${url}"${fora ? ' target="_blank" rel="noopener noreferrer"' : ""}>`)}${rotulo}${guardar(`${aviso}</a>`)}`;
   });
   s = marcarIdioma(s);
-  if (s.includes("]{")) throw new Error(`marca de idioma mal escrita: ${texto}`);
+  if (s.includes("]{")) throw new Error(`marca de idioma mal escrita. Se é código, use crase: ${texto}`);
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^\w*])\*([^\s*](?:[^*]*[^\s*])?)\*(?![\w*])/g, "$1<em>$2</em>");
   return s.replace(/\uE000(\d+)\uE000/g, (_, i) => guardados[Number(i)]);
 }
@@ -86,7 +94,7 @@ const RESPOSTA = /^\*\*(Resposta|Resolução)/;
 /* Converte um texto em HTML. `titulo(nivel, texto)` devolve { tag, id } de cada título, na ordem.
    Com `respostas`, o que vai de "Resposta" ou "Resolução" até o próximo título fica recolhido num <details>. */
 export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}) {
-  const linhas = md.replace(/\r\n/g, "\n").split("\n");
+  const linhas = semReservado(md).replace(/\r\n/g, "\n").split("\n");
   const saida = [];
   let recolhido = false;
   let tituloAtual = "";

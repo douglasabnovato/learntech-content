@@ -171,6 +171,23 @@ describe("conversor", () => {
     expect(() => linha("[[x](javascript:alert)]{en}")).toThrow("link não aceito");
   });
 
+  it("um endereço sem fim não trava a geração, e o sinal reservado é recusado", () => {
+    const texto = "[a](".repeat(100000);
+    const antes = performance.now();
+    expect(linha(texto)).toBe(texto);
+    expect(linha("](".repeat(50000))).toBe("](".repeat(50000));
+    expect(performance.now() - antes).toBeLessThan(5000);
+    expect(linha(`[x](/${"a".repeat(2047)})`)).toMatch(/^<a href/);
+    expect(linha(`[x](/${"a".repeat(2048)})`)).not.toContain("<a");
+    for (const sinal of ["\uE000", "\uE001"]) {
+      expect(() => linha(`um ${sinal}0${sinal} dois`)).toThrow("caractere reservado");
+      expect(() => paraHtml(`| a${sinal} | b |\n|---|---|\n| 1 | 2 |`)).toThrow("caractere reservado");
+    }
+    expect(() => linha("de [0-9]{1,4} letras")).toThrow("use crase");
+    expect(() => linha("a[i]{ fim")).toThrow("use crase");
+    expect(linha("de `[0-9]{1,4}` letras")).toBe("de <code>[0-9]{1,4}</code> letras");
+  });
+
   it("a marca de idioma não entra no endereço do título nem no nome da tabela, e não faz da citação um modelo", () => {
     expect(slugDe("O que [may]{en} promete")).toBe("o-que-may-promete");
     expect(semMarca("[*must*]{en} e `a[0]{en}`")).toBe("must e a[0]{en}");

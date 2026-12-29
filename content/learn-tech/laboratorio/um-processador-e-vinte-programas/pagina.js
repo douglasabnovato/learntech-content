@@ -123,7 +123,11 @@ function acompanhar(antes) {
   if (sobra > 0) scrollBy({ top: -sobra, behavior: "instant" });
   const mudou = partes().filter((e, i) => e.outerHTML !== antes[i] && e.getClientRects().length);
   if (!mudou.length) return;
-  const caixas = mudou.map((e) => e.getBoundingClientRect());
+  // Em tela baixa não cabe tudo. As barras são o resultado: elas ficam à vista, e a conta espera acima.
+  const altura = (lista) => Math.max(...lista.map((c) => c.bottom)) - Math.min(...lista.map((c) => c.top));
+  const barras = [...$("dentro").querySelectorAll("li")].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect());
+  let caixas = [...mudou.map((e) => e.getBoundingClientRect()), ...barras];
+  if (barras.length && altura(caixas) + 16 > passo.getBoundingClientRect().top) caixas = barras;
   const topo = Math.min(...caixas.map((c) => c.top)) - 8;
   const falta = Math.max(...caixas.map((c) => c.bottom)) + 8 - passo.getBoundingClientRect().top;
   if (topo < 0) scrollBy({ top: topo, behavior: "instant" });

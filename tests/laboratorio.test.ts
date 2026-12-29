@@ -106,6 +106,145 @@ describe("Laboratório", () => {
     }
   });
 
+  /* As regras de rolagem do molde, rodadas com caixas de mentira: cada elemento diz o topo e o pé que teria na tela. */
+  const paginaDe = (slug: string) => lab.demonstracoes.find((d) => d.slug === slug)!.arquivos.find((a) => a.nome === "pagina.js")!.texto;
+  const funcao = (pagina: string, nome: string) => pagina.match(new RegExp(`^function ${nome}\\([\\s\\S]*?^\\}$`, "m"))![0];
+  const caixa = (top: number, bottom: number, texto = "") => ({
+    outerHTML: `${top}-${bottom}`,
+    getClientRects: () => [1],
+    getBoundingClientRect: () => ({ top, bottom }),
+    lastElementChild: { textContent: texto },
+  });
+  function rolar(chamada: string, codigo: string, mundo: Record<string, unknown>, painel: number) {
+    const rolos: number[] = [];
+    const tudo = {
+      innerHeight: 640,
+      document: { querySelector: () => caixa(painel, 640) },
+      getComputedStyle: () => ({ position: "sticky" }),
+      scrollBy: ({ top }: { top: number }) => rolos.push(top),
+      ...mundo,
+    };
+    vm.runInNewContext(`${codigo}\n${chamada}`, tudo);
+    return rolos;
+  }
+
+  it("no último passo, a página rola até a conta que a frase cita, e só até ela", () => {
+    const comPassos = lab.demonstracoes.filter((d) => d.arquivos.some((a) => a.nome === "pagina.js" && a.texto.includes("mostrarCitadas")));
+    expect(comPassos.length).toBeGreaterThanOrEqual(188);
+    for (const d of comPassos) expect(paginaDe(d.slug), d.slug).toMatch(/ {2}acompanhar\(antes\);\n {2}mostrarCitadas\(\);\n/);
+    expect(new Set(comPassos.map((d) => funcao(paginaDe(d.slug), "mostrarCitadas"))).size).toBe(1);
+
+    const codigo = funcao(paginaDe("se-um-predio-apagar"), "mostrarCitadas");
+    const cena = { fotos: [{ texto: "Começa com 6." }, { texto: "A zona A apagou, e sobraram 6." }] };
+    const contas = [caixa(400, 440, "6"), caixa(450, 490, "16"), caixa(500, 540, "x")];
+    const $ = () => ({ querySelectorAll: () => contas });
+    expect(rolar("mostrarCitadas()", codigo, { cena, atual: 1, $ }, 420)).toEqual([28]);
+    expect(rolar("mostrarCitadas()", codigo, { cena, atual: 0, $ }, 420), "só no último passo").toEqual([]);
+    expect(rolar("mostrarCitadas()", codigo, { cena, atual: 1, $ }, 460), "já à vista").toEqual([]);
+    expect(
+      rolar("mostrarCitadas()", codigo, { cena, atual: 1, $: () => ({ querySelectorAll: () => contas.slice(1) }) }, 420),
+      "nada citado",
+    ).toEqual([]);
+  });
+
+  it("na régua, as barras ficam à vista quando a tela não mostra tudo", () => {
+    const reguas = lab.demonstracoes.filter((d) => porArquivo.get(`${d.slug}/index.html`)!.includes('id="regua"'));
+    expect(reguas.length).toBeGreaterThanOrEqual(131);
+    expect(new Set(reguas.map((d) => funcao(paginaDe(d.slug), "acompanhar"))).size).toBe(1);
+
+    const codigo = funcao(paginaDe("para-onde-eu-vou-daqui"), "acompanhar");
+    const cenario = (conta: ReturnType<typeof caixa>, barras: ReturnType<typeof caixa>[]) => ({
+      partes: () => [conta, ...barras],
+      $: () => ({ querySelectorAll: () => barras }),
+    });
+    // Não cabe tudo em 389 px: a página para na última barra, com a conta acima da tela.
+    expect(rolar("acompanhar([])", codigo, cenario(caixa(100, 160), [caixa(400, 450), caixa(460, 510)]), 389)).toEqual([129]);
+    // Cabe tudo: a barra que não mudou também entra na conta do que precisa aparecer.
+    expect(
+      rolar('acompanhar(["", "350-400", "410-460"])', codigo, cenario(caixa(200, 260), [caixa(350, 400), caixa(410, 460)]), 389),
+    ).toEqual([79]);
+    // As barras não cabem nem sozinhas: a primeira fica no alto.
+    expect(rolar("acompanhar([])", codigo, cenario(caixa(100, 160), [caixa(200, 300), caixa(310, 700)]), 389)).toEqual([192]);
+  });
+
+  it("a demonstração aceita a marca de idioma no item e na conta, e sem ela nada muda", () => {
+    const passos = lab.demonstracoes.filter((d) => d.arquivos.some((a) => a.nome === "base.js" && a.texto.includes("globalThis.Passos")));
+    expect(passos.length).toBeGreaterThanOrEqual(183);
+    for (const d of passos) {
+      const pagina = paginaDe(d.slug);
+      expect(pagina, d.slug).toContain('li.append(noIdioma(criar("b", texto), lang));');
+      expect(pagina, d.slug).toContain('noIdioma(criar("strong", valor), lang)');
+    }
+    // As duas demonstrações de inglês usam a marca: as palavras inglesas a levam, e as portuguesas não.
+    const marcados = (slug: string) => {
+      const motor = motorDe(slug);
+      return motor.cenas.flatMap((c) =>
+        (motor.rodar(c).fotos as unknown as { fileiras: { itens: { nome: string; lang?: string }[] }[] }[])
+          .flatMap((f) => f.fileiras.flatMap((x) => x.itens))
+          .filter((i) => i.lang === "en")
+          .map((i) => i.nome),
+      );
+    };
+    const ingles = ["Example", "Parameters", "Returns", "Throws", "must", "should", "may", "unless", "expected number", "received “big”"];
+    expect(new Set(marcados("ler-documentacao-em-ingles"))).toEqual(new Set(ingles));
+    expect(new Set(marcados("um-livro-curto-em-outra-lingua"))).toEqual(new Set(["lantern", "foggy", "latch", "bridge", "owl", "spell"]));
+    const base = passos[0]!.arquivos.find((a) => a.nome === "base.js")!.texto;
+    // A mesma base em todas: uma cópia que fique para trás perderia a marca de idioma sem ninguém ver.
+    for (const d of passos)
+      expect(d.arquivos.find((a) => a.nome === "base.js")!.texto === base, `${d.slug}: base.js diferente das outras`).toBe(true);
+    const ver = (codigo: string) => JSON.parse(vm.runInNewContext(`${base}\nJSON.stringify(${codigo})`, {}));
+    expect(ver('Passos.item("must", "obriga", "atual", { lang: "en" })')).toEqual({
+      nome: "must",
+      detalhe: "obriga",
+      estado: "atual",
+      lang: "en",
+    });
+    expect(ver('Passos.conta("Obriga", "must", { lang: "en" })')).toEqual({ nome: "Obriga", valor: "must", lang: "en" });
+    expect(Object.keys(ver('Passos.item("a")'))).toEqual(["nome", "detalhe", "estado"]);
+    expect(Object.keys(ver('Passos.conta("a", 1)'))).toEqual(["nome", "valor"]);
+    const marcar = (lang: string) =>
+      vm.runInNewContext(`${funcao(paginaDe(passos[0]!.slug), "noIdioma")}\nJSON.stringify(noIdioma({}, ${lang}))`, {});
+    expect(marcar('"en"')).toBe('{"lang":"en"}');
+    expect(marcar("undefined")).toBe("{}");
+  });
+
+  it("Levar do meio para a base: o código mostrado roda, e a linha acesa é a que faz o passo", () => {
+    const cena = motorDe("pilhas-e-filas-em-uso").rodar("base");
+    expect(cena.fotos.map((f) => f.linha)).toEqual([0, 1, 3, 4, 4, 5, 8, 8, 8]);
+    const rodar = (itens: number[], x: number) => {
+      const pilha = (v: number[]) => ({
+        v,
+        empty: () => v.length === 0,
+        top: () => {
+          if (!v.length) throw new Error("top de pilha vazia");
+          return v.at(-1)!;
+        },
+        pop: () => {
+          if (!v.length) throw new Error("pop de pilha vazia");
+          return v.pop()!;
+        },
+        push: (n: number) => v.push(n),
+      });
+      type Pilha = ReturnType<typeof pilha>;
+      const p = pilha([...itens]);
+      vm.runInNewContext(cena.codigo.join("\n"), { p, x, auxiliar: pilha([]), passar: (a: Pilha, b: Pilha) => b.push(a.pop()) });
+      return p.v;
+    };
+    expect(rodar([6, 2, 7, 3], 7)).toEqual([7, 6, 2, 3]);
+    // Quem não está na pilha não muda nada: sem o !p.empty(), aqui o topo de uma pilha vazia seria lido.
+    expect(rodar([6, 2, 3], 7)).toEqual([6, 2, 3]);
+    expect(rodar([], 7)).toEqual([]);
+  });
+
+  it("título de grupo que muda sozinho também conta como mudança na tela", () => {
+    for (const [slug, seletor] of [
+      ["pilhas-e-filas-em-uso", ".grupo"],
+      ["tads-que-cuidam-de-memoria", ".grupo"],
+      ["hashing-que-cresce", ".fileira"],
+    ] as const)
+      expect(paginaDe(slug), slug).toMatch(new RegExp(`const partes = .*, \\${seletor}"\\)`));
+  });
+
   it("cena sem conta nenhuma não deixa o título do quadro sozinho na tela", () => {
     let vazias = 0;
     for (const d of lab.demonstracoes) {
