@@ -6,7 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { escapar, paraHtml, slugDe, textoDe } from "./markdown-guia.mjs";
+import { escapar, paraHtml, semMarca, slugDe, textoDe } from "./markdown-guia.mjs";
 import { dataBr, pagina, plural, tempo } from "./pagina-learntech.mjs";
 
 export const BASE = "/biblioteca";
@@ -14,7 +14,6 @@ const ORIGEM = "content/learn-tech/biblioteca/";
 const PALAVRAS_POR_MINUTO = 200;
 const EXERCICIO = /^\d+\. /;
 const ESTILO = '    <link rel="stylesheet" href="/trilha/biblioteca.css" />\n';
-const semMarca = (s) => s.replace(/[`*]/g, "");
 
 /* Lê um texto: o "# " vira o título da página, "## " vira h2 e "### ", h3. */
 export function montarTexto(meta, md) {

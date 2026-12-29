@@ -36,6 +36,7 @@ const doMarkdown = (md: string) =>
             .replace(/^<\/?details>$/gm, "")
             .replace(/<summary>.*<\/summary>/g, "")
             .replace(/^\s*\d+\.\s/gm, " ")
+            .replace(/\]\{(en|fr)\}/g, "]")
             .replace(/\]\((https:|tel:|#|\/)[^)]*\)/g, "]"),
         ),
   );
