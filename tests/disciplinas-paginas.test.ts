@@ -300,7 +300,7 @@ describe("Disciplinas em páginas", () => {
 
   it("os endereços do sitemap são os das páginas, e o convite leva a cada disciplina", () => {
     const enderecos = enderecosDasDisciplinas(l);
-    expect(enderecos).toHaveLength(386);
+    expect(enderecos).toHaveLength(397);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
@@ -317,6 +317,7 @@ describe("Disciplinas em páginas", () => {
       { nome: "Algoritmos e Complexidade", capitulos: 10, exercicios: 90 },
       { nome: "Análise de Dados", capitulos: 9, exercicios: 81 },
       { nome: "Arquitetura de Computadores", capitulos: 7, exercicios: 63 },
+      { nome: "Circuitos Digitais", capitulos: 10, exercicios: 80 },
       { nome: "DOS, UNIX e Linux", capitulos: 1, exercicios: 8 },
       { nome: "Introdução ao Linux", capitulos: 4, exercicios: 32 },
       { nome: "Introdução à Ciência da Computação", capitulos: 6, exercicios: 48 },

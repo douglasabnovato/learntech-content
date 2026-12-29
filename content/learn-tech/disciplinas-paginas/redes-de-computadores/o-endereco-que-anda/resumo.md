@@ -62,7 +62,7 @@ Trocar assim que a outra passar na frente parece óbvio. Veja a força do sinal 
 | sem margem | A | A | A | B | B | A | B | A | B | B |
 | margem de 2 | A | A | A | A | A | A | A | A | B | B |
 
-Sem margem, são **5** trocas para andar um quarteirão. Exigindo que a outra seja melhor por **mais de 2**, é uma só. O preço está nas medidas 4, 5 e 7: ficou na antena pior por um tempo. É o mesmo remédio do termostato, que só liga de novo quando a diferença é clara.
+Sem margem, são **5** trocas para andar um quarteirão. Exigindo que a outra seja melhor por **mais de 2**, é uma só. O preço está nas medidas 4, 5 e 7: ficou na antena pior por um tempo. É o mesmo remédio do termostato, que só liga de novo quando a diferença é clara. As duas marcas estão em [Um botão só](/disciplinas/circuitos-digitais/um-botao-so).
 
 Há [duas maneiras de trocar](https://en.wikipedia.org/wiki/Handover):
 

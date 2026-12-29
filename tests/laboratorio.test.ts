@@ -5870,3 +5870,130 @@ describe("Segurança da Informação", () => {
     expect(["uma", "duas", "reserva"].map((c) => fim("e-se-parar-tudo", c, 1))).toEqual(["2", "1", "1"]);
   });
 });
+
+describe("Circuitos Digitais", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const fim = (slug: string, nome: string, qual = 0) => saidas(slug, nome, qual).at(-1)!;
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Circuitos Digitais")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são dez demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantas = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantas++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantas).toBeGreaterThan(150);
+  });
+
+  it("quatro grupos cobrem os oito casos, e o maior fica de fora", () => {
+    const d = "quando-o-desenho-engana";
+    expect([fim(d, "sobra"), fim(d, "sobra", 1)]).toEqual(["8 de 8", "4"]);
+    const escolhidos = passos(d, "sobra").at(-1)!.fileiras[1]!.itens;
+    expect(escolhidos.filter((i) => !i.estado).map((i) => i.nome)).toEqual(["BD"]);
+    expect(saidas(d, "empate")).toEqual(["0 de 6", "0 de 6", "6 de 6", "6 de 6"]);
+    expect(fim(d, "nao", 1)).toBe("16 de 16");
+  });
+
+  it("um bit virado se conserta, e dois viram três", () => {
+    const d = "o-bit-que-denuncia";
+    expect(nomes(passos(d, "um")[0]!).join("")).toBe("0110011");
+    expect(nomes(passos(d, "um")[1]!).join("")).toBe("0110111");
+    expect(nomes(passos(d, "um").at(-1)!).join("")).toBe("0110011");
+    expect([fim(d, "um"), fim(d, "um", 1)]).toEqual(["c1 e c4", "0"]);
+    expect([fim(d, "dois"), fim(d, "dois", 1)]).toEqual(["c1 e c2", "3"]);
+    expect(saidas(d, "paridade", 1)).toEqual(["aceito", "houve erro", "aceito"]);
+    expect(saidas(d, "gray")).toEqual(["3", "1"]);
+  });
+
+  it("a tabela nos fios responde, e o zero só vale com o fio válido", () => {
+    const d = "uma-torneira-para-muitos-canos";
+    expect(nomes(passos(d, "oito")[0]!, 1).join("")).toBe("00010111");
+    expect(saidas(d, "quatro", 1)).toEqual(["quieto", "quieto", "toca", "toca"]);
+    expect(saidas(d, "exatos", 1)).toEqual(["toca", "quieto", "toca"]);
+    expect(saidas(d, "pressa").map((n, i) => `${n}/${saidas(d, "pressa", 1)[i]}`)).toEqual(["2/1", "3/1", "0/1", "0/0"]);
+  });
+
+  it("a saída pisca só no passo 2, e a soma passa por sete respostas antes do 16", () => {
+    const d = "o-circuito-leva-tempo";
+    expect(saidas(d, "pisca")).toEqual(["1", "1", "1", "0", "1"]);
+    expect(saidas(d, "conserto")).toEqual(["1", "1", "1", "1", "1"]);
+    expect(fim(d, "conserto", 1)).toBe("não");
+    expect(saidas(d, "soma").join(" ")).toBe("15 15 14 12 12 8 8 0 16");
+    expect(passos(d, "volts").map((f) => f.fileiras[0]!.itens.map((i) => i.detalhe))).toEqual([
+      ["lê 0", "lê 0"],
+      ["lê 1", "não garante"],
+      ["não garante", "lê 0"],
+      ["lê 1", "lê 1"],
+    ]);
+  });
+
+  it("a trava segue o dado, o flip-flop só olha na subida, e o JK corre", () => {
+    const d = "na-hora-certa";
+    expect(saidas(d, "sinal").join("")).toBe("01000011");
+    expect(saidas(d, "sinal", 1).join("")).toBe("01111000");
+    expect(nomes(passos(d, "corrida").at(-1)!).join("")).toBe("010101");
+    expect(saidas(d, "sr")).toEqual(["1", "1", "0", "0", "não se sabe"]);
+  });
+
+  it("os contadores em fila mostram os números falsos, e a letra que chega é A", () => {
+    const d = "contar-e-deslocar";
+    expect(nomes(passos(d, "sobe").at(-1)!, 1).join(" ")).toBe("7 6 4 0 8");
+    expect(nomes(passos(d, "desce").at(-1)!, 1).join(" ")).toBe("8 9 11 15 7");
+    expect(saidas(d, "carga").join(" ")).toBe("3 4 5 6 7 3");
+    expect(nomes(passos(d, "serial").at(-1)!).join("")).toBe("0100000101");
+    expect(fim(d, "serial", 1)).toBe("A");
+  });
+
+  it("chegar ganha do botão, e um aperto segurado conta um só", () => {
+    const d = "um-botao-so";
+    const onde = passos(d, "caminho").map((f) => f.fileiras[1]!.itens.find((i) => i.estado === "atual")!.nome);
+    expect(onde).toEqual(["fechada", "abrindo", "aberta", "fechando", "abrindo", "aberta"]);
+    expect([fim(d, "segurado"), fim(d, "segurado", 1)]).toEqual(["3", "1"]);
+    expect([fim(d, "ruido"), fim(d, "ruido", 1)]).toEqual(["3", "1"]);
+    expect(
+      passos(d, "ruido")
+        .map((p) => nomes(p, 1)[1])
+        .join(""),
+    ).toBe("00011100");
+  });
+
+  it("o portão cabe em F1E0, e só a troca simultânea troca", () => {
+    const d = "descrever-em-vez-de-desenhar";
+    expect(fim(d, "numero")).toBe("F1E0");
+    const lugares = nomes(passos(d, "portao")[0]!, 1).map(Number);
+    expect(lugares.reduce((s, b, i) => s + b * 2 ** i, 0)).toBe(0xf1e0);
+    expect(saidas(d, "portao", 2).slice(1)).toEqual(["abrindo", "aberta", "fechando", "fechada"]);
+    expect(saidas(d, "troca")).toEqual(["ainda não", "sim", "não: ficaram iguais", "não: ficaram iguais"]);
+    expect([fim(d, "trava"), fim(d, "trava", 1)]).toEqual(["0", "1"]);
+  });
+
+  it("o placar mostra 9 quando entra 12, e as duas contas chegam a 1 e 3", () => {
+    const d = "pecas-que-ja-vem-prontas";
+    expect(saidas(d, "placar", 1)).toEqual(["7", "2", "8", "9"]);
+    expect(fim(d, "soma")).toBe("13");
+    expect(nomes(passos(d, "converte").at(-1)!, 1)).toEqual(["0001", "0011"]);
+    expect(fim(d, "maior")).toBe("o primeiro");
+    for (const [i, f] of passos(d, "maior").slice(0, 2).entries())
+      expect(f.texto).toMatch(i ? /1 e 1\.$/ : /^0110 contra 0101\. .*0 e 0\.$/);
+  });
+
+  it("gravar não traz o 1 de volta, e apagar leva o bloco", () => {
+    const d = "onde-os-bits-dormem";
+    expect(saidas(d, "porcima")).toEqual(["11111111", "11111111", "11110000", "10100000", "10100000", "11111111", "11110000"]);
+    expect(nomes(passos(d, "porcima").at(-1)!)[1]).toBe("11111111");
+    expect([fim(d, "outrolugar"), fim(d, "outrolugar", 1)]).toEqual(["nenhuma", "3"]);
+    expect(fim(d, "esquece", 1)).toBe("1 de 2");
+    expect([fim(d, "chips"), fim(d, "chips", 1)]).toEqual(["8", "2"]);
+  });
+});

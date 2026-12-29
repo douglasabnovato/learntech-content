@@ -532,6 +532,64 @@
       ]
     },
     {
+      "slug": "circuitos-digitais",
+      "nome": "Circuitos Digitais",
+      "resumo": "Das portas às máquinas que lembram: encurtar, consertar, escolher, esperar, contar, descrever e guardar bits.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Circuitos Digitais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quando-o-desenho-engana",
+          "nome": "Quando o desenho engana",
+          "resumo": "O maior grupo do mapa pode não servir para nada. Um método em lista acha todos os grupos e fica só com os necessários."
+        },
+        {
+          "slug": "o-bit-que-denuncia",
+          "nome": "O bit que denuncia",
+          "resumo": "Um bit a mais percebe o erro. Três, bem colocados, dizem onde ele está e deixam consertar."
+        },
+        {
+          "slug": "uma-torneira-para-muitos-canos",
+          "nome": "Uma torneira para muitos canos",
+          "resumo": "Uma peça que só escolhe um fio faz qualquer conta lógica: basta escrever as respostas nos fios."
+        },
+        {
+          "slug": "o-circuito-leva-tempo",
+          "nome": "O circuito leva tempo",
+          "resumo": "A tabela diz 1 antes e 1 depois, e no meio a saída pisca. Quanto esperar, o que aparece no caminho e o que é 1 em volts."
+        },
+        {
+          "slug": "na-hora-certa",
+          "nome": "Na hora certa",
+          "resumo": "A trava olha enquanto a porta está aberta; o flip-flop, só no instante da subida. Essa diferença evita a corrida."
+        },
+        {
+          "slug": "contar-e-deslocar",
+          "nome": "Contar e deslocar",
+          "resumo": "Dividir um ritmo e contar são o mesmo circuito. Passar o bit ao vizinho leva um byte por um fio só."
+        },
+        {
+          "slug": "um-botao-so",
+          "nome": "Um botão só",
+          "resumo": "O mesmo botão abre, para e fecha, porque o portão sabe em que ponto da história está. Dos estados às portas."
+        },
+        {
+          "slug": "descrever-em-vez-de-desenhar",
+          "nome": "Descrever em vez de desenhar",
+          "resumo": "Uma memória pequena faz o papel de qualquer porta. Com milhares delas, o chip vira o circuito que você descrever."
+        },
+        {
+          "slug": "pecas-que-ja-vem-prontas",
+          "nome": "Peças que já vêm prontas",
+          "resumo": "Comparar, somar em decimal, acender o placar e dividir um fio. O que há dentro de cada peça e o que não pode entrar nela."
+        },
+        {
+          "slug": "onde-os-bits-dormem",
+          "nome": "Onde os bits dormem",
+          "resumo": "Uma memória esquece sem luz, outra esquece até ligada, e a terceira só apaga em blocos. Como cada uma guarda um bit."
+        }
+      ]
+    },
+    {
       "slug": "dos-unix-e-linux",
       "nome": "DOS, UNIX e Linux",
       "resumo": "De onde vieram três famílias de sistemas, o que ficou delas no seu computador e a ideia de ligar programas pequenos no terminal.",
