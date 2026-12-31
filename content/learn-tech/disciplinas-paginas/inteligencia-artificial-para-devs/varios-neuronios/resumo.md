@@ -7,7 +7,7 @@ Um neurônio traça uma reta. Dois traçam duas. E um terceiro, que olha só par
 ## A ideia central: a culpa volta pelo caminho
 Uma rede tem **camadas**: a entrada, uma ou mais **ocultas** e a saída. A conta vai da entrada para a saída. Depois, compara-se o que saiu com o certo, e isso dá um número, o **erro**.
 
-Para cada peso, a pergunta é: se eu aumentar este peso um tiquinho, o erro sobe ou desce, e quanto? Para um peso só, essa resposta se chama **derivada**. A lista de todas elas é o **gradiente**. Com ele:
+Para cada peso, a pergunta é: se eu aumentar este peso um tiquinho, o erro sobe ou desce, e quanto? Para um peso só, essa resposta se chama **derivada**, e é assunto de [Cálculo I](/disciplinas/calculo-1/a-velocidade-de-agora). A lista de todas elas é o **gradiente**. Com ele:
 
 - todo peso dá um passo pequeno **contra** o gradiente: é a **descida do gradiente**;
 - para calcular o gradiente de todos de uma vez, começa-se pela saída e volta-se, camada por camada, repartindo a culpa: é a **retropropagação** (*backpropagation*).

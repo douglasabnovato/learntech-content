@@ -2,7 +2,7 @@
 
 O lado de um quadrado é sorteado entre 0 e 1, por igual. A área também fica entre 0 e 1. Também é por igual? Não: metade das áreas fica abaixo de 1/4. Passar o acaso por uma conta muda a sua forma.
 
-**Antes de começar:** média e balanço, dos capítulos [4](/disciplinas/probabilidade/quanto-da-em-media) e [5](/disciplinas/probabilidade/quanto-isso-balanca), e densidade, do [capítulo 7](/disciplinas/probabilidade/o-onibus-que-nunca-chega). Nas contas, entram derivadas, de um primeiro curso de Cálculo.
+**Antes de começar:** média e balanço, dos capítulos [4](/disciplinas/probabilidade/quanto-da-em-media) e [5](/disciplinas/probabilidade/quanto-isso-balanca), e densidade, do [capítulo 7](/disciplinas/probabilidade/o-onibus-que-nunca-chega). Nas contas, entram derivadas, de [Cálculo I](/disciplinas/calculo-1/as-regras-do-jogo).
 
 ## A ideia central: siga os casos, e não a curva
 Se Y = g(X), a chance de Y cair num lugar é a chance de X cair **onde g leva até lá**. Traduza a pergunta sobre Y numa pergunta sobre X.

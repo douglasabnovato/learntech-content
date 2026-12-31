@@ -2241,6 +2241,74 @@
       ]
     },
     {
+      "slug": "calculo-1",
+      "nome": "Cálculo I",
+      "resumo": "Medir o que muda: distância, limite, derivada, o melhor ponto, a reta que aproxima e a curva que imita outra.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Cálculo I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "distancia-nao-tem-sinal",
+          "nome": "Distância não tem sinal",
+          "resumo": "Tolerância de uma peça, desigualdades e domínio: o módulo é uma distância, e quase tudo em Cálculo se escreve com ele."
+        },
+        {
+          "slug": "perto-nao-e-igual",
+          "nome": "Perto não é igual",
+          "resumo": "Um ponto não responde, mas os vizinhos respondem: limite, os dois lados, muito longe, e a tabela que engana."
+        },
+        {
+          "slug": "sem-tirar-o-lapis",
+          "nome": "Sem tirar o lápis",
+          "resumo": "A subida e a descida da serra se cruzam sempre: continuidade, três jeitos de quebrar, e a caça ao zero pela metade."
+        },
+        {
+          "slug": "a-velocidade-de-agora",
+          "nome": "A velocidade de agora",
+          "resumo": "O radar não quer a média: a derivada é a inclinação que sobra quando os dois pontos se juntam."
+        },
+        {
+          "slug": "as-regras-do-jogo",
+          "nome": "As regras do jogo",
+          "resumo": "Um punhado de derivadas e quatro encaixes: soma, produto, quociente e cadeia, e como a máquina deriva sozinha."
+        },
+        {
+          "slug": "uma-coisa-puxa-a-outra",
+          "nome": "Uma coisa puxa a outra",
+          "resumo": "Uma barra cresce e a diagonal vai atrás: derive a ligação entre as duas medidas, e uma velocidade entrega a outra."
+        },
+        {
+          "slug": "o-melhor-ponto",
+          "nome": "O melhor ponto",
+          "resumo": "A velocidade que gasta menos, o preço de maior lucro e as pontas esquecidas: máximos, mínimos e o desenho da curva."
+        },
+        {
+          "slug": "a-reta-que-faz-conta-de-cabeca",
+          "nome": "A reta que faz conta de cabeça",
+          "resumo": "A raiz de 16,4 sem calculadora: a tangente como aproximação, o erro que se espalha, quem cresce mais e quando algo dobra."
+        },
+        {
+          "slug": "toda-funcao-tem-volta",
+          "nome": "Toda função tem volta?",
+          "resumo": "Do CPF se chega à pessoa; do mês de aniversário, não. Injetora, inversa, os arcos e o cosseno hiperbólico."
+        },
+        {
+          "slug": "espremer-entre-dois",
+          "nome": "Espremer entre dois",
+          "resumo": "Preso entre duas funções que vão ao mesmo lugar: o confronto, os dois limites famosos, as assíntotas e o resto da tabela."
+        },
+        {
+          "slug": "por-que-vale",
+          "nome": "Por que vale",
+          "resumo": "Uma escada de provas: do limite único a Rolle, ao valor médio e à frase que todos acham óbvia."
+        },
+        {
+          "slug": "a-curva-que-imita-a-outra",
+          "nome": "A curva que imita a outra",
+          "resumo": "Um processador soma e multiplica, e mesmo assim sabe o seno: a fórmula de Taylor, o erro garantido e onde ela falha."
+        }
+      ]
+    },
+    {
       "slug": "teoria-dos-numeros",
       "nome": "Teoria dos Números",
       "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",

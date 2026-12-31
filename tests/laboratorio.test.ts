@@ -7840,3 +7840,144 @@ describe("Inteligência Computacional", () => {
     expect(saidas(d, "etapas")).toEqual(["…", "27 h", "23 h", "22 h"]);
   });
 });
+
+describe("Cálculo I", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+    desenho: { ligacoes: { estado: string }[] } | null;
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const detalhes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.detalhe);
+  const com = (estado: string, f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.filter((i) => i.estado === estado).map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Cálculo I")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são doze demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(12);
+    let quantos = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantos++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantos).toBeGreaterThan(150);
+  });
+
+  it("a folga passa duas peças, o quadro marca só o trecho do meio, e virar o sinal acerta tudo", () => {
+    const d = "distancia-nao-tem-sinal";
+    expect(com("pronto", passos(d, "folga").at(-1)!)).toEqual(["50,1", "49,8"]);
+    expect(nomes(passos(d, "quadro").at(-1)!, 2)).toEqual(["+", "−", "+"]);
+    expect(saidas(d, "virar")).toEqual(["…", "…", "1 de 6", "6 de 6"]);
+    expect(com("pronto", passos(d, "pedacos").at(-1)!)).toEqual(["−1", "0", "6", "7"]);
+  });
+
+  it("os dois lados vão a 4, a cópia vai a 3 reais, e a tabela mente no fim", () => {
+    const d = "perto-nao-e-igual";
+    const fim = passos(d, "buraco").at(-1)!;
+    expect([detalhes(fim), detalhes(fim, 1)]).toEqual([
+      ["dá 3,9", "dá 3,99", "dá 3,999"],
+      ["dá 4,1", "dá 4,01", "dá 4,001"],
+    ]);
+    expect(saidas(d, "lados").at(-1)).toBe("não existe");
+    expect(detalhes(passos(d, "longe").at(-1)!)).toEqual(["103", "13", "4", "3,1", "3,01"]);
+    expect(detalhes(passos(d, "mentira").at(-1)!)).toEqual(["11,0000", "10,0001", "0"]);
+  });
+
+  it("cinco cortes chegam perto de 1,516, e a diferença da serra troca de sinal", () => {
+    const d = "sem-tirar-o-lapis";
+    expect(nomes(passos(d, "metades").at(-1)!)).toEqual(["1,5", "1,5313"]);
+    expect(saidas(d, "metades").slice(0, 6)).toEqual(["1", "0,5", "0,25", "0,125", "0,0625", "0,0313"]);
+    const serra = detalhes(passos(d, "serra").at(-1)!);
+    expect([serra[0], serra[3], serra[4], serra[6]]).toEqual(["−1.200", "−150", "300", "1.200"]);
+    expect([saidas(d, "faixas").at(-1), saidas(d, "faixas", 1).at(-1)]).toEqual(["0,20", "100,20"]);
+    expect(saidas(d, "furada").at(-1)).toBe("não");
+  });
+
+  it("a média do download vai a 24, o bico discorda, e a pessoa 51 traz 50 duplas", () => {
+    const d = "a-velocidade-de-agora";
+    expect(detalhes(passos(d, "download").at(-1)!)).toEqual(["27", "25,5", "24,3", "24,03"]);
+    const bico = passos(d, "bico").at(-1)!;
+    expect([detalhes(bico)[2], detalhes(bico, 1)[2]]).toEqual(["−1", "1"]);
+    expect([saidas(d, "pessoa").at(-1), saidas(d, "pessoa", 1).at(-1)]).toEqual(["49,5", "50"]);
+  });
+
+  it("as tiras vão a 6, a roda gira 6, e o par acaba em 256 e 1.536", () => {
+    const d = "as-regras-do-jogo";
+    expect(saidas(d, "tiras").slice(-2)).toEqual(["6,1", "6,001"]);
+    expect(nomes(passos(d, "engrenagens").at(-1)!)).toEqual(["pedal", "engrenagem", "roda"]);
+    expect(detalhes(passos(d, "engrenagens").at(-1)!)).toEqual(["5", "15", "30"]);
+    expect(detalhes(passos(d, "pares").at(-1)!).at(-1)).toBe("256 e 1.536");
+    expect(com("pronto", passos(d, "conferir").at(-1)!)).toEqual(["4x³ · cos(x⁴)"]);
+  });
+
+  it("a diagonal cresce cada vez mais depressa, e a reta encosta com −3/8 e 2/3", () => {
+    const d = "uma-coisa-puxa-a-outra";
+    expect(detalhes(passos(d, "barra").at(-1)!)).toEqual(["0 px/s", "1,8 px/s", "2,77 px/s", "2,94 px/s"]);
+    expect(saidas(d, "barra").slice(1)).toEqual(["40 px", "50 px", "104 px", "202 px"]);
+    expect(saidas(d, "circulo").slice(-2)).toEqual(["−3/8", "2/3"]);
+    expect(detalhes(passos(d, "freada").at(-1)!)).toEqual(["4,125", "4,0125", "4,0012"]);
+  });
+
+  it("a melhor velocidade custa 3,20, a ponta ganha do topo, e o lucro pede 30 reais", () => {
+    const d = "o-melhor-ponto";
+    expect(detalhes(passos(d, "van").at(-1)!)).toEqual(["4", "3,33", "3,2", "3,28", "3,71"]);
+    expect(com("pronto", passos(d, "curva").at(-1)!)).toEqual(["7"]);
+    const precos = passos(d, "precos").at(-1)!;
+    expect([com("pronto", precos), com("pronto", precos, 1)]).toEqual([["25 reais"], ["30 reais"]]);
+    expect(saidas(d, "descanso")).toEqual(["…", "um fundo", "…", "nada"]);
+  });
+
+  it("a reta erra mais longe, o expoente multiplica o erro, e a exponencial ganha", () => {
+    const d = "a-reta-que-faz-conta-de-cabeca";
+    const raiz = passos(d, "raiz").at(-1)!;
+    expect([detalhes(raiz), detalhes(raiz, 1)]).toEqual([
+      ["4,05", "4,5", "6,5"],
+      ["0,0003", "0,0279", "0,5"],
+    ]);
+    expect(detalhes(passos(d, "erro").at(-1)!)).toEqual(["+1%", "+2,01%", "+3,03%"]);
+    expect(detalhes(passos(d, "corrida").at(-1)!)).toEqual(["4,6", "100", "10.000", "44 algarismos"]);
+    expect(detalhes(passos(d, "lhopital").at(-1)!)).toEqual(["0/0", "2/2"]);
+  });
+
+  it("o mês tem dois donos, o recorte tira três entradas, e o arco-seno devolve 0,1416", () => {
+    const d = "toda-funcao-tem-volta";
+    expect(com("marcado", passos(d, "donos").at(-1)!)).toEqual(["março"]);
+    expect(com("nada", passos(d, "recorte").at(-1)!)).toEqual(["−3", "−2", "−1"]);
+    expect(nomes(passos(d, "desfazer").at(-1)!, 1)).toEqual(["18", "12", "4"]);
+    expect(nomes(passos(d, "arco").at(-1)!)).toEqual(["3", "0,1411", "0,1416"]);
+  });
+
+  it("a função presa vai a 0, os juros param em 2,7183, e a curva vai a 2", () => {
+    const d = "espremer-entre-dois";
+    expect(detalhes(passos(d, "confronto").at(-1)!)).toEqual(
+      [0.5, 0.1, 0.01, 0.001].map((x) => (x * x * Math.cos(5 / x)).toLocaleString("pt-BR", { maximumFractionDigits: 7 }).replace("-", "−")),
+    );
+    expect(detalhes(passos(d, "juros").at(-1)!)).toEqual(["2", "2,25", "2,5937", "2,7048", "2,7169", "2,7183"]);
+    const retas = passos(d, "assintotas").at(-1)!;
+    expect([detalhes(retas), detalhes(retas, 1)]).toEqual([
+      ["2,030303", "2,0003", "2,000003"],
+      ["16", "151", "1.501"],
+    ]);
+  });
+
+  it("a escada tem cinco degraus, Rolle dá 2, e o valor médio, 1,73", () => {
+    const d = "por-que-vale";
+    expect(passos(d, "escada").map((f) => nomes(f).length)).toEqual([1, 2, 3, 4, 5]);
+    expect(com("pronto", passos(d, "rolle").at(-1)!)).toEqual(["2"]);
+    expect(com("pronto", passos(d, "medio").at(-1)!)).toEqual(["1,73"]);
+    expect(com("marcado", passos(d, "condicao").at(-1)!)).toEqual(["com derivada"]);
+  });
+
+  it("o grau 5 acerta em 0,5, a soma vai ao número e, e longe a imitação piora", () => {
+    const d = "a-curva-que-imita-a-outra";
+    expect(detalhes(passos(d, "seno").at(-1)!)).toEqual(["0,5", "0,4792", "0,4794"]);
+    expect(saidas(d, "euler")).toEqual(["…", "0,7183", "0,2183", "0,0516", "0,0099", "0,0016"]);
+    expect(detalhes(passos(d, "piora").at(-1)!, 1)).toEqual(["2", "0", "2,667", "−1,333", "−19,314"]);
+    expect(saidas(d, "voltas").at(-1)).toBe(saidas(d, "voltas", 1).at(-1));
+  });
+});
