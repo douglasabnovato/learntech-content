@@ -407,7 +407,8 @@ export function lerIgualdades(linhaCrua: string) {
           /* Dois inteiros já foram comparados algarismo por algarismo. */
           if (x.i !== undefined && y.i !== undefined && sinal.tipo === "=" && f === 1) return false;
           const [quanto, margem] = [Math.abs(x.x * f - y.x), exata ? 0 : Math.max(folga(b), folga(a))];
-          const poeira = 1e-9 * Math.max(1, Math.abs(y.x));
+          /* A poeira do cálculo não pode ser maior que a última casa escrita: 0,30000000000000014 não é 0.1 + 0.2. */
+          const poeira = Math.min(1e-9 * Math.max(1, Math.abs(y.x)), Math.max(folga(b), folga(a)) / 100 || Infinity);
           /* Bem no meio, arredonda-se para cima: 2,5 vira 3, e não 2. */
           if (margem > poeira && Math.abs(quanto - margem) <= poeira) return Math.abs(y.x) > Math.abs(x.x * f) || folga(a) === margem;
           return quanto <= margem + poeira;

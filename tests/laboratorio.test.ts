@@ -8122,3 +8122,178 @@ describe("Cálculo II", () => {
     expect(saidas(fim(d, "disco"))).toEqual(["−1", "8"]);
   });
 });
+
+describe("Cálculo Numérico", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+    desenho: { ligacoes: { estado: string }[]; descricao: string } | null;
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const fim = (slug: string, nome: string) => passos(slug, nome).at(-1)!;
+  const saidas = (f: Foto) => f.saida.map((s) => s.valor);
+  const detalhes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.detalhe);
+  const com = (estado: string, f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.filter((i) => i.estado === estado).map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Cálculo Numérico")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+  /* Todo número com vírgula dito no texto de um passo tem de estar na tela daquele passo. */
+  const naTela = (f: Foto, codigo: string[]) =>
+    [...codigo, ...f.fileiras.flatMap((x) => [x.nome, ...x.itens.flatMap((i) => [i.nome, i.detalhe])]), ...saidas(f)].join(" ");
+
+  it("são dez demonstrações, o texto cabe no celular, e os números ditos estão na tela", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantos = 0;
+    const soltos: string[] = [];
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas) {
+        const { codigo } = motorDe(slug).rodar(cena) as unknown as { codigo: string[] };
+        for (const f of passos(slug, cena)) {
+          quantos++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+          for (const [n] of f.texto.matchAll(/\d+,\d+/g)) if (!naTela(f, codigo).includes(n)) soltos.push(`${cena}: ${n}`);
+        }
+      }
+    expect(quantos).toBeGreaterThan(160);
+    expect(soltos).toEqual([]);
+  });
+
+  it("dez vezes 0,1 não dá 1, a base 2 não acaba, e a ordem muda a soma", () => {
+    const d = "o-computador-arredonda";
+    expect([detalhes(fim(d, "dez")), saidas(fim(d, "dez"))]).toEqual([
+      ["0,30000000000000004", "0,7999999999999999", "0,9999999999999999"],
+      ["não", "sim"],
+    ]);
+    expect(detalhes(fim(d, "base"))).toEqual(["0,2", "0,4", "0,8", "1,6", "1,2", "0,4"]);
+    expect(saidas(fim(d, "base"))).toEqual(["0,000110…"]);
+    expect([detalhes(fim(d, "ordem")), detalhes(fim(d, "ordem"), 1)]).toEqual([
+      ["100", "100"],
+      ["0,8", "101"],
+    ]);
+    expect(detalhes(fim(d, "limites"))).toEqual(["9.990", "0,00001", "não cabe", "0"]);
+  });
+
+  it("a carga erra 133%, o produto salva a raiz, e um sopro leva a (2; 0)", () => {
+    const d = "quanto-erro-cabe-na-conta";
+    expect(saidas(fim(d, "balanca"))).toEqual(["0,05%", "133%"]);
+    expect([detalhes(fim(d, "raizes")), detalhes(fim(d, "raizes"), 1)]).toEqual([
+      ["100", "100"],
+      ["0", "0,01"],
+    ]);
+    expect([detalhes(fim(d, "soma")), detalhes(fim(d, "soma"), 1), saidas(fim(d, "soma"))]).toEqual([
+      ["1.859.624", "21.277.210", "4.442"],
+      ["6,1", "2,1"],
+      ["2,1"],
+    ]);
+    expect(detalhes(fim(d, "retas"))).toEqual(["(1; 1)", "(2; 0)"]);
+  });
+
+  it("quatro termos bastam perto do zero, Horner dá 5, e o melhor passo é o do meio", () => {
+    const d = "trocar-a-funcao-por-um-polinomio";
+    expect([detalhes(fim(d, "seno")), saidas(fim(d, "seno"))]).toEqual([
+      ["1", "0,83333", "0,84167", "0,84147"],
+      ["0,84147", "−30,16"],
+    ]);
+    expect([detalhes(fim(d, "horner")), saidas(fim(d, "horner"))]).toEqual([
+      ["2", "0", "2", "5"],
+      ["3", "6"],
+    ]);
+    expect([detalhes(fim(d, "metades")).at(-1), detalhes(fim(d, "metades"), 1)[1], saidas(fim(d, "metades"))[0]]).toEqual([
+      "−0,625",
+      "2,1 × 10⁻⁹",
+      "2,1 × 10⁻⁹",
+    ]);
+    expect(detalhes(fim(d, "passo"))).toEqual(["1,4 × 10⁻²", "1,4 × 10⁻⁴", "6,6 × 10⁻⁹", "4,3 × 10⁻⁴", "2,7"]);
+    expect(com("pronto", fim(d, "passo"))).toEqual(["10⁻⁸"]);
+  });
+
+  it("os cortes fecham em 1,52, uma ponta fica presa, e f pequena engana", () => {
+    const d = "cercar-a-raiz";
+    expect(fim(d, "meio").fileiras[0]!.itens.map((i) => i.nome)).toEqual(["1,5", "1,75", "1,625", "1,5625", "1,53125"]);
+    expect([detalhes(fim(d, "falsa")), saidas(fim(d, "falsa"))]).toEqual([
+      ["1,33333", "1,46269", "1,50402", "1,51633", "1,51992"],
+      ["0,0015", "0,0099"],
+    ]);
+    expect([com("marcado", fim(d, "engana")), saidas(fim(d, "engana"))]).toEqual([["x = 0,1"], ["0,1"]]);
+    expect([detalhes(fim(d, "encosta")), saidas(fim(d, "encosta"))]).toEqual([["1", "0", "1"], ["não começa"]]);
+  });
+
+  it("só um jeito serve, a tangente chega em quatro passos, e o vai e vem é avisado", () => {
+    const d = "saltar-ate-a-raiz";
+    expect([detalhes(fim(d, "fixo")), detalhes(fim(d, "fixo"), 1)]).toEqual([
+      ["1,51829", "1,52094", "1,52132"],
+      ["1,38", "0,6", "−1,78"],
+    ]);
+    expect(detalhes(fim(d, "tangente")).at(-1)).toBe("1,5213797");
+    const corrida = passos(d, "corrida");
+    const chegou = (i: number) => corrida[i]!.fileiras.filter((x) => x.itens[1]!.detalhe === "7 ou mais").map((x) => x.nome);
+    expect([chegou(2), chegou(3), chegou(5)]).toEqual([[], ["Newton"], ["Secante", "Newton"]]);
+    expect([detalhes(fim(d, "roda")), saidas(fim(d, "roda"))]).toEqual([["0", "2", "0", "2", "0"], ["não chegou"]]);
+  });
+
+  it("o pivô pequeno responde (0, 1), a troca conserta, e L e U servem duas vezes", () => {
+    const d = "eliminar-sem-se-queimar";
+    expect([saidas(fim(d, "queima")), saidas(fim(d, "troca"))]).toEqual([
+      ["1", "0"],
+      ["1", "1"],
+    ]);
+    const x = passos(d, "guardar").filter((f) => f.fileiras[3]!.itens[0]!.detalhe !== "?");
+    expect(x.map((f) => detalhes(f, 3))).toEqual([
+      ["1", "1", "1"],
+      ["1", "2", "3"],
+    ]);
+    expect([detalhes(fim(d, "cholesky")), com("marcado", fim(d, "cholesky"), 1)]).toEqual([["3", "1", "2"], ["raiz de 1 − 4"]]);
+  });
+
+  it("Jacobi e Seidel fecham em 1, 2 e 3, e a ordem das linhas decide", () => {
+    const d = "chutar-e-melhorar";
+    expect([detalhes(fim(d, "jacobi"), 2), detalhes(fim(d, "seidel"), 2)]).toEqual([
+      ["1,065", "2,0906", "3,0708"],
+      ["0,9842", "1,9979", "3,0038"],
+    ]);
+    expect([detalhes(fim(d, "ordem"))[2], detalhes(fim(d, "ordem"), 1)[2]]).toEqual(["(433; −1.727)", "(1,0017; 0,9994)"]);
+    expect([detalhes(fim(d, "criterios")), detalhes(fim(d, "criterios"), 1), saidas(fim(d, "criterios"))]).toEqual([
+      ["0,25", "1,5"],
+      ["0,25", "0,375"],
+      ["Seidel chega"],
+    ]);
+  });
+
+  it("a parábola passa por 2,875, e mudar os pontos de lugar acalma a curva", () => {
+    const d = "a-curva-que-passa-por-todos";
+    expect(saidas(fim(d, "tres"))).toEqual(["2,875"]);
+    expect([0, 1, 2, 3].map((i) => detalhes(fim(d, "tabela"), i))).toEqual([
+      ["1", "3", "2", "4"],
+      ["2", "−1", "2"],
+      ["−1,5", "1,5"],
+      ["1"],
+    ]);
+    expect([detalhes(fim(d, "runge")), detalhes(fim(d, "pontas"))]).toEqual([
+      ["0,43", "1,92", "59,82"],
+      ["0,56", "0,11", "0,02"],
+    ]);
+  });
+
+  it("a média ganha, a parábola erra 0,8, e um ponto errado triplica a subida", () => {
+    const d = "a-curva-que-passa-perto";
+    expect([detalhes(fim(d, "constante")), saidas(fim(d, "constante"))]).toEqual([["29", "29", "26"], ["6"]]);
+    expect(detalhes(fim(d, "grau"))).toEqual(["4,3", "0,8", "0"]);
+    expect(saidas(fim(d, "logaritmo"))).toEqual(["0,717 + 0,394x", "2,05 · exp(0,394x)", "+48%"]);
+    expect([saidas(passos(d, "engano")[1]!), saidas(fim(d, "engano"))]).toEqual([
+      ["6", "36"],
+      ["2", "20"],
+    ]);
+  });
+
+  it("o carro andou 68,5 ou 69,7 metros, e o erro cai por 4 e por 16", () => {
+    const d = "a-area-por-amostras";
+    expect(saidas(fim(d, "carro"))).toEqual(["68,5 m", "69,7 m"]);
+    expect([detalhes(fim(d, "dobrar")), detalhes(fim(d, "dobrar"), 1), saidas(fim(d, "dobrar"))]).toEqual([
+      ["0,035649", "0,00894", "0,002237"],
+      ["0,000579", "0,000037", "0,000002"],
+      ["4", "15,9"],
+    ]);
+    expect(detalhes(fim(d, "gauss"))).toEqual(["1,859141", "1,717896", "1,718281"]);
+    expect([detalhes(fim(d, "sobra"), 1), saidas(fim(d, "sobra"))]).toEqual([["69,7", "25"], ["94,7 m"]]);
+  });
+});

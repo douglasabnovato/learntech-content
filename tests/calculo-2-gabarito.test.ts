@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { derivada, type Funcao, funcao, integral, mesmaDerivada, numero, tabelaDe } from "./calculo";
+import { derivada, falta, type Funcao, funcao, integral, mesmaDerivada, numero, semMarcas, tabelaDe } from "./calculo";
 import { type Caso, br, conferir, exercicio, numeros, programa } from "./gabaritos";
 
 const DISCIPLINA = "calculo-2";
@@ -657,5 +657,155 @@ describe("Gabarito de Cálculo II", () => {
       `no melhor traz ${visitas(100)} visitas`,
       `Dá 80 reais no primeiro e ${100 - 80} no segundo, com ${br(visitas(80), 0)} visitas`,
     );
+  });
+
+  /* Frases em que cada argumento se apoia, na ordem da página. Quem mudar uma delas relê o argumento inteiro e acerta a lista. */
+  const ARGUMENTOS: [capitulo: string, titulo: string, frases: string[]][] = [
+    [
+      INFINITO,
+      "A ideia central: vá até b, e depois empurre b",
+      [
+        "quando o trecho é infinito, ou quando a função foge para o infinito dentro dele",
+        "Calcula-se até um ponto b e se toma o limite",
+        "Se o limite é um número, ela converge. Senão, diverge",
+      ],
+    ],
+    [INFINITO, "Exemplo completo: duas curvas parecidas", ["Ir a zero não basta", "de 1 ao infinito", "converge se, e só se, p > 1."]],
+    [
+      INFINITO,
+      "A fuga no meio",
+      [
+        "dá 2 − 2·raiz(b), e vai a 2",
+        "Perto do zero, a fronteira se inverte",
+        "converge se, e só se, p < 1.",
+        "O 1/x não passa em nenhum dos dois testes",
+        "Quebre em 0. Cada lado diverge",
+        'A resposta é "diverge", e não −2',
+      ],
+    ],
+    [
+      INFINITO,
+      "A corneta",
+      [
+        "volume: π vezes a integral de 1/x²: π",
+        "superfície: 2π vezes a integral de (1/x)·raiz(1 + inclinação²)",
+        "A raiz é sempre pelo menos 1",
+        "a área é maior que 2π vezes a integral de 1/x: infinita",
+      ],
+    ],
+    [
+      INFINITO,
+      "Comparar em vez de calcular",
+      [
+        "exp(−x²) não tem primitiva escrita com as funções comuns",
+        "é positiva e, de 1 em diante, não passa de exp(−x), que converge",
+        "Logo, ela também converge",
+      ],
+    ],
+    [INFINITO, "Passo a passo: imprópria", ["para ter um em cada pedaço", "Um pedaço divergiu? Tudo diverge. Não cancele infinitos"]],
+    [
+      MAPA,
+      "A ideia central: uma superfície, vista por cortes",
+      ["cortes deitados, a uma altura fixa", "Linhas de nível juntas: subida forte. Afastadas: quase plano", "nunca se cruzam"],
+    ],
+    [MAPA, "Exemplo completo: reconhecer pelos cortes", ["fica mais íngreme para fora", "x² + y² = 1 não é um círculo", "É um tubo"]],
+    [
+      MAPA,
+      "Limite: agora há infinitos caminhos",
+      [
+        "O limite só existe se todos concordam",
+        "ache dois que discordam",
+        "pelo eixo x: 0",
+        "pela diagonal y = x: 1.",
+        "Não há limite",
+        "Todas as retas concordarem não basta",
+        "toda reta dá 0. E pela curva y = x³, dá 1/2. Também não há limite",
+        "Para mostrar que existe, é preciso prender a função: algo que valha para todos os caminhos de uma vez",
+      ],
+    ],
+    [
+      PLANO,
+      "A ideia central: diferenciável é parecer plano de perto",
+      [
+        "o erro desse plano some mais depressa que a distância ao ponto",
+        "Se as parciais existem em volta e são contínuas, está garantido",
+        "Ter as duas parciais não basta",
+        "Nos eixos, ela é sempre 0, e as duas parciais dão 0",
+        "pela diagonal ela vale 1. Nem contínua é. As parciais só olham dois caminhos",
+      ],
+    ],
+    [
+      PLANO,
+      "Continuidade e um truque para limites",
+      [
+        "o limite existe, por todos os caminhos, e é igual ao valor",
+        "y² não passa de r², e |y| não passa de r. A função fica entre −5r e 5r. Vai a 0, por qualquer caminho",
+      ],
+    ],
+    [PLANO, "A regra da cadeia, com caminhos", ["a função é diferenciável ali", "Some-os", "(parcial em x)·x' + (parcial em y)·y'"]],
+    [PLANO, "Implícita, com duas e com três letras", ["y' = −F_x ÷ F_y, onde F_y não é zero", "é −F_x ÷ F_z, onde F_z não é zero"]],
+    [PLANO, "Derivar de novo", ["são iguais sempre que são contínuas", "Schwarz"]],
+    [
+      TRILHA,
+      "Existe um melhor?",
+      [
+        "uma função contínua, numa região fechada (com a borda) e limitada",
+        "tem um maior e um menor valor",
+        "sem a borda, a função x não tem maior valor: chega perto de 1, e nunca é",
+        "pontos críticos de dentro, e a borda",
+      ],
+    ],
+    [
+      TRILHA,
+      "A ideia central: na borda, as setas se alinham",
+      [
+        "a trilha encosta na curva de nível de f",
+        "As duas têm a mesma tangente, e os gradientes, perpendiculares a ela, ficam alinhados",
+        "gradiente de f = λ × gradiente de g",
+        "Vale onde o gradiente de g não é zero",
+      ],
+    ],
+    [
+      TRILHA,
+      "Exemplo completo: 60 reais",
+      ["Nas pontas da trilha, sem um dos dois produtos, ela vale 0. Então 150 é mesmo o maior", "se a trilha afrouxar 1"],
+    ],
+    [TRILHA, "Passo a passo: com restrição", ["A região é fechada e limitada? Então há resposta", "São candidatos também"]],
+  ];
+
+  it.each(ARGUMENTOS)("%s, %s: o argumento mantém as frases em que se apoia", (capitulo, titulo, frases) => {
+    const partes = ler(capitulo).split(`\n## ${titulo}\n`);
+    expect(partes).toHaveLength(2);
+    expect(falta(semMarcas(partes[1]!.split("\n## ")[0]!), frases)).toBeUndefined();
+  });
+
+  it("a abertura de Preso na trilha e as respostas que argumentam", () => {
+    const abertura = semMarcas(ler(TRILHA).split("\n## ")[0]!);
+    expect(
+      falta(abertura, ["encosta numa curva de nível sem cruzá-la", "Se cruzasse, bastava andar mais um pouco para subir"]),
+    ).toBeUndefined();
+    const respostas: [string, number, string[]][] = [
+      [INFINITO, 2, ["cresce sem parar: diverge"]],
+      [INFINITO, 4, ["Com b indo a 0, isso cresce sem parar: diverge"]],
+      [INFINITO, 7, ["Diverge: a altura fica entre 0 e 10 metros, e nunca assenta", "Divergir não é só ir ao infinito"]],
+      [MAPA, 4, ["O valor depende da reta: não há limite"]],
+      [MAPA, 8, ["Não: cada ponto do chão, dentro do círculo de raio 3, tem duas alturas"]],
+      [PLANO, 4, ["O de cima não passa de (x² + y²)². A função fica entre 0 e r²", "vai a 0"]],
+      [PLANO, 5, ["Num eixo, 1. No outro, 3. Não existe"]],
+      [PLANO, 7, ["Implica, e o contrário não vale. O plano fica deitado"]],
+      [TRILHA, 6, ["Lagrange em cada lado não a acharia"]],
+      [TRILHA, 8, ["A trilha não atrapalha", "O gradiente de f já era zero ali"]],
+    ];
+    for (const [capitulo, n, frases] of respostas)
+      expect(falta(semMarcas(resposta(capitulo, n)), frases), `${capitulo}, exercício ${n}`).toBeUndefined();
+  });
+
+  it("na forma de bolo, quantas vezes a altura pesa mais que o lado", () => {
+    const texto = semMarcas(ler(PLANO));
+    const [, l, h] = /lado L = (\d+) cm e altura h = (\d+) cm: cabe L²h\. As duas medidas aumentam 0,5/.exec(texto)!.map(Number);
+    const vezes = derivada((x) => l! * l! * x, h!) / derivada((x) => x * x * h!, l!);
+    igual(vezes, Math.round(vezes));
+    const extenso = ["zero", "o mesmo", "o dobro", "o triplo"][Math.round(vezes)];
+    expect(texto).toContain(`cada centímetro de altura pesa ${extenso} de cada centímetro de lado`);
   });
 });
