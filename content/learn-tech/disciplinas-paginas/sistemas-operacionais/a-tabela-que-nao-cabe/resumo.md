@@ -1,6 +1,6 @@
 # A tabela que não cabe
 
-Andar numa tabela por linha ou por coluna muda as viagens à memória: por linha, os números vizinhos vêm juntos, e por coluna quase não se aproveita o que veio. Mas há uma segunda conta escondida, a da **tradução** do endereço. Num caso ela falha duas mil vezes. No outro, **um milhão**.
+Andar numa tabela por linha ou por coluna muda as viagens à memória: por linha, os números vizinhos vêm juntos, e por coluna quase não se aproveita o que veio. As contas estão em [Organização de Computadores, capítulo 6](/disciplinas/organizacao-de-computadores/o-mesmo-laco-mais-faltas). Mas há uma segunda conta escondida, a da **tradução** do endereço. Num caso ela falha duas mil vezes. No outro, **um milhão**.
 
 **Primeira leitura:** [Mais memória do que existe](/disciplinas/sistemas-operacionais-ads/mais-memoria-do-que-existe), com a tabela de páginas e a falta de página. Qual página sai está no [capítulo 5](/disciplinas/sistemas-operacionais/quem-sai-para-o-proximo-entrar). Aqui está o resto do projeto: a tabela, a pressa, o tamanho e a divisão entre os programas.
 
@@ -98,7 +98,7 @@ Se nem assim cabe, reduza a quantidade de programas. É a hiperpaginação, da p
 ## Passo a passo: o programa que ficou lento com mais dados
 1. Meça com metade e com o dobro dos dados. O tempo cresce mais que o dobro?
 2. Há faltas de página no disco? Falta memória.
-3. Não há? Olhe a cache: visite os dados em ordem e guarde junto o que se usa junto.
+3. Não há? Siga o roteiro da cache, em [Organização, capítulo 6](/disciplinas/organizacao-de-computadores/o-mesmo-laco-mais-faltas): visite os dados em ordem e guarde junto o que se usa junto.
 4. Continua? Conte as páginas diferentes que uma volta do laço toca. Passa dos lugares da TLB?
 5. Divida o trabalho em blocos que caibam neles.
 6. Só depois pense em páginas grandes.

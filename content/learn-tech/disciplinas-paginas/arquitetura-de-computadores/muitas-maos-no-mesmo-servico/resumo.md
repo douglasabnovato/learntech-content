@@ -2,7 +2,7 @@
 
 Acabou o campeonato: 240 súmulas para passar a limpo, uma por minuto. Sozinha, Lia leva quatro horas. Chamou onze amigos, e terminaram em menos de uma. Chamou trinta, e **demorou mais**. Alguém tinha de distribuir o papel e juntar o resultado.
 
-**Para quem é.** Quem sabe o que é um processador.
+**Para quem é.** Quem sabe o que é um processador. **Para ir mais fundo:** a parte que não se divide manda no total, em [Mais rápido quanto, e em quê?](/disciplinas/organizacao-de-computadores/mais-rapido-quanto-e-em-que); e as etapas de uma instrução, em [A linha de montagem](/disciplinas/organizacao-de-computadores/a-linha-e-os-seus-engasgos).
 
 ## A ideia central: dividir custa
 Por muitos anos, o processador ficava mais rápido subindo o relógio. O calor pôs um limite. A saída foi pôr **mais processadores** na mesma pastilha: os **núcleos**.

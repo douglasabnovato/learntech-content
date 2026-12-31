@@ -150,6 +150,13 @@ describe("conversor", () => {
       expect(() => linha(`[x](${ruim})`), ruim).toThrow(/não aceito/);
   });
 
+  it("a lista de opções a), b), c) sai com uma marca só, e as outras listas não mudam", () => {
+    expect(paraHtml("- a) um\n- b) dois")).toBe('<ul class="guia-opcoes" role="list">\n<li>a) um</li>\n<li>b) dois</li>\n</ul>');
+    for (const comum of ["- a) um", "- a) um\n- c) três", "- um\n- a) dois", "- a) um\n- dois", "- a um\n- b dois"])
+      expect(paraHtml(comum), comum).toMatch(/^<ul>/);
+    expect(paraHtml("1. a) um\n2. b) dois")).toMatch(/^<ol>/);
+  });
+
   it("a marca de idioma vira <span lang>, sozinha ou com itálico, negrito, código e link", () => {
     expect(linha("Leia [the call may fail]{en} e pare.")).toBe('Leia <span lang="en">the call may fail</span> e pare.');
     expect(linha("[*Le Petit Prince*]{fr}")).toBe('<span lang="fr"><em>Le Petit Prince</em></span>');

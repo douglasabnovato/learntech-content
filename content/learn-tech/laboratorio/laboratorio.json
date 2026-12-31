@@ -1024,6 +1024,91 @@
       ]
     },
     {
+      "nome": "Organização de Computadores",
+      "demonstracoes": [
+        {
+          "slug": "mais-rapido-quanto-e-em-que",
+          "nome": "Mais rápido quanto, e em quê?",
+          "resumo": "Conserte a memória ou o relógio e descubra qual dos dois rende mais.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Mais rápido quanto, e em quê?",
+            "caminho": "/disciplinas/organizacao-de-computadores/mais-rapido-quanto-e-em-que"
+          }
+        },
+        {
+          "slug": "a-lingua-da-maquina",
+          "nome": "A língua da máquina",
+          "resumo": "Corte o número 01284820 nos mesmos lugares que o processador e leia uma soma.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A língua da máquina",
+            "caminho": "/disciplinas/organizacao-de-computadores/a-lingua-da-maquina"
+          }
+        },
+        {
+          "slug": "numeros-que-nao-cabem",
+          "nome": "Números que não cabem",
+          "resumo": "Ponha 40.000 numa gaveta de 16 bits e veja sair um número negativo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Números que não cabem",
+            "caminho": "/disciplinas/organizacao-de-computadores/numeros-que-nao-cabem"
+          }
+        },
+        {
+          "slug": "um-processador-em-cem-linhas",
+          "nome": "Um processador em cem linhas",
+          "resumo": "Descubra qual é a instrução olhando só dois fios do processador.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um processador em cem linhas",
+            "caminho": "/disciplinas/organizacao-de-computadores/um-processador-em-cem-linhas"
+          }
+        },
+        {
+          "slug": "a-linha-e-os-seus-engasgos",
+          "nome": "A linha de montagem e os seus engasgos",
+          "resumo": "Suba uma instrução uma linha e veja duas esperas sumirem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A linha de montagem e os seus engasgos",
+            "caminho": "/disciplinas/organizacao-de-computadores/a-linha-e-os-seus-engasgos"
+          }
+        },
+        {
+          "slug": "o-mesmo-laco-mais-faltas",
+          "nome": "O mesmo laço, dezesseis vezes mais faltas",
+          "resumo": "Troque a ordem de dois laços e veja 256 faltas virarem 4.096.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mesmo laço, dezesseis vezes mais faltas",
+            "caminho": "/disciplinas/organizacao-de-computadores/o-mesmo-laco-mais-faltas"
+          }
+        },
+        {
+          "slug": "falar-com-o-mundo-de-fora",
+          "nome": "Falar com o mundo de fora",
+          "resumo": "Perca um disco inteiro e traga o dado de volta com os outros três.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Falar com o mundo de fora",
+            "caminho": "/disciplinas/organizacao-de-computadores/falar-com-o-mundo-de-fora"
+          }
+        },
+        {
+          "slug": "uma-instrucao-em-varias-batidas",
+          "nome": "Uma instrução em várias batidas",
+          "resumo": "Parta o processador em etapas e veja quando ele fica mais lento.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma instrução em várias batidas",
+            "caminho": "/disciplinas/organizacao-de-computadores/uma-instrucao-em-varias-batidas"
+          }
+        }
+      ]
+    },
+    {
       "nome": "DOS, UNIX e Linux",
       "demonstracoes": [
         {
@@ -4294,6 +4379,61 @@
           "texto": {
             "nome": "Um livro curto em outra língua",
             "caminho": "/disciplinas/ler-em-ingles/um-livro-curto-em-outra-lingua"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Concurso de TI",
+      "demonstracoes": [
+        {
+          "slug": "ler-o-edital",
+          "nome": "Ler o edital",
+          "resumo": "Mude os acertos e o peso, e veja a regra tirar alguém da prova.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Ler o edital",
+            "caminho": "/disciplinas/concurso-de-ti/ler-o-edital"
+          }
+        },
+        {
+          "slug": "montar-o-plano-pelo-peso",
+          "nome": "Montar o plano pelo peso",
+          "resumo": "Mude um acerto ou um peso e veja as horas trocarem de matéria.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Montar o plano pelo peso",
+            "caminho": "/disciplinas/concurso-de-ti/montar-o-plano-pelo-peso"
+          }
+        },
+        {
+          "slug": "resolver-questao-e-aprender-com-o-erro",
+          "nome": "Resolver questão e aprender com o erro",
+          "resumo": "Mude a certeza e a regra de desconto, e veja quando marcar compensa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Resolver questão e aprender com o erro",
+            "caminho": "/disciplinas/concurso-de-ti/resolver-questao-e-aprender-com-o-erro"
+          }
+        },
+        {
+          "slug": "a-semana-da-prova",
+          "nome": "A semana da prova",
+          "resumo": "Veja uma questão pulada estragar o cartão, e duas voltas renderem uma questão a mais.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A semana da prova",
+            "caminho": "/disciplinas/concurso-de-ti/a-semana-da-prova"
+          }
+        },
+        {
+          "slug": "vinte-questoes-nossas",
+          "nome": "Vinte questões nossas",
+          "resumo": "Elimine opções, uma por uma, até sobrar a resposta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Vinte questões nossas",
+            "caminho": "/disciplinas/concurso-de-ti/vinte-questoes-nossas"
           }
         }
       ]

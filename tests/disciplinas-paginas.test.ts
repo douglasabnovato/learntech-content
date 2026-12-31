@@ -323,7 +323,7 @@ describe("Disciplinas em páginas", () => {
 
   it("os endereços do sitemap são os das páginas, e o convite leva a cada disciplina", () => {
     const enderecos = enderecosDasDisciplinas(l);
-    expect(enderecos).toHaveLength(459);
+    expect(enderecos).toHaveLength(474);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
@@ -341,6 +341,7 @@ describe("Disciplinas em páginas", () => {
       { nome: "Análise de Dados", capitulos: 9, exercicios: 81 },
       { nome: "Arquitetura de Computadores", capitulos: 7, exercicios: 63 },
       { nome: "Circuitos Digitais", capitulos: 10, exercicios: 80 },
+      { nome: "Organização de Computadores", capitulos: 8, exercicios: 64 },
       { nome: "DOS, UNIX e Linux", capitulos: 1, exercicios: 8 },
       { nome: "Introdução ao Linux", capitulos: 4, exercicios: 32 },
       { nome: "Introdução à Ciência da Computação", capitulos: 6, exercicios: 48 },
@@ -386,6 +387,7 @@ describe("Disciplinas em páginas", () => {
       { nome: "Pensamento Computacional", capitulos: 7, exercicios: 63 },
       { nome: "Sistemas de Informação e Sociedade", capitulos: 10, exercicios: 90 },
       { nome: "Tempo, Mudança e Carreira", capitulos: 6, exercicios: 54 },
+      { nome: "Concurso de TI", capitulos: 5, exercicios: 46 },
     ]);
     for (const d of convite.disciplinas) expect(enderecos).toContain(d.caminho);
   });

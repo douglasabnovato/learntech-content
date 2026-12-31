@@ -590,6 +590,54 @@
       ]
     },
     {
+      "slug": "organizacao-de-computadores",
+      "nome": "Organização de Computadores",
+      "resumo": "O que acontece entre a sua linha de código e a resposta: instruções, números, processador, cache e disco.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Organização de Computadores do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "mais-rapido-quanto-e-em-que",
+          "nome": "Mais rápido quanto, e em quê?",
+          "resumo": "Três números fazem o tempo de um programa. Como medir, comparar sem se enganar e escolher o que melhorar."
+        },
+        {
+          "slug": "a-lingua-da-maquina",
+          "nome": "A língua da máquina",
+          "resumo": "Uma linha de código vira um número de 32 bits. O laço, a função que chama a si mesma e o que o ligador faz."
+        },
+        {
+          "slug": "numeros-que-nao-cabem",
+          "nome": "Números que não cabem",
+          "resumo": "Multiplicar, dividir, mudar de tamanho e guardar a vírgula. Por que o número certo vira outro ao trocar de gaveta."
+        },
+        {
+          "slug": "um-processador-em-cem-linhas",
+          "nome": "Um processador em cem linhas",
+          "resumo": "Buscar, entender, fazer. O caminho dos dados, os fios de controle e um simulador que corta números em campos."
+        },
+        {
+          "slug": "a-linha-e-os-seus-engasgos",
+          "nome": "A linha de montagem e os seus engasgos",
+          "resumo": "Cinco etapas ao mesmo tempo, e o que faz a linha parar: o dado que não chegou e o desvio. Atalho, ordem e aposta."
+        },
+        {
+          "slug": "o-mesmo-laco-mais-faltas",
+          "nome": "O mesmo laço, dezesseis vezes mais faltas",
+          "resumo": "Trocar a ordem de dois laços muda tudo. Como a cache guarda, onde procura, quem sai e quando escreve."
+        },
+        {
+          "slug": "falar-com-o-mundo-de-fora",
+          "nome": "Falar com o mundo de fora",
+          "resumo": "Chegar custa mais que carregar. O disco, o aviso no lugar da pergunta, o barramento e o disco que se recupera."
+        },
+        {
+          "slug": "uma-instrucao-em-varias-batidas",
+          "nome": "Uma instrução em várias batidas",
+          "resumo": "Cada instrução usa só as etapas de que precisa. Quando isso ganha, quando perde, e o que acontece se algo dá errado."
+        }
+      ]
+    },
+    {
       "slug": "dos-unix-e-linux",
       "nome": "DOS, UNIX e Linux",
       "resumo": "De onde vieram três famílias de sistemas, o que ficou delas no seu computador e a ideia de ligar programas pequenos no terminal.",
@@ -2474,6 +2522,39 @@
           "slug": "quem-paga-a-conta-da-decisao",
           "nome": "Quem paga a conta da decisão?",
           "resumo": "Preço não é custo: a conta inteira inclui quem não estava na sala."
+        }
+      ]
+    },
+    {
+      "slug": "concurso-de-ti",
+      "nome": "Concurso de TI",
+      "resumo": "Do edital à prova: o que elimina, como dividir as horas, o que fazer com o erro, a semana da prova e vinte questões resolvidas.",
+      "origem": "Conteúdo próprio, fora de disciplina. O texto, os exemplos, o código e as questões são próprios. Nenhuma questão de banca foi usada.",
+      "capitulos": [
+        {
+          "slug": "ler-o-edital",
+          "nome": "Ler o edital",
+          "resumo": "O que elimina, o que pesa e até quando: ler a regra antes de abrir o caderno."
+        },
+        {
+          "slug": "montar-o-plano-pelo-peso",
+          "nome": "Montar o plano pelo peso",
+          "resumo": "Dividir as horas pelo que cada matéria vale e pelo que ainda falta acertar."
+        },
+        {
+          "slug": "resolver-questao-e-aprender-com-o-erro",
+          "nome": "Resolver questão e aprender com o erro",
+          "resumo": "Lembrar é um treino: classificar o erro, marcar a volta e saber quando chutar."
+        },
+        {
+          "slug": "a-semana-da-prova",
+          "nome": "A semana da prova",
+          "resumo": "Proteger o que já se sabe: documento, caminho, relógio e cartão."
+        },
+        {
+          "slug": "vinte-questoes-nossas",
+          "nome": "Vinte questões nossas",
+          "resumo": "Um treino com assuntos comuns da área, respostas explicadas e onde rever."
         }
       ]
     }

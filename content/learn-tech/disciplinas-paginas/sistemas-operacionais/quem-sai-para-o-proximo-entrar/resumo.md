@@ -4,7 +4,7 @@ Você põe mais memória no computador, e ele passa a trabalhar **mais**. Parece
 
 **Primeira leitura:** [Mais memória do que existe](/disciplinas/sistemas-operacionais-ads/mais-memoria-do-que-existe). Aqui comparamos as políticas com a melhor possível e procuramos o degrau.
 
-**Antes de começar:** páginas, quadros e a tabela, do texto acima.
+**Antes de começar:** páginas, quadros e a tabela, do texto acima ou de [Organização de Computadores, capítulo 6](/disciplinas/organizacao-de-computadores/o-mesmo-laco-mais-faltas).
 
 ## A ideia central: errar pouco, já que não dá para adivinhar
 A memória real tem um número de **quadros**. O programa usa mais páginas do que cabe. Quando falta uma, ela vem do disco, e outra tem de sair. Qual?
