@@ -15,6 +15,6 @@ O nome veio depois: a letra **e** aparece numa carta de Euler, de 1731. E a pág
 Mais de um terço dos jogadores fica sem nada. É o segundo limite fundamental, com um sinal trocado: o resultado vai a 1/e. Com 1 em um milhão e um milhão de tentativas, dá quase o mesmo.
 
 ## 3. Os 12% que rendem 12,68%
-**Exemplo nosso.** "12% ao ano, capitalizados por mês" quer dizer 1% a cada mês. No fim do ano, 1,01¹² dá 12,68%, e não 12%.
+**Exemplo nosso.** "12% ao ano, capitalizados por mês" quer dizer 1% a cada mês. No fim do ano, 1,01¹² dá 1,1268: 12,68% a mais, e não 12%.
 
 E se rendesse por dia, ou por segundo? Não passa de 12,75%, que é o número e elevado a 0,12, menos 1. O teto existe, e está perto. Ao comparar duas propostas, ponha as duas na mesma base.

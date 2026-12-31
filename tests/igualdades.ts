@@ -409,7 +409,7 @@ export function lerIgualdades(linhaCrua: string) {
           const [quanto, margem] = [Math.abs(x.x * f - y.x), exata ? 0 : Math.max(folga(b), folga(a))];
           const poeira = 1e-9 * Math.max(1, Math.abs(y.x));
           /* Bem no meio, arredonda-se para cima: 2,5 vira 3, e não 2. */
-          if (margem && Math.abs(quanto - margem) <= poeira) return Math.abs(y.x) > Math.abs(x.x * f) || folga(a) === margem;
+          if (margem > poeira && Math.abs(quanto - margem) <= poeira) return Math.abs(y.x) > Math.abs(x.x * f) || folga(a) === margem;
           return quanto <= margem + poeira;
         });
       }
@@ -461,4 +461,74 @@ export function lerBinarios(linha: string): Resumida[] {
     (m) => [m[0], m[1]!, m[2]!] as const,
   );
   return [...pares, ...valem].map(([trecho, bits, n]) => ({ trecho, valor: Number(n), certa: parseInt(bits, 2) === Number(n) }));
+}
+
+/* "24.586: 24.576 + 10" e "45 é 32 + 8 + 4 + 1": o resultado vem antes da conta. A conta é virada e lida como as outras.
+   Não é resultado, e fica de fora sem precisar de lista: hora (14:30), rótulo no começo da linha ("- 5: 3 + 4"),
+   depois de "Com", "Para" ou "Altura", o fim de uma faixa ("de 0 a 999") e uma fração ou data sozinha ("4: 1/2").
+   Se a resposta vem depois ("5: 3 + 4 = 7", "3*8 dá 24"), o número da frente também é rótulo. */
+const N_ANTES = String.raw`(?:R\$ ?)?[−-]?\d[\d.]*(?:,\d+)?%?(?: (?:mil|milh(?:ão|ões)|bilh(?:ão|ões)))?`;
+const SO_CONTA = String.raw`[(√−-]*(?:R\$ ?)?\d(?:[\d.,%()²³⁰¹⁴⁵⁶⁷⁸⁹⁻√!]|R\$ ?| ?(?:[+×·÷*/^]|mod) ?(?=[\d(√−R-])| [−–-] (?=[\d(√R]))*`;
+const RESULTADO_ANTES = new RegExp(
+  `(?<![\\d.,:/^\\p{L}_\\[(⁰¹²³⁴⁵⁶⁷⁸⁹])(${N_ANTES})(?:(?: [\\p{L}$]+){0,5}:|,? que é|,? que são| é| são) (${SO_CONTA})(?![\\p{L}\\d_ᵏⁿ⁺])`,
+  "gu",
+);
+const ROTULO =
+  /(?:^|[\s"“(])(?:com|para|em|no|na|nos|nas|até|a|altura|passo|grupo|linha|item|caso|nível|página|questão|exercício|capítulo|dia|semana) $/i;
+
+export function lerResultadoAntes(linhaCrua: string): Lida[] {
+  if (/^\s*#/.test(linhaCrua)) return [];
+  const linha = linhaCrua
+    .replaceAll("**", "")
+    .replaceAll("`", "")
+    .replace(/^\s*(?:[-*]|\d+\.) /, "");
+  const contas: Lida[] = [];
+  for (const m of linha.matchAll(RESULTADO_ANTES)) {
+    const [antes, conta] = [linha.slice(0, m.index), m[2]!.replace(/[.,(]+$/, "")];
+    const depois = linha.slice(m.index + m[0].length - m[2]!.length + conta.length);
+    if ((!antes.trim() && m[0].includes(":")) || ROTULO.test(antes) || /[+×·÷*/^−–-] ?$/.test(antes)) continue;
+    if (/^ ?(?:[=≈≡≠<>≤≥+×·÷*/^−–-]|,? (?:que )?(?:dá|daria|dão|é|são)(?!\p{L}))/u.test(depois)) continue;
+    /* Um número só, uma fração, uma data ou uma palavra como 01*0 não é conta. */
+    if (!/[+×·÷*^/²³]| [−–-] |mod/.test(conta) || /^[−-]?\d+(?:\/\d+)+$/.test(conta) || /(?:^|[^\d.,])0\d/.test(conta)) continue;
+    const sinal = /(?:cerca de|perto de|quase|uns|umas) $/.test(antes) ? "≈" : "=";
+    const virada = `${conta} ${sinal} ${m[1]}`;
+    const lida = lerIgualdades(virada).lidas.find((l) => l.trecho === virada);
+    if (lida) contas.push({ ...lida, trecho: m[0].slice(0, m[0].length - m[2]!.length + conta.length), posicao: m.index });
+  }
+  return contas;
+}
+
+/* "3*8 dá 24" e "100 ÷ 8 dá 12, resto 4": o verbo faz o papel do "=", e a conta é lida como as outras.
+   Dentro de `código`, dois asteriscos são potência, e não negrito. Só entra quem tem uma conta encostada no verbo. */
+export function lerContasComDa(linhaCrua: string) {
+  const linha = linhaCrua
+    .replace(/`[^`]*`/g, (c) => c.replaceAll("**", "^"))
+    .replace(/\[([^\]]*)\]\([^()\s]*(?:\([^()]*\))?[^()\s]*\)/g, "$1")
+    .replaceAll("**", "")
+    .replaceAll("`", "")
+    .replace(/^\s*(?:[-*]|\d+\.) /, "");
+  const lidas: Lida[] = [];
+  const naoLidas: NaoLida[] = [];
+  for (const m of linha.matchAll(/(?<=[\d)²³!]) (dá|dão|daria|dariam) (?=(?:R\$ ?)?[−-]?\d)/g)) {
+    const sinal = m.index + 1;
+    const virada = `${linha.slice(0, m.index)} = ${linha.slice(m.index + m[0].length)}`;
+    const daqui = lerIgualdades(virada);
+    const achada = daqui.lidas.find((l) => l.posicao < sinal && l.fim > sinal && l.trecho.indexOf(" = ") === m.index - l.posicao);
+    const esquerda = achada ? achada.trecho.split(" = ")[0]! : linha.slice(Math.max(0, m.index - 40), m.index);
+    /* "o 6 dá 3" não é conta. */
+    if (!/\d[)²³!]* ?(?:[+×·÷*/^%]|mod) ?[(√−-]?\d|\d[)²³]* ?[−–-] ?[(]?\d|[²³]/.test(esquerda)) continue;
+    const trecho = achada ? achada.trecho.replace(" = ", m[0]) : linha.slice(Math.max(0, m.index - 40), m.index + 20);
+    if (!achada) {
+      naoLidas.push({ trecho, motivo: 'conta com "dá" que não se lê inteira' });
+      continue;
+    }
+    const resto = /^,? (?:e )?(?:com )?resto (\d+)(?!\d|,\d)/.exec(linha.slice(achada.fim + m[0].length - 3));
+    const divisao = /^(\d[\d.]*) ?[÷/] ?(\d[\d.]*)$/.exec(esquerda);
+    const certa =
+      resto && divisao
+        ? achada.direita * numeroBr(divisao[2]!) + Number(resto[1]) === numeroBr(divisao[1]!) && Number(resto[1]) < numeroBr(divisao[2]!)
+        : achada.certa;
+    lidas.push({ ...achada, trecho, certa });
+  }
+  return { lidas, naoLidas };
 }

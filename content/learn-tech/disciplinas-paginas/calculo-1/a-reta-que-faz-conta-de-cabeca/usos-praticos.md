@@ -12,7 +12,7 @@ Então, por que 72? Porque se divide bem por 2, 3, 4, 6, 8, 9 e 12, e porque ace
 ## 2. O reajuste que entrou duas vezes
 **Exemplo nosso.** Um contrato sobe 3% por ano, durante 4 anos. De cabeça: perto de 12%. O sistema mostrou 26,7%.
 
-A conta exata é 1,03⁴, que dá 12,6%. O sistema tinha aplicado cada reajuste duas vezes, e 1,03⁸ dá 26,7%. A estimativa não achou o valor certo. Ela achou o erro, e era para isso que servia.
+A conta exata é 1,03⁴, que dá 1,126: 12,6% a mais. O sistema tinha aplicado cada reajuste duas vezes, e 1,03⁸ dá 1,267: 26,7% a mais. A estimativa não achou o valor certo. Ela achou o erro, e era para isso que servia.
 
 ## 3. A bola que atravessa a parede
 **Exemplo nosso.** Num jogo, a bola anda a 20 metros por segundo, e a tela muda 60 vezes por segundo. A cada quadro, ela dá um pulo reto de 33 centímetros. A parede tem 10. Num quadro, a bola está antes; no seguinte, depois. O jogo nunca viu a batida.

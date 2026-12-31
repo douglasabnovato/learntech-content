@@ -3,7 +3,7 @@
 A fonte foi lida em 29/12/2026.
 
 ## 1. O pedido de tamanho certo, em 1913
-Pedir muito de uma vez enche o depósito. Pedir pouco paga frete toda hora. Em 1913, Ford W. Harris somou os dois custos e achou o fundo da curva: a raiz de 2 × demanda × custo do pedido ÷ custo de guardar. É a conta do **lote econômico**.
+Pedir muito de uma vez enche o depósito. Pedir pouco paga frete toda hora. Em 1913, Ford W. Harris somou os dois custos e achou o fundo da curva: a raiz de (2 × demanda × custo do pedido ÷ custo de guardar). É a conta do **lote econômico**.
 
 No exemplo da página, o melhor lote é de 400 unidades, e pedir e guardar custam 2.000 por ano. Com 500 unidades, custam 2.050. Errar o lote em 25% custa 2,5% a mais. É a lição da van: perto do fundo, a curva é quase plana.
 

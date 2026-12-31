@@ -37,7 +37,7 @@ globalThis.Contas = (() => {
         const f = (x) => (x * x - 4) / (x - 2);
         const E = [1.9, 1.99, 1.999], R = [2.1, 2.01, 2.001];
         const ver = (linha, texto, e, d, fim) => {
-          const g = grafico({ de: 0, ate: 4, baixo: 0, alto: 6 });
+          const g = grafico({ de: 0, ate: 4, baixo: 0, alto: 6, h: 135 });
           g.curva((x) => x + 2, "", 0, 4, 20).ponto(2, 4, "?", "marcado");
           const fila = (nome, l, n) => ({ nome, itens: l.map((x, i) => item(br(x, 3), i < n ? `dá ${br(f(x), 3)}` : "?", i === n - 1 && !fim ? "atual" : "")) });
           foto(linha, texto, [fila("Pela esquerda", E, e), fila("Pela direita", R, d)], [conta("Limite em 2", fim ? 4 : "…")], g.pronto("Reta que sobe, com um buraco no ponto 2: ali não há valor."));

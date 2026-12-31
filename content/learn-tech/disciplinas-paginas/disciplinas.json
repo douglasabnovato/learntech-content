@@ -2309,6 +2309,64 @@
       ]
     },
     {
+      "slug": "calculo-2",
+      "nome": "Cálculo II",
+      "resumo": "Somar o que varia e medir com duas entradas: integral, técnicas, volumes, curvas de nível, gradiente e o melhor ponto com restrição.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Cálculo II do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "somar-fatias",
+          "nome": "Somar fatias",
+          "resumo": "Do marcador de velocidade à distância: a integral é o total de fatias finas, com área, sinal e média."
+        },
+        {
+          "slug": "o-atalho",
+          "nome": "O atalho",
+          "resumo": "Leitura final menos leitura inicial: a primitiva, o teorema que liga inclinação e área, e o buraco que faz o atalho mentir."
+        },
+        {
+          "slug": "desfazer-as-regras",
+          "nome": "Desfazer as regras",
+          "resumo": "Integrar é adivinhar a receita pelo bolo: a substituição desfaz a cadeia, e a integração por partes desfaz o produto."
+        },
+        {
+          "slug": "quando-nada-encaixa",
+          "nome": "Quando nada encaixa",
+          "resumo": "Escrever a mesma função de outro jeito: potências de seno, raiz que vira ângulo, frações parciais e o que não tem fórmula."
+        },
+        {
+          "slug": "ate-o-infinito",
+          "nome": "Até o infinito",
+          "resumo": "Uma corneta que se enche e não se pinta: integrais impróprias, quando convergem, quando divergem, e como comparar."
+        },
+        {
+          "slug": "girar-e-medir",
+          "nome": "Girar e medir",
+          "resumo": "Que forma tem uma fatia? Áreas entre curvas, discos, arruelas, cascas, comprimento de estrada e superfície."
+        },
+        {
+          "slug": "o-mapa-das-altitudes",
+          "nome": "O mapa das altitudes",
+          "resumo": "Funções de duas entradas: curvas de nível, superfícies reconhecidas por cortes, três endereços e limites por caminhos."
+        },
+        {
+          "slug": "para-que-lado-subir",
+          "nome": "Para que lado subir",
+          "resumo": "Na neblina, só se sente a inclinação: parciais, gradiente, direções, e como separar topo, fundo e sela."
+        },
+        {
+          "slug": "o-plano-que-encosta",
+          "nome": "O plano que encosta",
+          "resumo": "De perto, uma superfície lisa é um plano: diferencial, erro de medida, cadeia por caminhos, e quando as parciais mentem."
+        },
+        {
+          "slug": "preso-na-trilha",
+          "nome": "Preso na trilha",
+          "resumo": "O melhor ponto sem sair do caminho: quando existe um melhor, a busca na borda, e os multiplicadores de Lagrange."
+        }
+      ]
+    },
+    {
       "slug": "teoria-dos-numeros",
       "nome": "Teoria dos Números",
       "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",

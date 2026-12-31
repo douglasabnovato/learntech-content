@@ -7981,3 +7981,144 @@ describe("Cálculo I", () => {
     expect(saidas(d, "voltas").at(-1)).toBe(saidas(d, "voltas", 1).at(-1));
   });
 });
+
+describe("Cálculo II", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+    desenho: { ligacoes: { estado: string }[]; descricao: string } | null;
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const fim = (slug: string, nome: string) => passos(slug, nome).at(-1)!;
+  const saidas = (f: Foto) => f.saida.map((s) => s.valor);
+  const detalhes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.detalhe);
+  const com = (estado: string, f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.filter((i) => i.estado === estado).map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Cálculo II")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+  /* Todo número com vírgula dito no texto de um passo tem de estar na tela daquele passo. */
+  const naTela = (f: Foto, codigo: string[]) =>
+    [...codigo, ...f.fileiras.flatMap((x) => [x.nome, ...x.itens.flatMap((i) => [i.nome, i.detalhe])]), ...saidas(f)].join(" ");
+
+  it("são dez demonstrações, o texto cabe no celular, e os números ditos estão na tela", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantos = 0;
+    const soltos: string[] = [];
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas) {
+        const { codigo } = motorDe(slug).rodar(cena) as unknown as { codigo: string[] };
+        for (const f of passos(slug, cena)) {
+          quantos++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+          for (const [n] of f.texto.matchAll(/\d+,\d+/g)) if (!naTela(f, codigo).includes(n)) soltos.push(`${cena}: ${n}`);
+        }
+      }
+    expect(quantos).toBeGreaterThan(160);
+    expect(soltos).toEqual([]);
+  });
+
+  it("as fatias apertam 5/6, o seno dá 0, a viagem dá 40 km, e a média é 3", () => {
+    const d = "somar-fatias";
+    expect([detalhes(fim(d, "fatias")), detalhes(fim(d, "fatias"), 1)]).toEqual([
+      ["0,375", "0,5938", "0,735", "0,8234"],
+      ["1,375", "1,0938", "0,935", "0,8434"],
+    ]);
+    expect(saidas(fim(d, "sinal"))).toEqual(["0", "4"]);
+    expect(saidas(fim(d, "viagem"))).toEqual(["40 km"]);
+    expect(detalhes(fim(d, "media"))).toEqual(["9", "3", "3"]);
+  });
+
+  it("a taxa da área é a altura, o atalho dá 34, e o buraco diverge", () => {
+    const d = "o-atalho";
+    expect([detalhes(fim(d, "acumular")), saidas(fim(d, "acumular"))]).toEqual([
+      ["5", "4,1", "4,01"],
+      ["4", "4"],
+    ]);
+    expect([detalhes(fim(d, "subtrair")), detalhes(fim(d, "subtrair"), 1)]).toEqual([
+      ["36", "2"],
+      ["43", "9"],
+    ]);
+    expect(detalhes(fim(d, "buraco"))).toEqual(["9", "99", "999"]);
+    expect(saidas(fim(d, "idaevolta"))).toEqual(["5", "13"]);
+  });
+
+  it("as pontas certas dão 32,67, e as duas respostas diferem por ln(4)/4", () => {
+    const d = "desfazer-as-regras";
+    expect(saidas(fim(d, "dentro"))).toEqual(["sen(x² + 5x)"]);
+    expect(detalhes(fim(d, "pontas"), 1)).toEqual(["32,67", "2,67"]);
+    expect(com("marcado", fim(d, "partes"), 1)).toEqual(["sobra integrar"]);
+    expect(detalhes(fim(d, "duas"), 2)).toEqual(["0,3466", "0,3466", "0,3466"]);
+  });
+
+  it("a média é 1/2, o ângulo refaz o círculo, e as somas cercam 0,747", () => {
+    const d = "quando-nada-encaixa";
+    expect(detalhes(fim(d, "quadrado"))).toEqual(["0", "0,5", "1", "0,5", "0"]);
+    expect([detalhes(fim(d, "raiz")), detalhes(fim(d, "raiz"), 1)]).toEqual([
+      ["−2", "−1,41", "0", "1,41", "2"],
+      ["0", "1,41", "2", "1,41", "0"],
+    ]);
+    expect(detalhes(fim(d, "fracoes"))).toEqual(["−4", "9"]);
+    expect([detalhes(fim(d, "semformula")).at(-1), detalhes(fim(d, "semformula"), 1).at(-1)]).toEqual(["0,7471", "0,7465"]);
+  });
+
+  it("uma cauda para e a outra não, e a corneta enche sem se pintar", () => {
+    const d = "ate-o-infinito";
+    expect([detalhes(fim(d, "caudas")), detalhes(fim(d, "caudas"), 1)]).toEqual([
+      ["0,9", "0,999", "0,999999"],
+      ["2,3", "6,9", "13,8"],
+    ]);
+    expect(detalhes(fim(d, "fuga"))).toEqual(["1,8", "1,98", "1,998"]);
+    expect(detalhes(fim(d, "corneta"))).toEqual(["2,83", "3,11", "3,14"]);
+    expect(detalhes(fim(d, "elevador"))).toEqual(["10", "0", "10", "0"]);
+  });
+
+  it("os discos vão a 36π, os tubos vão a 4π/15, e a estrada, a 14/3", () => {
+    const d = "girar-e-medir";
+    expect(detalhes(fim(d, "esfera"))).toEqual(["40,5π", "36,5π", "36,005π"]);
+    expect(detalhes(fim(d, "arruela"))).toEqual(["2,25π", "π", "1,25π", "0,25π"]);
+    expect(detalhes(fim(d, "casca"), 1)).toEqual(["0,8698", "0,8378"]);
+    expect(detalhes(fim(d, "estrada"))).toEqual(["4,583", "4,647", "4,666"]);
+  });
+
+  it("os níveis apertam para fora, e os caminhos discordam", () => {
+    const d = "o-mapa-das-altitudes";
+    expect(detalhes(fim(d, "niveis"))).toEqual(["1", "2", "3", "4"]);
+    expect(detalhes(fim(d, "aperta"), 1)).toEqual(["0,83", "0,64", "0,54"]);
+    expect(detalhes(fim(d, "caminhos"))).toEqual(["0", "1", "0,59"]);
+    expect([detalhes(fim(d, "parabola")), detalhes(fim(d, "parabola"), 1)]).toEqual([
+      ["0,009999", "0,0001", "0,000001"],
+      ["0,5", "0,5", "0,5"],
+    ]);
+  });
+
+  it("os passos sobem, a seta é a melhor direção, e o passo grande explode", () => {
+    const d = "para-que-lado-subir";
+    expect(passos(d, "neblina").map((f) => f.saida[0]!.valor)).toEqual(["94", "96,72", "98,1", "99,3", "99,89", "99,89"]);
+    expect(detalhes(fim(d, "direcoes"))).toEqual(["5,66", "−4", "−5,6", "0"]);
+    expect(saidas(fim(d, "sela"))).toEqual(["−4", "sela"]);
+    expect(detalhes(fim(d, "passo"), 2)).toEqual(["1", "−1,5", "2,25", "−3,375"]);
+  });
+
+  it("a diferencial chega perto, o erro do plano some mais depressa, e a conta cai 0,50", () => {
+    const d = "o-plano-que-encosta";
+    expect(saidas(fim(d, "forma"))).toEqual(["300", "311,38"]);
+    expect(detalhes(fim(d, "encosta"), 1)).toEqual(["0,707", "0,141", "0,014"]);
+    expect(com("marcado", fim(d, "mentem"), 1)).toEqual(["x = 0,1", "x = 0,001"]);
+    expect([detalhes(fim(d, "conta"), 1), saidas(fim(d, "conta"))]).toEqual([["−0,6", "−0,51", "−0,501"], ["−0,50"]]);
+  });
+
+  it("o melhor é 150, com as setas alinhadas em 5, e o maior do disco está na borda", () => {
+    const d = "preso-na-trilha";
+    expect(detalhes(fim(d, "orcamento"))).toEqual(["0", "96", "150", "96", "0"]);
+    expect([0, 1, 2].map((i) => detalhes(fim(d, "setas"), i))).toEqual([
+      ["8", "2"],
+      ["2", "8"],
+      ["5", "5"],
+    ]);
+    expect([detalhes(fim(d, "afrouxar")), detalhes(fim(d, "afrouxar"), 1)]).toEqual([
+      ["150", "155,04", "160,17"],
+      ["150", "155", "160"],
+    ]);
+    expect(saidas(fim(d, "disco"))).toEqual(["−1", "8"]);
+  });
+});
