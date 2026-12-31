@@ -2,7 +2,7 @@
 
 "A venda média é de 23 reais e 40 centavos", disse o Caio. "Em quantas vendas?", perguntou a Selma. "Doze." "Então", disse ela, "você não sabe os centavos. Talvez nem saiba os reais."
 
-**Para quem é.** Quem já calcula médias e quer saber quanto confiar nelas.
+**Para quem é.** Quem já calcula médias e quer saber quanto confiar nelas. **Para ir mais fundo:** de onde sai a curva do sino, em [Somando muitos](/disciplinas/probabilidade/somando-muitos).
 
 ## A ideia central: outra semana daria outro número
 Se você repetisse a coleta, a média mudaria um pouco. Quanto? Esse balanço tem nome: **erro padrão**. Para a média:
@@ -83,7 +83,7 @@ média   23.4 → [ 18.3, 28.5 ]
 Ele não cria informação. Se a amostra é torta, o *bootstrap* repete a torteza. E, com poucos dados, costuma dar intervalos um pouco estreitos demais.
 
 ## Porcentagem também tem margem
-A conta da margem de uma pesquisa está em Somando muitos. Aqui fica o que ajuda no balcão. No pior caso, perto de 50%, há um atalho: a margem de 95% é mais ou menos **1 ÷ raiz de n**. Com 100 pessoas, 10 pontos; com 1.000, 3 pontos.
+A conta da margem de uma pesquisa está em [Somando muitos](/disciplinas/probabilidade/somando-muitos). Aqui fica o que ajuda no balcão. No pior caso, perto de 50%, há um atalho: a margem de 95% é mais ou menos **1 ÷ raiz de n**. Com 100 pessoas, 10 pontos; com 1.000, 3 pontos.
 
 O atalho falha perto de 0% e de 100%. Ninguém reclamou em 30 vendas? A margem não é zero. Uma regra prática diz que a taxa real pode chegar a uns **3 ÷ n**: aqui, 10%.
 

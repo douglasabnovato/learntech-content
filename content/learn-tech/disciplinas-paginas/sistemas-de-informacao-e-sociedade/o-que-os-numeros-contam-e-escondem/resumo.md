@@ -2,7 +2,7 @@
 
 "O aviso chegou a 76% das casas." O grupo quase bateu palmas. A Nair pediu para separar a conta pela resposta de cor ou raça, como no capítulo anterior. Branca: 84%. Negra: 69%. O Caio procurou no programa a linha que tratava as pessoas de modo diferente. Não havia. E a diferença estava ali.
 
-**Para quem é.** Quem lê ou publica números sobre gente. Leia antes [O formulário pergunta quem você é](/disciplinas/sistemas-de-informacao-e-sociedade/o-formulario-pergunta-quem-voce-e).
+**Para quem é.** Quem lê ou publica números sobre gente. Leia antes [O formulário pergunta quem você é](/disciplinas/sistemas-de-informacao-e-sociedade/o-formulario-pergunta-quem-voce-e). **Para ir mais fundo:** quando saber mais uma coisa muda a chance, em [Sabendo disso, muda?](/disciplinas/probabilidade/sabendo-disso-muda).
 
 ## A ideia central: a média mistura histórias diferentes
 Um total responde "quanto?". Ele não responde "para quem?". Para isso:

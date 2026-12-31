@@ -13,8 +13,9 @@ globalThis.Passos = (() => {
       },
     };
   }
-  const item = (nome, detalhe = "", estado = "") => ({ nome: String(nome), detalhe: String(detalhe), estado });
-  const conta = (nome, valor) => ({ nome, valor: String(valor) });
+  // { lang: "en" } diz que o nome do item, ou o valor da conta, está em inglês. Sem isso, nada muda.
+  const item = (nome, detalhe = "", estado = "", { lang } = {}) => ({ nome: String(nome), detalhe: String(detalhe), estado, ...(lang && { lang }) });
+  const conta = (nome, valor, { lang } = {}) => ({ nome, valor: String(valor), ...(lang && { lang }) });
 
   /* Desenha uma árvore de busca. Cada chave tem a sua coluna, a mesma na cena toda: o que muda é a altura.
      "niveis" reserva o espaço da árvore mais alta, para a página não pular. */

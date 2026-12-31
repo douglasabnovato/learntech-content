@@ -2,7 +2,7 @@
 
 O telefone da cooperativa recebe recados o dia todo. "O caminhão não passou." "Vocês pegam óleo?" "Quero doar papelão." Ivone lê um por um e separa em três pastas. Téo quer que o programa separe. Mas um programa soma e compara números, e um recado não é número.
 
-**Para quem é.** Quem quer classificar textos sem começar por um modelo gigante.
+**Para quem é.** Quem quer classificar textos sem começar por um modelo gigante. **Para ir mais fundo:** a regra de Bayes contada com pessoas, em [O teste deu positivo](/disciplinas/probabilidade/o-teste-deu-positivo).
 
 ## A ideia central: contar o que aparece
 O **processamento de linguagem natural** (PLN) trabalha com a língua de gente. O material tem camadas: um conjunto de textos é um **corpus**; cada texto tem frases; cada frase, pedaços. O pedaço é o **token**. Pode ser uma palavra, parte dela ou um sinal.

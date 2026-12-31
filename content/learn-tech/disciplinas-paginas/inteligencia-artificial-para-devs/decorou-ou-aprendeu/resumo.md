@@ -2,7 +2,7 @@
 
 "Cem por cento de acerto!", Téo comemora. O programa diz se um fardo de papel está ruim, pela umidade e pela sujeira. Ivone desconfia: "Você perguntou sobre os mesmos fardos que mostrou a ele?" Perguntou. É como aplicar a prova com as questões da lista de exercícios.
 
-**Para quem é.** Quem treinou o primeiro modelo e gostou do número.
+**Para quem é.** Quem treinou o primeiro modelo e gostou do número. **Para ir mais fundo:** por que um alarme bom ainda erra muito quando o caso é raro, em [O teste deu positivo](/disciplinas/probabilidade/o-teste-deu-positivo).
 
 ## A ideia central: guarde dados que o programa nunca viu
 O objetivo é acertar no **próximo** fardo. Então divida os dados em três montes, antes de começar:

@@ -2026,6 +2026,64 @@
       ]
     },
     {
+      "slug": "probabilidade",
+      "nome": "Probabilidade",
+      "resumo": "Contar casos, medir o que uma informação muda, tirar médias, ver o balanço e escolher a curva certa para cada história.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Cálculo de Probabilidades I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "vinte-e-tres-pessoas-numa-sala",
+          "nome": "Vinte e três pessoas numa sala",
+          "resumo": "Quantos casos, de quantos possíveis. As três regras que resolvem quase tudo e o aniversário que surpreende."
+        },
+        {
+          "slug": "sabendo-disso-muda",
+          "nome": "Sabendo disso, muda?",
+          "resumo": "A informação encolhe os casos. As três portas, os dois filhos e por que um conjunto de cem peças ótimas falha tanto."
+        },
+        {
+          "slug": "o-teste-deu-positivo",
+          "nome": "O teste deu positivo",
+          "resumo": "Um teste bom, uma doença rara e um positivo que quase sempre é falso. A regra de Bayes, contando pessoas."
+        },
+        {
+          "slug": "quanto-da-em-media",
+          "nome": "Quanto dá em média",
+          "resumo": "A rifa, as figurinhas e o chapéu: cada valor pesado pela sua chance, e quando a média não basta."
+        },
+        {
+          "slug": "quanto-isso-balanca",
+          "nome": "Quanto isso balança",
+          "resumo": "Duas linhas com a mesma média, e só uma faz perder a hora. Desvio, soma de balanços e a ligação entre medidas."
+        },
+        {
+          "slug": "quatro-moldes",
+          "nome": "Quatro moldes",
+          "resumo": "Binomial, geométrica, Poisson e sorteio sem volta: reconheça a história, e a conta vem pronta."
+        },
+        {
+          "slug": "o-onibus-que-nunca-chega",
+          "nome": "O ônibus que nunca chega",
+          "resumo": "Por que se espera mais do que metade do intervalo. Chance como área, a espera sem memória e a curva normal."
+        },
+        {
+          "slug": "somando-muitos",
+          "nome": "Somando muitos",
+          "resumo": "A parte assenta, a conta não. A lei dos grandes números, a curva do sino e a margem de uma pesquisa."
+        },
+        {
+          "slug": "uma-familia-de-curvas",
+          "nome": "Uma família de curvas",
+          "resumo": "Para cada história, uma curva: vida de peça, nota de loja nova, poucas medidas. Tabelas para consulta."
+        },
+        {
+          "slug": "transformar-o-acaso",
+          "nome": "Transformar o acaso",
+          "resumo": "Passar o sorteio por uma conta muda a sua forma. A área do quadrado, a fábrica de esperas e a função geradora."
+        }
+      ]
+    },
+    {
       "slug": "padroes-de-projeto-em-java",
       "nome": "Padrões de Projeto em Java",
       "resumo": "Uma brinquedoteca de bairro mostra os padrões clássicos pelo problema que cada um resolve, e quando é melhor não usar.",
