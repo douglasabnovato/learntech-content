@@ -1,4 +1,5 @@
 /* conteudo.test.ts — o conteúdo real de content/ passa nos schemas e nas regras de integridade, e as regras detectam erro plantado. */
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { carregarConteudo, verificarIntegridade, montarRecursos } from "../scripts/lib/conteudo";
@@ -268,15 +269,22 @@ describe("recursos gerados", () => {
     expect(() => JSON.stringify(doc)).not.toThrow();
   });
 
-  it("o OpenAPI documenta o 429 das escritas e o DELETE com e-mail no corpo (?email= obsoleto)", () => {
+  it("o OpenAPI documenta o 429 das escritas e o e-mail só no corpo, nunca na URL", () => {
     type Op = { responses: Record<string, unknown>; parameters?: { name: string; deprecated?: boolean }[]; requestBody?: unknown };
     const doc = gerarOpenApi("teste") as { paths: Record<string, Record<string, Op>> };
     for (const rota of ["/v1/acessos", "/v1/mensagens"]) {
       expect(doc.paths[rota]!.post!.responses).toHaveProperty("429");
       const del = doc.paths[rota]!.delete!;
       expect(del.requestBody).toBeTruthy();
-      expect(del.parameters?.find((p) => p.name === "email")?.deprecated).toBe(true);
     }
+    expect(doc.paths["/v1/acessos/mensagens/consulta"]!.post!.requestBody).toBeTruthy();
+    for (const [rota, ops] of Object.entries(doc.paths))
+      for (const op of Object.values(ops)) expect(op.parameters?.map((p) => p.name) ?? [], rota).not.toContain("email");
+  });
+
+  it("nenhuma documentação de uso ensina a pôr o e-mail na URL", () => {
+    for (const f of ["README.md", "docs/DEPLOY.md", "docs/PRIVACIDADE.md"])
+      expect(readFileSync(f, "utf8"), f).not.toMatch(/[?&]email=[^`.]/);
   });
 });
 

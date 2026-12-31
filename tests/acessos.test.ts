@@ -189,7 +189,11 @@ describe("administração", () => {
   });
 
   it("apaga todos os registros de um e-mail (pedido do titular)", async () => {
-    const r = await admin("/v1/acessos?email=MARIA@exemplo.com", "DELETE");
+    const r = await app.request(
+      "/v1/acessos",
+      { method: "DELETE", headers: { Authorization: `Bearer ${TOKEN}` }, body: JSON.stringify({ email: "MARIA@exemplo.com" }) },
+      env,
+    );
     expect(await r.json()).toEqual({ apagados: 2, mensagens: 0 });
     expect(repo.linhas.map((l) => l.email)).toEqual(["joao@exemplo.com"]);
   });
@@ -240,16 +244,23 @@ describe("DELETE /v1/acessos com e-mail no corpo", () => {
     expect(repo.linhas.map((l) => l.email)).toEqual(["joao@exemplo.com"]);
   });
 
-  it("?email= ainda funciona (compatibilidade temporária), com Deprecation: true", async () => {
-    const r = await admin("/v1/acessos?email=maria@exemplo.com", "DELETE");
-    expect(await r.json()).toEqual({ apagados: 1, mensagens: 0 });
-    expect(r.headers.get("Deprecation")).toBe("true");
+  it("e-mail na URL é recusado, com ou sem corpo, e nada é apagado (ADR 16)", async () => {
+    for (const r of [
+      await admin("/v1/acessos?email=maria@exemplo.com", "DELETE"),
+      await apagar({ email: "joao@exemplo.com" }, "/v1/acessos?email=maria@exemplo.com"),
+    ]) {
+      expect(r.status).toBe(400);
+      const corpo = await r.text();
+      expect(corpo).toContain("o e-mail não pode ir na URL");
+      expect(corpo).not.toContain("maria");
+    }
+    expect(repo.linhas).toHaveLength(2);
   });
 
-  it("o corpo tem precedência sobre a query", async () => {
-    const r = await apagar({ email: "joao@exemplo.com" }, "/v1/acessos?email=maria@exemplo.com");
-    expect(await r.json()).toEqual({ apagados: 1, mensagens: 0 });
-    expect(repo.linhas.map((l) => l.email)).toEqual(["maria@exemplo.com"]);
+  it("as leituras também recusam e-mail na URL, com qualquer nome de campo", async () => {
+    for (const url of ["/v1/acessos?email=maria@exemplo.com", "/v1/acessos/resumo?Email=x", "/v1/acessos?projeto=maria%40exemplo.com"])
+      expect((await admin(url)).status, url).toBe(400);
+    expect((await admin("/v1/acessos?projeto=tools")).status).toBe(200);
   });
 
   it("sem e-mail (nem corpo nem query) responde 400 e não apaga nada", async () => {

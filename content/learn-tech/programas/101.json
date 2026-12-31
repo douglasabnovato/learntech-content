@@ -1,6 +1,6 @@
 {
   "id": 101,
-  "image": "https://cdn.pixabay.com/photo/2015/09/06/00/17/macbook-926558_960_720.jpg",
+  "image": "/media/learn-tech/programas/101.webp",
   "category": "Frontend",
   "categoryFilter": "frontend",
   "title": "React: Componentes, Estado e a Primeira Aplicação",

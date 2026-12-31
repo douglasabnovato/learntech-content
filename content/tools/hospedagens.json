@@ -4,8 +4,8 @@
     "description": "Hospedagem otimizada para front-end, com preview por branch e CDN global.",
     "category": "Site Estático",
     "pricing": "Freemium",
-    "thumb": "/media/tools/vercel.webp",
-    "thumbPequena": "/media/tools/320/vercel.webp",
+    "thumb": "/media/tools/vercel-capa.webp",
+    "thumbPequena": "/media/tools/320/vercel-capa.webp",
     "site_url": "https://vercel.com/",
     "slug": "vercel",
     "detalhe": {
@@ -428,8 +428,8 @@
     "description": "Hospedagem estática com CDN, SSL automático e rollback de versão.",
     "category": "Site Estático",
     "pricing": "Freemium",
-    "thumb": "/media/tools/firebase.webp",
-    "thumbPequena": "/media/tools/320/firebase.webp",
+    "thumb": "/media/tools/firebase-capa.webp",
+    "thumbPequena": "/media/tools/320/firebase-capa.webp",
     "site_url": "https://firebase.google.com/docs/hosting?hl=pt-br",
     "slug": "firebase-hosting",
     "detalhe": {

@@ -25,18 +25,9 @@ function leitura(descricao: string, ref: string, lista = false) {
   return { get: { summary: descricao, responses: { "200": { description: "OK", content: { "application/json": { schema } } } } } };
 }
 
-/* Parâmetro ?email= legado dos DELETE: mantido por compatibilidade temporária, use o corpo JSON. */
-const emailLegado = {
-  name: "email",
-  in: "query",
-  required: false,
-  deprecated: true,
-  description: 'Obsoleto: e-mail em URL pode ir para logs. Use o corpo { "email": ... }. A resposta traz o cabeçalho Deprecation: true.',
-  schema: { type: "string", format: "email" },
-};
 const corpoEmail = {
-  required: false,
-  description: "E-mail do titular (preferido em vez de ?email=)",
+  required: true,
+  description: "E-mail do titular. Na URL, a API recusa com 400",
   content: {
     "application/json": { schema: { type: "object", required: ["email"], properties: { email: { type: "string", format: "email" } } } },
   },
@@ -124,11 +115,10 @@ export function gerarOpenApi(versao: string): Record<string, unknown> {
         delete: {
           summary: "Apaga todos os acessos e mensagens de um e-mail (pedido do titular, LGPD)",
           security: admin,
-          parameters: [emailLegado],
           requestBody: corpoEmail,
           responses: {
             "200": { description: "Quantidade apagada: { apagados (acessos), mensagens }" },
-            "400": { description: "E-mail ausente" },
+            "400": { description: "E-mail ausente, ou e-mail na URL" },
             "401": { description: "Token ausente ou inválido" },
           },
         },
@@ -152,7 +142,6 @@ export function gerarOpenApi(versao: string): Record<string, unknown> {
           parameters: [
             { name: "projeto", in: "query", schema: { type: "string" } },
             { name: "motivo", in: "query", schema: { type: "string", enum: [...motivos] } },
-            { name: "email", in: "query", schema: { type: "string", format: "email" } },
             { name: "desde", in: "query", schema: { type: "string", format: "date" } },
             { name: "limite", in: "query", schema: { type: "integer", maximum: 1000 } },
             { name: "formato", in: "query", schema: { type: "string", enum: ["json", "csv"] } },
@@ -162,11 +151,40 @@ export function gerarOpenApi(versao: string): Record<string, unknown> {
         delete: {
           summary: "Apaga todas as mensagens de um e-mail (pedido do titular, LGPD)",
           security: admin,
-          parameters: [emailLegado],
           requestBody: corpoEmail,
           responses: {
             "200": { description: "Quantidade apagada: { apagadas }" },
-            "400": { description: "E-mail ausente" },
+            "400": { description: "E-mail ausente, ou e-mail na URL" },
+            "401": { description: "Token ausente ou inválido" },
+          },
+        },
+      },
+      "/v1/acessos/mensagens/consulta": {
+        post: {
+          summary: "Lista as mensagens de um e-mail (administração); os outros filtros também vão no corpo",
+          security: admin,
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["email"],
+                  properties: {
+                    email: { type: "string", format: "email" },
+                    projeto: { type: "string" },
+                    motivo: { type: "string", enum: [...motivos] },
+                    desde: { type: "string", format: "date" },
+                    limite: { type: "integer", maximum: 1000 },
+                    formato: { type: "string", enum: ["json", "csv"] },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": { description: "OK" },
+            "400": { description: "E-mail ausente, ou e-mail na URL" },
             "401": { description: "Token ausente ou inválido" },
           },
         },

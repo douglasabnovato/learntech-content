@@ -51,24 +51,23 @@ function celulaCsv(valor: unknown): string {
   return `"${t.replace(/"/g, '""')}"`;
 }
 
-/* Lê o e-mail do titular num DELETE: no corpo JSON { "email": ... } (preferido, não vai para logs de URL)
-   ou, por compatibilidade temporária, em ?email= (legado, marcado como obsoleto no OpenAPI). */
-async function emailDoTitular(c: Context<{ Bindings: Ambiente }>): Promise<{ email: string | null; legado: boolean }> {
-  let corpo: unknown = null;
+/* Lê o corpo JSON de uma rota de administração; corpo ausente ou inválido vira objeto vazio. */
+async function corpoJson(c: Context<{ Bindings: Ambiente }>): Promise<Record<string, unknown>> {
   try {
-    corpo = await c.req.json();
+    const corpo: unknown = await c.req.json();
+    return corpo && typeof corpo === "object" ? (corpo as Record<string, unknown>) : {};
   } catch {
-    corpo = null;
+    return {};
   }
-  const doCorpo = corpo && typeof corpo === "object" && "email" in corpo && typeof corpo.email === "string" ? corpo.email : "";
-  if (doCorpo.trim()) return { email: doCorpo.trim().toLowerCase(), legado: false };
-  const daQuery = c.req.query("email")?.trim().toLowerCase();
-  return daQuery ? { email: daQuery, legado: true } : { email: null, legado: false };
 }
 
-/* Cabeçalho de aviso para quem ainda usa ?email= no DELETE (campo Deprecation, RFC 9745). */
-const AVISO_LEGADO = { Deprecation: "true" };
+const texto = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const PECA_EMAIL = 'informe { "email": "..." } no corpo';
+
+/* A URL de cada chamada vai para os registros da Cloudflare: e-mail nela é recusado, sem repetir o valor (ADR 16). */
+const temEmailNaUrl = (c: Context<{ Bindings: Ambiente }>) =>
+  [...new URL(c.req.url).searchParams].some(([nome, valor]) => /e-?mail/i.test(nome) || valor.includes("@"));
+const EMAIL_NA_URL = `o e-mail não pode ir na URL; ${PECA_EMAIL}`;
 
 /* Monta a aplicação com as dependências injetadas (repositório, relógio). */
 export function criarApp(dep: Dependencias) {
@@ -84,13 +83,14 @@ export function criarApp(dep: Dependencias) {
     Vary: "Origin",
   });
 
-  /* Exige o token de administração no cabeçalho Authorization: Bearer. */
+  /* Exige o token de administração no cabeçalho Authorization: Bearer e recusa e-mail na URL. */
   const exigirAdmin = async (c: Context<{ Bindings: Ambiente }>): Promise<Response | null> => {
     const esperado = c.env.ADMIN_TOKEN;
     const recebido = c.req.header("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
     if (!esperado || esperado.length < 24 || !(await iguaisSeguro(recebido, esperado))) {
       return c.json({ erro: "não autorizado" }, 401);
     }
+    if (temEmailNaUrl(c)) return c.json({ erro: EMAIL_NA_URL }, 400);
     return null;
   };
 
@@ -195,12 +195,12 @@ export function criarApp(dep: Dependencias) {
   app.delete("/v1/acessos", async (c) => {
     const negado = await exigirAdmin(c);
     if (negado) return negado;
-    const { email, legado } = await emailDoTitular(c);
+    const email = texto((await corpoJson(c)).email).toLowerCase();
     if (!email) return c.json({ erro: PECA_EMAIL }, 400);
     /* Pedido do titular (LGPD): apaga os acessos e também as mensagens do "Fala aê" desse e-mail. */
     const apagados = await dep.repositorio(c.env).apagarPorEmail(email);
     const mensagens = dep.mensagens ? await dep.mensagens(c.env).apagarPorEmail(email) : 0;
-    return c.json({ apagados, mensagens }, 200, legado ? AVISO_LEGADO : {});
+    return c.json({ apagados, mensagens });
   });
 
   app.options("/v1/mensagens", (c) => {
@@ -259,21 +259,20 @@ export function criarApp(dep: Dependencias) {
     return c.json({ registrado: true, id }, 201, h);
   });
 
-  app.get("/v1/mensagens", async (c) => {
-    const negado = await exigirAdmin(c);
-    if (negado) return negado;
+  /* Lista as mensagens com os filtros já lidos, em JSON ou CSV. */
+  const listarMensagens = async (c: Context<{ Bindings: Ambiente }>, ler: (campo: string) => string) => {
     if (!dep.mensagens) return c.json({ erro: "mensagens indisponíveis" }, 503);
-    const limite = Math.min(1000, Math.max(1, Number(c.req.query("limite") ?? "200") || 200));
-    const desde = c.req.query("desde");
+    const limite = Math.min(1000, Math.max(1, Number(ler("limite") || "200") || 200));
+    const desde = ler("desde");
     if (desde && !/^\d{4}-\d{2}-\d{2}/.test(desde)) return c.json({ erro: "desde deve estar no formato AAAA-MM-DD" }, 400);
     const linhas = await dep.mensagens(c.env).listar({
-      projeto: c.req.query("projeto") || undefined,
-      motivo: c.req.query("motivo") || undefined,
-      email: c.req.query("email")?.trim().toLowerCase() || undefined,
+      projeto: ler("projeto") || undefined,
+      motivo: ler("motivo") || undefined,
+      email: ler("email").toLowerCase() || undefined,
       desde: desde || undefined,
       limite,
     });
-    if (c.req.query("formato") === "csv") {
+    if (ler("formato") === "csv") {
       const csv = [
         "id,criado_em,projeto,motivo,nome,email,mensagem,pagina",
         ...linhas.map((l) => [l.id, l.criadoEm, l.projeto, l.motivo, l.nome, l.email, l.mensagem, l.pagina].map(celulaCsv).join(",")),
@@ -281,18 +280,39 @@ export function criarApp(dep: Dependencias) {
       return c.body(csv, 200, { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="mensagens.csv"' });
     }
     return c.json({ total: linhas.length, mensagens: linhas });
+  };
+
+  app.get("/v1/mensagens", async (c) => {
+    const negado = await exigirAdmin(c);
+    if (negado) return negado;
+    return listarMensagens(c, (campo) => c.req.query(campo) ?? "");
   });
+
+  /* As mensagens de uma pessoa: o e-mail vai no corpo, que não entra nos registros da Cloudflare. O caminho fica sob
+     /v1/acessos/ porque run_worker_first já manda esse prefixo ao Worker; sob /v1/mensagens/ ele cairia nos arquivos. */
+  app.post(
+    "/v1/acessos/mensagens/consulta",
+    bodyLimit({ maxSize: 4 * 1024, onError: (c) => c.json({ erro: "corpo grande demais" }, 413) }),
+    async (c) => {
+      const negado = await exigirAdmin(c);
+      if (negado) return negado;
+      const corpo = await corpoJson(c);
+      if (!texto(corpo.email)) return c.json({ erro: PECA_EMAIL }, 400);
+      return listarMensagens(c, (campo) => (typeof corpo[campo] === "number" ? String(corpo[campo]) : texto(corpo[campo])));
+    },
+  );
 
   app.delete("/v1/mensagens", async (c) => {
     const negado = await exigirAdmin(c);
     if (negado) return negado;
     if (!dep.mensagens) return c.json({ erro: "mensagens indisponíveis" }, 503);
-    const { email, legado } = await emailDoTitular(c);
+    const email = texto((await corpoJson(c)).email).toLowerCase();
     if (!email) return c.json({ erro: PECA_EMAIL }, 400);
-    return c.json({ apagadas: await dep.mensagens(c.env).apagarPorEmail(email) }, 200, legado ? AVISO_LEGADO : {});
+    return c.json({ apagadas: await dep.mensagens(c.env).apagarPorEmail(email) });
   });
 
   app.all("/v1/acessos", (c) => c.json({ erro: "método não permitido" }, 405));
+  app.all("/v1/acessos/mensagens/consulta", (c) => c.json({ erro: "método não permitido" }, 405));
   app.all("/v1/mensagens", (c) => c.json({ erro: "método não permitido" }, 405));
   app.notFound((c) => c.json({ erro: "não encontrado" }, 404));
   /* Log estruturado (uma linha JSON) para filtrar no painel de observabilidade da Cloudflare (Workers Logs). */
