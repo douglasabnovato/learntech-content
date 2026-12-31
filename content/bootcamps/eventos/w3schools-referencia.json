@@ -4,8 +4,8 @@
   "title": "Plataforma de Referência W3Schools",
   "institution": "W3Schools",
   "description": "Plataforma de referência e tutoriais usada como consulta contínua para HTML, CSS, JavaScript e mais.",
-  "coverImage": "/media/bootcamps/instituicoes/w3schools.webp",
-  "altText": "Identidade visual do W3Schools",
+  "coverImage": "/media/bootcamps/instituicoes/w3schools-capa.webp",
+  "altText": "Capa azul com as palavras Formação e W3Schools e a marca LearnTECH",
   "category": "fullstack",
   "status": "concluido",
   "content": {

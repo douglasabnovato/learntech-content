@@ -4,8 +4,8 @@
   "title": "ByteClass",
   "institution": "ByteClass",
   "description": "Escola de tecnologia em Juiz de Fora (MG), com formação Full-Stack presencial/híbrida e mentoria direta de quem vive o mercado.",
-  "coverImage": "/media/bootcamps/instituicoes/byteclass-dev.webp",
-  "altText": "Identidade visual da ByteClass — estética Cyber-Retro em pixel art e glassmorphism",
+  "coverImage": "/media/bootcamps/instituicoes/byteclass-dev-capa.webp",
+  "altText": "Capa azul com as palavras Formação e ByteClass e a marca LearnTECH",
   "category": "fullstack",
   "status": "concluido",
   "content": {

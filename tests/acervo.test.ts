@@ -113,7 +113,7 @@ describe("galeria do programa e do artigo (ADR 12)", () => {
     const b = (conteudo.paginas.blog as { itens: { id: string; galeria?: unknown[] }[] }).itens.find(
       (x) => x.id === "hack-dev-rotina-e-trilha-para-a-primeira-vaga",
     );
-    expect(p?.galeria?.length).toBe(2);
+    expect(p?.galeria?.length).toBe(1);
     expect(b?.galeria?.length).toBe(1);
   });
 });

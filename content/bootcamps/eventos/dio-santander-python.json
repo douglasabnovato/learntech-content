@@ -4,8 +4,8 @@
   "title": "Santander Bootcamp — Ciência de Dados com Python",
   "institution": "DIO",
   "description": "Capacitação gratuita da DIO em parceria com o Santander, com foco em Python e ciência de dados.",
-  "coverImage": "/media/bootcamps/instituicoes/dio.webp",
-  "altText": "Identidade visual do Santander Bootcamp na plataforma DIO",
+  "coverImage": "/media/bootcamps/instituicoes/dio-capa.webp",
+  "altText": "Capa azul com as palavras Formação e DIO e a marca LearnTECH",
   "category": "outros",
   "status": "concluido",
   "content": {

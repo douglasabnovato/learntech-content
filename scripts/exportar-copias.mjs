@@ -50,6 +50,13 @@ const CABECALHO = (fonte) =>
 
 const json = (v) => JSON.stringify(v, null, 2);
 
+/* Soma de conferência (FNV-1a de 32 bits) de uma lista de endereços. O teste do bootcamps refaz a mesma conta. */
+const somaDe = (urls) => {
+  let h = 0x811c9dc5;
+  for (const c of urls.join("\n")) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, "0");
+};
+
 /* Cada saída: site, arquivo relativo ao site e conteúdo gerado. */
 function saidas() {
   const r = [];
@@ -110,6 +117,21 @@ function saidas() {
         `const conteudo: BootcampEvent["content"] = ${json(e.content)};\n\nexport default conteudo;\n`,
     });
   }
+
+  /* A conferência das imagens: quantas fotos a galeria de cada evento tem na API e a soma dos endereços, com a capa.
+     Só o teste do bootcamps lê este arquivo; se uma foto voltar ou sumir da cópia, ele reprova. */
+  const imagens = eventos.map((e) => {
+    const fotos = (e.content.gallery ?? []).map((g) => g.url);
+    const chave = /^[a-z][a-z0-9]*$/.test(e.slug) ? e.slug : `"${e.slug}"`;
+    return `  ${chave}: { fotos: ${fotos.length}, soma: "${somaDe([e.coverImage, ...fotos])}" },\n`;
+  });
+  r.push({
+    site: "bootcamps",
+    arquivo: "src/entities/event/api/imagens.conferencia.ts",
+    texto:
+      CABECALHO("content/bootcamps/eventos/*.json (só para o teste: a conta das imagens de cada evento)") +
+      `export const imagensNaApi: Record<string, { fotos: number; soma: string }> = {\n${imagens.join("")}};\n`,
+  });
 
   /* Blog do learn-tech dividido (Decisão LIDER D20, 20/11/2026): blogData.js leva só os campos de card e o lide,
      que a home, a lista, as trilhas e o topo do artigo usam; o resto de cada artigo vai para blog/<id>.js, que o
