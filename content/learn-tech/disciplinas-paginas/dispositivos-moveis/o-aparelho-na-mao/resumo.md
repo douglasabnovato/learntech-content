@@ -2,7 +2,7 @@
 
 O grupo se reúne aos sábados, às seis da manhã, no parque. Contam pássaros e anotam num caderno. O Téo programa e fez uma página para substituir o caderno. No computador, ficou linda. No parque, com luva, sol na tela e um galho na outra mão, ninguém acertava os botões. A Dona Lina, que conta pássaros há trinta anos, devolveu o celular: "Meu caderno não apaga quando bate o sol."
 
-**Para quem é.** Quem já fez uma página ou um programa pequeno e quer fazer algo para o celular.
+**Para quem é.** Quem já fez uma página ou um programa pequeno e quer fazer algo para o celular. **Para ir mais fundo:** observar quem usa antes de desenhar, em [Antes de desenhar, olhe](/disciplinas/interface-humano-computador/antes-de-desenhar-olhe).
 
 ## A ideia central: não é um computador pequeno
 O celular muda as condições do trabalho, e não só o tamanho da tela:

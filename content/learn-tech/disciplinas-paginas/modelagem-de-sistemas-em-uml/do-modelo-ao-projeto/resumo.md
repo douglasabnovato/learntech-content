@@ -2,7 +2,7 @@
 
 O modelo do [capítulo 4](/disciplinas/modelagem-de-sistemas-em-uml/do-pedido-ao-modelo) ficou bonito, e a turma da horta aprovou. Falta uma pergunta que ninguém fez: quando alguém aperta "emprestar", **quem** confere o atraso? E quem confere o lote?
 
-**Antes de começar:** o capítulo 4, e quem deve fazer cada conta, em outra disciplina, Modelagem de Sistemas.
+**Antes de começar:** o capítulo 4, e quem deve fazer cada conta, em [Modelagem de Sistemas, capítulo 6](/disciplinas/modelagem-de-sistemas/quem-faz-a-conta).
 
 ## A ideia central: a análise nomeia, o projeto distribui
 Na análise, "o empréstimo segue a regra R3" bastava. No projeto, a regra precisa de **dono**: um objeto que tem o dado e responde pela conta.

@@ -1,6 +1,6 @@
 # Da planilha confusa às tabelas: exercícios resolvidos
 
-Cada fato mora num lugar só. Os exercícios usam as tabelas da oficina de bicicletas, antes de a última corrente ser vendida.
+Cada fato mora num lugar só. Os exercícios usam as tabelas da oficina de bicicletas, quase todos antes de a última corrente ser vendida, no conserto 4. O exercício 8 é depois.
 
 ## Olhar a planilha
 
@@ -28,7 +28,7 @@ Cada fato mora num lugar só. Os exercícios usam as tabelas da oficina de bicic
 ## Perguntar às tabelas
 
 ### 4. Contar linhas ou consertos
-**Enunciado.** Quantos consertos cada cliente fez? Compare `COUNT(*)` com `COUNT(s.id)`.
+**Enunciado.** No banco antes do conserto 4 do resumo, quantos consertos cada cliente fez? Se já gravou o 4, refaça as tabelas e pare antes dele. Compare `COUNT(*)` com `COUNT(s.id)`.
 
 **Resolução.** O `LEFT JOIN` guarda a linha do Caio, com o conserto vazio.
 ```sql
@@ -45,7 +45,7 @@ Caio | 1 | 0
 **Resposta:** o certo é **`COUNT(s.id)`**. O `COUNT(*)` conta a linha do Caio, mesmo com o conserto vazio.
 
 ### 5. O cliente que some
-**Enunciado.** A consulta deveria listar todos os clientes, com os consertos desde 20 de março. Por que o Caio não aparece?
+**Enunciado.** Antes do conserto 4 do resumo, a consulta deveria listar todos os clientes, com os consertos desde 20 de março. Por que o Caio não aparece?
 ```sql
 SELECT c.nome, s.dia
 FROM cliente c LEFT JOIN conserto s ON s.cliente_id = c.id
@@ -80,7 +80,7 @@ Caio
 **Resposta:** use **`IS NULL`**. A consulta certa traz o Caio.
 
 ### 7. Mais de um conserto
-**Enunciado.** Quais clientes já fizeram mais de um conserto? Onde vai a condição?
+**Enunciado.** Antes do conserto 4 do resumo, quais clientes já fizeram mais de um conserto? Onde vai a condição?
 
 **Resolução.** O `WHERE` filtra linhas, antes de agrupar. Aqui a condição é sobre o grupo já contado.
 ```sql
@@ -96,7 +96,7 @@ Ana
 ## Gravar sem estragar
 
 ### 8. A corrente acabou
-**Enunciado.** O estoque da corrente está em 0. Alguém grava um conserto com corrente, numa transação que também baixa o estoque. O que acontece?
+**Enunciado.** Depois do conserto 4 do resumo, o estoque da corrente está em 0. Alguém grava outro conserto com corrente, numa transação que também baixa o estoque. O que acontece?
 
 **Resolução.** O `UPDATE` levaria o estoque a −1, e o `CHECK (estoque >= 0)` recusa. O programa faz `ROLLBACK`, e o conserto que já tinha entrado sai junto.
 

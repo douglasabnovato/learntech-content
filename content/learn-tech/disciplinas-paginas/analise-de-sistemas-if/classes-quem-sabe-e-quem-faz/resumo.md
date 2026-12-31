@@ -62,7 +62,7 @@ Entre as caixas, uma linha com seta diz quem fala com quem, e quantos há de cad
 
 Leia a primeira ligação nos dois sentidos: um cliente faz nenhuma ou várias encomendas; uma encomenda é de um cliente só. O "nenhuma" importa. Ele diz que dá para cadastrar alguém que ainda não comprou.
 
-O desenho tem ainda dois losangos, para quando uma coisa é **parte** de outra. O vazio (**agregação**): a parte existe sem o todo, como a pessoa e a equipe. O cheio (**composição**): a parte só faz sentido ali dentro, como a linha de um pedido. Na dúvida, pergunte: se eu apagar o todo, a parte ainda serve para alguém?
+O desenho tem ainda dois losangos, para quando uma coisa é **parte** de outra. O vazio (**agregação**): a parte existe sem o todo, como a pessoa e a equipe. O cheio (**composição**): a parte só faz sentido ali dentro, como a linha de um pedido. Na dúvida, pergunte: se eu apagar o todo, a parte ainda serve para alguém? Quando usar cada um está em [Modelagem de Sistemas, capítulo 4](/disciplinas/modelagem-de-sistemas/e-ou-esta-sendo).
 
 ## Do desenho ao código
 O programa inteiro é o `encomendas.mjs`. O preço nasce com a encomenda e não muda mais:

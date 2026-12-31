@@ -9,9 +9,9 @@ Há três jeitos de avaliar uma tela, e eles se completam:
 
 | Jeito | Quem faz | Bom para | Onde está |
 |---|---|---|---|
-| **heurística** | quem tem experiência | achar defeito novo | Interface Humano-Computador, capítulo 4 |
+| **heurística** | quem tem experiência | achar defeito novo | [Interface Humano-Computador, capítulo 4](/disciplinas/interface-humano-computador/dez-perguntas-para-uma-tela) |
 | **lista de verificação** | qualquer pessoa treinada na lista | conferir muitas telas do mesmo modo | aqui |
-| **teste com gente** | quem vai usar | saber se funciona | Interface Humano-Computador, capítulo 5 |
+| **teste com gente** | quem vai usar | saber se funciona | [Interface Humano-Computador, capítulo 5](/disciplinas/interface-humano-computador/cinco-pessoas-e-um-silencio) |
 
 A lista guarda a experiência de alguém em perguntas que outra pessoa consegue responder. Ela só acha o que está escrito nela. Em troca, não esquece nada do que está.
 

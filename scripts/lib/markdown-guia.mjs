@@ -235,7 +235,9 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
           : opcoes
             ? 'ul class="guia-opcoes" role="list"'
             : "ul";
-      saida.push(`<${abre}>\n${html.join("\n")}\n</${numerada ? "ol" : "ul"}>`);
+      // Um endereço comprido descia inteiro para a linha de baixo e deixava o "a)" sozinho. Preso à letra, ele quebra por dentro.
+      const partes = opcoes ? html.map((h) => h.replace(/^(<li>[a-h]\)) (?=<code>https?:)/, "$1\u00a0")) : html;
+      saida.push(`<${abre}>\n${partes.join("\n")}\n</${numerada ? "ol" : "ul"}>`);
       continue;
     }
 

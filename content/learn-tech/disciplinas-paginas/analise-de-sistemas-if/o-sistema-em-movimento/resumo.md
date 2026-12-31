@@ -77,7 +77,7 @@ Muita gente guarda a situação em três campos: `paga`, `pronta` e `cancelada`.
 ## Atividades: o que pode andar junto
 Com a encomenda confirmada, cortar a chapa e preparar a arte da frase não dependem uma da outra. Pintar depende das duas. O desenho de atividades mostra isso com uma barra que divide o caminho e outra que espera os dois. A regra para ler: **depois da segunda barra, só se passa quando todos chegaram**. O tempo até pintar é o do caminho mais demorado, e não a soma.
 
-Quando importa **quem** faz cada passo, divida o desenho em **raias**, como numa piscina: uma faixa para o balcão, outra para a oficina. Cada passo fica na faixa de quem o faz, e a seta que troca de faixa é uma entrega. É ali que as coisas se perdem. Na oficina, "placa pronta" troca de faixa: se ninguém avisa o balcão, o cliente não é chamado.
+Quando importa **quem** faz cada passo, divida o desenho em **raias**, como numa piscina: uma faixa para o balcão, outra para a oficina. Cada passo fica na faixa de quem o faz, e a seta que troca de faixa é uma entrega. É ali que as coisas se perdem. Na oficina, "placa pronta" troca de faixa: se ninguém avisa o balcão, o cliente não é chamado. O que mais dá errado nesse desenho está em [Modelagem de Sistemas, capítulo 7](/disciplinas/modelagem-de-sistemas/a-barra-que-esperou-para-sempre).
 
 ## Passo a passo
 1. Escolha o caso de uso com mais desvios.

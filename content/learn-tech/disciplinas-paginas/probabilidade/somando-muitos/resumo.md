@@ -42,7 +42,7 @@ O desvio de cada resposta é no máximo 0,5. O da média de 1.000 é 0,5 ÷ √1
 
 De 48,9% a 55,1%. A pesquisa **não** garante que a maioria aprova.
 
-Cuidado com a leitura dos 95%. É a parte das pesquisas, feitas assim, cujo intervalo pega o valor real. Não é a chance de **este** intervalo estar certo.
+Cuidado com a leitura dos 95%. É a parte das pesquisas, feitas assim, cujo intervalo pega o valor real. Não é a chance de **este** intervalo estar certo. Com pouca gente, a faixa fica enorme: veja [Cinco pessoas e um silêncio](/disciplinas/interface-humano-computador/cinco-pessoas-e-um-silencio).
 
 Repare no que não entrou: o tamanho do país. Mil pessoas bem sorteadas servem para uma cidade ou para um continente. E repare no **bem sorteadas**. Um milhão de respostas de quem quis clicar tem margem minúscula em volta do número errado. Tamanho não conserta escolha.
 

@@ -2,7 +2,7 @@
 
 "O povo marca e não aparece." O posto pediu um aviso em letras grandes: **não falte**. Ninguém perguntou por que faltavam. Uma manhã no balcão mostrou: quem não podia ir não sabia como desmarcar.
 
-**Antes de começar:** observar a tarefa e desenhar no papel, em Interface Humano-Computador, capítulo 2 e capítulo 3. Aqui as etapas se juntam num caso só, do pedido ao uso.
+**Antes de começar:** observar a tarefa e desenhar no papel, em [Interface Humano-Computador, capítulo 2](/disciplinas/interface-humano-computador/antes-de-desenhar-olhe) e [capítulo 3](/disciplinas/interface-humano-computador/errar-no-papel-e-barato). Aqui as etapas se juntam num caso só, do pedido ao uso.
 
 ## A ideia central: uma volta, e não uma fila
 | Etapa | A pergunta | O que sai |
