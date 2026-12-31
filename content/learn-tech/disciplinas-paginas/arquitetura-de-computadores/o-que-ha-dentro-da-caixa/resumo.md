@@ -2,7 +2,7 @@
 
 A quadra do bairro vai ganhar um placar eletrônico. Lia e Davi receberam três ofertas: uma plaquinha de 40 reais, um computador do tamanho de um livro e um notebook usado. "Qual é o melhor?" é a pergunta errada. A certa é: **melhor para fazer o quê?**
 
-**Para quem é.** Primeira leitura: não precisa saber nada de circuito.
+**Para quem é.** Primeira leitura: não precisa saber nada de circuito. **Para ir mais fundo:** o processador por dentro, em [Um processador em cem linhas](/disciplinas/organizacao-de-computadores/um-processador-em-cem-linhas).
 
 ## A ideia central: cinco papéis, em qualquer tamanho
 Do placar ao celular, todo computador tem alguém para cada papel:

@@ -2,7 +2,7 @@
 
 O programa do placar funciona no notebook de Davi. Copiado para o mini, aparece *Exec format error*. O arquivo está inteiro, e o sistema é o mesmo. É que os dois processadores **falam línguas diferentes**. Este capítulo mostra os dois jeitos de inventar uma língua dessas, e o que cada um cobra.
 
-**Para quem é.** Quem sabe que o processador segue instruções.
+**Para quem é.** Quem sabe que o processador segue instruções. **Para ir mais fundo:** escrever numa dessas línguas, em [A língua da máquina](/disciplinas/organizacao-de-computadores/a-lingua-da-maquina).
 
 ## A ideia central: quem fica com o trabalho difícil?
 Imagine dois treinadores.

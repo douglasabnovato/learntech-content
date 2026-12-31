@@ -29,7 +29,7 @@ A nossa máquina tem uma **pilha** de pratos. `PÕE` coloca um número em cima. 
 
 Repare: a multiplicação ficou **antes** da soma. Os passos não têm parênteses nem prioridade. Quem traduziu já resolveu isso. A [demonstração](/laboratorio/a-mesma-conta-em-quatro-alturas) mostra a pilha subir e descer, um passo por vez.
 
-O último andar, com as instruções do chip, está em [Poucas instruções ou muitas](/disciplinas/arquitetura-de-computadores/poucas-instrucoes-ou-muitas).
+O último andar, com as instruções do chip, está em [Poucas instruções ou muitas](/disciplinas/arquitetura-de-computadores/poucas-instrucoes-ou-muitas). Com os números do chip, em [A língua da máquina](/disciplinas/organizacao-de-computadores/a-lingua-da-maquina).
 
 ## Traduzir antes ou na hora?
 | \ | Traduzir tudo antes | Traduzir ao rodar |

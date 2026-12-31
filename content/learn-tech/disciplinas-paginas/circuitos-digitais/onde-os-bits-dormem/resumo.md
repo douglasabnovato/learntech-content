@@ -2,7 +2,7 @@
 
 Desligue o computador. Parte dos bits some na hora. Outra parte continua lá daqui a anos. E há uma que some **mesmo ligada**, a cada poucos centésimos de segundo, e ninguém percebe, porque alguém a reescreve sem parar. São peças diferentes, e cada uma paga um preço.
 
-**Antes de começar:** o decodificador, do [capítulo 3](/disciplinas/circuitos-digitais/uma-torneira-para-muitos-canos), e o flip-flop, do [capítulo 5](/disciplinas/circuitos-digitais/na-hora-certa).
+**Antes de começar:** o decodificador, do [capítulo 3](/disciplinas/circuitos-digitais/uma-torneira-para-muitos-canos), e o flip-flop, do [capítulo 5](/disciplinas/circuitos-digitais/na-hora-certa). Para que serve cada nível de memória está em [Organização de Computadores, capítulo 6](/disciplinas/organizacao-de-computadores/o-mesmo-laco-mais-faltas).
 
 ## A ideia central: um quadriculado de células
 Toda memória tem a mesma forma: um quadriculado. O endereço se divide em dois: um pedaço escolhe a **linha**, com um decodificador; o outro escolhe a **coluna**, com um mux. Um milhão de lugares pediria um decodificador de 1.048.576 saídas. Em quadrado, bastam um decodificador de linha e um mux de coluna, e para cada um `2**10` dá 1.024 fios. Na DRAM, linha e coluna chegam pelos **mesmos** pinos, uma depois da outra: metade dos pinos, e uma espera a mais.

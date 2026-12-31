@@ -2,7 +2,7 @@
 
 O placar tem oito luzes de aviso: tempo pedido, falta técnica, bola do time A, prorrogação… Davi criou oito variáveis. Lia usou **um byte**, com uma luz por bit, e muda qualquer uma com uma conta só. São as mesmas perguntas de sim ou não, feitas oito de cada vez.
 
-**Para quem é.** Quem já conhece o E, o OU e o NÃO e a tabela com todos os casos, em [Da frase ao circuito](/disciplinas/logica-computacional/da-frase-ao-circuito).
+**Para quem é.** Quem já conhece o E, o OU e o NÃO e a tabela com todos os casos, em [Da frase ao circuito](/disciplinas/logica-computacional/da-frase-ao-circuito). **Para ir mais fundo:** as portas dentro do processador, em [Um processador em cem linhas](/disciplinas/organizacao-de-computadores/um-processador-em-cem-linhas).
 
 ## A ideia central: a mesma pergunta, bit a bit
 Uma **porta** recebe sins e nãos, 1 e 0, e responde com um só. Na prática são tensões: alta e baixa. As sete que têm nome:

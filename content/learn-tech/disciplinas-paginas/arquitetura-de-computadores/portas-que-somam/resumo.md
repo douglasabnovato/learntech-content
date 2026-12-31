@@ -2,7 +2,7 @@
 
 O número do placar é feito de sete risquinhos de luz. Para o de baixo, à esquerda, Davi escreveu a regra com 16 perguntas. A de Lia tem 3. As duas acendem igual. Num circuito, cada pergunta a menos é peça, energia e defeito a menos. Num programa, é uma condição que alguém consegue ler.
 
-**Para quem é.** Quem leu o [capítulo 4](/disciplinas/arquitetura-de-computadores/sim-nao-e-ou). A receita "da tabela para a expressão" e as leis de De Morgan estão em [Da frase ao circuito](/disciplinas/logica-computacional/da-frase-ao-circuito). Elas dizem o que acontece quando o "não" entra num parêntese: o E vira OU, e o OU vira E.
+**Para quem é.** Quem leu o [capítulo 4](/disciplinas/arquitetura-de-computadores/sim-nao-e-ou). A receita "da tabela para a expressão" e as leis de De Morgan estão em [Da frase ao circuito](/disciplinas/logica-computacional/da-frase-ao-circuito). Elas dizem o que acontece quando o "não" entra num parêntese: o E vira OU, e o OU vira E. **Para ir mais fundo:** a multiplicação, em [Números que não cabem](/disciplinas/organizacao-de-computadores/numeros-que-nao-cabem).
 
 ## A ideia central: mesma tabela, mesmo circuito
 Dois circuitos são equivalentes quando respondem igual em **todos** os casos. Como os casos são poucos, o computador confere:

@@ -2,7 +2,7 @@
 
 Faltam 754 segundos de jogo. No placar, ninguém lê 754: aparece `12:34`. Você acabou de trocar de base sem perceber. O relógio conta de 60 em 60. O computador conta de 2 em 2. A conta é **a mesma**.
 
-**Para quem é.** Quem já viu [O mesmo número, com outra roupa](/disciplinas/logica-computacional/o-mesmo-numero-com-outra-roupa), com binário, hexadecimal, cores e permissões. Aqui vêm qualquer base, a soma com "vai um" e a base 64.
+**Para quem é.** Quem já viu [O mesmo número, com outra roupa](/disciplinas/logica-computacional/o-mesmo-numero-com-outra-roupa), com binário, hexadecimal, cores e permissões. Aqui vêm qualquer base, a soma com "vai um" e a base 64. **Para ir mais fundo:** [Números que não cabem](/disciplinas/organizacao-de-computadores/numeros-que-nao-cabem).
 
 ## A ideia central: encheu, passa um para o lado
 Conte nos dedos, mas com cada dedo valendo o **dobro** do anterior: 1, 2, 4, 8, 16… Dedo em pé soma, dedo dobrado não. Com uma mão você chega a 31. Com as duas, a 1.023.

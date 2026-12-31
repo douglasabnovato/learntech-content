@@ -2,7 +2,7 @@
 
 A mesma linha de código grava num pendrive, num disco e numa impressora. Quem escreveu a linha não conhece nenhum deles. Entre ela e o metal há uma equipe de programas, em que cada um esconde uma feiura do outro. E, no fim, há uma fila com uma pergunta: quem o disco atende primeiro?
 
-**O que já se supõe:** um aparelho pode ser consultado, pode avisar quando termina (é a **interrupção**) e pode copiar direto para a memória. Aqui está o lado do **sistema**.
+**O que já se supõe:** um aparelho pode ser consultado, pode avisar quando termina (é a **interrupção**) e pode copiar direto para a memória. Esse lado, o do aparelho, está em [Falar com o mundo de fora](/disciplinas/organizacao-de-computadores/falar-com-o-mundo-de-fora). Aqui está o lado do **sistema**.
 
 **Antes de começar:** a tabela "o caminho de um pedido", do [capítulo 6](/disciplinas/sistemas-operacionais/o-nome-nao-e-o-arquivo).
 
@@ -76,7 +76,7 @@ Se continuassem chegando, a 95 esperaria para sempre. O elevador não deixa: qua
 A [demonstração](/laboratorio/quem-fala-com-o-aparelho) move o braço do disco com as quatro regras, deixa a trilha 95 com fome e enche a área de espera até perder pacotes.
 
 ## Quando dá errado
-O erro é tratado **o mais baixo possível**. O controlador corrige um bit. O driver tenta de novo. O sistema troca o bloco ruim por um reserva. Um conjunto de discos cobre a perda de um inteiro: é o RAID. Só o que ninguém resolveu sobe até o programa, com um número de erro.
+O erro é tratado **o mais baixo possível**. O controlador corrige um bit. O driver tenta de novo. O sistema troca o bloco ruim por um reserva. Um conjunto de discos cobre a perda de um inteiro: é o RAID, em [Organização, capítulo 7](/disciplinas/organizacao-de-computadores/falar-com-o-mundo-de-fora). Só o que ninguém resolveu sobe até o programa, com um número de erro.
 
 Há erros que não são do aparelho: gravar num arquivo fechado, ler do que só escreve. Esses voltam na hora, sem tocar em nada.
 

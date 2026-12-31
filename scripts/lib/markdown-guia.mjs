@@ -225,12 +225,16 @@ export function paraHtml(md, { titulo, respostas = false, modelos = false } = {}
         const conteudo = linha(marcar ? marcar[2] : primeira) + (resto.length ? `\n${paraHtml(resto.join("\n"))}` : "");
         return marcar ? `<li><label><input type="checkbox" /> <span>${conteudo}</span></label></li>` : `<li>${conteudo}</li>`;
       });
+      /* Opções de questão: o "a)" do texto já marca cada uma, e o ponto da lista sobra. */
+      const opcoes = itens.length > 1 && itens.every(([primeira], k) => primeira.startsWith(`${"abcdefgh"[k]}) `));
       const inicio = numerada ? Number(it[2].slice(0, -1)) : 1;
       const abre = numerada
         ? `ol${inicio > 1 ? ` start="${inicio}"` : ""}`
         : /^\[[ x]\]/.test(it[3] ?? "")
           ? 'ul class="guia-marcar"'
-          : "ul";
+          : opcoes
+            ? 'ul class="guia-opcoes" role="list"'
+            : "ul";
       saida.push(`<${abre}>\n${html.join("\n")}\n</${numerada ? "ol" : "ul"}>`);
       continue;
     }
