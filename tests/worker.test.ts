@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeEach } from "vitest";
+import { criarApp } from "../src/app";
 import worker, { DINAMICOS, PREFIXOS_DINAMICOS, ehDinamico } from "../src/worker";
 import { d1EmMemoria } from "./apoio/d1-sqlite";
 
@@ -74,6 +75,45 @@ describe("coerência com wrangler.jsonc", () => {
     for (const padrao of lista) expect(ehDinamico(padrao.replace("*", "resumo")), padrao).toBe(true);
     expect(lista).toHaveLength(DINAMICOS.size + PREFIXOS_DINAMICOS.length);
   });
+
+  /* As duas listas podem concordar e esquecer uma rota: em 31/12/2026, uma consulta nova dava 404 no Worker com a suíte verde. */
+  it("toda rota que o app declara chega ao Worker e ao Hono", () => {
+    const semUso = () => {
+      throw new Error("só as rotas interessam aqui");
+    };
+    const rotas = [...new Set(criarApp({ repositorio: semUso }).routes.map((r) => r.path))].filter((p) => !/^\/?\*$/.test(p));
+    expect(rotas.length).toBeGreaterThanOrEqual(5);
+    const chega = (rota: string) => lista.some((p) => (p.endsWith("*") ? rota.startsWith(p.slice(0, -1)) : rota === p));
+    for (const rota of rotas) expect([chega(rota), ehDinamico(rota)], rota).toEqual([true, true]);
+  });
+});
+
+describe("rotas de administração", () => {
+  /* Só estas são públicas. Rota nova fora da lista tem de passar por exigirAdmin: pede o token e recusa e-mail na URL. */
+  const PUBLICAS = ["GET /v1/saude", "OPTIONS /v1/acessos", "POST /v1/acessos", "OPTIONS /v1/mensagens", "POST /v1/mensagens"];
+  const semUso = () => {
+    throw new Error("só as rotas interessam aqui");
+  };
+  const declaradas = [...new Set(criarApp({ repositorio: semUso }).routes.map((r) => `${r.method} ${r.path}`))].filter(
+    (r) => !r.startsWith("ALL "),
+  );
+  const fechadas = declaradas.filter((r) => !PUBLICAS.includes(r));
+
+  it("a lista das públicas é a do app, e as fechadas são ao menos seis", () => {
+    for (const p of PUBLICAS) expect(declaradas).toContain(p);
+    expect(fechadas.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it.each(fechadas)("%s: 401 sem o token, e 400 com e-mail na URL, sem repetir o valor", async (rota) => {
+    const [method, caminho] = rota.split(" ") as [string, string];
+    expect((await chamar(caminho, { method })).status).toBe(401);
+    for (const busca of ["email=maria@exemplo.com", "e-mail=maria", "q=maria%40exemplo.com"]) {
+      const r = await chamar(`${caminho}?${busca}`, { method, headers: { Authorization: `Bearer ${TOKEN}` } });
+      expect(r.status, busca).toBe(400);
+      expect(await r.text()).not.toContain("maria");
+    }
+    expect(estaticos).toEqual([]);
+  });
 });
 
 describe("roteamento do Worker", () => {
@@ -105,6 +145,27 @@ describe("roteamento do Worker", () => {
 });
 
 describe("Worker com D1 (SQLite)", () => {
+  it("a consulta de mensagens por e-mail passa pelo Worker inteiro, e não pelos arquivos", async () => {
+    const json = { "Content-Type": "application/json" };
+    const mensagem = {
+      nome: "Maria da Silva",
+      email: "maria@exemplo.com",
+      projeto: "learn-tech",
+      motivo: "outro",
+      mensagem: "Uma mensagem de teste.",
+    };
+    const envio = await chamar("/v1/mensagens", { method: "POST", headers: { ...json, Origin: ORIGEM }, body: JSON.stringify(mensagem) });
+    expect(envio.status).toBe(201);
+    const r = await chamar("/v1/acessos/mensagens/consulta", {
+      method: "POST",
+      headers: { ...json, Authorization: `Bearer ${TOKEN}` },
+      body: JSON.stringify({ email: "maria@exemplo.com" }),
+    });
+    expect(r.status).toBe(200);
+    expect(await r.json()).toMatchObject({ total: 1, mensagens: [{ email: "maria@exemplo.com" }] });
+    expect(estaticos).toEqual([]);
+  });
+
   it("POST /v1/acessos grava no banco e GET /v1/acessos devolve a linha", async () => {
     const corpo = JSON.stringify({ nome: "Maria da Silva", email: "Maria@Exemplo.com", projeto: "career", pagina: "/vagas" });
     const r = await chamar("/v1/acessos", { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGEM }, body: corpo });

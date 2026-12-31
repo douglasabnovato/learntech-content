@@ -60,9 +60,10 @@ Mais detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md) e [docs/DECISOES.md]
 | DELETE | `/v1/acessos` com `{ "email": ... }` no corpo | Apaga os acessos e as mensagens de um e-mail (token) |
 | POST | `/v1/mensagens` | Mensagem do formulário "Fala aê" (só a partir dos 4 domínios; 429 acima de 30 por minuto por IP) |
 | GET | `/v1/mensagens` | Administração (token) |
+| POST | `/v1/acessos/mensagens/consulta` com `{ "email": ... }` no corpo | Mensagens de um e-mail (token) |
 | DELETE | `/v1/mensagens` com `{ "email": ... }` no corpo | Apaga só as mensagens de um e-mail (token) |
 
-Nos dois `DELETE`, a forma antiga `?email=` ainda funciona por compatibilidade temporária e responde com `Deprecation: true` (ADR 10).
+O e-mail nunca vai na URL, que fica nos registros da Cloudflare: as rotas de administração recusam com 400 (ADR 16).
 
 ## Rodando localmente
 

@@ -156,14 +156,12 @@ describe("administração de mensagens", () => {
     expect(repo.linhas).toHaveLength(3);
   });
 
-  it("lista da mais recente para a mais antiga, com filtros por motivo, e-mail e data", async () => {
+  it("lista da mais recente para a mais antiga, com filtros por motivo e data", async () => {
     const todas = (await (await admin("/v1/mensagens")).json()) as { total: number; mensagens: { email: string; motivo: string }[] };
     expect(todas.total).toBe(3);
     expect(todas.mensagens[0]!.email).toBe("joao@exemplo.com");
     const priv = (await (await admin("/v1/mensagens?motivo=privacidade")).json()) as { total: number };
     expect(priv.total).toBe(1);
-    const maria = (await (await admin("/v1/mensagens?email=MARIA@exemplo.com")).json()) as { total: number };
-    expect(maria.total).toBe(2);
     expect((await admin("/v1/mensagens?desde=28/10/2026")).status).toBe(400);
   });
 
@@ -175,14 +173,60 @@ describe("administração de mensagens", () => {
     expect(texto).toContain(`"'=1+1 quebrou a página"`);
   });
 
-  it("DELETE /v1/mensagens?email= apaga só as mensagens desse e-mail", async () => {
-    const r = await admin("/v1/mensagens?email=MARIA@exemplo.com", "DELETE");
-    expect(await r.json()).toEqual({ apagadas: 2 });
+  /* Chamada de administração com corpo JSON. */
+  const comCorpo = (caminho: string, method: string, corpo: unknown, token = TOKEN) =>
+    app.request(caminho, { method, headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(corpo) }, env);
+
+  it("POST /v1/acessos/mensagens/consulta lista as de um e-mail, que vai no corpo", async () => {
+    const consulta = async (corpo: unknown) =>
+      (await (await comCorpo("/v1/acessos/mensagens/consulta", "POST", corpo)).json()) as { total: number; mensagens: { email: string }[] };
+    const maria = await consulta({ email: " MARIA@exemplo.com " });
+    expect(maria.total).toBe(2);
+    expect(new Set(maria.mensagens.map((m) => m.email))).toEqual(new Set(["maria@exemplo.com"]));
+    expect((await consulta({ email: "maria@exemplo.com", motivo: "privacidade" })).total).toBe(1);
+    expect((await consulta({ email: "maria@exemplo.com", limite: 1 })).total).toBe(1);
+    const csv = await comCorpo("/v1/acessos/mensagens/consulta", "POST", { email: "maria@exemplo.com", formato: "csv" });
+    expect(csv.headers.get("Content-Type")).toContain("text/csv");
+    expect((await csv.text()).split("\r\n")).toHaveLength(3);
+  });
+
+  it("a consulta exige token e e-mail, e só aceita POST", async () => {
+    expect((await comCorpo("/v1/acessos/mensagens/consulta", "POST", { email: "maria@exemplo.com" }, "errado")).status).toBe(401);
+    for (const corpo of [{}, { email: "  " }, { email: 42 }, null]) {
+      const r = await comCorpo("/v1/acessos/mensagens/consulta", "POST", corpo);
+      expect(r.status).toBe(400);
+      expect(await r.text()).not.toContain("joao");
+    }
+    expect((await comCorpo("/v1/acessos/mensagens/consulta", "POST", { email: "maria@exemplo.com", desde: "28/10/2026" })).status).toBe(
+      400,
+    );
+    expect((await admin("/v1/acessos/mensagens/consulta")).status).toBe(405);
+  });
+
+  it("e-mail na URL é recusado em toda rota de administração, sem repetir o valor (ADR 16)", async () => {
+    for (const [metodo, url] of [
+      ["GET", "/v1/mensagens?email=maria@exemplo.com"],
+      ["GET", "/v1/mensagens?motivo=privacidade&E-mail=maria%40exemplo.com"],
+      ["DELETE", "/v1/mensagens?email=maria@exemplo.com"],
+      ["DELETE", "/v1/acessos?email=maria@exemplo.com"],
+      ["POST", "/v1/acessos/mensagens/consulta?email=maria@exemplo.com"],
+    ] as const) {
+      const r = metodo === "GET" ? await admin(url) : await comCorpo(url, metodo, { email: "maria@exemplo.com" });
+      expect(r.status, url).toBe(400);
+      const corpo = await r.text();
+      expect(corpo).toContain("o e-mail não pode ir na URL");
+      expect(corpo).not.toContain("maria");
+    }
+    expect(repo.linhas).toHaveLength(3);
+  });
+
+  it("DELETE /v1/mensagens apaga só as mensagens do e-mail do corpo", async () => {
+    expect(await (await comCorpo("/v1/mensagens", "DELETE", { email: "MARIA@exemplo.com" })).json()).toEqual({ apagadas: 2 });
     expect(repo.linhas.map((l) => l.email)).toEqual(["joao@exemplo.com"]);
     expect((await admin("/v1/mensagens", "DELETE")).status).toBe(400);
   });
 
-  it("DELETE /v1/acessos?email= apaga também as mensagens do e-mail (pedido do titular)", async () => {
+  it("DELETE /v1/acessos apaga também as mensagens do e-mail (pedido do titular)", async () => {
     await app.request(
       "/v1/acessos",
       {
@@ -192,7 +236,7 @@ describe("administração de mensagens", () => {
       },
       env,
     );
-    const r = await admin("/v1/acessos?email=maria@exemplo.com", "DELETE");
+    const r = await comCorpo("/v1/acessos", "DELETE", { email: "maria@exemplo.com" });
     expect(await r.json()).toEqual({ apagados: 1, mensagens: 2 });
     expect(acessos.linhas).toHaveLength(0);
     expect(repo.linhas).toHaveLength(1);
@@ -241,11 +285,6 @@ describe("DELETE /v1/mensagens com e-mail no corpo e limite de taxa", () => {
       env,
     );
     expect(await r.json()).toEqual({ apagados: 0, mensagens: 1 });
-  });
-
-  it("?email= legado responde com Deprecation: true", async () => {
-    const r = await admin("/v1/mensagens?email=maria@exemplo.com", "DELETE");
-    expect(r.headers.get("Deprecation")).toBe("true");
   });
 
   it("POST acima do limite responde 429 sem gravar; a chave separa a rota de mensagens", async () => {

@@ -61,7 +61,7 @@ Cada decisão tem contexto, escolha e consequência. Mudou de ideia? Acrescente 
 
 - **Contexto:** a deduplicação é por e-mail (ADR 7), então um robô que troca de e-mail a cada envio consegue encher as tabelas `acessos` e `mensagens` e gastar a cota gratuita de escritas do D1. Os `DELETE` de administração recebiam o e-mail em `?email=`, e com o Workers Logs ligado a URL com dado pessoal pode ir para os logs.
 - **Decisão (limite):** `POST /v1/acessos` e `POST /v1/mensagens` passam pelo binding `ratelimits` do Workers (`LIMITADOR_ESCRITA` em `wrangler.jsonc`), gratuito e sem tabela nova: 30 requisições por 60 s por IP (`CF-Connecting-IP`) e rota. Acima disso a resposta é `429` com `Retry-After: 60`. A origem é conferida antes, então origem recusada não consome o limite. Se o binding faltar (testes, ambiente sem ele) ou falhar, a requisição passa: o Turnstile e a deduplicação continuam valendo, e o limite nunca derruba um registro legítimo.
-- **Decisão (DELETE):** o e-mail vai no corpo JSON (`{ "email": "..." }`). O `?email=` continua aceito por compatibilidade temporária, com o cabeçalho `Deprecation: true` e marcado como `deprecated` no OpenAPI. Pode sair quando nenhum script do autor usar mais a forma antiga. O `GET /v1/mensagens?email=` continua igual, porque GET não tem corpo; é rota de administração e o filtro é opcional.
+- **Decisão (DELETE):** o e-mail vai no corpo JSON (`{ "email": "..." }`). O `?email=` continua aceito por compatibilidade temporária, com o cabeçalho `Deprecation: true` e marcado como `deprecated` no OpenAPI. Pode sair quando nenhum script do autor usar mais a forma antiga. O `GET /v1/mensagens?email=` continua igual, porque GET não tem corpo; é rota de administração e o filtro é opcional. **Revisto no ADR 16:** as duas formas com `?email=` saíram.
 - **Consequência:** o contador é por localização da Cloudflare e aproximado (documentação do binding), então é um filtro leve, não uma cota exata. Uma escola inteira atrás do mesmo NAT pode chegar a 30 envios por minuto; se acontecer, aumente `limit` no `wrangler.jsonc`. O limite só vale a partir do próximo deploy.
 
 ## ADR 11 — Uso de cada arquivo do hd (09/11/2026)
@@ -111,3 +111,9 @@ Cada decisão tem contexto, escolha e consequência. Mudou de ideia? Acrescente 
   - o slug do evento vira nome de arquivo e precisa casar com `^[a-z0-9-]+$` (o gerador falha se não casar);
   - um evento que sai da API tem o arquivo de conteúdo apagado pela cópia, como os artigos do blog;
   - no bootcamps, o detalhe sem API espera um pedaço a mais. A home e os filtros usam só o tipo de card.
+
+## ADR 16: E-mail nunca na URL das rotas de administração (31/12/2026)
+
+- **Contexto:** os registros de chamada da Cloudflare (Workers Logs) guardam a URL por até 7 dias e não escondem o parâmetro `email`. O `GET /v1/mensagens?email=` e a forma antiga dos `DELETE` deixavam ali o e-mail de quem escreveu, inclusive num pedido de exclusão.
+- **Decisão:** a consulta por e-mail passa a ser `POST /v1/acessos/mensagens/consulta`, com os filtros no corpo, que não entra nos registros. O caminho fica sob `/v1/acessos/`, prefixo que `run_worker_first` já manda ao Worker: medido num Worker local em 31/12, um caminho sob `/v1/mensagens/` caía nos arquivos estáticos e dava 404. Toda rota de administração responde 400 se a URL tiver um campo de e-mail ou um valor com `@`, sem repetir o valor. Saem o `?email=` dos `DELETE` e o cabeçalho `Deprecation`. Nenhum site nem script do repositório usava a forma antiga.
+- **Consequência:** um comando antigo guardado pelo autor para de funcionar e diz o motivo; a URL dessa tentativa ainda fica nos registros até vencer. Vale a partir do próximo deploy.

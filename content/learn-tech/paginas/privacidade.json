@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "27 de setembro de 2026",
+  "lastUpdated": "31 de dezembro de 2026",
   "sections": [
     {
       "id": "sobre",
@@ -14,9 +14,9 @@
       "title": "2. Quais dados coletamos hoje",
       "content": [
         "Identificação de acesso: na primeira visita, pedimos seu nome completo e e-mail. Não é cadastro nem login: não há senha e nenhum conteúdo fica bloqueado para quem já se identificou. A cada sessão registramos junto o site, a página e o horário do acesso. A finalidade é saber quantas pessoas usam o LearnTECH e quem são, porque essa identificação nos ajuda a aperfeiçoar o conteúdo.",
-        "Esses registros ficam guardados por até 12 meses e depois são apagados automaticamente. Não coletamos IP, localização, senha nem dados do seu navegador.",
+        "Esses registros ficam guardados por até 12 meses e depois são apagados automaticamente. No nosso banco de dados não guardamos IP, localização, senha nem dados do seu navegador. As empresas que entregam as páginas, as imagens e as letras recebem parte desses dados quando a página carrega: a seção 8 diz quais são e o que cada uma recebe.",
         "Ao usar o formulário de contato ('Fala aê'), coletamos o nome, e-mail e a mensagem que você escreve, com a única finalidade de responder ao seu contato.",
-        "As respostas que você dá no quiz de cada trilha ficam armazenadas apenas no seu próprio navegador (armazenamento local), para lembrar seu progresso. Esses dados não são enviados para nenhum servidor nem são acessados pela nossa equipe."
+        "As respostas que você dá no quiz, o histórico das suas tentativas (data, hora, acertos e total), o andamento de cada programa (módulos concluídos, módulo aberto, passos marcados e o último programa que você abriu) e o que você escreve ou marca em três páginas de Fundamentos da Web (a lista de tarefas, as notas e a conferência de projetos) ficam armazenados apenas no seu próprio navegador (armazenamento local), para lembrar seu progresso. Esses dados não são enviados para nenhum servidor nem são acessados pela nossa equipe."
       ]
     },
     {
@@ -24,7 +24,7 @@
       "title": "3. Princípios que seguimos",
       "content": [
         "Seguimos os princípios do artigo 6º da LGPD no tratamento de qualquer dado pessoal: finalidade específica, coleta apenas do necessário, transparência sobre o que é feito com o dado, e segurança na forma como ele é armazenado.",
-        "Não coletamos dado além do que é preciso para a finalidade declarada. Nome e e-mail não são vendidos, não são compartilhados com terceiros e não são usados para enviar propaganda."
+        "Não coletamos dado além do que é preciso para a finalidade declarada. Seu nome, seu e-mail e suas mensagens ficam no nosso banco de dados, hospedado na Cloudflare. Eles não são vendidos, não são enviados a nenhum outro serviço da seção 8 e não são usados para propaganda."
       ]
     },
     {
@@ -32,7 +32,7 @@
       "title": "4. Seus direitos como titular dos dados",
       "content": [
         "De acordo com o artigo 18 da LGPD, você tem direito a confirmar se tratamos algum dado seu, acessar esse dado, corrigi-lo caso esteja incompleto ou desatualizado, solicitar sua eliminação, e ser informado com quem eventualmente compartilhamos essa informação.",
-        "Para exercer esses direitos, inclusive pedir que todos os registros do seu e-mail sejam apagados, envie uma mensagem pelo formulário 'Fala aê' informando o e-mail usado. A exclusão apaga todos os acessos registrados com esse e-mail nos quatro sites."
+        "Para exercer esses direitos, inclusive pedir que todos os registros do seu e-mail sejam apagados, envie uma mensagem pelo formulário 'Fala aê' informando o e-mail usado. A exclusão apaga os acessos registrados com esse e-mail nos quatro sites e as mensagens enviadas com ele. Os registros técnicos da seção 8 vencem sozinhos, em até 7 dias. O histórico que a Cloudflare guarda para restaurar o banco também vence sozinho, em até 30 dias."
       ]
     },
     {
@@ -54,14 +54,27 @@
       "id": "cookies",
       "title": "7. Cookies e armazenamento local",
       "content": [
-        "O LearnTECH não utiliza cookies de rastreamento nem ferramenta de analytics de terceiros que identifique você.",
-        "No seu navegador ficam guardados localmente: seu nome e e-mail (para não perguntar de novo a cada visita), a marcação de que o acesso da sessão já foi registrado e o progresso do quiz. Você pode apagar tudo limpando os dados do site no navegador.",
+        "O LearnTECH não utiliza cookies de rastreamento nem ferramenta de analytics de terceiros que identifique você. A única medição feita por outra empresa é a de velocidade das páginas, no bootcamps, explicada na seção 8.",
+        "Algumas imagens do learn-tech e do bootcamps vêm dos servidores do Pixabay e da Luma. Ao entregá-las, esses servidores gravam no seu navegador um cookie técnico chamado __cf_bm, que serve para separar pessoas de robôs e vence depois de 30 minutos sem uso.",
+        "No seu navegador ficam guardados localmente: seu nome e e-mail (para não perguntar de novo a cada visita), a marcação de que o acesso da sessão já foi registrado, as respostas e o histórico do quiz, o andamento dos programas e o que você escreve ou marca nas três páginas de Fundamentos da Web; no career e no tools, a sua escolha de tema claro ou escuro; e, no career, a última seção aberta e os itens que você marca nas listas dos guias. As tarefas e as notas têm botão de apagar. Você pode apagar tudo limpando os dados do site no navegador.",
         "Se isso mudar no futuro, esta política será atualizada antes da mudança entrar no ar."
       ]
     },
     {
+      "id": "servicos-de-terceiros",
+      "title": "8. Serviços de outras empresas",
+      "content": [
+        "Para mostrar uma página, o seu navegador pede arquivos a serviços de outras empresas. Quem entrega um arquivo recebe o endereço IP de quem pediu e, em geral, também o navegador usado e o site de onde veio o pedido. Isso acontece ao carregar a página, mesmo que você não se identifique. Abaixo está cada serviço, em que site ele aparece e para quê.",
+        "Hospedagem: a Vercel entrega o learn-tech e o bootcamps, e o GitHub Pages entrega o career e o tools. A Cloudflare entrega a nossa API, de onde vêm imagens e textos dos quatro sites, e hospeda o banco de dados. Quando você envia a identificação ou o formulário, a API usa o seu IP na hora, só para limitar envios repetidos, e não o grava no banco de dados. A Cloudflare guarda, por até 7 dias, um registro técnico desse envio, que serve para investigar erros. Ele pode ter o seu IP e o navegador usado, mas não o nome, o e-mail nem a mensagem.",
+        "Google Fonts, no career e no tools: entrega as letras usadas nas páginas. O Google recebe o seu IP, o endereço do arquivo pedido, o navegador, o sistema e o site de onde veio o pedido. O Google declara que esse serviço não grava cookies e que não usa esses dados para montar perfis nem para propaganda direcionada.",
+        "Vercel Speed Insights, no bootcamps: mede a velocidade das páginas. Ele envia à Vercel o endereço da página, os tempos de carregamento, a velocidade da conexão, o navegador, o sistema, o tipo de aparelho e o país. A Vercel declara que esses dados não ficam ligados à sua identidade nem ao seu IP, e que o código dado a cada aparelho muda todo dia e é diferente em cada site.",
+        "YouTube, nos quatro sites, nas páginas com vídeo: entrega a capa e o vídeo. O vídeo abre no modo de privacidade aprimorada do YouTube, em que o que você assiste aqui não muda as recomendações que você recebe lá. Quando o player abre, o YouTube guarda dados dele no seu navegador.",
+        "Ícones e imagens: o Google entrega o ícone de algumas empresas e ferramentas, no career e no tools; o unpkg entrega os ícones da interface, no career; o Pixabay entrega algumas fotos, no learn-tech e no bootcamps; e a Luma entrega as imagens de um evento, no bootcamps."
+      ]
+    },
+    {
       "id": "alteracoes",
-      "title": "8. Alterações nesta política",
+      "title": "9. Alterações nesta política",
       "content": [
         "Esta política pode ser atualizada conforme a plataforma evolui. A data da última atualização é sempre exibida no topo desta página."
       ]

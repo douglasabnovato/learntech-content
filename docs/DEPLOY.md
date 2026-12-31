@@ -75,7 +75,9 @@ Também dá para ver a tabela no painel: Cloudflare → Storage & Databases → 
 
 O `DELETE /v1/acessos` (e-mail no corpo JSON) apaga **também as mensagens** do "Fala aê" desse e-mail e responde `{ "apagados": <acessos>, "mensagens": <mensagens> }`. Use-o para pedidos de exclusão (LGPD).
 
-O e-mail vai no corpo, e não na URL, para não aparecer nos logs do Workers. A forma antiga, `?email=`, ainda funciona por compatibilidade temporária, mas responde com o cabeçalho `Deprecation: true` e sai numa versão futura.
+O que foi apagado ainda pode ser restaurado por até 30 dias, pelo histórico do D1 ([Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/), sempre ligado: 7 dias no plano gratuito, 30 no pago). Se restaurar o banco nesse prazo, refaça as exclusões pedidas depois do ponto restaurado.
+
+O e-mail vai no corpo, e não na URL, para não aparecer nos registros da Cloudflare, que guardam a URL por até 7 dias. Com e-mail na URL, a API responde 400 e não faz nada (ADR 16).
 
 ## 7. Mensagens do "Fala aê"
 
@@ -94,12 +96,12 @@ Consultar e apagar:
 TOKEN=...  API=https://learntech-content.<sub>.workers.dev
 curl -H "Authorization: Bearer $TOKEN" "$API/v1/mensagens"                                  # 200 mais recentes
 curl -H "Authorization: Bearer $TOKEN" "$API/v1/mensagens?motivo=privacidade&desde=2026-10-01"
-curl -H "Authorization: Bearer $TOKEN" "$API/v1/mensagens?email=pessoa@exemplo.com"
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"email":"pessoa@exemplo.com"}' "$API/v1/acessos/mensagens/consulta"   # as de uma pessoa
 curl -H "Authorization: Bearer $TOKEN" "$API/v1/mensagens?formato=csv&limite=1000" -o mensagens.csv
 curl -X DELETE -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"email":"pessoa@exemplo.com"}' "$API/v1/mensagens"   # só as mensagens
 ```
 
-Filtros: `projeto`, `motivo` (`duvida-programa`, `sugestao-conteudo`, `problema-tecnico`, `privacidade`, `outro`), `email`, `desde` (AAAA-MM-DD), `limite` (até 1000) e `formato=csv`.
+Filtros: `projeto`, `motivo` (`duvida-programa`, `sugestao-conteudo`, `problema-tecnico`, `privacidade`, `outro`), `desde` (AAAA-MM-DD), `limite` (até 1000) e `formato=csv`. Por e-mail, só em `POST /v1/acessos/mensagens/consulta`, que aceita os mesmos filtros no corpo.
 
 Não há aviso automático de mensagem nova: consulte a rota (ou o Console do D1) periodicamente. As respostas são enviadas pelo seu e-mail, para o endereço informado.
 
