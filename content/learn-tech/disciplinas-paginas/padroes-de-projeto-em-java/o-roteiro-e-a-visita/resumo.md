@@ -100,7 +100,7 @@ até 6 anos e não (com pilha) → [ 'urso' ]
 
 A regra é uma árvore: um "e" com duas partes, uma delas um "não". É o composto do capítulo 5, com significado.
 
-O padrão trata da **árvore**, e não de ler o texto digitado. Transformar "até 6 e sem pilha" em árvore é outro trabalho, visto em Linguagens Formais. E, antes de inventar uma linguagem, pergunte se três caixinhas de marcar na tela não resolvem. Quase sempre resolvem.
+O padrão trata da **árvore**, e não de ler o texto digitado. Transformar "até 6 e sem pilha" em árvore é outro trabalho, visto em [Linguagens Formais, capítulo 5](/disciplinas/linguagens-formais/da-regra-a-arvore). E, antes de inventar uma linguagem, pergunte se três caixinhas de marcar na tela não resolvem. Quase sempre resolvem.
 
 Nunca troque isso por `eval` no texto que a pessoa digitou. Isso entrega o programa a quem digita.
 

@@ -110,6 +110,8 @@ no pior ritmo: 6
 
 A resposta honesta é "de 3 a 6 voltas, provavelmente 4".
 
+Se uma das voltas terminou sem nada pronto, o pior ritmo é zero, e a tela mostra `Infinity`: nesse ritmo, o trabalho não acaba. Diga isso, e não um número.
+
 ## Cuidado com o material
 O material do curso diz que o *Scrum Master* conduz a reunião diária. No [Guia do Scrum de 2020](https://scrumguides.org/scrum-guide.html), a diária é dos *Developers*, que escolhem o formato. O *Scrum Master* cuida para que ela aconteça e caiba no tempo.
 

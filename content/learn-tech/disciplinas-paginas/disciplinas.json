@@ -436,6 +436,107 @@
       ]
     },
     {
+      "slug": "linguagens-formais",
+      "nome": "Linguagens Formais e Autômatos",
+      "resumo": "Do campo de preço que lê uma letra por vez até o programa que não pode existir: máquinas, gramáticas, uma calculadora e as tabelas que leem linguagens.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Linguagens Formais e Autômatos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "a-maquina-que-le-uma-letra-por-vez",
+          "nome": "A máquina que lê uma letra por vez",
+          "resumo": "Estados, tabela e palavras: um campo de preço que sabe a diferença entre \"ainda não\" e \"nunca mais\"."
+        },
+        {
+          "slug": "seguir-todos-os-caminhos",
+          "nome": "Seguir todos os caminhos ao mesmo tempo",
+          "resumo": "Máquinas que apostam, expressões regulares e por que algumas travam um site inteiro com um texto curto."
+        },
+        {
+          "slug": "conferir-a-maquina-antes-de-ligar",
+          "nome": "Conferir a máquina antes de ligar",
+          "resumo": "Validar a descrição inteira, achar a menor diferença entre duas máquinas e juntar os estados que se comportam igual."
+        },
+        {
+          "slug": "o-que-falta-quando-falta-memoria",
+          "nome": "O que falta quando falta memória",
+          "resumo": "Por que nenhuma máquina finita confere parênteses, o que uma pilha resolve e onde a pilha também para."
+        },
+        {
+          "slug": "da-regra-a-arvore",
+          "nome": "Da regra à árvore: uma calculadora que entende a ordem",
+          "resumo": "Gramáticas, ambiguidade e três funções que leem uma conta, respeitam a ordem e explicam o erro."
+        },
+        {
+          "slug": "o-mapa-do-que-da-e-do-que-nao-da",
+          "nome": "O mapa do que dá e do que não dá",
+          "resumo": "A hierarquia de Chomsky, a tabela CYK, duas pilhas, funções que são números e o programa que não pode existir."
+        },
+        {
+          "slug": "infinitos-de-tamanhos-diferentes",
+          "nome": "Infinitos de tamanhos diferentes",
+          "resumo": "Pôr em fila, a diagonal que sempre sobra, relações, fecho e os grupos que explicam a menor máquina."
+        },
+        {
+          "slug": "arrumar-a-gramatica",
+          "nome": "Arrumar a gramática sem mudar a linguagem",
+          "resumo": "Tirar inúteis, vazias e cadeias, chegar a Chomsky e Greibach e desfazer a recursão à esquerda, com os mesmos textos."
+        },
+        {
+          "slug": "a-tabela-que-le-o-programa",
+          "nome": "A tabela que lê o programa",
+          "resumo": "Primeiros, seguintes e as duas leituras: de cima para baixo, com LL(1), e de baixo para cima, com LR."
+        }
+      ]
+    },
+    {
+      "slug": "inteligencia-computacional",
+      "nome": "Inteligência Computacional",
+      "resumo": "Quando há caminhos demais para testar: o guloso, a sorte, a busca que fica presa, como sair dela, como comparar dois métodos e quem vai primeiro na máquina.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Inteligência Computacional do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "quarenta-e-tres-bilhoes-de-caminhos",
+          "nome": "Quarenta e três bilhões de caminhos",
+          "resumo": "Quinze pontos, uma moto e mais rotas do que dá para testar: as quatro peças de um problema de busca, e quando vale calcular a resposta exata."
+        },
+        {
+          "slug": "o-guloso-e-quando-ele-paga-caro",
+          "nome": "O guloso, e quando ele paga caro",
+          "resumo": "Pegar o melhor agora e não olhar para trás: onde isso é perfeito, onde custa caro e como descobrir antes."
+        },
+        {
+          "slug": "um-pouco-de-sorte-de-proposito",
+          "nome": "Um pouco de sorte, de propósito",
+          "resumo": "Deixar o guloso errar um pouco, muitas vezes, e ficar com a melhor rota: folga, conserto e semente."
+        },
+        {
+          "slug": "preso-no-morro-errado",
+          "nome": "Preso no morro errado",
+          "resumo": "Mudar pouco e aceitar só o que melhora: a busca local, as trocas de rota e por que ela para antes do pico."
+        },
+        {
+          "slug": "sacudir-sem-estragar",
+          "nome": "Sacudir sem estragar",
+          "resumo": "A busca parou num morro: trocar o tipo de mudança, sacudir a melhor rota e regular a força da sacudida."
+        },
+        {
+          "slug": "esfriar-lembrar-e-seguir-o-rastro",
+          "nome": "Esfriar, lembrar e seguir o rastro",
+          "resumo": "Têmpera, busca tabu e formigas: três jeitos de sair do morro, e o que perguntar quando o método tem nome de bicho."
+        },
+        {
+          "slug": "ganhou-mesmo",
+          "nome": "Ganhou mesmo?",
+          "resumo": "Dois métodos, os mesmos programas e dois placares opostos: como comparar com o mesmo gasto e quanto disso é sorte."
+        },
+        {
+          "slug": "quem-vai-primeiro-na-maquina",
+          "nome": "Quem vai primeiro na máquina",
+          "resumo": "Cinco encomendas, uma impressora e várias ordens certas: escolher a nota, as regras perfeitas de cada uma e quando voltar à busca."
+        }
+      ]
+    },
+    {
       "slug": "analise-de-dados",
       "nome": "Análise de Dados",
       "resumo": "Limpar, resumir, desenhar, comparar e decidir, com os números de uma papelaria de bairro.",

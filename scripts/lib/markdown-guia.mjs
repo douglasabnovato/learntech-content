@@ -13,7 +13,12 @@ const MARCA = /\[([^[\]]+)\]\{([^{}]*)\}/g;
 
 /* O texto sem a marca de idioma, para títulos, endereços e nomes lidos em voz alta. */
 export const semIdioma = (s) => s.replace(/(`+).+?\1|\[([^[\]]+)\]\{(?:en|fr)\}/g, (tudo, _crase, texto) => texto ?? tudo);
-export const semMarca = (s) => semIdioma(s).replace(/[`*]/g, "");
+/* O código sai como está: em `*`, o asterisco é o próprio texto. Fora dele, só some o asterisco que faz par. */
+export const semMarca = (s) =>
+  semIdioma(s)
+    .split(/(`[^`]*`)/)
+    .map((t) => (t.startsWith("`") ? t.replaceAll("`", "") : t.replace(/(\*{1,2})(\S(?:.*?\S)??)\1/g, "$2")))
+    .join("");
 
 export const slugDe = (s) =>
   semIdioma(s)

@@ -68,7 +68,7 @@ O [555](https://en.wikipedia.org/wiki/555_timer_IC) faz isso com um resistor e u
 **O sensor errado.** Há dois sensores, um em cada ponta. Ao começar a abrir, o de **baixo** ainda está ligado. Se F fosse "qualquer sensor", o portão se daria por aberto na hora. F tem de ser o sensor do **fim deste movimento**: um [mux](/disciplinas/circuitos-digitais/uma-torneira-para-muitos-canos), com o estado escolhendo qual ouvir.
 
 ## Passo a passo: desenhar uma máquina
-1. Liste os estados, com nome. Se dois reagem igual a tudo, são um só.
+1. Liste os estados, com nome. Se dois reagem igual a tudo, são um só. Como achá-los sem adivinhar está em [Linguagens Formais, capítulo 3](/disciplinas/linguagens-formais/conferir-a-maquina-antes-de-ligar).
 2. Para cada estado e cada entrada, um destino. **Sem casa vazia.**
 3. Decida o que acontece quando duas entradas vêm juntas.
 4. Decida o estado inicial. Na falta de luz, volta para onde?

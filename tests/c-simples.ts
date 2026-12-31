@@ -52,6 +52,8 @@ export function traduzirC(codigo: string): string | null {
     )
     .replace(/\b(?:const )?(?:int|char|bool) (?=\w+(?: =|,|;))/g, "let ")
     .replace(new RegExp(`${operando}(?: [*/%] ${operando})+`, "g"), contaInteira);
+  /* Divisão que não foi cortada (b/c sem espaços, x /= 2, parêntese dentro de parêntese) daria número quebrado: recusa. */
+  if (s.split("/").length !== s.split("Math.trunc(").length) return null;
   return s.replace(/@(\d+)@/g, (_, i: string) => textos[Number(i)]!);
 }
 

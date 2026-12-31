@@ -108,7 +108,7 @@ console.log([5, 10, 15, 20].map((n) => `${n} letras: ${tentativas(n)}`).join('\n
 20 letras: 1048575
 ```
 
-Cada letra a mais **dobra** o trabalho. Com 40 letras, seria mais de um trilhão. Três cuidados: limite o tamanho **antes** da expressão, a começar pelo tamanho do pedido inteiro, no servidor; evite repetição dentro de repetição, e teste com um texto comprido que quase combina.
+Cada letra a mais **dobra** o trabalho. O motivo, e o jeito de ler que não dobra, estão em [Linguagens Formais, capítulo 2](/disciplinas/linguagens-formais/seguir-todos-os-caminhos). Com 40 letras, seria mais de um trilhão. Três cuidados: limite o tamanho **antes** da expressão, a começar pelo tamanho do pedido inteiro, no servidor; evite repetição dentro de repetição, e teste com um texto comprido que quase combina.
 
 ## Arquivo também é entrada
 O nome diz `vinheta.mp3`. O nome é um texto que a pessoa escreveu. Para arquivo, confira o tamanho, a lista curta de tipos aceitos e os primeiros bytes. Depois dê **você** um nome novo, e guarde fora da pasta que o site publica:

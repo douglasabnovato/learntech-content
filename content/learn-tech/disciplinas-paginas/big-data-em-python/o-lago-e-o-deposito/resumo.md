@@ -76,6 +76,7 @@ const cru = [
 const ler = (texto) => {
   let d;
   try { d = JSON.parse(texto); } catch { return { erro: 'arquivo cortado' }; }
+  if (d === null || typeof d !== 'object') return { erro: 'não é um registro' };   // um null solto também é JSON
   const casa = Number(d.casa ?? d.id);
   const litros = typeof d.litros === 'number' ? d.litros
     : typeof d.m3 === 'number' ? Math.round(d.m3 * 1000) : undefined;

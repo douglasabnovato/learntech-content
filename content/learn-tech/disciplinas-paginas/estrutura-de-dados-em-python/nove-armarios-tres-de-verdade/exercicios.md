@@ -42,11 +42,11 @@ A lista guarda o caminho até a coisa. Dois caminhos podem levar ao mesmo lugar.
 **Resposta:** **em `f * 6 + c`**. A última: 3 × 6 + 5 = 23.
 
 ### 6. O caminho de volta
-**Enunciado.** Na mesma lista de 24, em que fileira e coluna está o lugar 15?
+**Enunciado.** Na mesma lista de 24, com tudo contado a partir de zero, em que fileira e coluna está o lugar 15?
 
 **Resolução.** Divida por 6: dá 2, e sobram 3. O `divmod(15, 6)` faz as duas contas.
 
-**Resposta:** **fileira 2, coluna 3**, contando a partir de zero.
+**Resposta:** **fileira 2, coluna 3**. Confira pela volta: 2 × 6 + 3 = 15.
 
 ## Decidir
 

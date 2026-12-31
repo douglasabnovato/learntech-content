@@ -54,9 +54,9 @@ SELECT COUNT(*) FROM inscricao WHERE quando >= '2026-06-01' AND quando < '2026-0
 **Resposta:** perde-se **quase todo o dia 30**. Use do começo do mês até antes do começo do seguinte.
 
 ### 5. Sete dividido por dois
-**Enunciado.** Que resultado dá `7 / 2` em SQL? E `7 / 2.0`?
+**Enunciado.** No PostgreSQL e no SQLite, que resultado dá `7 / 2`? E `7 / 2.0`?
 
-**Resolução.** Inteiro dividido por inteiro dá inteiro, no SQLite e no PostgreSQL. Com casa decimal em um dos lados, a conta sai completa.
+**Resolução.** Nesses dois bancos, inteiro dividido por inteiro dá inteiro. Em outro, teste antes. Com casa decimal em um dos lados, a conta sai completa.
 ```sql
 SELECT 7 / 2 AS inteiro, 7 / 2.0 AS completo;
 ```
