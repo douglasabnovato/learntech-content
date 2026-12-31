@@ -44,7 +44,7 @@ f é contínua em [a, b] e tem derivada dentro. Então, em algum ponto, a deriva
 
 **"Num intervalo" não é enfeite.** A função que vale 0 para x negativo e 1 para x positivo tem derivada zero em todo o domínio, e não é constante. Há um buraco em 0, e o valor médio não o atravessa.
 
-E, se duas funções têm a mesma derivada num intervalo, elas diferem por uma constante. É o "+ C" das integrais, assunto de Cálculo II.
+E, se duas funções têm a mesma derivada num intervalo, elas diferem por uma constante. É o "+ C" das integrais, assunto de [Cálculo II](/disciplinas/calculo-2/o-atalho).
 
 ## As condições não são enfeite
 O módulo de x, de −1 a 1, volta à mesma altura e não tem derivada zero em lugar nenhum. Falta a derivada em 0. Tire uma condição e procure o estrago: é a melhor forma de entender um teorema.

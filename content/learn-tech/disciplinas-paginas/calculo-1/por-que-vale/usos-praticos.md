@@ -3,7 +3,7 @@
 A fonte foi lida em 29/12/2026.
 
 ## 1. O teorema de quem não acreditava
-Michel Rolle publicou o resultado em 1691. Pouco depois, virou um crítico do cálculo infinitesimal, que chamou de uma coleção de falácias engenhosas. Discutiu com Varignon na Academia de Ciências de Paris, em 1700 e 1701. Segundo a página, acabou admitindo que tinha errado na análise dele.
+Michel Rolle publicou o resultado em 1691. Uns nove anos depois, virou um crítico do cálculo infinitesimal, que chamou de uma coleção de falácias engenhosas. Discutiu com Varignon na Academia de Ciências de Paris, em 1700 e 1701. Segundo a página, acabou admitindo que tinha errado na análise dele.
 
 O nome "teorema de Rolle" só veio em 1846, dado por Giusto Bellavitis. A crítica tinha um pedaço de razão: faltavam provas. A escada deste capítulo é a resposta que veio depois.
 

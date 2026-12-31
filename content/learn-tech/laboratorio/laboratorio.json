@@ -3969,6 +3969,111 @@
       ]
     },
     {
+      "nome": "Cálculo II",
+      "demonstracoes": [
+        {
+          "slug": "somar-fatias",
+          "nome": "Somar fatias",
+          "resumo": "Corte a área em fatias e veja os dois lados se apertarem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Somar fatias",
+            "caminho": "/disciplinas/calculo-2/somar-fatias"
+          }
+        },
+        {
+          "slug": "o-atalho",
+          "nome": "O atalho",
+          "resumo": "Subtraia duas leituras no lugar de somar mil fatias.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O atalho",
+            "caminho": "/disciplinas/calculo-2/o-atalho"
+          }
+        },
+        {
+          "slug": "desfazer-as-regras",
+          "nome": "Desfazer as regras",
+          "resumo": "Desfaça a cadeia e o produto, uma peça de cada vez.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Desfazer as regras",
+            "caminho": "/disciplinas/calculo-2/desfazer-as-regras"
+          }
+        },
+        {
+          "slug": "quando-nada-encaixa",
+          "nome": "Quando nada encaixa",
+          "resumo": "Escreva a mesma função de outro jeito até ela ceder.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quando nada encaixa",
+            "caminho": "/disciplinas/calculo-2/quando-nada-encaixa"
+          }
+        },
+        {
+          "slug": "ate-o-infinito",
+          "nome": "Até o infinito",
+          "resumo": "Leve duas somas até longe e veja qual delas para.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Até o infinito",
+            "caminho": "/disciplinas/calculo-2/ate-o-infinito"
+          }
+        },
+        {
+          "slug": "girar-e-medir",
+          "nome": "Girar e medir",
+          "resumo": "Corte uma esfera em rodelas e some os discos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Girar e medir",
+            "caminho": "/disciplinas/calculo-2/girar-e-medir"
+          }
+        },
+        {
+          "slug": "o-mapa-das-altitudes",
+          "nome": "O mapa das altitudes",
+          "resumo": "Corte uma tigela em alturas e desenhe o mapa dela.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mapa das altitudes",
+            "caminho": "/disciplinas/calculo-2/o-mapa-das-altitudes"
+          }
+        },
+        {
+          "slug": "para-que-lado-subir",
+          "nome": "Para que lado subir",
+          "resumo": "Suba um morro na neblina, só com a seta debaixo dos pés.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Para que lado subir",
+            "caminho": "/disciplinas/calculo-2/para-que-lado-subir"
+          }
+        },
+        {
+          "slug": "o-plano-que-encosta",
+          "nome": "O plano que encosta",
+          "resumo": "Aumente uma forma de bolo e veja qual medida pesa mais.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O plano que encosta",
+            "caminho": "/disciplinas/calculo-2/o-plano-que-encosta"
+          }
+        },
+        {
+          "slug": "preso-na-trilha",
+          "nome": "Preso na trilha",
+          "resumo": "Ande por uma trilha de 60 reais até o melhor ponto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Preso na trilha",
+            "caminho": "/disciplinas/calculo-2/preso-na-trilha"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Teoria dos Números",
       "demonstracoes": [
         {

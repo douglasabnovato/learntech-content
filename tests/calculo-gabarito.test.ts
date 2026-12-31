@@ -1,8 +1,8 @@
 /* calculo-gabarito.test.ts — as contas de Cálculo I refeitas por número: derivadas, limites, inversas, desigualdades e tabelas. */
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import { describe, expect, it } from "vitest";
+import { condicao, derivada, type Funcao, funcao, mesmaDerivada, numero, PONTOS, tabelaDe } from "./calculo";
 import { type Caso, br, conferir, exercicio, programa } from "./gabaritos";
 
 const DISCIPLINA = "calculo-1";
@@ -27,83 +27,7 @@ const ler = (capitulo: string, arquivo: string) =>
 const tudo = CAPITULOS.flatMap((c) => ["resumo", "exercicios", "usos-praticos"].map((a) => ler(c, a))).join("\n");
 const resposta = (capitulo: string, n: number) => exercicio(DISCIPLINA, capitulo, n).resposta;
 
-/* Lê uma conta como a página a escreve: "5cos(5x)", "24x · (3x² + 1)³", "|x − 3| < 2". */
-const EXPOENTE: Record<string, string> = { "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", ˣ: "x" };
-const FUNCOES = {
-  raiz: Math.sqrt,
-  sen: Math.sin,
-  cos: Math.cos,
-  tg: Math.tan,
-  exp: Math.exp,
-  ln: Math.log,
-  arcsen: Math.asin,
-  arccos: Math.acos,
-  arctg: Math.atan,
-  senh: Math.sinh,
-  cosh: Math.cosh,
-  tgh: Math.tanh,
-  argsenh: Math.asinh,
-  pi: Math.PI,
-  mod: Math.abs,
-};
-/* O sinal de menos na frente de uma potência não pode encostar nela em JavaScript: −x² vira 0 - x ** 2. */
-const negativo = (js: string) => js.replace(/(^|\()-/g, "$10-");
-function js(conta: string): string {
-  return negativo(
-    conta
-      .replace(/\|([^|]+)\|/g, "mod($1)")
-      .replace(/(\d),(\d)/g, "$1.$2")
-      .replace(/[¹²³⁴⁵ˣ]/g, (e) => `**${EXPOENTE[e]}`)
-      .replaceAll("·", "*")
-      .replaceAll("−", "-")
-      .replaceAll("π", "pi")
-      .replace(/(^|[^\w.])(\d+(?:\.\d+)?)(?=[a-z])/g, "$1$2*")
-      .replaceAll(" ", ""),
-  );
-}
-type Funcao = (x: number) => number;
-const funcao = (conta: string, letra = "x"): Funcao => vm.runInNewContext(`(${letra}) => ${js(conta)}`, { ...FUNCOES });
-/* "1 < x < 5" e "x < 1 ou x > 5" viram verdadeiro ou falso. */
-function condicao(texto: string): (x: number) => boolean {
-  const partes = texto.split(" ou ").map((parte) => {
-    const lados = parte.split(/ ([<>≤≥]) /);
-    const elos: string[] = [];
-    for (let i = 0; i + 2 < lados.length; i += 2)
-      elos.push(`${js(lados[i]!)}${lados[i + 1]!.replace("≤", "<=").replace("≥", ">=")}${js(lados[i + 2]!)}`);
-    expect(elos.length, texto).toBeGreaterThan(0);
-    return `(${elos.join("&&")})`;
-  });
-  return vm.runInNewContext(`(x) => ${partes.join("||")}`, { ...FUNCOES });
-}
-const derivada = (f: Funcao, x: number, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
-const PONTOS = [-2.3, -1.4, -0.6, -0.35, 0.25, 0.45, 0.8, 1.3, 2.7];
-
-/* Confere onde as duas existem, e exige ao menos três pontos. */
-function mesmaDerivada(conta: string, dita: string, letra = "x") {
-  const [f, g] = [funcao(conta, letra), funcao(dita, letra)];
-  let vistos = 0;
-  for (const x of PONTOS) {
-    const [medida, escrita] = [derivada(f, x), g(x)];
-    if (!Number.isFinite(medida) || !Number.isFinite(escrita)) continue;
-    vistos++;
-    expect(Math.abs(medida - escrita) / Math.max(1, Math.abs(escrita)), `derivada de ${conta} em ${x}`).toBeLessThan(1e-5);
-  }
-  expect(vistos, `pontos de ${conta}`).toBeGreaterThanOrEqual(3);
-}
-/* A tabela que tem este cabeçalho, sem o cabeçalho. */
-function tabela(capitulo: string, cabecalho: string): string[][] {
-  const partes = ler(capitulo, "resumo").split(`\n${cabecalho}\n`);
-  expect(partes, cabecalho).toHaveLength(2);
-  const linhas = /^(?:\|.*\n)+/.exec(partes[1]!)![0].trim().split("\n").slice(1);
-  return linhas.map((l) =>
-    l
-      .replace(/[*`]/g, "")
-      .split("|")
-      .slice(1, -1)
-      .map((c) => c.trim()),
-  );
-}
-const numero = (t: string) => Number(t.replaceAll(".", "").replace(",", ".").replace("−", "-").replace(/ .*/, ""));
+const tabela = (capitulo: string, cabecalho: string) => tabelaDe(ler(capitulo, "resumo"), cabecalho);
 
 describe("Gabarito de Cálculo I", () => {
   it("o leitor de contas entende a escrita da página", () => {
@@ -411,12 +335,128 @@ describe("Gabarito de Cálculo I", () => {
     uso(MELHOR, `topo em ${180 / 4} reais, com ${180 - 90} pessoas e ${br(45 * 90)} reais`, `60 × ${180 - 120} = ${br(60 * 60)}`);
     const dobra = (i: number) => br(Math.LN2 / Math.log(1 + i), 2, 2);
     uso(RETA, `72 ÷ 8 = ${72 / 8} anos, e a conta exata dá ${dobra(0.08)}`, `70 ÷ 2 = ${70 / 2} anos, e a conta exata dá ${dobra(0.02)}`);
-    uso(RETA, `1,03⁴, que dá ${br(100 * (1.03 ** 4 - 1), 1)}%`, `1,03⁸ dá ${br(100 * (1.03 ** 8 - 1), 1)}%`);
-    uso(ESPREMER, `${br(100 * 0.999 ** 1000, 1)}%`, `1,01¹² dá ${br(100 * (1.01 ** 12 - 1), 2)}%`, `${br(100 * (Math.exp(0.12) - 1), 2)}%`);
+    uso(
+      RETA,
+      `1,03⁴, que dá ${br(1.03 ** 4, 3)}: ${br(100 * (1.03 ** 4 - 1), 1)}% a mais`,
+      `1,03⁸ dá ${br(1.03 ** 8, 3)}: ${br(100 * (1.03 ** 8 - 1), 1)}% a mais`,
+    );
+    uso(
+      ESPREMER,
+      `${br(100 * 0.999 ** 1000, 1)}%`,
+      `1,01¹² dá ${br(1.01 ** 12, 4)}: ${br(100 * (1.01 ** 12 - 1), 2)}% a mais`,
+      `${br(100 * (Math.exp(0.12) - 1), 2)}%`,
+    );
     uso(IMITA, `o erro é de ${br(100 * (0.1 / Math.sin(0.1) - 1), 1)}%`, `passa a ${br(100 * (0.5 / Math.sin(0.5) - 1), 1)}%`);
     uso(IMITA, `que dá ${br(100 / 1.05, 2)}`, `o certo é ${br(100 / 1.3, 2)}`, `dá ${br(100 * (1 - 0.3 + 0.09))}.`);
     uso(REGRAS, `1,10 × 0,95 = ${br(1.1 * 0.95)}`, `4 × 4 × 3 = ${4 * 4 * 3}`);
     uso(PUXA, `a diferença é de ${br(100 * (1 - Math.cos(Math.PI / 18)), 1)}%`, `1,10² = ${br(1.1 ** 2)}`);
     uso(VELOCIDADE, `duram ${(500 * 0.2) / 2} dias`, `duram ${(500 * 0.4) / 20}.`);
+  });
+
+  /* O teste não sabe ler uma prova. Ele guarda as frases em que o argumento se apoia, na ordem em que aparecem:
+     quem mudar uma delas tem de reler a prova inteira e acertar a lista aqui. */
+  const DEGRAUS: [titulo: string, frases: string[]][] = [
+    [
+      "1. O limite é um só",
+      [
+        "Suponha dois limites, L e M, diferentes",
+        "uma folga menor que a metade da distância entre eles",
+        "a menos dessa folga de L e de M",
+        "a menos de duas folgas um do outro, menos que a própria distância",
+        "Impossível. Logo, L = M",
+      ],
+    ],
+    [
+      "2. Quem tem derivada é contínua",
+      [
+        "Para h diferente de zero",
+        "f(a + h) − f(a) = [(f(a + h) − f(a)) ÷ h] × h",
+        "O colchete vai à derivada, um número. O h vai a 0. O produto vai a 0",
+        "f(a + h) vai a f(a), e isso é ser contínua",
+      ],
+    ],
+    [
+      "3. A regra do produto",
+      [
+        "Some e tire o mesmo termo, u(a)·v(a + h)",
+        "u(a+h)v(a+h) − u(a)v(a) = [u(a+h) − u(a)]·v(a+h) + u(a)·[v(a+h) − v(a)]",
+        "Divida por h",
+        "O primeiro pedaço vai a u'v, e aqui se usa que v é contínua, pelo degrau 2",
+        "O segundo vai a uv'",
+      ],
+    ],
+    [
+      "4. No topo, a derivada é zero",
+      [
+        "um topo, dentro do trecho, com derivada",
+        "À direita, a função não sobe: as inclinações são ≤ 0",
+        "À esquerda, são ≥ 0",
+        "A derivada é o limite dos dois lados. Só pode ser 0",
+      ],
+    ],
+    [
+      "5. Rolle: saiu e voltou à mesma altura",
+      [
+        "f é contínua em [a, b], tem derivada dentro, e f(a) = f(b)",
+        "há um ponto, dentro, com derivada zero",
+        "contínua num trecho fechado tem um maior e um menor valor",
+        "um teorema que não provamos, o de Weierstrass",
+        "Se um deles está dentro, é o degrau 4",
+        "Se os dois estão nas pontas, que são iguais, a função é constante",
+      ],
+    ],
+    [
+      "6. O valor médio",
+      [
+        "f é contínua em [a, b] e tem derivada dentro",
+        "a derivada é igual à inclinação média",
+        "Tire de f a reta que liga as pontas. O que sobra vale 0 nas duas",
+        "Continua contínua e com derivada dentro",
+        "Use Rolle",
+        "a derivada do que sobra é zero, e a de f é a da reta",
+      ],
+    ],
+    [
+      "7. O que se queria",
+      [
+        "Derivada zero num intervalo inteiro, função constante nele",
+        "Pegue dois pontos quaisquer do intervalo",
+        "Pelo degrau 6, a inclinação média entre eles é a derivada em algum lugar do meio: 0",
+        "os dois valores são iguais",
+        "Derivada positiva num intervalo, função crescente nele",
+        "vale 0 para x negativo e 1 para x positivo tem derivada zero em todo o domínio, e não é constante",
+        "Há um buraco em 0, e o valor médio não o atravessa",
+      ],
+    ],
+  ];
+  const semMarcas = (t: string) => t.replaceAll("**", "").replace(/\s+/g, " ");
+  /* A primeira frase que falta, ou que está fora da ordem. */
+  const falta = (texto: string, frases: string[]) => {
+    let de = 0;
+    return frases.find((frase) => {
+      const onde = texto.indexOf(frase, de);
+      de = onde + frase.length;
+      return onde < 0;
+    });
+  };
+
+  it.each(DEGRAUS)("a prova %s mantém as frases em que se apoia", (titulo, frases) => {
+    const partes = ler(PROVAS, "resumo").split(`\n## ${titulo}\n`);
+    expect(partes).toHaveLength(2);
+    expect(falta(semMarcas(partes[1]!.split("\n## ")[0]!), frases)).toBeUndefined();
+  });
+
+  it("a escada tem 7 provas, e as respostas que provam mantêm o argumento", () => {
+    expect([...ler(PROVAS, "resumo").matchAll(/^## (\d\. .+)$/gm)].map((m) => m[1])).toEqual(DEGRAUS.map(([titulo]) => titulo));
+    expect(falta(semMarcas(ler(PROVAS, "resumo")), ["O módulo de x, de −1 a 1", "Falta a derivada em 0"])).toBeUndefined();
+    const respostas: [number, string[]][] = [
+      [3, ["o valor intermediário garante", "Rolle daria um ponto positivo com 1/x + 1 = 0, que não existe"]],
+      [4, ["A derivada é zero: constante"]],
+      [5, ["Se a = b, as duas distâncias são 0", "pelo valor médio", "é 1/(1 + c²), para algum c, e isso fica entre 0 e 1."]],
+      [6, ["Não.", "|x| em 0: contínua, e com um bico"]],
+      [7, ["Não: −1 < 1, e 1/(−1) < 1/1", "buraco em 0, e o valor médio não o atravessa"]],
+      [8, ["v(a + h) vai a v(a), quando h vai a zero"]],
+    ];
+    for (const [n, frases] of respostas) expect(falta(semMarcas(resposta(PROVAS, n)), frases), `exercício ${n}`).toBeUndefined();
   });
 });

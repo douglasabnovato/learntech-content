@@ -7,13 +7,15 @@ No sábado, você sobe a serra, das 8h às 14h. No domingo, desce pela mesma tri
 ## A ideia central: a vizinhança e o ponto concordam
 Uma função é **contínua** num ponto quando três coisas valem: ela existe ali, o limite existe ali, e os dois são **iguais**.
 
-Há três jeitos de quebrar:
+Três jeitos comuns de quebrar:
 
 | Quebra | O que se vê | Tem conserto? |
 |---|---|---|
 | **buraco** | falta o ponto, ou ele está fora do lugar | sim: basta pôr o valor do limite |
 | **salto** | cada lado vai para um valor | não |
 | **fuga** | cresce sem parar | não |
+
+Há um quarto, mais raro: **oscilar** sem parar, como sen(1/x) perto de 0. Também não tem conserto.
 
 Polinômios, seno, cosseno e exponencial são contínuos em toda parte. Divisões, raízes e logaritmos, onde existem.
 
@@ -58,7 +60,7 @@ A [demonstração](/laboratorio/sem-tirar-o-lapis) corta um trecho ao meio até 
 1. Procure os suspeitos: divisão por zero, emendas, pontas do domínio.
 2. Em cada um, ache o limite pelos dois lados.
 3. Compare com o valor no ponto.
-4. Classifique: buraco, salto ou fuga.
+4. Classifique: buraco, salto, fuga ou oscilação.
 5. Quer garantir um zero? Mostre a continuidade **e** a troca de sinal.
 
 ## Para fazer hoje

@@ -54,4 +54,32 @@ describe("trechos que se copiam", () => {
     expect(saida).toContain("linha 4: faltam ou sobram colunas");
     expect(saida[0]).toBe("limpas: 4 | soma: 71.70");
   });
+
+  /* O trecho é C, e aqui não há compilador: as linhas da página viram JavaScript, e o resto por zero, que derruba o programa em C, vira erro. */
+  it("a busca do hash perfeito responde no grupo vazio sem dividir por zero", () => {
+    const texto = fs.readFileSync(path.join(PASTA, "laboratorio-de-programacao-1/hash-perfeito/resumo.md"), "utf8").replace(/\r\n/g, "\n");
+    const codigo = [...texto.matchAll(/^```c\n([\s\S]*?)^```$/gm)].map((m) => m[1]!).filter((c) => c.includes("g[q].comeco"));
+    expect(codigo).toHaveLength(1);
+    /* Os grupos saem da tabela da página: quantas chaves há em cada um, quantos lugares ele tem e onde começa. */
+    const linha = (nome: string) => {
+      const m = new RegExp(`^\\| ${nome} \\|(.*)\\|$`, "m").exec(texto);
+      return m![1]!.split("|").map(Number);
+    };
+    const [quantas, lugares, comeco] = [linha("Chaves no grupo"), linha("Lugares"), linha("Começa em")];
+    expect(quantas).toContain(0);
+    const g = quantas.map((q, i) => ({ quantas: q, lugares: lugares[i], comeco: comeco[i], a: 1 }));
+    const posicao = (a: number, x: number, m: number) => {
+      if (m === 0) throw new Error("divisão por zero");
+      return ((a * x) % 10007) % m;
+    };
+    const buscar = vm.runInNewContext(`(a, x, n) => { ${codigo[0]!.replace(/\bint /g, "let ")} return h; }`, { g, posicao });
+    /* Com a = 1 e 4 grupos, a chave x cai no grupo x % 4. */
+    const respostas = [0, 1, 2, 3].map((x) => buscar(1, x, g.length) as number);
+    expect(respostas[quantas.indexOf(0)]).toBe(-1);
+    respostas.forEach((h, q) => {
+      if (quantas[q] === 0) return;
+      expect(h).toBeGreaterThanOrEqual(comeco[q]!);
+      expect(h).toBeLessThan(comeco[q]! + lugares[q]!);
+    });
+  });
 });

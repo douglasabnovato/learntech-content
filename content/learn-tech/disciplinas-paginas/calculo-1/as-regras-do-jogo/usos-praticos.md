@@ -12,7 +12,7 @@ O tutorial mostra com 3a³ − b². As respostas que saem são 9a² para a letra
 ## 2. Subiu o preço, caiu a venda
 **Exemplo nosso.** Uma padaria subiu o preço do bolo em 10%, e a venda caiu 5%. A receita subiu 10%, 5% ou outra coisa?
 
-É um produto, e as duas partes mudam. Pela regra, os 10% a mais e os 5% a menos se somam: perto de 5% a mais. A conta inteira dá 1,10 × 0,95 = 1,045: 4,5%. A diferença é o cantinho do retângulo. Quem olhou só o preço prometeu ao dono o dobro do que veio.
+É um produto, e as duas partes mudam. Pela regra, os 10% a mais e os 5% a menos se somam: perto de 5% a mais. A conta inteira dá 1,10 × 0,95 = 1,045: 4,5%. A diferença é o cantinho do retângulo. Quem olhou só o preço prometeu ao dono mais que o dobro do que veio.
 
 ## 3. Uma visita, sessenta consultas
 **Exemplo nosso.** Num site, cada visita abre 4 telas. Cada tela faz 5 chamadas, e cada chamada, 3 consultas ao banco. São 4 × 5 × 3 = 60 consultas por visita.
