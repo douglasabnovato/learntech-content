@@ -19,6 +19,7 @@ import {
 const CONTENT = path.resolve(__dirname, "../content");
 const PASTA = path.join(CONTENT, "learn-tech/disciplinas-paginas");
 const l = carregarDisciplinas(CONTENT)!;
+const lab = carregarLaboratorio(CONTENT)!;
 const menu = JSON.parse(fs.readFileSync(path.join(CONTENT, "learn-tech/paginas/navegacao.json"), "utf8")).itens;
 const paginas = paginasDasDisciplinas(l, menu);
 const porArquivo = new Map(paginas.map((p) => [p.arquivo, p.texto]));
@@ -212,7 +213,6 @@ describe("Disciplinas em páginas", () => {
   });
 
   it("todo capítulo tem 3 usos práticos e a demonstração com o mesmo slug", () => {
-    const lab = carregarLaboratorio(CONTENT)!;
     for (const { c, onde } of capitulos) {
       expect(c.partes.at(-1)!.titulos.filter((t) => t.n === 3).length, onde).toBe(3);
       const demo = lab.demonstracoes.find((d) => d.slug === c.slug);
@@ -275,7 +275,6 @@ describe("Disciplinas em páginas", () => {
   });
 
   it("todo link interno chega a uma página ou a um título que existe", () => {
-    const lab = carregarLaboratorio(CONTENT)!;
     const doSite = new Set(["/", "/programs", "/trilhas", "/conheca", "/terms", "/privacy", ...menu.map((m: { path: string }) => m.path)]);
     for (const d of lab.demonstracoes) doSite.add(`/laboratorio/${d.slug}`);
     // O gerador da Biblioteca já recusa texto fora do biblioteca.json, e item da lista sem texto.
@@ -323,7 +322,7 @@ describe("Disciplinas em páginas", () => {
 
   it("os endereços do sitemap são os das páginas, e o convite leva a cada disciplina", () => {
     const enderecos = enderecosDasDisciplinas(l);
-    expect(enderecos).toHaveLength(497);
+    expect(enderecos).toHaveLength(516);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
@@ -338,6 +337,8 @@ describe("Disciplinas em páginas", () => {
       { nome: "Orientação a Objetos", capitulos: 11, exercicios: 138 },
       { nome: "Contas do dia a dia", capitulos: 5, exercicios: 45 },
       { nome: "Algoritmos e Complexidade", capitulos: 10, exercicios: 90 },
+      { nome: "Linguagens Formais e Autômatos", capitulos: 9, exercicios: 72 },
+      { nome: "Inteligência Computacional", capitulos: 8, exercicios: 64 },
       { nome: "Análise de Dados", capitulos: 9, exercicios: 81 },
       { nome: "Arquitetura de Computadores", capitulos: 7, exercicios: 63 },
       { nome: "Circuitos Digitais", capitulos: 10, exercicios: 80 },

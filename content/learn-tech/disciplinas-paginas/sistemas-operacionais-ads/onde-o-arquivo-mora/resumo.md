@@ -21,7 +21,7 @@ O nome não mora no arquivo; mora na pasta. Por isso renomear um arquivo de 10 G
 const tabela = { 12: 5, 5: 31, 31: 8, 8: 44, 44: 17, 17: -1 };
 function seguir(primeiro, posicao) {
   let bloco = primeiro, passos = 0;
-  while (passos < posicao) { bloco = tabela[bloco]; passos++; }
+  while (passos < posicao && bloco !== -1) { bloco = tabela[bloco]; passos++; }
   return { bloco, passos };
 }
 const ficha = [12, 5, 31, 8, 44, 17];
@@ -35,7 +35,7 @@ ficha:    { bloco: 44, passos: 0 }
 juntos, a partir do 60: { bloco: 64, passos: 0 }
 ```
 
-Os `passos` contam só os saltos de um bloco a outro. Olhar a ficha também custa uma consulta, sempre uma.
+O −1 marca o fim do arquivo. Por isso o laço para nele: pedir uma posição depois do fim devolve −1, e não um bloco qualquer. Os `passos` contam só os saltos de um bloco a outro. Olhar a ficha também custa uma consulta, sempre uma.
 
 | Jeito | Bom | Ruim | Onde |
 |---|---|---|---|

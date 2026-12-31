@@ -39,10 +39,12 @@ const caderno = [
 const limpas = [], duvidas = [];
 const vistas = new Set();
 caderno.forEach((linha, i) => {
-  const [dia, produto, qtd, valor, pago] = linha.split(';').map((c) => c.trim().toLowerCase());
+  const partes = linha.split(';').map((c) => c.trim().toLowerCase());
+  const [dia, produto, qtd, valor = '', pago] = partes;
   const venda = { dia, produto, qtd: Number(qtd), valor: valor === '' ? null : Number(valor.replace(',', '.')), pago };
   const motivos = [];
-  if (venda.valor === null) motivos.push('sem valor');
+  if (partes.length !== 5) motivos.push('faltam ou sobram colunas');
+  else if (venda.valor === null) motivos.push('sem valor');
   else if (!Number.isFinite(venda.valor / venda.qtd)) motivos.push('número que não consegui ler');
   else if (venda.valor / venda.qtd > 200) motivos.push('preço por peça acima de 200');
   const chave = [dia, produto, qtd, valor, pago].join(';');

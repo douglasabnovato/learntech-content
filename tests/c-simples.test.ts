@@ -24,4 +24,10 @@ describe("O C simples dos testes", () => {
   it("recusa ficha, número quebrado, leitura e ponteiro", () => {
     for (const c of ["struct x { int a; };", "double x = 1.5;", 'scanf("%d", &x);', "int *p = &x;"]) expect(rodarC(c)).toBeNull();
   });
+
+  it("recusa a divisão que não sabe cortar", () => {
+    for (const c of ["b/c", "a*b/c", "b /c", "(a / c) / b"]) expect(conta(c), c).toBeNull();
+    expect(rodarC('int x = 5;\nx /= 2;\nprintf("%d", x);')).toBeNull();
+    expect(rodarC('int x = 5; // metade: 5/2\nprintf("5/2 e %d", x / 2);')).toBe("5/2 e 2");
+  });
 });

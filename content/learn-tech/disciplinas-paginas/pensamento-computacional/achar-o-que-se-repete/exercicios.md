@@ -12,7 +12,7 @@ Do caso para a regra, e a regra nas pontas.
 **Resposta:** **48, porque cada um é o dobro do anterior**. Desconfie de regra tirada de dois casos.
 
 ### 2. A escada com seis
-**Enunciado.** Os apartamentos 11, 12, 21, 22, 31 e 32 limpam a escada, uma semana cada, nessa ordem. Quem limpa na semana 38?
+**Enunciado.** Os apartamentos 11, 12, 21, 22, 31 e 32 limpam a escada, uma semana cada, nessa ordem, a começar pelo primeiro da lista na primeira semana. Quem limpa na semana 38?
 
 **Resolução.** 38 = 6 × 6 + 2. O resto é 2: segundo da lista.
 

@@ -31,6 +31,8 @@ Várzea: acerto 70%, urgentes achados 40%, alarmes falsos 20%
 
 O total de 90% é verdadeiro e esconde tudo. Na Várzea, o modelo perde **seis em cada dez** urgências. Talvez porque havia poucos pedidos de lá no treino, ou porque lá se escreve de outro jeito. Sem separar por grupo, ninguém saberia.
 
+Se um bairro não tiver nenhum pedido urgente, a conta vira 0 ÷ 0 e a tela mostra `NaN%`. Nesse caso, escreva "sem urgentes".
+
 E tirar a coluna "bairro" não resolve sozinho: a rua, o horário e o jeito de escrever ainda contam de onde a pessoa é. Pior: sem a coluna, não dá nem para medir.
 
 ## Quando a máquina escreve
@@ -59,7 +61,7 @@ a coleta de vidro é na quinta
 a coleta de vidro é na sexta
 ```
 
-Todas estão em bom português. Só três são verdadeiras. O programa aprendeu a **forma** dos avisos, e nada nele separa o certo do inventado. Os modelos grandes de 2026 olham muito mais do que uma palavra para trás e erram muito menos, mas a pergunta de base é a mesma. Um texto falso dito com segurança ganhou o nome de **alucinação**.
+Todas estão em bom português. Só três são verdadeiras. O programa aprendeu a **forma** dos avisos, e nada nele separa o certo do inventado. Ele só serve para avisos assim, em que nenhuma palavra leva de volta a ela mesma: com um ciclo, a frase nunca acaba, e o programa para com erro. Os modelos grandes de 2026 olham muito mais do que uma palavra para trás e erram muito menos, mas a pergunta de base é a mesma. Um texto falso dito com segurança ganhou o nome de **alucinação**.
 
 O que ajuda: dar a fonte junto com a pergunta, pedir que a resposta mostre de onde tirou, conferir na fonte e **não** usar onde ninguém vai conferir.
 

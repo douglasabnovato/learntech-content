@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { mock } from "node:test";
-import { test } from "vitest";
+import { test, vi } from "vitest";
 import { promisify } from "node:util";
 import { conferirCenas } from "./apoio/conferir.mjs";
 import "../../content/learn-tech/fundamentos-da-web/html/demonstracao/analise.js";
@@ -51,17 +51,25 @@ test("o código das cenas mostra o mesmo no Node", async () => {
 
 test("juntos, o tempo é o da busca mais demorada", async () => {
   const buscar = (ms) => new Promise((certo) => setTimeout(certo, ms));
-  const medir = async (f) => {
-    const inicio = performance.now();
-    await f();
-    return performance.now() - inicio;
-  };
-  const separado = await medir(async () => {
-    await buscar(300);
-    await buscar(200);
-  });
-  const juntos = await medir(() => Promise.all([buscar(300), buscar(200)]));
-  assert.ok(separado >= 490 && juntos >= 290 && juntos < separado, `${separado} ${juntos}`);
+  // Relógio simulado: com o de verdade, uma máquina ocupada atrasava "juntos", e o teste caía sem erro nenhum na aula.
+  vi.useFakeTimers();
+  try {
+    const medir = async (f) => {
+      const inicio = Date.now();
+      let fim;
+      f().then(() => (fim = Date.now()));
+      await vi.advanceTimersByTimeAsync(1000);
+      return fim - inicio;
+    };
+    const separado = await medir(async () => {
+      await buscar(300);
+      await buscar(200);
+    });
+    const juntos = await medir(() => Promise.all([buscar(300), buscar(200)]));
+    assert.deepEqual({ separado, juntos }, { separado: 500, juntos: 300 });
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 test("exercícios 3 a 5", () => {

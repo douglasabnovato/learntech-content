@@ -116,7 +116,7 @@ for (const n of [5, 10, 15, 20]) console.log(n, ordens(n).toLocaleString('pt-BR'
 
 Com n lugares, contando o Depósito, são (n − 1)! ÷ 2: o começo é fixo, e ir ou voltar pelo mesmo desenho dá o mesmo tempo. Por isso a tela mostrou 24 ordens para 5 lugares, e só 12 são voltas diferentes.
 
-Este é o problema do **caixeiro-viajante**. Ninguém conhece um método que ache sempre a melhor volta em tempo polinomial. Isso **não** quer dizer que só se resolvam casos pequenos: há métodos que descartam multidões de ordens sem testá-las.
+Este é o problema do **caixeiro-viajante**. Ninguém conhece um método que ache sempre a melhor volta em tempo polinomial. Isso **não** quer dizer que só se resolvam casos pequenos: há métodos que descartam multidões de ordens sem testá-las. Um deles, e o que fazer quando nem ele basta, está em [Inteligência Computacional](/disciplinas/inteligencia-computacional/quarenta-e-tres-bilhoes-de-caminhos).
 
 ## Não misture os dois
 | \ | Chegar | Dar a volta |

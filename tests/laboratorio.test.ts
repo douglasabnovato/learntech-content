@@ -1990,14 +1990,16 @@ describe("Sistemas Distribuídos", () => {
 describe("começo de cada cena", () => {
   it("toda cena com régua começa num valor que existe", () => {
     let cenas = 0;
-    for (const { slug } of carregarLaboratorio(CONTENT)!.temas.flatMap((t) => t.demonstracoes))
-      if (fs.existsSync(`${CONTENT}/learn-tech/laboratorio/${slug}/contas.js`))
-        for (const nome of motorDe(slug).cenas) {
-          const { inicio, fotos } = motorDe(slug).rodar(nome) as unknown as { inicio?: number; fotos: unknown[] };
+    for (const { slug } of lab.demonstracoes)
+      if (fs.existsSync(`${CONTENT}/learn-tech/laboratorio/${slug}/contas.js`)) {
+        const motor = motorDe(slug);
+        for (const nome of motor.cenas) {
+          const { inicio, fotos } = motor.rodar(nome) as unknown as { inicio?: number; fotos: unknown[] };
           if (inicio === undefined) continue;
           cenas++;
           expect(inicio >= 0 && inicio < fotos.length, `${slug}: ${nome}`).toBe(true);
         }
+      }
     expect(cenas).toBeGreaterThan(150);
   });
 });
@@ -7597,5 +7599,244 @@ describe("Gestão de Projetos", () => {
         .at(-1)!
         .saida.map((s) => s.valor),
     ).toEqual(["85%", "40%"]);
+  });
+});
+
+describe("Linguagens Formais e Autômatos", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const detalhes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.detalhe);
+  const com = (estado: string, f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.filter((i) => i.estado === estado).map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Linguagens Formais e Autômatos")!.demonstracoes as { slug: string }[]).map(
+      (d) => d.slug,
+    );
+
+  it("são nove demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(9);
+    let quantos = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantos++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantos).toBeGreaterThan(160);
+  });
+
+  it("12.5 para em decimal, .5 cai no erro, e o contrário aceita o vazio", () => {
+    const d = "a-maquina-que-le-uma-letra-por-vez";
+    expect(passos(d, "certo").map((f) => com("atual", f, 1)[0])).toEqual(["início", "inteiro", "inteiro", "ponto", "decimal", "decimal"]);
+    expect(saidas(d, "certo").at(-1)).toBe("aceita");
+    expect(saidas(d, "recusa")).toEqual(["…", "…", "recusa", "ainda não", "…", "nunca mais"]);
+    const duas = passos(d, "duas").at(-1)!;
+    expect([com("atual", duas, 1), com("atual", duas, 2)]).toEqual([["par"], ["sim"]]);
+    expect(detalhes(passos(d, "contrario").at(-1)!, 1)).toEqual(["recusa", "aceita", "aceita", "aceita"]);
+  });
+
+  it("a lista nunca passa de três estados, e voltar atrás dobra a cada letra", () => {
+    const d = "seguir-todos-os-caminhos";
+    expect(saidas(d, "juntos")).toEqual(["{a}", "{a}", "{a, b}", "{a, b, c}", "{a, d}", "{a, d}"]);
+    expect(saidas(d, "sem")).toEqual(["1", "2", "3", "4", "4"]);
+    expect(saidas(d, "nada")).toEqual(["…", "{i, s}", "{s}", "{n}", "{n}"]);
+    expect(passos(d, "corrida").map((f) => detalhes(f)[0])).toEqual([
+      "?",
+      ...[5, 10, 20, 30].map((n) => `${(2 ** n - 1).toLocaleString("pt-BR")} tentativas`),
+    ]);
+  });
+
+  it("são cinco erros, três com apostas; 5. separa as duas máquinas, e em análise é o beco", () => {
+    const d = "conferir-a-maquina-antes-de-ligar";
+    expect(saidas(d, "validar")).toEqual(["…", "1", "2", "3", "4", "5", "3"]);
+    expect(com("marcado", passos(d, "diferenca").at(-1)!)).toEqual(["5."]);
+    expect(saidas(d, "juntar")).toEqual(["4", "4", "3", "3", "2"]);
+    expect(com("marcado", passos(d, "beco").at(-1)!)).toEqual(["em análise"]);
+  });
+
+  it("a pilha aponta o erro, e a janela nunca alcança as três letras", () => {
+    const d = "o-que-falta-quando-falta-memoria";
+    expect(detalhes(passos(d, "gavetas")[2]!)[2]).toBe("2 abertos e 5 abertos");
+    expect(saidas(d, "pilha").at(-1)).toBe("certo");
+    expect(saidas(d, "erros")).toEqual(["…", "erro na posição 2", "…", "ficou aberto na posição 0"]);
+    expect(saidas(d, "repete")).toEqual(["…", "sim", "não", "não", "só sem repetir"]);
+  });
+
+  it("2+3*4 dá 20 ou 14, 8-3-2 dá 3 pela esquerda, e cada erro diz o que faltou", () => {
+    const d = "da-regra-a-arvore";
+    expect(detalhes(passos(d, "duas").at(-1)!)).toEqual(["20", "14"]);
+    expect(saidas(d, "duas")).toEqual(["…", "1", "2", "2"]);
+    expect(saidas(d, "tres")).toEqual(["…", "…", "…", "…", "…", "14"]);
+    expect(saidas(d, "lado").slice(-2)).toEqual(["3", "7"]);
+    expect(detalhes(passos(d, "erros").at(-1)!)).toEqual([
+      'esperava um número ou "(", e o texto acabou',
+      'não conheço "$" na posição 2',
+      'esperava o fim, veio "3" na posição 2',
+      'esperava ")", e o texto acabou',
+    ]);
+  });
+
+  it("(()) sai do S, abc leva 8 passos em duas pilhas, e o para erra nas duas respostas", () => {
+    const d = "o-mapa-do-que-da-e-do-que-nao-da";
+    const cyk = passos(d, "cyk").at(-1)!;
+    expect([1, 2, 3].map((k) => detalhes(cyk, k))).toEqual([["ninguém", "S", "ninguém"], ["ninguém", "C"], ["S"]]);
+    expect(saidas(d, "pilhas", 1)).toEqual(["0", "1", "2", "3", "5", "8"]);
+    expect(saidas(d, "lambda").at(-1)).toBe("6");
+    expect(saidas(d, "teimoso")).toEqual(["…", "0", "0", "0"]);
+  });
+
+  it("o −2 está no lugar 4, 1010 fica fora da fila, e três setas viram seis", () => {
+    const d = "infinitos-de-tamanhos-diferentes";
+    expect(detalhes(passos(d, "inteiros").at(-1)!)).toEqual(["0", "1", "−1", "2", "−2", "3", "−3"]);
+    const pares = passos(d, "pares").at(-1)!;
+    expect(pares.fileiras.flatMap((f) => f.itens.map((i) => i.detalhe))).toEqual(Array.from({ length: 10 }, (_, i) => `lugar ${i}`));
+    const diagonal = passos(d, "diagonal").at(-1)!;
+    const nova = diagonal.saida[1]!.valor;
+    expect(nova).toBe("1010");
+    diagonal.fileiras.forEach((_, i) => expect(nomes(diagonal, i)[i]).not.toBe(nova[i]));
+    expect(saidas(d, "fecho")).toEqual(["3", "4", "5", "6"]);
+  });
+
+  it("nenhuma arrumação muda a contagem de textos", () => {
+    const d = "arrumar-a-gramatica";
+    expect(saidas(d, "limpar")).toEqual(["…", "16", "16", "16", "16"]);
+    expect(saidas(d, "formas")).toEqual(Array(4).fill("16"));
+    expect(saidas(d, "esquerda")).toEqual(["…", "4", "4", "4"]);
+    expect(detalhes(passos(d, "ordem").at(-1)!)).toEqual(["1.023 regras", "até 27 regras"]);
+  });
+
+  it("n+n tem 13 passos para baixo, n+n*n tem 14 para cima, e com * se empilha", () => {
+    const d = "a-tabela-que-le-o-programa";
+    expect(saidas(d, "ll", 1).at(-1)).toBe("13 de 13");
+    expect(saidas(d, "lr", 1).at(-1)).toBe("14 de 14");
+    expect(saidas(d, "lr")[4]).toBe("empilha *");
+    expect(saidas(d, "erro")).toEqual(["…", "esperava n ou (, veio *", "…", "esperava ), veio $"]);
+    expect(detalhes(passos(d, "conflito").at(-1)!, 1)).toEqual(["dá 14", "dá 20"]);
+  });
+});
+
+describe("Inteligência Computacional", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+    desenho: { ligacoes: { estado: string }[] } | null;
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const detalhes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.detalhe);
+  const com = (estado: string, f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.filter((i) => i.estado === estado).map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Inteligência Computacional")!.demonstracoes as { slug: string }[]).map(
+      (d) => d.slug,
+    );
+
+  it("são oito demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(8);
+    let quantos = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantos++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantos).toBeGreaterThan(150);
+  });
+
+  it("cinco pontos dão 12 rotas, e a rota sem cruzamento é a menor das três", () => {
+    const d = "quarenta-e-tres-bilhoes-de-caminhos";
+    expect(saidas(d, "contar")).toEqual(["…", "…", "…", "…", "24", "12", "43.589.145.600"]);
+    expect(com("pronto", passos(d, "testar").at(-1)!)).toEqual(["0 A B C"]);
+    expect(detalhes(passos(d, "guardar").at(-1)!, 1)).toEqual(["33", "2.305", "114.689"]);
+  });
+
+  it("o guloso dá 3 moedas, anda 26, leva 30 e gasta 8", () => {
+    const d = "o-guloso-e-quando-ele-paga-caro";
+    expect(nomes(passos(d, "troco").at(-1)!)).toEqual(["4", "1", "1"]);
+    expect(saidas(d, "troco", 1).at(-1)).toBe("3");
+    expect([saidas(d, "rua").at(-1), saidas(d, "rua", 1).at(-1)]).toEqual(["26", "20"]);
+    expect(saidas(d, "carga", 1)).toEqual(["0", "30", "30", "48"]);
+    expect(saidas(d, "cabo")).toEqual(["0", "4", "8", "7"]);
+    expect(
+      passos(d, "cabo")
+        .at(-1)!
+        .desenho!.ligacoes.filter((l) => l.estado === "usada"),
+    ).toHaveLength(3);
+  });
+
+  it("a folga abre a lista, e a mesma semente dá os mesmos números", () => {
+    const d = "um-pouco-de-sorte-de-proposito";
+    expect(passos(d, "lista").map((f) => com("atual", f).length)).toEqual([0, 1, 2, 3, 4]);
+    expect(saidas(d, "melhor", 1).slice(1)).toEqual(["550,0", ...Array(6).fill("467,8")]);
+    expect(detalhes(passos(d, "chances").at(-1)!)).toEqual(["10%", "41%", "65%", "88%", "99%"]);
+    const fim = passos(d, "semente").at(-1)!;
+    expect(nomes(fim, 0)).toEqual(nomes(fim, 1));
+    expect(nomes(fim, 0)).not.toEqual(nomes(fim, 2));
+  });
+
+  it("a busca para em 5 ou em 9, o ganho bate com a rota, e a troca chega a 52", () => {
+    const d = "preso-no-morro-errado";
+    expect(saidas(d, "morro")).toEqual(["1", "3", "5", "5", "2", "6", "9"]);
+    const numero = (t?: string) => Number(t!.replace(",", "."));
+    const rota = saidas(d, "cruzamento").map(numero);
+    expect(rota[0]! - rota.at(-1)!).toBeCloseTo(numero(saidas(d, "ganho").at(-1)), 6);
+    expect(saidas(d, "depositos")).toEqual(["…", "68", "56", "56", "52"]);
+  });
+
+  it("o VND para em 393,0, e a sacudida chega a 373,5", () => {
+    const d = "sacudir-sem-estragar";
+    expect(saidas(d, "vnd")).toEqual(["427,4", "397,8", "397,8", "393,0", "393,0", "393,0", "393,0"]);
+    expect(nomes(passos(d, "pedacos").at(-1)!).join(" ")).toBe("0 1 2 6 7 3 4 5 8 9");
+    expect(saidas(d, "ils").at(-1)).toBe("373,5");
+    expect(saidas(d, "forca")).toEqual(["1", "2", "3", "1", "2", "3", "1"]);
+  });
+
+  it("frio quase não aceita piora, a lista tabu chega ao 9, e o calor da metade é 1,7", () => {
+    const d = "esfriar-lembrar-e-seguir-o-rastro";
+    expect([0, 1, 2].map((k) => detalhes(passos(d, "calor").at(-1)!, k))).toEqual([
+      ["85%", "51%"],
+      ["61%", "14%"],
+      ["0,7%", "quase 0%"],
+    ]);
+    expect(saidas(d, "tabu")).toEqual(["1", "3", "5", "5", "5", "6", "9"]);
+    expect(detalhes(passos(d, "esfriar").at(-1)!)).toEqual(["30", "7,2", "1,7", "0,42", "0,1"]);
+    expect(
+      passos(d, "cheiro")
+        .slice(1)
+        .map((f) => detalhes(f)[0]),
+    ).toEqual(["67 vão", "78 vão", "86 vão", "91 vão"]);
+  });
+
+  it("a medida troca o vencedor, e só um mapa passa no limite dividido", () => {
+    const d = "ganhou-mesmo";
+    const medidas = passos(d, "medidas").at(-1)!;
+    expect([com("pronto", medidas), com("pronto", medidas, 1)]).toEqual([["GRASP"], ["ILS"]]);
+    expect(com("marcado", passos(d, "moedas").at(-1)!)).toEqual(["AAA", "BBB"]);
+    expect(saidas(d, "moedas").at(-1)).toBe("25%");
+    expect(passos(d, "limite").map((f) => com("pronto", f).length)).toEqual([0, 0, 2, 1]);
+    expect([saidas(d, "media").at(-1), saidas(d, "media", 1).at(-1)]).toEqual(["12", "17"]);
+  });
+
+  it("cada regra ganha na sua nota, e o piso de 10 horas é alcançado", () => {
+    const d = "quem-vai-primeiro-na-maquina";
+    expect(
+      passos(d, "regras")
+        .slice(1)
+        .map((f) => f.saida.map((x) => x.valor)),
+    ).toEqual([
+      ["36", "9", "2"],
+      ["55", "5", "4"],
+      ["43", "9", "1"],
+    ]);
+    expect(nomes(passos(d, "tirar").at(-1)!)).toEqual(["cartaz", "convite", "banner", "crachá", "livro"]);
+    expect(saidas(d, "duas")).toEqual(["…", "3 h", "8 h", "12 h", "11 h", "10 h"]);
+    expect(com("marcado", passos(d, "duas")[3]!)).toEqual(["6 h"]);
+    expect(saidas(d, "etapas")).toEqual(["…", "27 h", "23 h", "22 h"]);
   });
 });

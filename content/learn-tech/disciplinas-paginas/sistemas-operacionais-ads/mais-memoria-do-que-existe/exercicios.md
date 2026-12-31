@@ -12,7 +12,7 @@ O cenário é a memória do computador da associação, com páginas de 4.096 by
 **Resposta:** **8.192 é o começo da página 2; 8.191 é o último da página 1**.
 
 ### 2. O endereço físico
-**Enunciado.** A página 3 está no quadro 6, e o programa pede o byte 10 dessa página. Qual é o endereço físico?
+**Enunciado.** A página 3 está no quadro 6, e o programa pede o byte 10 dessa página. Quadros e bytes também contam a partir do 0. Qual é o endereço físico?
 
 **Resolução.** O quadro 6 começa em 6 × 4.096 = 24.576. Some o resto.
 

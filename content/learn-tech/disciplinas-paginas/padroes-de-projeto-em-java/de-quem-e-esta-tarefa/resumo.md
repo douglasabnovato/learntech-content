@@ -19,7 +19,7 @@
 | **variações protegidas** | o que vai mudar? | cerque com uma interface estável |
 | **invenção pura** | ninguém serve? | crie uma classe só para isso |
 
-Um aviso sobre o nome: em Inteligência Computacional, GRASP é outra coisa, um método de busca de soluções. A sigla é igual por acaso.
+Um aviso sobre o nome: em [Inteligência Computacional](/disciplinas/inteligencia-computacional/um-pouco-de-sorte-de-proposito), GRASP é outra coisa, um método de busca de soluções. A sigla é igual por acaso.
 
 ## Exemplo completo: quem sabe os dias de atraso?
 ```js

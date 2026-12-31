@@ -30,6 +30,7 @@ function simular(escolher) {
   let atual = null, linha = '';
   for (let t = 0; fila.some((p) => p.falta); t++) {
     const prontos = fila.filter((p) => p.chega <= t && p.falta);
+    if (!prontos.length) { linha += '.'; continue; }   // ninguém para atender
     atual = escolher(prontos, atual);
     atual.falta--; linha += atual.nome[0];
     if (!atual.falta) { atual.fim = t + 1; }
@@ -47,7 +48,7 @@ rrrrrrrrffb  tempos 8, 9, 8  média 8.33
 rffbrrrrrrr  tempos 11, 2, 1  média 4.67
 ```
 
-Cada letra é um minuto: r é o relatório, f é a ficha, b é o boleto. A média caiu quase à metade. Quem pagou foi o relatório: de 8 para 11.
+Cada letra é um minuto: r é o relatório, f é a ficha, b é o boleto. Um ponto seria um minuto sem ninguém para atender; aqui não houve. A média caiu quase à metade. Quem pagou foi o relatório: de 8 para 11.
 
 ## A fome, e como matá-la
 Se pedidos curtos chegarem sem parar, o relatório nunca termina. A saída é a **prioridade que envelhece**: a cada volta esperando, sobe um pouco.

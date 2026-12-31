@@ -749,6 +749,186 @@
       ]
     },
     {
+      "nome": "Linguagens Formais e Autômatos",
+      "demonstracoes": [
+        {
+          "slug": "a-maquina-que-le-uma-letra-por-vez",
+          "nome": "A máquina que lê uma letra por vez",
+          "resumo": "Leia um preço letra por letra e veja a máquina parar num estado final ou num erro.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A máquina que lê uma letra por vez",
+            "caminho": "/disciplinas/linguagens-formais/a-maquina-que-le-uma-letra-por-vez"
+          }
+        },
+        {
+          "slug": "seguir-todos-os-caminhos",
+          "nome": "Seguir todos os caminhos ao mesmo tempo",
+          "resumo": "Compare 20 passos com mais de um milhão de tentativas, no mesmo texto.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Seguir todos os caminhos ao mesmo tempo",
+            "caminho": "/disciplinas/linguagens-formais/seguir-todos-os-caminhos"
+          }
+        },
+        {
+          "slug": "conferir-a-maquina-antes-de-ligar",
+          "nome": "Conferir a máquina antes de ligar",
+          "resumo": "Ache o menor texto em que duas máquinas discordam.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Conferir a máquina antes de ligar",
+            "caminho": "/disciplinas/linguagens-formais/conferir-a-maquina-antes-de-ligar"
+          }
+        },
+        {
+          "slug": "o-que-falta-quando-falta-memoria",
+          "nome": "O que falta quando falta memória",
+          "resumo": "Veja a pilha crescer e esvaziar enquanto o texto é lido.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que falta quando falta memória",
+            "caminho": "/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria"
+          }
+        },
+        {
+          "slug": "da-regra-a-arvore",
+          "nome": "Da regra à árvore: uma calculadora que entende a ordem",
+          "resumo": "Veja a mesma conta dar 20 e 14, e o que decide entre as duas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Da regra à árvore: uma calculadora que entende a ordem",
+            "caminho": "/disciplinas/linguagens-formais/da-regra-a-arvore"
+          }
+        },
+        {
+          "slug": "o-mapa-do-que-da-e-do-que-nao-da",
+          "nome": "O mapa do que dá e do que não dá",
+          "resumo": "Faça a pergunta que derruba o programa que acertaria sempre.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mapa do que dá e do que não dá",
+            "caminho": "/disciplinas/linguagens-formais/o-mapa-do-que-da-e-do-que-nao-da"
+          }
+        },
+        {
+          "slug": "infinitos-de-tamanhos-diferentes",
+          "nome": "Infinitos de tamanhos diferentes",
+          "resumo": "Troque a diagonal e ache a sequência que não está na fila.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Infinitos de tamanhos diferentes",
+            "caminho": "/disciplinas/linguagens-formais/infinitos-de-tamanhos-diferentes"
+          }
+        },
+        {
+          "slug": "arrumar-a-gramatica",
+          "nome": "Arrumar a gramática sem mudar a linguagem",
+          "resumo": "Mude as regras cinco vezes e veja a contagem de textos ficar igual.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Arrumar a gramática sem mudar a linguagem",
+            "caminho": "/disciplinas/linguagens-formais/arrumar-a-gramatica"
+          }
+        },
+        {
+          "slug": "a-tabela-que-le-o-programa",
+          "nome": "A tabela que lê o programa",
+          "resumo": "Leia a mesma linguagem pelos dois lados, passo a passo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A tabela que lê o programa",
+            "caminho": "/disciplinas/linguagens-formais/a-tabela-que-le-o-programa"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Inteligência Computacional",
+      "demonstracoes": [
+        {
+          "slug": "quarenta-e-tres-bilhoes-de-caminhos",
+          "nome": "Quarenta e três bilhões de caminhos",
+          "resumo": "Conte as rotas de cinco pontos e veja a mesma conta com quinze.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quarenta e três bilhões de caminhos",
+            "caminho": "/disciplinas/inteligencia-computacional/quarenta-e-tres-bilhoes-de-caminhos"
+          }
+        },
+        {
+          "slug": "o-guloso-e-quando-ele-paga-caro",
+          "nome": "O guloso, e quando ele paga caro",
+          "resumo": "Veja o guloso acertar cada passo e errar o total.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O guloso, e quando ele paga caro",
+            "caminho": "/disciplinas/inteligencia-computacional/o-guloso-e-quando-ele-paga-caro"
+          }
+        },
+        {
+          "slug": "um-pouco-de-sorte-de-proposito",
+          "nome": "Um pouco de sorte, de propósito",
+          "resumo": "Mude a folga e veja quem entra no sorteio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Um pouco de sorte, de propósito",
+            "caminho": "/disciplinas/inteligencia-computacional/um-pouco-de-sorte-de-proposito"
+          }
+        },
+        {
+          "slug": "preso-no-morro-errado",
+          "nome": "Preso no morro errado",
+          "resumo": "Saia de dois lugares da serra e chegue a dois morros.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Preso no morro errado",
+            "caminho": "/disciplinas/inteligencia-computacional/preso-no-morro-errado"
+          }
+        },
+        {
+          "slug": "sacudir-sem-estragar",
+          "nome": "Sacudir sem estragar",
+          "resumo": "Sacuda a mesma rota até chegar à melhor possível.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Sacudir sem estragar",
+            "caminho": "/disciplinas/inteligencia-computacional/sacudir-sem-estragar"
+          }
+        },
+        {
+          "slug": "esfriar-lembrar-e-seguir-o-rastro",
+          "nome": "Esfriar, lembrar e seguir o rastro",
+          "resumo": "Atravesse o vale em que a busca local ficou presa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Esfriar, lembrar e seguir o rastro",
+            "caminho": "/disciplinas/inteligencia-computacional/esfriar-lembrar-e-seguir-o-rastro"
+          }
+        },
+        {
+          "slug": "ganhou-mesmo",
+          "nome": "Ganhou mesmo?",
+          "resumo": "Mude a medida e veja o vencedor mudar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Ganhou mesmo?",
+            "caminho": "/disciplinas/inteligencia-computacional/ganhou-mesmo"
+          }
+        },
+        {
+          "slug": "quem-vai-primeiro-na-maquina",
+          "nome": "Quem vai primeiro na máquina",
+          "resumo": "Faça a mesma fila com três regras e veja quem atrasa.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem vai primeiro na máquina",
+            "caminho": "/disciplinas/inteligencia-computacional/quem-vai-primeiro-na-maquina"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Análise de Dados",
       "demonstracoes": [
         {

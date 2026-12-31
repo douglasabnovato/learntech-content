@@ -16,7 +16,7 @@ O valor nunca é colado no comando. O SQL foi executado no SQLite; o PHP não fo
 
 **Resolução.** O comando continuou o mesmo. Mas, no `LIKE`, o `%` quer dizer “qualquer coisa”.
 
-**Resposta:** **não é injeção, é curinga**. Ponha um sinal antes e avise o banco: `LIKE '%!%%' ESCAPE '!'`.
+**Resposta:** **não é injeção, é curinga**. Ponha um sinal antes e avise o banco: `LIKE '%!%%' ESCAPE '!'`. Trate igual o `_` e o próprio `!`.
 
 ### 3. A coluna escolhida
 **Enunciado.** A pessoa escolhe por qual coluna ordenar. Dá para usar `ORDER BY :coluna`?
@@ -46,7 +46,7 @@ O valor nunca é colado no comando. O SQL foi executado no SQLite; o PHP não fo
 
 **Resolução.** Outro programa gravou direto na tabela, sem passar pelo formulário.
 
-**Resposta:** **faltava a regra no banco**: `CHECK (nome <> '')`. Com ela, a linha é recusada.
+**Resposta:** **faltava a regra no banco**: `NOT NULL CHECK (nome <> '')`. Só o `CHECK` deixaria passar o `NULL`.
 
 ## A conexão
 

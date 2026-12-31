@@ -15,10 +15,11 @@ import { um } from "./trilha-web.mjs";
 export const BASE = "/laboratorio";
 const ORIGEM = "content/learn-tech/laboratorio/";
 
-/* Roda o motor fora da página, só para saber as cenas. */
+/* Roda o motor fora da página, só para saber as cenas. O limite pega o laço sem fim, e conta tempo de relógio: um motor
+   que carrega em 0,2 s levou 2,9 s com a máquina ocupada, e 5 s ficavam perto demais. */
 function cenasDe(codigos, motor, slug) {
   const contexto = vm.createContext({});
-  for (const c of codigos) vm.runInContext(c, contexto, { timeout: 5000 });
+  for (const c of codigos) vm.runInContext(c, contexto, { timeout: 30_000 });
   const m = contexto[motor];
   if (!m?.cenas?.length) throw new Error(`${slug}: o motor "${motor}" não tem cenas`);
   return m.cenas.map((nome) => {

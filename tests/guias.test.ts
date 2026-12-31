@@ -184,10 +184,12 @@ describe("conversor", () => {
 
   it("um endereço sem fim não trava a geração, e o sinal reservado é recusado", () => {
     const texto = "[a](".repeat(100000);
-    const antes = performance.now();
+    /* Conta o processador gasto, e não o relógio: numa máquina ocupada, o relógio anda e a conta não. */
+    const antes = process.cpuUsage();
     expect(linha(texto)).toBe(texto);
     expect(linha("](".repeat(50000))).toBe("](".repeat(50000));
-    expect(performance.now() - antes).toBeLessThan(5000);
+    const { user, system } = process.cpuUsage(antes);
+    expect((user + system) / 1000).toBeLessThan(10_000);
     expect(linha(`[x](/${"a".repeat(2047)})`)).toMatch(/^<a href/);
     expect(linha(`[x](/${"a".repeat(2048)})`)).not.toContain("<a");
     for (const sinal of ["\uE000", "\uE001"]) {
@@ -202,6 +204,8 @@ describe("conversor", () => {
   it("a marca de idioma não entra no endereço do título nem no nome da tabela, e não faz da citação um modelo", () => {
     expect(slugDe("O que [may]{en} promete")).toBe("o-que-may-promete");
     expect(semMarca("[*must*]{en} e `a[0]{en}`")).toBe("must e a[0]{en}");
+    expect(semMarca("**x** e *y*: `n`, `*`, +, *, )")).toBe("x e y: n, *, +, *, )");
+    expect(semMarca("a **e** b, a **ou** b")).toBe("a e b, a ou b");
     expect(paraHtml("| [may]{en} | b |\n|---|---|\n| 1 | 2 |")).toContain('aria-label="Tabela: may, b"');
     expect(paraHtml("> [The call may fail.]{en}")).toBe('<blockquote><p><span lang="en">The call may fail.</span></p></blockquote>');
     expect(paraHtml("> [seu nome]")).toContain("guia-copiavel");
