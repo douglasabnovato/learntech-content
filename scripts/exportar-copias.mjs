@@ -17,12 +17,13 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { carregarConteudo, montarRecursos } from "./lib/conteudo.ts";
 import { carregarGuias, paginasDosGuias } from "./lib/guias.mjs";
 import { carregarBiblioteca, paginasDaBiblioteca, resumoDaBiblioteca } from "./lib/biblioteca.mjs";
 import { carregarDisciplinas, paginasDasDisciplinas, resumoDasDisciplinas } from "./lib/disciplinas.mjs";
 import { carregarLaboratorio, paginasDoLaboratorio, resumoDoLaboratorio } from "./lib/laboratorio.mjs";
+import { diferencas, ESPELHOS } from "./lib/espelhos-a-mao.mjs";
 import { carregarTrilha, paginasDaTrilha, resumoDaTrilha } from "./lib/trilha-web.mjs";
 
 const API_PUBLICA = "https://learntech-content.douglasabnovato.workers.dev";
@@ -312,8 +313,22 @@ for (const [pasta, esperados] of geradas) {
   }
 }
 
+/* A política e os termos o site guarda à mão: aqui só se acusa a diferença, sem escrever no arquivo. */
+for (const e of ESPELHOS) {
+  const arquivo = path.join(SITES, e.site, e.arquivo);
+  if (!fs.existsSync(path.join(SITES, e.site))) continue;
+  const site = fs.existsSync(arquivo) ? await import(pathToFileURL(arquivo).href) : {};
+  const achadas = diferencas(ler(e.fonte), site);
+  if (!achadas.length) {
+    console.log(`= ${e.site}/${e.arquivo} (feito à mão, igual à API)`);
+    continue;
+  }
+  console.log(`x ${e.site}/${e.arquivo} difere da API em ${achadas.join(", ")}: acerte à mão`);
+  divergentes++;
+}
+
 if (conferir && divergentes) {
-  console.error(`${divergentes} cópia(s) desatualizada(s): rode npm run copias`);
+  console.error(`${divergentes} cópia(s) desatualizada(s): rode npm run copias; as feitas à mão, acerte no site`);
   process.exit(1);
 }
 

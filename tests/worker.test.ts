@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeEach } from "vitest";
 import { criarApp } from "../src/app";
+import { repositorioMemoria } from "../src/acessos/repositorio-memoria";
+import { repositorioMensagensMemoria } from "../src/mensagens/repositorio-memoria";
 import worker, { DINAMICOS, PREFIXOS_DINAMICOS, ehDinamico } from "../src/worker";
 import { d1EmMemoria } from "./apoio/d1-sqlite";
 
@@ -63,6 +65,17 @@ beforeEach(() => {
 const chamar = (caminho: string, init: RequestInit = {}) =>
   worker.fetch(new Request(`https://api.exemplo${caminho}`, init), env, contexto().ctx);
 
+/* O app com todas as dependências, inclusive as opcionais: uma rota que só exista com uma delas também entra na conta. */
+const COMPLETO: Required<Parameters<typeof criarApp>[0]> = {
+  repositorio: () => repositorioMemoria(),
+  mensagens: () => repositorioMensagensMemoria(),
+  agora: () => new Date("2026-12-31T12:00:00Z"),
+  versao: "teste",
+  buscar: fetch,
+  limitar: async () => true,
+};
+const rotasDoApp = () => criarApp(COMPLETO).routes.filter((r) => !/^\/?\*$/.test(r.path));
+
 describe("coerência com wrangler.jsonc", () => {
   const lista = lerWrangler().assets.run_worker_first;
 
@@ -78,10 +91,7 @@ describe("coerência com wrangler.jsonc", () => {
 
   /* As duas listas podem concordar e esquecer uma rota: em 31/12/2026, uma consulta nova dava 404 no Worker com a suíte verde. */
   it("toda rota que o app declara chega ao Worker e ao Hono", () => {
-    const semUso = () => {
-      throw new Error("só as rotas interessam aqui");
-    };
-    const rotas = [...new Set(criarApp({ repositorio: semUso }).routes.map((r) => r.path))].filter((p) => !/^\/?\*$/.test(p));
+    const rotas = [...new Set(rotasDoApp().map((r) => r.path))];
     expect(rotas.length).toBeGreaterThanOrEqual(5);
     const chega = (rota: string) => lista.some((p) => (p.endsWith("*") ? rota.startsWith(p.slice(0, -1)) : rota === p));
     for (const rota of rotas) expect([chega(rota), ehDinamico(rota)], rota).toEqual([true, true]);
@@ -91,12 +101,8 @@ describe("coerência com wrangler.jsonc", () => {
 describe("rotas de administração", () => {
   /* Só estas são públicas. Rota nova fora da lista tem de passar por exigirAdmin: pede o token e recusa e-mail na URL. */
   const PUBLICAS = ["GET /v1/saude", "OPTIONS /v1/acessos", "POST /v1/acessos", "OPTIONS /v1/mensagens", "POST /v1/mensagens"];
-  const semUso = () => {
-    throw new Error("só as rotas interessam aqui");
-  };
-  const declaradas = [...new Set(criarApp({ repositorio: semUso }).routes.map((r) => `${r.method} ${r.path}`))].filter(
-    (r) => !r.startsWith("ALL "),
-  );
+  const todas = [...new Set(rotasDoApp().map((r) => `${r.method} ${r.path}`))];
+  const declaradas = todas.filter((r) => !r.startsWith("ALL "));
   const fechadas = declaradas.filter((r) => !PUBLICAS.includes(r));
 
   it("a lista das públicas é a do app, e as fechadas são ao menos seis", () => {
@@ -111,6 +117,20 @@ describe("rotas de administração", () => {
       const r = await chamar(`${caminho}?${busca}`, { method, headers: { Authorization: `Bearer ${TOKEN}` } });
       expect(r.status, busca).toBe(400);
       expect(await r.text()).not.toContain("maria");
+    }
+    expect(estaticos).toEqual([]);
+  });
+});
+
+describe("rotas que valem para qualquer método", () => {
+  const curingas = [...new Set(rotasDoApp().filter((r) => r.method === "ALL"))].map((r) => r.path);
+
+  it("só existem para recusar o método, com 405", async () => {
+    expect(curingas.length).toBeGreaterThanOrEqual(3);
+    for (const caminho of curingas) {
+      const r = await chamar(caminho, { method: "PUT", headers: { Authorization: `Bearer ${TOKEN}` } });
+      expect(r.status, caminho).toBe(405);
+      expect(await r.json()).toEqual({ erro: "método não permitido" });
     }
     expect(estaticos).toEqual([]);
   });
