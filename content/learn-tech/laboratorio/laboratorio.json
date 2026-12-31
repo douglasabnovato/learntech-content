@@ -3844,6 +3844,131 @@
       ]
     },
     {
+      "nome": "Cálculo I",
+      "demonstracoes": [
+        {
+          "slug": "distancia-nao-tem-sinal",
+          "nome": "Distância não tem sinal",
+          "resumo": "Meça quatro peças e veja que faltar e sobrar são o mesmo defeito.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Distância não tem sinal",
+            "caminho": "/disciplinas/calculo-1/distancia-nao-tem-sinal"
+          }
+        },
+        {
+          "slug": "perto-nao-e-igual",
+          "nome": "Perto não é igual",
+          "resumo": "Chegue perto de um ponto onde a conta não responde.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Perto não é igual",
+            "caminho": "/disciplinas/calculo-1/perto-nao-e-igual"
+          }
+        },
+        {
+          "slug": "sem-tirar-o-lapis",
+          "nome": "Sem tirar o lápis",
+          "resumo": "Cace um zero cortando o trecho pela metade.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Sem tirar o lápis",
+            "caminho": "/disciplinas/calculo-1/sem-tirar-o-lapis"
+          }
+        },
+        {
+          "slug": "a-velocidade-de-agora",
+          "nome": "A velocidade de agora",
+          "resumo": "Aproxime dois pontos até a média virar velocidade.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A velocidade de agora",
+            "caminho": "/disciplinas/calculo-1/a-velocidade-de-agora"
+          }
+        },
+        {
+          "slug": "as-regras-do-jogo",
+          "nome": "As regras do jogo",
+          "resumo": "Aumente um quadrado e veja de onde vêm as duas partes.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "As regras do jogo",
+            "caminho": "/disciplinas/calculo-1/as-regras-do-jogo"
+          }
+        },
+        {
+          "slug": "uma-coisa-puxa-a-outra",
+          "nome": "Uma coisa puxa a outra",
+          "resumo": "Estique uma barra e veja a que taxa cresce a diagonal.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Uma coisa puxa a outra",
+            "caminho": "/disciplinas/calculo-1/uma-coisa-puxa-a-outra"
+          }
+        },
+        {
+          "slug": "o-melhor-ponto",
+          "nome": "O melhor ponto",
+          "resumo": "Procure a velocidade em que a van gasta menos.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O melhor ponto",
+            "caminho": "/disciplinas/calculo-1/o-melhor-ponto"
+          }
+        },
+        {
+          "slug": "a-reta-que-faz-conta-de-cabeca",
+          "nome": "A reta que faz conta de cabeça",
+          "resumo": "Use uma reta no lugar da raiz e veja onde ela falha.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A reta que faz conta de cabeça",
+            "caminho": "/disciplinas/calculo-1/a-reta-que-faz-conta-de-cabeca"
+          }
+        },
+        {
+          "slug": "toda-funcao-tem-volta",
+          "nome": "Toda função tem volta?",
+          "resumo": "Siga as setas e descubra qual função tem volta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Toda função tem volta?",
+            "caminho": "/disciplinas/calculo-1/toda-funcao-tem-volta"
+          }
+        },
+        {
+          "slug": "espremer-entre-dois",
+          "nome": "Espremer entre dois",
+          "resumo": "Prenda uma função que oscila entre duas retas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Espremer entre dois",
+            "caminho": "/disciplinas/calculo-1/espremer-entre-dois"
+          }
+        },
+        {
+          "slug": "por-que-vale",
+          "nome": "Por que vale",
+          "resumo": "Desça a escada das provas, um degrau de cada vez.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Por que vale",
+            "caminho": "/disciplinas/calculo-1/por-que-vale"
+          }
+        },
+        {
+          "slug": "a-curva-que-imita-a-outra",
+          "nome": "A curva que imita a outra",
+          "resumo": "Aumente o grau e veja a curva se deitar sobre o seno.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A curva que imita a outra",
+            "caminho": "/disciplinas/calculo-1/a-curva-que-imita-a-outra"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Teoria dos Números",
       "demonstracoes": [
         {

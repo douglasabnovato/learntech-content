@@ -108,8 +108,8 @@ describe("As contas escritas nas páginas das disciplinas", () => {
     expect(erros).toEqual([]);
     /* Exceção que não aparece mais na página sai da lista. */
     expect(EXCECOES.filter((_, i) => !usadas.has(i))).toEqual([]);
-    /* Se o leitor quebrar, ele lê menos, e não passa calado. Hoje são 1.154: ao mudar as páginas, acerte o piso. */
-    expect(certas).toBeGreaterThanOrEqual(1150);
+    /* Se o leitor quebrar, ele lê menos, e não passa calado. Hoje são 1.203: ao mudar as páginas, acerte o piso. */
+    expect(certas).toBeGreaterThanOrEqual(1199);
   });
 
   it.each([
