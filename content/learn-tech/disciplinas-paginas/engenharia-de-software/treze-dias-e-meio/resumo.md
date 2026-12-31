@@ -9,7 +9,7 @@ A equipe foi honesta. Para cada tarefa, disse o tempo mais provável. Somaram, d
 ## A ideia central: o atraso não tem teto
 Uma tarefa de 4 dias pode levar 2, se tudo der certo. Pode levar 9, se der errado. Ganha-se pouco na sorte e perde-se muito no azar. O "mais provável" não fica no meio: ele fica perto do melhor caso.
 
-Por isso, peça **três** números: o bom, o provável e o ruim. A conta rápida com os três é uma média com pesos: (bom + 4 × provável + ruim) ÷ 6. Aqui se vai além da média.
+Por isso, peça **três** números: o bom, o provável e o ruim. A conta rápida com os três é uma média com pesos: (bom + 4 × provável + ruim) ÷ 6. Ela está em [Partir o trabalho até caber na mão](/disciplinas/gestao-de-projetos/partir-o-trabalho-ate-caber-na-mao). Aqui se vai além da média.
 
 ## Exemplo completo: a rede de ferramentas do bairro
 Uma associação quer controlar o empréstimo de furadeiras e escadas. As tarefas:

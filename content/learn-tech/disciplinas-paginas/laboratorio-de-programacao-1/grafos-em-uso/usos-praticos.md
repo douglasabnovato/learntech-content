@@ -3,7 +3,7 @@
 As fontes foram lidas em 26/12/2026.
 
 ## 1. O que compilar primeiro
-Sistemas do tipo Unix têm um comando pronto para a ordem topológica, o `tsort`. Ele lê pares de nomes, em que o primeiro vem antes do segundo, e escreve uma lista que respeita todos. A entrada é igual à de `tarefas.c`.
+Sistemas do tipo Unix têm um comando pronto para a ordem topológica, o `tsort`. Ele lê pares de nomes, em que o primeiro vem antes do segundo, e escreve uma lista que respeita todos. A entrada é como a de `tarefas.c`, sem a primeira linha, que diz as quantidades.
 
 O Python tem o mesmo na biblioteca `graphlib`. Se há um ciclo, ela avisa com um erro e mostra os nomes que formam a volta. Ela também entrega, de uma vez, todas as tarefas que já podem começar. Assim, várias pessoas ou processadores trabalham ao mesmo tempo.
 

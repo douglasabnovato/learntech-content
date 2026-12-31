@@ -164,6 +164,26 @@ function ir(n) {
   acompanhar($("tela").textContent !== antes);
 }
 
+/* Trocar de cena também conta: no celular, a página rola até os quadros com o resultado, que abririam atrás do painel.
+   Pelo teclado, o foco continua no seletor de cena, e a página não o leva para fora da tela. */
+function mostrarCena(peloTeclado) {
+  const passo = document.querySelector(".passo");
+  if (!matchMedia("(max-width:40rem)").matches || getComputedStyle(passo).position !== "sticky") return;
+  const sobra = innerHeight - passo.getBoundingClientRect().bottom;
+  if (sobra > 0) scrollBy({ top: -sobra, behavior: "instant" });
+  const quadros = [...document.querySelectorAll(".area > :not(.principal), .lado > :not(.area, .principal, .meio, .saida, .passo), .meio > *, .saida > *")].filter((e) => e.getClientRects().length && e.querySelector("li, td, svg, #tela:not(:empty)"));
+  if (quadros.length) {
+    const caixas = quadros.map((e) => e.getBoundingClientRect());
+    const topo = Math.min(...caixas.map((c) => c.top)) - 8;
+    // Com um cabeçalho alto, o painel ainda está abaixo do pé da tela: vale o lugar em que ele vai se prender.
+    const painel = passo.getBoundingClientRect();
+    const falta = Math.max(...caixas.map((c) => c.bottom)) + 8 - (painel.top - Math.max(painel.bottom - innerHeight, 0));
+    if (falta > 0 && topo > 0) scrollBy({ top: Math.min(falta, topo), behavior: "instant" });
+  }
+  const acima = $("cena").getBoundingClientRect().top - 8;
+  if (peloTeclado && acima < 0) scrollBy({ top: acima, behavior: "instant" });
+}
+
 function abrir(nome) {
   cena = Laboratorio.rodar(nome);
   atual = 0;
@@ -199,7 +219,14 @@ function abrir(nome) {
 }
 
 $("cena").append(...Laboratorio.cenas.map((nome) => new Option(Laboratorio.rodar(nome).titulo, nome)));
-$("cena").addEventListener("change", () => abrir($("cena").value));
+let teclou = false;
+$("cena").addEventListener("keydown", () => (teclou = true));
+$("cena").addEventListener("pointerdown", () => (teclou = false));
+$("cena").addEventListener("change", () => {
+  abrir($("cena").value);
+  mostrarCena(teclou);
+  teclou = false;
+});
 $("proximo").addEventListener("click", () => ir(atual + 1));
 $("anterior").addEventListener("click", () => ir(atual - 1));
 $("inicio").addEventListener("click", () => ir(0));

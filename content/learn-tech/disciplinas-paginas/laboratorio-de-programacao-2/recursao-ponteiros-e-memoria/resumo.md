@@ -33,7 +33,7 @@ long long somar(const int* v, int n) {
 }
 ```
 
-Nenhum valor é copiado. Em cada chamada, `v[0]` é uma casa diferente.
+O `n` é 0 ou mais. Nenhum valor é copiado. Em cada chamada, `v[0]` é uma casa diferente.
 
 O `const` promete que a função só lê. Se alguém escrever `v[0] = 9` ali dentro, o programa não compila.
 

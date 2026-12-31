@@ -67,9 +67,10 @@ Como os grupos são pequenos, os quadrados também são:
 
 São 6 lugares para 4 chaves, e não 16. Com um primeiro nível bem espalhado, a soma fica abaixo de 4 × n em mais da metade das tentativas. Se passar disso, tente outro primeiro nível.
 
-A busca faz duas contas e uma comparação, com 4 chaves ou com 4 milhões:
+A busca faz duas contas, com 4 chaves ou com 4 milhões. Antes da segunda, ela confere se o grupo está vazio, porque não se divide por zero:
 ```c
 int q = posicao(a, x, n);
+if (g[q].quantas == 0) return -1;
 int h = g[q].comeco + posicao(g[q].a, x, g[q].lugares);
 ```
 O programa `niveis.c` monta os dois níveis e procura.
@@ -86,7 +87,7 @@ O programa `palavras.c` reconhece 8 palavras da linguagem C. A conta usa a prime
 ```c
 ((s[0] - 'a') + p * (s[n - 1] - 'a') + n) % LUGARES
 ```
-Com o peso `p` igual a 3 e 15 lugares, nenhuma colide. Com 8 a 13 lugares, nenhum peso serve para esta conta.
+Com o peso `p` igual a 3 e 15 lugares, nenhuma colide. Com 14, já serviriam outros pesos. Com 8 a 13, nenhum serve para esta conta.
 
 Olhar só duas letras é rápido, mas limita a lista. "for" e "fur" têm a mesma primeira letra, a mesma última e o mesmo tamanho: nenhum peso separa as duas.
 
