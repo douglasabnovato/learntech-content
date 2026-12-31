@@ -88,3 +88,14 @@ export function integral(f: Funcao, a: number, b: number, n = 4000): number {
   for (let i = 1; i < n; i++) soma += (i % 2 ? 4 : 2) * f(a + i * h);
   return (soma * h) / 3;
 }
+
+/* Guarda dos argumentos: o teste não sabe ler uma prova, mas acusa a frase que falta ou que saiu da ordem. */
+export const semMarcas = (t: string) => t.replace(/\*\*|`/g, "").replace(/\s+/g, " ");
+export function falta(texto: string, frases: string[]): string | undefined {
+  let de = 0;
+  return frases.find((frase) => {
+    const onde = texto.indexOf(frase, de);
+    de = onde + frase.length;
+    return onde < 0;
+  });
+}

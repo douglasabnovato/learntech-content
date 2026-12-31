@@ -12,6 +12,11 @@ const PASTA = path.resolve(__dirname, "../content/learn-tech/disciplinas-paginas
 
 /* Igualdades que, lidas sozinhas, não fecham, e estão certas na página. */
 const EXCECOES: [pagina: string, trecho: string, motivo: string][] = [
+  [
+    "calculo-numerico/o-computador-arredonda/resumo.md",
+    "(100 + 0,4) + 0,4 = 100",
+    "a máquina de 3 algarismos do capítulo, que arredonda cada passo",
+  ],
   ["algoritmos/dados-entrada-e-saida/exercicios.md", "388 / 30 = 12", "divisão inteira do C"],
   ["algoritmos/dados-entrada-e-saida/exercicios.md", "4 / 6 = 0", "divisão inteira do C"],
   ["estrutura-de-dados-1/matriz-esparsa/exercicios.md", "43 / 2 = 21", "divisão inteira, dita na página"],
@@ -171,8 +176,8 @@ describe("As contas escritas nas páginas das disciplinas", () => {
     expect(erros).toEqual([]);
     /* Exceção que não aparece mais na página sai da lista. */
     expect(EXCECOES.filter((_, i) => !usadas.has(i))).toEqual([]);
-    /* Se o leitor quebrar, ele lê menos, e não passa calado. Hoje são 1.307: ao mudar as páginas, acerte o piso. */
-    expect(certas).toBeGreaterThanOrEqual(1303);
+    /* Se o leitor quebrar, ele lê menos, e não passa calado. Hoje são 1.358: ao mudar as páginas, acerte o piso. */
+    expect(certas).toBeGreaterThanOrEqual(1354);
   });
 
   it.each([
@@ -271,6 +276,17 @@ describe("As contas escritas nas páginas das disciplinas", () => {
     "2.000 ÷ 300 dá 6,68.",
   ])("acusa a conta com dá: %s", (texto) => {
     expect(lerContasComDa(texto).lidas.map((l) => l.certa)).toEqual([false]);
+  });
+
+  it.each([
+    ["0.1 + 0.2 dá 0.30000000000000004", true],
+    ["0.1 + 0.2 dá 0.30000000000000014", false],
+    ["0.1 + 0.2 dá 0.3000000000000001", false],
+    ["1 ÷ 3 dá 0,3333333333333333", true],
+    ["1 ÷ 3 dá 0,3333333333333343", false],
+    ["0.1 + 0.2 dá 0.3", true],
+  ])("confere até a última casa escrita: %s", (texto, certa) => {
+    expect(lerContasComDa(texto).lidas.map((l) => l.certa)).toEqual([certa]);
   });
 
   it.each(["O 6 dá 3 voltas.", "A linha 4 dá 10 no total.", "Das 14:30 dá 2 horas."])("não toma por conta com dá: %s", (texto) => {

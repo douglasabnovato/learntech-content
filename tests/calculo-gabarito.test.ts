@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { condicao, derivada, type Funcao, funcao, mesmaDerivada, numero, PONTOS, tabelaDe } from "./calculo";
+import { condicao, derivada, type Funcao, funcao, mesmaDerivada, numero, PONTOS, tabelaDe, falta, semMarcas } from "./calculo";
 import { type Caso, br, conferir, exercicio, programa } from "./gabaritos";
 
 const DISCIPLINA = "calculo-1";
@@ -429,17 +429,6 @@ describe("Gabarito de Cálculo I", () => {
       ],
     ],
   ];
-  const semMarcas = (t: string) => t.replaceAll("**", "").replace(/\s+/g, " ");
-  /* A primeira frase que falta, ou que está fora da ordem. */
-  const falta = (texto: string, frases: string[]) => {
-    let de = 0;
-    return frases.find((frase) => {
-      const onde = texto.indexOf(frase, de);
-      de = onde + frase.length;
-      return onde < 0;
-    });
-  };
-
   it.each(DEGRAUS)("a prova %s mantém as frases em que se apoia", (titulo, frases) => {
     const partes = ler(PROVAS, "resumo").split(`\n## ${titulo}\n`);
     expect(partes).toHaveLength(2);

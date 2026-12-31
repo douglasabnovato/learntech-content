@@ -2367,6 +2367,64 @@
       ]
     },
     {
+      "slug": "calculo-numerico",
+      "nome": "Cálculo Numérico",
+      "resumo": "Contas sem fórmula numa máquina que arredonda: erro, raízes, sistemas, interpolação, mínimos quadrados e integrais por amostras.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Cálculo Numérico do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-computador-arredonda",
+          "nome": "O computador arredonda",
+          "resumo": "Por que dez vezes 0,1 não dá 1: números com casas que acabam, base 2, overflow, e as duas medidas de erro."
+        },
+        {
+          "slug": "quanto-erro-cabe-na-conta",
+          "nome": "Quanto erro cabe na conta",
+          "resumo": "O caminhão pesado duas vezes: como o erro passa por cada conta, o cancelamento, e quando a culpa é do problema."
+        },
+        {
+          "slug": "trocar-a-funcao-por-um-polinomio",
+          "nome": "Trocar a função por um polinômio",
+          "resumo": "O processador só soma e multiplica: o grau certo, o x trazido para perto, o método de Horner e a derivada por diferença."
+        },
+        {
+          "slug": "cercar-a-raiz",
+          "nome": "Cercar a raiz",
+          "resumo": "Primeiro isolar, depois refinar: a tabela de sinais, a bisseção, a falsa posição e os quatro jeitos de parar."
+        },
+        {
+          "slug": "saltar-ate-a-raiz",
+          "nome": "Saltar até a raiz",
+          "resumo": "Um ponto que não se mexe: iteração, Newton e a secante, a rapidez de cada um e os três jeitos de Newton falhar."
+        },
+        {
+          "slug": "eliminar-sem-se-queimar",
+          "nome": "Eliminar sem se queimar",
+          "resumo": "Um programa certo, uma resposta errada e duas linhas trocadas: pivô, L e U guardados, e Cholesky para as simétricas."
+        },
+        {
+          "slug": "chutar-e-melhorar",
+          "nome": "Chutar e melhorar",
+          "resumo": "Um milhão de letras e quase tudo zero: Jacobi, Seidel, os critérios que prometem chegar, e a ordem das linhas."
+        },
+        {
+          "slug": "a-curva-que-passa-por-todos",
+          "nome": "A curva que passa por todos",
+          "resumo": "Um só polinômio pelos pontos: Lagrange, diferenças divididas, o teto do erro, e a curva que enlouquece nas pontas."
+        },
+        {
+          "slug": "a-curva-que-passa-perto",
+          "nome": "A curva que passa perto",
+          "resumo": "Desenhar a tendência, e não o barulho: mínimos quadrados com pontos, com funções e com o truque do logaritmo."
+        },
+        {
+          "slug": "a-area-por-amostras",
+          "nome": "A área por amostras",
+          "resumo": "Quanto o carro andou, só com a velocidade a cada segundo: trapézio, Simpson, o erro de cada um e os pontos de Gauss."
+        }
+      ]
+    },
+    {
       "slug": "teoria-dos-numeros",
       "nome": "Teoria dos Números",
       "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",

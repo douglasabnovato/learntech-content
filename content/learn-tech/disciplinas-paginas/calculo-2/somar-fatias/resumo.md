@@ -22,7 +22,7 @@ Com a altura tirada da esquerda de cada fatia, falta um pouco. Com a da direita,
 
 Como x² + x só cresce nesse trecho, o valor certo está sempre entre os dois, e eles se apertam. A integral de `x² + x` de 0 a 1 é `5/6`, perto de 0,8333.
 
-A diferença entre as colunas é exatamente a última fatia menos a primeira. Para ter um erro dez vezes menor, este jeito pede dez vezes mais fatias. Há jeitos melhores, e são assunto de Cálculo Numérico. O programa:
+A diferença entre as colunas é exatamente a última fatia menos a primeira. Para ter um erro dez vezes menor, este jeito pede dez vezes mais fatias. Há jeitos melhores, e são assunto de [Cálculo Numérico](/disciplinas/calculo-numerico/a-area-por-amostras). O programa:
 
 ```js
 function area(f, a, b, n) {

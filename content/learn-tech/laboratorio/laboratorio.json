@@ -4074,6 +4074,111 @@
       ]
     },
     {
+      "nome": "Cálculo Numérico",
+      "demonstracoes": [
+        {
+          "slug": "o-computador-arredonda",
+          "nome": "O computador arredonda",
+          "resumo": "Some dez vezes 0,1 e pergunte se deu 1.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O computador arredonda",
+            "caminho": "/disciplinas/calculo-numerico/o-computador-arredonda"
+          }
+        },
+        {
+          "slug": "quanto-erro-cabe-na-conta",
+          "nome": "Quanto erro cabe na conta",
+          "resumo": "Subtraia duas pesagens boas e veja a carga virar dúvida.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quanto erro cabe na conta",
+            "caminho": "/disciplinas/calculo-numerico/quanto-erro-cabe-na-conta"
+          }
+        },
+        {
+          "slug": "trocar-a-funcao-por-um-polinomio",
+          "nome": "Trocar a função por um polinômio",
+          "resumo": "Imite o seno só com somas e multiplicações.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Trocar a função por um polinômio",
+            "caminho": "/disciplinas/calculo-numerico/trocar-a-funcao-por-um-polinomio"
+          }
+        },
+        {
+          "slug": "cercar-a-raiz",
+          "nome": "Cercar a raiz",
+          "resumo": "Cerque uma raiz cortando o trecho ao meio.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Cercar a raiz",
+            "caminho": "/disciplinas/calculo-numerico/cercar-a-raiz"
+          }
+        },
+        {
+          "slug": "saltar-ate-a-raiz",
+          "nome": "Saltar até a raiz",
+          "resumo": "Siga a tangente e veja as casas certas dobrarem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Saltar até a raiz",
+            "caminho": "/disciplinas/calculo-numerico/saltar-ate-a-raiz"
+          }
+        },
+        {
+          "slug": "eliminar-sem-se-queimar",
+          "nome": "Eliminar sem se queimar",
+          "resumo": "Troque duas linhas de lugar e salve a resposta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Eliminar sem se queimar",
+            "caminho": "/disciplinas/calculo-numerico/eliminar-sem-se-queimar"
+          }
+        },
+        {
+          "slug": "chutar-e-melhorar",
+          "nome": "Chutar e melhorar",
+          "resumo": "Chute zero em tudo e deixe cada linha corrigir uma letra.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Chutar e melhorar",
+            "caminho": "/disciplinas/calculo-numerico/chutar-e-melhorar"
+          }
+        },
+        {
+          "slug": "a-curva-que-passa-por-todos",
+          "nome": "A curva que passa por todos",
+          "resumo": "Aumente o grau e veja a curva sair do controle.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A curva que passa por todos",
+            "caminho": "/disciplinas/calculo-numerico/a-curva-que-passa-por-todos"
+          }
+        },
+        {
+          "slug": "a-curva-que-passa-perto",
+          "nome": "A curva que passa perto",
+          "resumo": "Escolha entre a reta, a parábola e a curva que passa por tudo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A curva que passa perto",
+            "caminho": "/disciplinas/calculo-numerico/a-curva-que-passa-perto"
+          }
+        },
+        {
+          "slug": "a-area-por-amostras",
+          "nome": "A área por amostras",
+          "resumo": "Ache a distância só com a velocidade de cada segundo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A área por amostras",
+            "caminho": "/disciplinas/calculo-numerico/a-area-por-amostras"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Teoria dos Números",
       "demonstracoes": [
         {
