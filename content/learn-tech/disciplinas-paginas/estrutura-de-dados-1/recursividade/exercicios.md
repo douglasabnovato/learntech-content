@@ -193,7 +193,7 @@ Com n = 10, elas empatam. Com um milhão:
 **E o que elas devolvem?** O número de passos: 4 e 4 com n = 10.
 
 ### 9. Do laço para a recursão
-**Enunciado.** Escreva sem laço uma função equivalente a esta:
+**Enunciado.** Escreva sem laço uma função equivalente a esta, para n a partir de 0:
 
 ```cpp
 int g(int n) {
@@ -261,7 +261,7 @@ int caminhos(int l, int c, std::vector<std::vector<int>>& feito) {
 }
 ```
 
-A tabela `feito` começa com l + 1 linhas e c + 1 colunas, tudo em zero.
+A tabela `feito` começa com l + 1 linhas e c + 1 colunas, tudo em zero. As duas medidas são 1 ou mais.
 
 **Agora são quantas?** Há 81 pares com as duas medidas maiores que 1. Cada um faz a soma uma vez e chama a função duas vezes. Com a primeira chamada, são 2 · 81 + 1 = **163**.
 

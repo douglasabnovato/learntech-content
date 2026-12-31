@@ -226,6 +226,8 @@ int calcular(const NoConta* p) {
 }
 ```
 
+A conta tem ao menos um número: a árvore vazia não entra aqui.
+
 | Passo | Nó | Conta |
 |---|---|---|
 | 1 | − | 5 − 3 = 2 |

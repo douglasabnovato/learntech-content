@@ -57,7 +57,7 @@ Há vários cabos possíveis, cada um com um preço. Queremos todos os pontos li
 
 Pare com n − 1 cabos: é o bastante para n pontos. O resultado é uma **árvore geradora mínima**, e o método é o de Kruskal.
 
-**Por que o mais barato pode ser comprado sem medo?** Quando chega a vez dele, os dois grupos ainda estão separados, e algum cabo terá de ligar um deles ao resto. Nenhum outro que saia do grupo é mais barato, porque os mais baratos já foram olhados. E, numa rede mais barata sem ele, bastaria trocar um cabo por ele: o total não subiria.
+**Por que o mais barato pode ser comprado sem medo?** Quando chega a vez dele, os dois grupos ainda estão separados, e algum cabo terá de ligar um deles ao resto. Nenhum outro que saia do grupo é mais barato, porque os mais baratos já foram olhados. E, numa rede mínima sem ele, bastaria trocar um cabo por ele: o total não subiria.
 
 O programa `rede.c` reaproveita a ideia dos grupos.
 
@@ -72,7 +72,7 @@ A busca é a em largura, com uma fila de casas. Cada casa nova guarda **um passo
 
 Para mostrar o caminho, volte da saída: ande sempre para uma casa com um passo a menos.
 
-> **Cuidado:** confira se a casa existe **antes** de olhar o que há nela. Em C, `p[-1][0]` não dá aviso: lê outro lugar da memória.
+> **Cuidado:** confira se a casa existe **antes** de olhar o que há nela. Em C, `p[-1][0]` pode passar sem aviso, e o programa faz qualquer coisa: lê outro lugar da memória ou para.
 
 O programa `labirinto.c` desenha o caminho com asteriscos.
 

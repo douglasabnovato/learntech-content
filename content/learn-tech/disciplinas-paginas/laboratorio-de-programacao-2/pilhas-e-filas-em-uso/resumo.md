@@ -69,7 +69,7 @@ novo->prox = ultimo->prox;
 ultimo->prox = novo;
 ```
 
-São duas setas, com qualquer tamanho de fila. **O(1)**.
+São duas setas, com qualquer fila que já tenha alguém. **O(1)**. Na fila vazia, o nó novo aponta para ele mesmo e vira o `ultimo`.
 
 ### Entrar no fim
 O nó novo ficou entre o último e o primeiro. Esse lugar é, ao mesmo tempo, a frente e o fim. Quem decide é o ponteiro:

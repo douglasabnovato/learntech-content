@@ -64,7 +64,7 @@ prazo: 15 dias
 
 Há 21 dias de trabalho, e a agenda pode abrir em 15, porque banco, telas e cartaz andam ao mesmo tempo. Isso só vale **se houver gente**: pelo menos duas pessoas. Enquanto Rita desenha, Caio faz o cartaz; depois, um fica com as telas e o outro com o banco. Sozinha, Rita leva 21.
 
-O prazo é o tamanho do **caminho mais longo**: conversar, desenhar, telas, testar, abrir. Ele se chama *caminho crítico*. Qual atraso preocupa?
+O prazo é o tamanho do **caminho mais longo**: conversar, desenhar, telas, testar, abrir. Ele se chama *caminho crítico*. A conta inteira, com as folgas, está em [O caminho que manda no prazo](/disciplinas/gestao-de-projetos/o-caminho-que-manda-no-prazo). Qual atraso preocupa?
 
 ```js
 function prazoSeAtrasar(nome, dias) {

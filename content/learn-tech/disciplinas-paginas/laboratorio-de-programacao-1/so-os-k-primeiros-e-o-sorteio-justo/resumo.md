@@ -24,7 +24,7 @@ fila[i] = x;
 ```
 Ande **a partir da ponta livre**. Pela outra ponta, um valor cai por cima do vizinho antes de ele andar.
 
-O programa `primeiros.c` faz isso, e nem guarda os valores: lê um, decide e segue. A memória é a dos k lugares, com qualquer quantidade de entradas.
+O programa `primeiros.c` faz isso, e nem guarda os valores: lê um, decide e segue. A memória é a dos k lugares, e não cresce com a quantidade de entradas.
 
 Para os 10 maiores entre 1.000 valores diferentes:
 

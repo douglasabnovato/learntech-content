@@ -1157,6 +1157,39 @@
       ]
     },
     {
+      "slug": "gestao-de-projetos",
+      "nome": "Gestão de Projetos",
+      "resumo": "Uma feira de trocas, do termo de abertura à prestação de contas: partir o trabalho, achar o caminho crítico, caber em três pessoas e medir o que está pronto.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Gestão de Projetos do Programa de Universalização da Informática da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "projeto-tem-fim",
+          "nome": "Projeto tem fim",
+          "resumo": "Temporário e único: escopo, tempo e custo que se puxam, riscos por escrito e o termo de abertura de uma página."
+        },
+        {
+          "slug": "partir-o-trabalho-ate-caber-na-mao",
+          "nome": "Partir o trabalho até caber na mão",
+          "resumo": "A árvore do que se entrega: 100% do pai nos filhos, pacotes que alguém assume e três jeitos de estimar."
+        },
+        {
+          "slug": "o-caminho-que-manda-no-prazo",
+          "nome": "O caminho que manda no prazo",
+          "resumo": "Ida, volta e folga: que atraso muda a entrega, quando encurtar adianta e o que o calendário faz com 15 dias."
+        },
+        {
+          "slug": "gente-nao-se-divide-por-dois",
+          "nome": "Gente não se divide por dois",
+          "resumo": "Trabalho, duração e unidades: quando mais gente ajuda, quem responde por cada pacote e como caber em três pessoas."
+        },
+        {
+          "slug": "o-plano-e-o-dia-de-hoje",
+          "nome": "O plano e o dia de hoje",
+          "resumo": "A foto do plano, a regra do 0 ou 100 e o valor agregado: o dinheiro diz quanto falta, e o caminho diz quando acaba."
+        }
+      ]
+    },
+    {
       "slug": "aplicativos-e-utilitarios",
       "nome": "Aplicativos e Utilitários",
       "resumo": "Como um jogo funciona por dentro e o que conferir antes de publicar o seu: regras, peças, licenças e teste com pessoas.",

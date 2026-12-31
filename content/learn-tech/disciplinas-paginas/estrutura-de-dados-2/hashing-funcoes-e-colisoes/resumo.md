@@ -43,6 +43,8 @@ A saída comum é fazer a **posição** da letra contar:
 ```cpp
 h = h * 31 + letra;
 ```
+Use um `h` sem sinal, de 32 bits, e leia cada letra como `unsigned char`. No fim, a posição é `h % tamanho`.
+
 Com 7 posições, AMOR vai para a 2, ROMA, para a 1, e MORA, para a 0.
 
 ## Sortear a função

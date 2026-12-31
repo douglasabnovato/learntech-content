@@ -98,6 +98,8 @@ int b = chave % base;
 if (b < vez) b = chave % (2 * base);
 ```
 
+Vale para chaves a partir de 0. Com chave negativa, some o tamanho ao resto, como no capítulo 2.
+
 Se o balde vem antes da vez, ele já se dividiu, e vale a conta nova. Usar a conta nova para todos é um erro: ela pode dar um balde que ainda não existe.
 
 Quem se divide só manda chaves para um lugar. As chaves do balde `b` ficam nele ou vão para o `b + base`.

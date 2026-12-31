@@ -83,7 +83,7 @@ printf("\n");
 ### 6. Um sinal a mais
 **Enunciado.** Alguém trocou `x > maior` por `x >= maior`, em `externo.c`. O resultado continua certo, mas com 40 números iguais e 3 lugares o programa ficou muito mais lento. Por quê?
 
-**Resolução.** Com `>=`, todo número igual ao último que saiu vai direto para a direita. A esquerda para de crescer.
+**Resolução.** Com `>=`, todo número igual ao último que saiu da área para a direita vai direto para lá. A esquerda para de crescer.
 
 **Resposta:** as pontas ficam desiguais, e são precisas mais voltas: as leituras passam de 138 para 286. Com `>`, o igual entra na área, e o lado que tem menos recebe o próximo.
 

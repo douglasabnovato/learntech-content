@@ -96,7 +96,7 @@ int quantas = resposta.get();   // espera a resposta
 equipe.shutdown();              // sem isto, o programa não acaba
 ```
 - A tarefa é um `Callable`: como o `Runnable`, mas devolve um valor e pode lançar exceção.
-- Se a tarefa falhou, o `get` lança uma `ExecutionException`, com o erro verdadeiro dentro.
+- Se a tarefa falhou, o `get` lança uma `ExecutionException`, com o erro verdadeiro dentro. Por isso, o `shutdown` vai num `finally`.
 - Desde o Java 19, a equipe pode ir num `try` com recurso, e o `shutdown` é feito por ele.
 
 Repare em `BuscaEmPartes`: cada tarefa conta na **sua** variável e devolve o número. Só uma thread soma. Não há variável dividida, e não há trava.

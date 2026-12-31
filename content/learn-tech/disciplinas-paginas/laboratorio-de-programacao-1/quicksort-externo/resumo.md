@@ -22,8 +22,8 @@ A memória guarda uma **área** com `m` números, sempre em ordem. Ela faz o pap
 
 | O número lido | Aonde vai |
 |---|---|
-| é maior que o último que saiu para a direita | direto para a direita |
-| é menor que o último que saiu para a esquerda | direto para a esquerda |
+| é maior que o último que saiu da área para a direita | direto para a direita |
+| é menor que o último que saiu da área para a esquerda | direto para a esquerda |
 | nenhum dos dois | entra na área |
 
 Se a área encheu, alguém precisa sair:
@@ -32,7 +32,7 @@ Se a área encheu, alguém precisa sair:
 
 Assim, os dois lados crescem juntos, enquanto os números deixam.
 
-> **Cuidado:** só compare com "o último que saiu" depois que alguém saiu. Começar esse valor com 0 manda para a direita todo número positivo.
+> **Cuidado:** só compare com "o último que saiu da área" depois que alguém saiu dela. Começar esse valor com 0 manda para a direita todo número positivo.
 
 ### Um exemplo com três lugares
 O disco tem `6 2 9 4 1 8 5`:
@@ -65,7 +65,7 @@ Repita a passada na ponta esquerda e na ponta direita. Um trecho que cabe na ár
 O programa `externo.c` chama a função para a ponta **menor** e continua, no mesmo laço, com a maior. Com isso, nunca há mais de log₂ n chamadas à espera.
 
 ## Quanto custa
-Cada **volta** lê e grava todos os trechos que faltam. Se as pontas saem do mesmo tamanho, 200 números com 20 lugares ficam assim: trechos de 200, depois de 91, de 36 e de 9. São no máximo 4 voltas.
+Cada **volta** lê e grava todos os trechos que faltam. Se as pontas saem do mesmo tamanho, 200 números com 20 lugares ficam assim: trechos de 200, depois de 91, de 36 e de 9. São 4 voltas.
 
 O disco entrega um **bloco** por vez, com muitos números. Com blocos de `b` números, cada volta lê n ÷ b blocos.
 
@@ -86,7 +86,7 @@ O programa `custo.c` faz a conta dos dois métodos. Com um milhão de números, 
 | espaço a mais no disco | nenhum | o de uma cópia |
 | pontas desiguais | dá mais voltas | não acontece: são sempre 3 |
 
-A intercalação junta muitos arquivos de uma vez, e por isso dá menos voltas. É a mais usada. O quicksort externo vale a pena quando **não há espaço para uma cópia**.
+A intercalação junta muitos arquivos de uma vez, 99 nesta conta, e por isso dá menos voltas. É a mais usada. O quicksort externo vale a pena quando **não há espaço para uma cópia**.
 
 A [demonstração](/laboratorio/quicksort-externo) mostra a área, a escolha da ponta, a passada e três erros.
 

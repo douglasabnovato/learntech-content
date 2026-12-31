@@ -116,7 +116,7 @@ Uma árvore binária é escrita assim: a raiz e, entre parênteses, a esquerda e
 **Resposta:** 3 ligações e nenhuma. Conferindo: 5 + 7 = 12, que é 1100, uma B3 e uma B2.
 
 ### 11. Achar o erro
-**Enunciado.** Um programa liga duas árvores assim. O que falta?
+**Enunciado.** Um programa liga duas árvores assim, e cada uma tem ao menos um nó. O que falta?
 ```cpp
 Ponteiro ligar(Ponteiro a, Ponteiro b) {
     a->filhos.push_back(std::move(b));

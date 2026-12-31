@@ -76,7 +76,7 @@ O `gcc` tem uma opção que pega muitos desses erros, mas não todos: `-fsanitiz
 ## Quatro jeitos de percorrer
 
 ### Achar o maior
-Guarde a **posição** do maior até agora, e comece pela primeira caixa:
+Confira antes se há ao menos um valor. Guarde a **posição** do maior até agora, e comece pela primeira caixa:
 
 ```c
 int m = 0;

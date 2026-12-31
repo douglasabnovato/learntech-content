@@ -2004,6 +2004,61 @@
       ]
     },
     {
+      "nome": "Gestão de Projetos",
+      "demonstracoes": [
+        {
+          "slug": "projeto-tem-fim",
+          "nome": "Projeto tem fim",
+          "resumo": "Peça mais mesas na mesma data e veja a qualidade ceder calada.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Projeto tem fim",
+            "caminho": "/disciplinas/gestao-de-projetos/projeto-tem-fim"
+          }
+        },
+        {
+          "slug": "partir-o-trabalho-ate-caber-na-mao",
+          "nome": "Partir o trabalho até caber na mão",
+          "resumo": "Ache o que falta e o que sobra numa árvore de entregas.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Partir o trabalho até caber na mão",
+            "caminho": "/disciplinas/gestao-de-projetos/partir-o-trabalho-ate-caber-na-mao"
+          }
+        },
+        {
+          "slug": "o-caminho-que-manda-no-prazo",
+          "nome": "O caminho que manda no prazo",
+          "resumo": "Atrase o cartaz dois dias e veja a feira sair na mesma data.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O caminho que manda no prazo",
+            "caminho": "/disciplinas/gestao-de-projetos/o-caminho-que-manda-no-prazo"
+          }
+        },
+        {
+          "slug": "gente-nao-se-divide-por-dois",
+          "nome": "Gente não se divide por dois",
+          "resumo": "Mude uma tarefa de lugar e faça caber em três pessoas o que pedia cinco.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Gente não se divide por dois",
+            "caminho": "/disciplinas/gestao-de-projetos/gente-nao-se-divide-por-dois"
+          }
+        },
+        {
+          "slug": "o-plano-e-o-dia-de-hoje",
+          "nome": "O plano e o dia de hoje",
+          "resumo": "Veja um projeto 85% pronto virar 40% com uma regra só.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O plano e o dia de hoje",
+            "caminho": "/disciplinas/gestao-de-projetos/o-plano-e-o-dia-de-hoje"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Aplicativos e Utilitários",
       "demonstracoes": [
         {

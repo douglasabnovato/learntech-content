@@ -147,6 +147,65 @@ describe("Laboratório", () => {
     ).toEqual([]);
   });
 
+  it("nos passos, trocar de cena mostra o resultado, e o teclado não perde o seletor", () => {
+    const passos = lab.demonstracoes.filter((d) => {
+      const html = porArquivo.get(`${d.slug}/index.html`)!;
+      return html.includes('id="cena"') && !html.includes('id="regua"');
+    });
+    expect(passos.length).toBeGreaterThanOrEqual(300);
+    const aoTrocar = `let teclou = false;
+$("cena").addEventListener("keydown", () => (teclou = true));
+$("cena").addEventListener("pointerdown", () => (teclou = false));
+$("cena").addEventListener("change", () => {
+  abrir($("cena").value);
+  mostrarCena(teclou);
+  teclou = false;
+});`;
+    for (const d of passos) {
+      const pagina = paginaDe(d.slug);
+      expect(pagina, d.slug).toContain(aoTrocar);
+      // Ao carregar a página, ninguém trocou nada, e ela não rola sozinha.
+      expect(pagina.match(/mostrarCena\(/g), d.slug).toHaveLength(2);
+      // Os quadros que a função procura existem na página.
+      const html = porArquivo.get(`${d.slug}/index.html`)!;
+      const quadros =
+        /<div class="lado">\n {4}<div class="area">|<div class="lado">\n {4}<div class="principal">[\s\S]*?\n {4}<\/div>\n {4}<div(?! class="passo")/;
+      expect(quadros.test(html), d.slug).toBe(true);
+    }
+    expect(new Set(passos.map((d) => funcao(paginaDe(d.slug), "mostrarCena"))).size).toBe(1);
+
+    const codigo = funcao(paginaDe("projeto-tem-fim"), "mostrarCena");
+    expect(codigo).toContain('".area > :not(.principal), .lado > :not(.area, .principal, .meio, .saida, .passo), .meio > *, .saida > *"');
+    const quadro = (top: number, bottom: number, cheio = true) => ({ ...caixa(top, bottom), querySelector: () => (cheio ? {} : null) });
+    type Quadro = ReturnType<typeof quadro>;
+    function trocar(quadros: Quadro[], { painel = [420, 640], seletor = 200, teclado = false, position = "sticky", celular = true } = {}) {
+      let y = 0;
+      const rolos: number[] = [];
+      const mundo = {
+        innerHeight: 640,
+        document: { querySelector: () => caixa(painel[0]!, painel[1]!), querySelectorAll: () => quadros },
+        $: () => ({ getBoundingClientRect: () => ({ top: seletor - y }) }),
+        getComputedStyle: () => ({ position }),
+        matchMedia: () => ({ matches: celular }),
+        scrollBy: ({ top }: { top: number }) => {
+          y += top;
+          rolos.push(top);
+        },
+      };
+      vm.runInNewContext(`${codigo}\nmostrarCena(${teclado})`, mundo);
+      return rolos;
+    }
+    expect(trocar([quadro(300, 400), quadro(410, 500)]), "rola só o que falta").toEqual([88]);
+    expect(trocar([quadro(200, 300), quadro(310, 400)]), "já à vista").toEqual([]);
+    expect(trocar([quadro(300, 400), quadro(410, 900)]), "não cabe: para no alto do primeiro quadro").toEqual([292]);
+    expect(trocar([quadro(200, 300), quadro(310, 500, false)]), "quadro vazio não conta").toEqual([]);
+    expect(trocar([quadro(300, 500)], { painel: [460, 680] }), "o painel ainda vai subir até o pé da tela").toEqual([88]);
+    expect(trocar([quadro(300, 500)], { position: "static" }), "sem painel preso").toEqual([]);
+    expect(trocar([quadro(300, 500)], { celular: false }), "no computador, a página não pula").toEqual([]);
+    expect(trocar([quadro(300, 500)], { seletor: 40, teclado: true }), "o seletor volta para a tela").toEqual([88, -56]);
+    expect(trocar([quadro(300, 500)], { seletor: 200, teclado: true }), "o seletor não saiu").toEqual([88]);
+  });
+
   it("na régua, as barras ficam à vista quando a tela não mostra tudo", () => {
     const reguas = lab.demonstracoes.filter((d) => porArquivo.get(`${d.slug}/index.html`)!.includes('id="regua"'));
     expect(reguas.length).toBeGreaterThanOrEqual(131);
@@ -7445,5 +7504,98 @@ describe("Interface Humano-Computador", () => {
         .fileiras[0]!.itens.filter((i) => i.estado === "marcado")
         .map((i) => i.nome),
     ).toEqual(["enviar"]);
+  });
+});
+
+describe("Gestão de Projetos", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const detalhes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.detalhe);
+  const marcados = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.filter((i) => i.estado === "marcado").map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Gestão de Projetos")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são cinco demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(5);
+    let quantos = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantos++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantos).toBeGreaterThan(85);
+  });
+
+  it("36 mesas não cabem no plano de 24, e o toldo tira a chuva do primeiro lugar", () => {
+    const d = "projeto-tem-fim";
+    expect(detalhes(passos(d, "qual").at(-1)!)).toEqual(["projeto", "operação", "projeto", "operação"]);
+    expect(saidas(d, "lados")).toEqual(["24", "24", "24", "24", "36", "40"]);
+    expect(passos(d, "lados").map((f) => detalhes(f, 1)[0])).toEqual(["?", "inteira", "?", "cede, calada", "inteira", "inteira"]);
+    expect(saidas(d, "riscos")).toEqual(["…", "R$ 490", "R$ 490", "R$ 250"]);
+    expect(passos(d, "riscos").map((f) => f.fileiras[0]!.itens[0]!.nome)).toEqual([
+      "chuva no dia",
+      "chuva no dia",
+      "chuva no dia",
+      "escola desiste",
+    ]);
+    expect(saidas(d, "conversas")).toEqual(["…", "1", "10", "45", "190"]);
+  });
+
+  it("o som sobra, a limpeza falta, e os três pontos dão 5, 4 e 7", () => {
+    const d = "partir-o-trabalho-ate-caber-na-mao";
+    expect([saidas(d, "cem"), saidas(d, "cem", 1)]).toEqual([
+      ["…", "1", "1", "0"],
+      ["…", "1", "0", "0"],
+    ]);
+    expect(marcados(passos(d, "cem")[1]!)).toEqual(["som ao vivo"]);
+    expect(saidas(d, "nomes")).toEqual(["…", "0 de 3", "1 de 3", "2 de 3", "3 de 3"]);
+    expect(saidas(d, "pontos")).toEqual(["…", "5 dias", "4 dias", "7 dias"]);
+    expect(saidas(d, "folga")).toEqual(["…", "14 dias", "0 dias", "0 dias"]);
+  });
+
+  it("o caminho A, B, E, G manda, e o corte para de adiantar em 11 dias", () => {
+    const d = "o-caminho-que-manda-no-prazo";
+    expect(detalhes(passos(d, "ida").at(-1)!)).toEqual(["0 a 2", "2 a 7", "2 a 8", "2 a 5", "7 a 14", "8 a 10", "14 a 15"]);
+    expect(detalhes(passos(d, "volta").at(-1)!)).toEqual(["0", "0", "4", "2", "0", "4", "0"]);
+    expect(marcados(passos(d, "volta").at(-1)!).map((n) => n[0])).toEqual(["A", "B", "E", "G"]);
+    expect(saidas(d, "atrasa", 1)).toEqual(["0", "0", "1", "1", "2"]);
+    expect(saidas(d, "corta", 1)).toEqual(["15 dias", "13 dias", "11 dias", "11 dias"]);
+    expect(passos(d, "corta").map((f) => marcados(f).length)).toEqual([1, 1, 2, 1]);
+  });
+
+  it("mover C faz caber em três, e a ordem errada custa quatro dias", () => {
+    const d = "gente-nao-se-divide-por-dois";
+    expect(passos(d, "divide").map((f) => detalhes(f))).toEqual([
+      ["5 dias", "5 dias"],
+      ["2,5 dias", "5 dias"],
+      ["1,25 dias", "5 dias"],
+      ["1,25 dias", "5 dias"],
+    ]);
+    expect([saidas(d, "caber"), saidas(d, "caber", 1)]).toEqual([["…", "3", "0", "0"], Array(4).fill("15 dias")]);
+    expect(saidas(d, "ordem", 1)).toEqual(["15 dias", "19 dias", "19 dias", "15 dias"]);
+    expect(saidas(d, "letras")).toEqual(["…", "0", "1", "2", "0"]);
+  });
+
+  it("ritmo 0,86, rendimento 0,8, e 85% que viram 40%", () => {
+    const d = "o-plano-e-o-dia-de-hoje";
+    expect(detalhes(passos(d, "dia7").at(-1)!)).toEqual(["1.400", "1.200", "1.500"]);
+    expect(
+      passos(d, "dia7")
+        .at(-1)!
+        .saida.map((s) => s.valor),
+    ).toEqual(["0,86", "0,8"]);
+    expect(detalhes(passos(d, "previsao").at(-1)!)).toEqual(["R$ 4.000", "R$ 5.000", "R$ 4.300"]);
+    expect(passos(d, "prazo").map((f) => detalhes(f, 1)[0])).toEqual(["?", "15", "15", "16", "15"]);
+    expect(
+      passos(d, "quase")
+        .at(-1)!
+        .saida.map((s) => s.valor),
+    ).toEqual(["85%", "40%"]);
   });
 });
