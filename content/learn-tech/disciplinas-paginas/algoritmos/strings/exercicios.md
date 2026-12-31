@@ -156,18 +156,18 @@ guarda-
 
 ## Letras e contas
 
-### 11. O segredo
-**Enunciado.** Ande 3 letras para a frente em cada letra minúscula. Depois do `z`, volte para o `a`.
+### 11. O alfabeto ao contrário
+**Enunciado.** Troque cada letra minúscula pela que está no mesmo lugar do alfabeto contado de trás para a frente: `a` vira `z`, `b` vira `y`, e assim por diante.
 
-**Resolução.** São três passos: tire `'a'`, para ter um número de 0 a 25; some 3 e use `% 26`, para dar a volta; some `'a'`, para voltar a ser letra. Com `y`: 24 + 3 = 27, 27 % 26 = 1, que é o `b`.
+**Resolução.** `s[i] - 'a'` diz a que distância a letra está do `a`. A letra nova está à mesma distância do `z`, para trás: `'z' - (s[i] - 'a')`. O `m` está 12 depois do `a`, e 12 antes do `z` é o `n`. Assim, `mar` vira `nzi`.
 
-Para desfazer, ande 23: 3 + 23 = 26, a volta completa.
+Para desfazer, use a mesma função outra vez: a distância volta para o outro lado.
 
-**Resposta:** programa `segredo.c`. É um jogo antigo, e não protege nada: são só 25 tentativas.
+**Resposta:** programa `avesso.c`. É um jogo antigo, e não protege nada: quem conhece a regra lê na hora.
 
-### 12. O formato da placa
-**Enunciado.** As placas novas de carro, no Brasil, têm três letras, um número, uma letra e dois números. Confira o formato sem escrever sete `if`.
+### 12. O formato do CEP
+**Enunciado.** Um CEP se escreve com cinco números, um traço e três números, como em `12345-678`. Confira o formato sem escrever nove `if`.
 
-**Resolução.** Guarde o formato num texto, `"LLLNLNN"`, e percorra os dois juntos, com o mesmo `i`. Confira antes se os tamanhos são iguais.
+**Resolução.** Guarde o formato num texto, `"NNNNN-NNN"`, e percorra os dois juntos, com o mesmo `i`. Onde há `N`, exija um número. Onde há o traço, exija o traço. Confira antes se os tamanhos são iguais.
 
-**Resposta:** programa `placa.c`. Ele confere só o formato, e não se a placa existe.
+**Resposta:** programa `cep.c`. Ele confere só o formato, e não se o CEP existe.

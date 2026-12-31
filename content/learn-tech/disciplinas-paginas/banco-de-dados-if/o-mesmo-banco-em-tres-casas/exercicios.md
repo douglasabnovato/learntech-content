@@ -5,27 +5,31 @@ O que é do Oracle, do MySQL e do PostgreSQL vem da documentação, e não foi e
 ## Traduzir e carregar
 
 ### 1. Traduza
-**Enunciado.** Escreva com `LEFT JOIN`, para qualquer banco: `SELECT p.nome, r.nome FROM passageiro p, passageiro r WHERE r.id (+) = p.responsavel`
+**Enunciado.** As tabelas `ferramenta` e `emprestimo` estão no começo dos exercícios do [capítulo 2](/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira#exercicios-resolvidos). Escreva com `LEFT JOIN`, para qualquer banco: `SELECT f.nome, e.pessoa FROM ferramenta f, emprestimo e WHERE e.ferramenta (+) = f.id`
 
-**Resolução.** O `(+)` fica do lado que pode faltar, o responsável:
+**Resolução.** O `(+)` fica do lado que pode faltar, o empréstimo:
 ```sql
-SELECT p.nome, r.nome FROM passageiro p LEFT JOIN passageiro r ON r.id = p.responsavel WHERE p.id > 5 ORDER BY p.id;
+SELECT f.nome, e.pessoa FROM ferramenta f LEFT JOIN emprestimo e ON e.ferramenta = f.id ORDER BY f.id, e.pessoa;
 ```
 ```tela
-Eva Lima | Ana Lima
-Fábio Nunes | NULL
+Furadeira | Bia
+Furadeira | Rui
+Serrote | NULL
+Escada | Bia
+Trena | Rui
+Lixadeira | NULL
 ```
-(O `WHERE` só encurtou a lista.)
+(O `ORDER BY` só fixou a ordem da lista.)
 
 ### 2. Em que ordem carregar?
-**Enunciado.** Reserva, passageiro, voo, rota, aeroporto, companhia, aeronave.
+**Enunciado.** Diga em que ordem carregar estas tabelas: participação, anúncio, exibição, pessoa, programa, estúdio.
 
-**Resolução.** Aeroporto e companhia; aeronave e rota; voo e passageiro; reserva. Quem é apontado vem antes.
+**Resolução.** Estúdio, programa e pessoa; exibição; participação e anúncio. Quem é apontado vem antes.
 
-### 3. O passageiro que aponta para outro
-**Enunciado.** `responsavel` aponta para a própria tabela, e o filho pode vir antes do pai no arquivo. O que fazer?
+### 3. O programa que aponta para outro
+**Enunciado.** `nasceu_de` aponta para a própria tabela, e um programa pode vir no arquivo antes daquele de que nasceu. O que fazer?
 
-**Resolução.** Três caminhos: ordenar o arquivo com os responsáveis primeiro; criar a chave estrangeira depois da carga, como o material da aula fazia, com um `ALTER TABLE`; ou carregar sem responsável e preencher depois.
+**Resolução.** Três caminhos: ordenar o arquivo com os programas de origem primeiro; criar a chave estrangeira depois da carga, com um `ALTER TABLE`, nos bancos que aceitam; ou carregar com `nasceu_de` vazio e preencher depois.
 
 ## O vazio na viagem
 
@@ -47,11 +51,11 @@ Fábio Nunes | NULL
 **Resolução.** Não. Ele não confere. Procure com uma consulta, como no [capítulo 1](/disciplinas/banco-de-dados-if/a-chave-que-deixou-81-voos-de-fora).
 
 ### 7. Quantas linhas?
-**Enunciado.** Alguém esqueceu a condição e juntou 1.500 passageiros com 4.000 reservas. Quantas linhas saem?
+**Enunciado.** Alguém esqueceu a condição e juntou 1.200 pessoas com 3.000 participações. Quantas linhas saem?
 
-**Resolução.** 1.500 × 4.000 = **6.000.000**. A demora é o primeiro aviso.
+**Resolução.** 1.200 × 3.000 = **3.600.000**. A demora é o primeiro aviso.
 
 ### 8. Prova curta
-**Enunciado.** Você só pode comparar três números entre a origem e o destino da tabela de rotas. Quais?
+**Enunciado.** Você só pode comparar três números entre a origem e o destino da tabela de anúncios. Quais?
 
-**Resolução.** Linhas, soma dos preços e preços vazios. O primeiro pega linha perdida, o segundo pega valor trocado, e o terceiro, o vazio que virou zero ou texto.
+**Resolução.** Linhas, soma dos valores e valores vazios. O primeiro pega linha perdida, o segundo pega valor trocado, e o terceiro, o vazio que virou zero ou texto.

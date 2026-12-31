@@ -9,7 +9,7 @@ Quem envia faz uma conta com os dados e manda o resultado. Quem recebe refaz a c
 
 | Conta | Como | Não percebe |
 |---|---|---|
-| paridade | a quantidade de 1 é par? | dois bits trocados |
+| [paridade](/disciplinas/circuitos-digitais/o-bit-que-denuncia) | a quantidade de 1 é par? | dois bits trocados |
 | soma | soma os pedaços | dois pedaços fora de ordem |
 | resto (**CRC**) | divide e manda o resto | alguns erros raros |
 
@@ -71,7 +71,7 @@ Quanto se perde tentando? O método mais antigo é o [**ALOHA**](https://en.wiki
 
 Com muita gente, tende a **36,8%**. No ALOHA original, sem turnos, cai à metade: **18,4%**. Por isso se melhorou a regra: **escutar antes** de falar. A Ethernet de cabo compartilhado também escutava **durante**, parava na batida e sorteava a espera, com sorteio maior a cada nova batida (**CSMA/CD**). Para notar a batida, quem fala precisa ainda estar falando quando ela volta: a ida e a volta do sinal. Por isso o quadro tem no mínimo **64 bytes**. Com um comutador, cada um tem o seu fio, e a batida acabou.
 
-E corrigir o erro, no lugar de só notá-lo? Dá, com mais bits: é o que faz o código de **Hamming**. Vale quando repetir é caro, como num satélite.
+E corrigir o erro, no lugar de só notá-lo? Dá, com mais bits: é o que faz o código de [Hamming](/disciplinas/circuitos-digitais/o-bit-que-denuncia). Vale quando repetir é caro, como num satélite.
 
 ## Quando só há dois
 Numa linha direta entre dois pontos, não há vez a disputar. O **PPP** cuida do resto: onde começa e termina o quadro, se chegou inteiro, quem é o outro, que endereço usar. Ele serviu a internet por telefone, e ainda aparece, adaptado, em muita fibra residencial: é o usuário e a senha que se põem no roteador.

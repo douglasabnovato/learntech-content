@@ -112,20 +112,20 @@ A solução está só aqui no texto. A troca de dois valores é o programa `troc
 
 **Resposta:** programa `media.c`. Com 7 e 8, mostra 7.5.
 
-### 8. Notas e moedas
-**Enunciado.** Leia um valor inteiro em reais. Diga quantas notas de 50, de 20 e de 10 usar, e quantas moedas de 1 sobram. Comece pelas maiores.
+### 8. Ovos em caixas
+**Enunciado.** Uma granja vende ovos em caixas de 30, de 12 e de 6. Leia quantos ovos há. Diga quantas caixas de cada tamanho encher e quantos ovos sobram. Comece pelas maiores.
 
-**Resolução.** Para cada nota, `/` diz quantas cabem, e `%` diz quanto falta separar. Com 388:
+**Resolução.** Para cada caixa, `/` diz quantas enchem, e `%` diz quantos ovos falta guardar. Com 388:
 
-| Nota | Cabem | Sobra |
+| Caixa | Enchem | Sobram |
 |---|---|---|
-| 50 | 388 / 50 = 7 | 388 % 50 = 38 |
-| 20 | 38 / 20 = 1 | 38 % 20 = 18 |
-| 10 | 18 / 10 = 1 | 18 % 10 = 8 |
+| 30 | 388 / 30 = 12 | 388 % 30 = 28 |
+| 12 | 28 / 12 = 2 | 28 % 12 = 4 |
+| 6 | 4 / 6 = 0 | 4 % 6 = 4 |
 
-**Confira:** 7 × 50 + 20 + 10 + 8 = 388.
+**Confira:** 12 × 30 + 2 × 12 + 4 = 388.
 
-**Resposta:** programa `cedulas.c`.
+**Resposta:** programa `caixas.c`.
 
 ### 9. O último algarismo
 **Enunciado.** Com `int n = 5274;`, como obter o 4? E o 527?

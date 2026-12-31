@@ -41,12 +41,12 @@ As cinco características da nuvem e a conta de comprar ou alugar. Os preços s�
 
 **Resposta:** **730 reais** por mês, usando a máquina ou não.
 
-### 6. Onde os dois empatam
-**Enunciado.** Comprar custa 9.000 reais, mais 250 por mês. Alugar custa 1 real por hora. Em 36 meses, com quantas horas por mês os dois jeitos empatam?
+### 6. As horas que ninguém explica
+**Enunciado.** A conta do mês traz 75 horas de máquina ligada. A equipe do circo anotou cinco ensaios de 12 horas. Quantas horas ninguém explica, e onde procurar?
 
-**Resolução.** Comprar dá 9.000 + 250 × 36 = 18.000 reais. Dividido por 36 meses, são 500 reais por mês. A 1 real por hora, isso compra 500 horas.
+**Resolução.** Os ensaios somam 5 × 12 = 60 horas. Faltam 75 − 60. Na nuvem o uso é medido, e o registro do fornecedor mostra quando cada máquina ligou e desligou.
 
-**Resposta:** **500 horas por mês**. Abaixo disso, alugar custa menos; acima, comprar.
+**Resposta:** **15 horas**. Procure no registro de uso, pelo dia e pela hora.
 
 ### 7. Dez máquinas por três horas
 **Enunciado.** O circo precisa de dez máquinas por três horas, a 1 real por hora cada uma. Quanto custa, e quanto custaria comprar as dez, a 9.000 cada?

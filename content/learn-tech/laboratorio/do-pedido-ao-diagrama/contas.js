@@ -46,7 +46,8 @@ globalThis.Contas = (() => {
           vistas.push({ nome: `${p}, ${f}, ${s}`, houve });
           ver(3, `${p}, ${f} e ${s}: os três pares existem. ${houve ? "Esta aula houve mesmo." : "Mas esta aula nunca houve!"}`, tres);
         }
-        ver(1, `Eram ${AULAS.length} aulas, e os pares montam ${vistas.length}. “Ensina” liga três coisas de uma vez, e fica numa tabela só.`);
+        // O fecho resume a cena: nenhuma linha do método está rodando.
+        ver(undefined, `Eram ${AULAS.length} aulas, e os pares montam ${vistas.length}. “Ensina” liga três coisas de uma vez, e fica numa tabela só.`);
       },
     },
     data: {

@@ -1,8 +1,8 @@
 # Guardar cada versão
 
-A versão 1 da agenda está no balcão. A versão 2 está pela metade no computador da Rita. No sábado, seu Nilo liga: "a conta do oitavo dia está errada". Qual código você conserta?
+No sábado, seu Nilo liga: "a conta do oitavo dia está errada". A Rita abre o computador e acha três pastas: `agenda`, `agenda-nova` e `agenda-nova-agora-vai`. Qual delas está no balcão?
 
-A próxima se chama 2, e não 1.1, porque muda o formato em que a agenda é gravada: a antiga não consegue ler.
+A do balcão é a versão 1. A que ela está fazendo vai se chamar 2, e não 1.1, porque muda o formato em que a agenda é gravada: a antiga não consegue ler.
 
 ## A ideia central: saber o que está em uso, e poder voltar
 

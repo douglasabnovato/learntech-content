@@ -187,37 +187,37 @@ if (teveFebre) {
 Uma **série** é uma soma em que cada termo segue uma regra. É um acumulador em que o valor não vem do teclado: o programa o calcula.
 
 ### O termo sai do número da volta
-1 + 1/2 + 1/3 + 1/4:
+Uma torta de 8 fatias é repartida por igual a cada noite. Na noite 1 vem 1 pessoa, na noite 2 vêm 2, e assim por diante. Quantas fatias come quem foi às 4 noites?
 
 ```c
 double soma = 0;
 for (int i = 1; i <= 4; i++) {
-    soma = soma + 1.0 / i;
+    soma = soma + 8.0 / i;
 }
 ```
 
 | i | termo | soma |
 |---|---|---|
-| 1 | 1.0000 | 1.0000 |
-| 2 | 0.5000 | 1.5000 |
-| 3 | 0.3333 | 1.8333 |
-| 4 | 0.2500 | 2.0833 |
+| 1 | 8.0000 | 8.0000 |
+| 2 | 4.0000 | 12.0000 |
+| 3 | 2.6667 | 14.6667 |
+| 4 | 2.0000 | 16.6667 |
 
-**Cuidado:** com `1 / i`, os dois lados são inteiros, e todos os termos depois do primeiro dariam zero. É a divisão do [capítulo 1](/disciplinas/algoritmos/dados-entrada-e-saida).
+**Cuidado:** com `8 / i`, os dois lados são inteiros: a terceira noite daria 2, e o total, 16. É a divisão do [capítulo 1](/disciplinas/algoritmos/dados-entrada-e-saida).
 
 ### O sinal que alterna
-Em 1 − 1/3 + 1/5 − 1/7 …, o sinal troca a cada volta. Guarde-o numa variável e multiplique por −1:
+Um elevador está no andar 10. Ele sobe 1, desce 2, sobe 3 e desce 4. Guarde o sinal numa variável e multiplique por −1:
 
 ```c
-double soma = 0;
+int andar = 10;
 int sinal = 1;
-for (int i = 0; i < 4; i++) {
-    soma = soma + sinal * 1.0 / (2 * i + 1);
+for (int i = 1; i <= 4; i++) {
+    andar = andar + sinal * i;
     sinal = -sinal;
 }
 ```
 
-Com 4 termos, dá 0.7238. Com muitos, a soma chega perto de um quarto de π.
+Ele passa por 11, 9 e 12, e para no **8**.
 
 ### O termo sai do termo anterior
 Em 1 + 1/1 + 1/(1×2) + 1/(1×2×3) + …, cada termo é o anterior dividido por mais um número. Não refaça a multiplicação inteira:

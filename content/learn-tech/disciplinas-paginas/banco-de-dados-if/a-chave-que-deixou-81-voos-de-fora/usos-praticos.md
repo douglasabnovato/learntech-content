@@ -7,7 +7,9 @@ Uma loja passa o cadastro de produtos para o PostgreSQL com o comando `COPY`. Nu
 
 O manual descreve duas atitudes. Por padrão, a carga inteira falha. Com a opção `ON_ERROR ignore`, a linha ruim é descartada, a carga segue, e um aviso no fim traz a contagem das ignoradas.
 
-A segunda parece mais prática, e é a que pede mais cuidado. "Entraram 980 de 1.000" só aparece naquele aviso. Guarde o número, ache as 20 linhas e decida cada uma: dado errado ou desenho errado?
+A opção existe desde a versão 17 e vale para valor que não cabe no tipo da coluna, como este. Uma chave repetida continua parando a carga.
+
+A segunda atitude parece mais prática, e é a que pede mais cuidado. "Entraram 980 de 1.000" só aparece naquele aviso. Guarde o número, ache as 20 linhas e decida cada uma: dado errado ou desenho errado?
 
 **Fonte:** [PostgreSQL, COPY, em inglês](https://www.postgresql.org/docs/current/sql-copy.html)
 

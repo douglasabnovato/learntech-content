@@ -1,6 +1,6 @@
 # Do enunciado ao programa: uma eleição
 
-O exercício: "Há dois candidatos. Voto 1 é José, voto 2 é Ana, e 9 encerra. Informe o vencedor e os votos de cada um."
+O exercício pedia o programa de uma votação com dois candidatos. Cada voto é um número: 1 para José e 2 para Ana. O 9 encerra. No fim, o programa mostra quem venceu e quantos votos cada um teve.
 
 O programa da época contava os votos direitinho. Só não dizia **quem venceu**, que era a primeira coisa pedida. Também não falava em empate, porque o enunciado não falou. Este capítulo mostra um caminho do texto ao programa em que essas perguntas aparecem antes do código.
 

@@ -16,15 +16,15 @@ Antes de cada resposta, pergunte: isto está na mesa ou no depósito?
 
 ## Quanto se espera
 
-### 3. A espera
-**Enunciado.** Perto custa 4, longe custa 100, e o acerto é de 90%. Qual a média?
+### 3. Dois pontos de diferença
+**Enunciado.** Um cache acerta 98% das buscas, e outro, 96%. Quantas vezes o segundo vai mais longe do que o primeiro?
 
-**Resolução.** Toda busca paga 4, e uma em cada dez paga mais 100: 4 + 0,10 × 100 = **14**.
+**Resolução.** Olhe o erro, e não o acerto: 4% contra 2%. É o **dobro**.
 
 ### 4. Vale a pena?
-**Enunciado.** No exercício 3, o que ajuda mais: baixar o "perto" de 4 para 3, ou subir o acerto para 95%?
+**Enunciado.** Olhar perto custa 4, sempre. Em 10% das buscas, é preciso ir longe, e isso custa mais 100. O que ajuda mais: baixar o 4 para 3, ou os 10% para 5%?
 
-**Resolução.** O primeiro dá 13. O segundo, 4 + 5 = **9**. Suba o acerto.
+**Resolução.** Hoje a média é 14. O primeiro dá 13. O segundo, 4 + 5 = **9**. Diminua as idas ao longe.
 
 ### 5. A cópia
 **Enunciado.** Copiar 60.000 MB leva quanto num HD de 150 MB por segundo e num SSD de 500?

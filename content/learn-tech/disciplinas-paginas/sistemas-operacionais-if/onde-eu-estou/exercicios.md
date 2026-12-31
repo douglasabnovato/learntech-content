@@ -5,9 +5,9 @@ Faça numa pasta de teste, e diga onde você está antes de cada comando.
 ## Pastas e nomes
 
 ### 1. Onde fica?
-**Enunciado.** Você está em `/home/aluno` e roda `cd iso/../curso`. Onde está?
+**Enunciado.** Você está em `/home/bia` e roda `cd fotos/../contas`. Onde está?
 
-**Resolução.** Em `/home/aluno/curso`: entra em `iso`, sobe, entra em `curso`.
+**Resolução.** Em `/home/bia/contas`: entra em `fotos`, sobe, entra em `contas`.
 
 ### 2. Mover ou trocar o nome?
 **Enunciado.** O que faz `mv maio contas` se a pasta `contas` **já existe**?
@@ -48,15 +48,15 @@ b.txt
 ```
 
 ### 5. A conta
-**Enunciado.** `expr \( 7 - 4 \) \* 6 + 8 / 4` dá quanto, e para que servem as barras invertidas?
+**Enunciado.** Um turno tem 480 minutos e 2 pausas de 15. Cada peça leva 9 minutos. O que mostra `expr \( 480 - 2 \* 15 \) / 9`, e para que servem as barras invertidas?
 
-**Resolução.** Dá **20**. Sem as barras, o terminal trocaria o `*` pelos nomes dos arquivos e entenderia os parênteses como comando.
+**Resolução.** Mostra **50**, as peças que cabem no turno. Sem as barras, o terminal trocaria o `*` pelos nomes dos arquivos e entenderia os parênteses como comando.
 
 ```bash
-expr \( 7 - 4 \) \* 6 + 8 / 4
+expr \( 480 - 2 \* 15 \) / 9
 ```
 ```tela
-20
+50
 ```
 
 ## Texto e linhas

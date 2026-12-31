@@ -5,7 +5,7 @@ As consultas rodaram no SQLite. Tente responder antes de abrir a resolução.
 ## Escolher a chave
 
 ### 1. Qual é a chave?
-**Enunciado.** Uma escola guarda notas: aluno, matéria, bimestre, nota.
+**Enunciado.** Uma escola guarda notas: aluno, matéria, bimestre, nota. Que colunas formam a chave?
 
 **Resolução.** Aluno, matéria e bimestre. Tire um e pergunte: sem o bimestre, a mesma pessoa só teria uma nota de matemática no ano.
 
@@ -27,38 +27,38 @@ As consultas rodaram no SQLite. Tente responder antes de abrir a resolução.
 **Resolução.** Chave errada, quase sempre: duas pessoas podem ter o mesmo nome. Se as duas linhas forem **a mesma** pessoa, aí é dado repetido. Olhe as duas antes de decidir.
 
 ### 5. Conte os órfãos
-**Enunciado.** Escreva a consulta que acha rotas com um destino que não está na tabela de aeroportos.
+**Enunciado.** Cada gravação guarda o código do estúdio. Escreva a consulta que acha gravações com um código que não está na tabela de estúdios.
 
 **Resolução.**
 ```sql
-CREATE TABLE aeroporto (codigo TEXT PRIMARY KEY);
-CREATE TABLE rota (id INTEGER PRIMARY KEY, destino TEXT);
-INSERT INTO aeroporto VALUES ('GIG'), ('JDF');
-INSERT INTO rota VALUES (1, 'GIG'), (2, 'XXX'), (3, 'JDF');
-SELECT id, destino FROM rota r WHERE NOT EXISTS (SELECT 1 FROM aeroporto a WHERE a.codigo = r.destino);
+CREATE TABLE estudio (codigo TEXT PRIMARY KEY);
+CREATE TABLE gravacao (id INTEGER PRIMARY KEY, estudio TEXT);
+INSERT INTO estudio VALUES ('SED'), ('ESC');
+INSERT INTO gravacao VALUES (1, 'SED'), (2, 'XXX'), (3, 'ESC');
+SELECT id, estudio FROM gravacao g WHERE NOT EXISTS (SELECT 1 FROM estudio e WHERE e.codigo = g.estudio);
 ```
 ```tela
 2 | XXX
 ```
 
 ### 6. A conta fecha?
-**Enunciado.** O arquivo tem 2.312 voos, e a tabela ficou com 2.231. Quantos faltam, e qual o próximo passo?
+**Enunciado.** O arquivo de uma rádio tem 640 exibições, e a tabela ficou com 611. Quantas faltam, e qual o próximo passo?
 
-**Resolução.** Faltam **81**. Separe as linhas recusadas num arquivo e procure o que têm em comum. Aqui, todas repetiam número e dia.
+**Resolução.** Faltam 640 − 611 = **29**. Separe as linhas recusadas num arquivo e procure o que têm em comum. Se todas repetirem programa e dia, com horas diferentes, o problema é a chave, e não os dados.
 
 ## Quando o negócio muda
 
 ### 7. Mudou o horário
-**Enunciado.** O voo das 8h passou para as 9h. O que muda em cada desenho?
+**Enunciado.** A exibição das 20h passou para as 21h, e já há participações marcadas nela. O que muda em cada desenho?
 
-**Resolução.** Com a chave longa, muda o voo e também todas as reservas dele, juntos, numa transação. Com o número inventado, muda uma linha.
+**Resolução.** Com a chave longa, muda a exibição e também todas as participações dela. Por padrão, o banco recusa mudar só um dos lados. Nos bancos que aceitam, um caminho é criar a chave estrangeira com `ON UPDATE CASCADE`, que leva a mudança às participações. O Oracle não tem essa opção. Com o número inventado, muda uma linha.
 
 ### 8. Sobra alguma?
-**Enunciado.** Numa tabela de dependentes, a chave proposta é (funcionário, número do dependente, nome do dependente). O número recomeça em 1 para cada funcionário.
+**Enunciado.** Numa tabela de dependentes, a chave proposta é (funcionário, número do dependente, nome do dependente). O número recomeça em 1 para cada funcionário. Sobra alguma coluna?
 
 **Resolução.** Sobra o nome. Funcionário e número já não repetem. Com o nome na chave, corrigir um acento mudaria a chave, e o mesmo dependente 1 poderia entrar duas vezes, com nomes diferentes.
 
-### 9. Duas companhias
-**Enunciado.** O sistema vai receber outra companhia, que também tem um voo 10 às 8h. E agora?
+### 9. Duas rádios
+**Enunciado.** O sistema vai receber outra rádio, que numera os programas do mesmo jeito e também tem um programa 1 às 7h. E agora?
 
-**Resolução.** A companhia entra na promessa: `UNIQUE (companhia, numero, dia, hora)`. Toda vez que o negócio cresce, releia as chaves.
+**Resolução.** A rádio entra na promessa: `UNIQUE (radio, programa, dia, hora)`. O mesmo vale na tabela de programas, já que cada rádio tem o seu programa 1. Toda vez que o negócio cresce, releia as chaves.

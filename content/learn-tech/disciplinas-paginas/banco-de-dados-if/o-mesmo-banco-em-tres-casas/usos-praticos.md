@@ -17,6 +17,6 @@ A página do SQLite ajuda a separar os dois casos. Ele foi feito para guardar da
 **Fonte:** [SQLite, quando usar, em inglês](https://www.sqlite.org/whentouse.html)
 
 ## 3. O teste passou, e o cliente reclamou
-**Exemplo nosso.** Os testes rodam em SQLite, e o sistema de verdade, em MySQL. Um relatório monta o nome completo com `nome || ' ' || sobrenome`. Nos testes, aparece "Ana Lima". No MySQL, com a configuração comum, `||` quer dizer "ou", e a coluna mostra números.
+**Exemplo nosso.** Os testes rodam em SQLite, e o sistema de verdade, em MySQL. Um relatório monta o nome completo com `nome || ' ' || sobrenome`. Nos testes, aparece "Rosa Melo". No MySQL, com a configuração comum, `||` quer dizer "ou", e a coluna mostra números.
 
-Rode ao menos uma parte dos testes no mesmo banco que o cliente usa. E prefira o que tem um só sentido nos dois: para juntar textos no MySQL, existe a função `CONCAT`.
+Rode ao menos uma parte dos testes no mesmo banco que o cliente usa. Para juntar textos no MySQL, existe a função `CONCAT`. Confira também o vazio: [no MySQL](https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/string-functions.html), um só `NULL` torna `NULL` o resultado inteiro; [no SQLite](https://www.sqlite.org/lang_corefunc.html), a função `concat` pula os vazios. As duas páginas são em inglês.

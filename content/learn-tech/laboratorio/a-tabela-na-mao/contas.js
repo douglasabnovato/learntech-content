@@ -26,7 +26,8 @@ globalThis.Contas = (() => {
         ver(0, "Seis leituras de domingo e o cadastro, com o bairro e o dono. Quantas linhas vão sair?");
         const FALAS = ["A casa 1 está uma vez no cadastro: sai uma linha.", "A casa 2 trocou de dono e está duas vezes. Os mesmos 500 litros saem em dobro!", "A casa 3 não mandou leitura. O vazio entra na soma como se fosse zero.", "A casa 4 não está no cadastro. Fica, com o aviso “sem cadastro”.", "A casa 5 tem um par: sai uma linha.", "É a mesma leitura da casa 5, enviada outra vez. Também entra."];
         LEITURAS.forEach((l, i) => { const p = juntar(l, CADASTRO, true); saida.push(...p); ver(pares(l, CADASTRO).length ? 2 : 3, FALAS[i], i, p.length); });
-        ver(0, `Entraram ${LEITURAS.length} linhas e saíram ${saida.length}. A soma passou de ${total(LEITURAS)} para ${total(saida)} litros, sem nenhum erro na tela.`);
+        // O fecho resume a cena: nenhuma linha do método está rodando.
+        ver(undefined, `Entraram ${LEITURAS.length} linhas e saíram ${saida.length}. A soma passou de ${total(LEITURAS)} para ${total(saida)} litros, sem nenhum erro na tela.`);
       },
     },
     limpar: {

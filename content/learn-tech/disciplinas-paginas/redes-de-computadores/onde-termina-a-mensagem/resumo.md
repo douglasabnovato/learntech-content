@@ -79,7 +79,7 @@ Com **UDP** não há ligar nem aceitar. Um [pacote](https://www.rfc-editor.org/r
     };
 ```
 
-Testamos também com um servidor que ignora as duas primeiras perguntas. A resposta vem na **terceira**. Cuidado: talvez a pergunta tenha chegado, e só a resposta se perdeu. O servidor faria duas vezes. Só repita o que pode ser repetido: é a operação **idempotente**.
+Testamos também com um servidor que ignora as duas primeiras perguntas. A resposta vem na **terceira**. Cuidado: talvez a pergunta tenha chegado, e só a resposta se perdeu. O servidor faria duas vezes. Só repita o que pode ser repetido: é a operação **idempotente**, de [Chamar de longe](/disciplinas/sistemas-distribuidos/chamar-de-longe).
 
 Este exemplo tem um buraco: aceita resposta de qualquer um. Numa rede de verdade, ponha um número sorteado na pergunta e confira na resposta. O DNS faz assim.
 

@@ -12,11 +12,11 @@ Os avisos moram num vetor, e a tela é o retrato dele. Mude os dados e desenhe d
 **Resposta:** **sai 1, 10, 9**. Para os números, use `sort((a, b) => a - b)`, que dá 1, 9, 10.
 
 ### 2. O buraco
-**Enunciado.** Um vetor tem as letras a, b e c. Você tira a segunda com `delete letras[1]`. Quantos itens o `length` conta?
+**Enunciado.** O mural tem 5 avisos. O programa tirou 2 deles com `delete`, e a página escreve `avisos.length`. Que número aparece?
 
 **Resolução.** O `delete` esvazia o lugar, mas não fecha o buraco.
 
-**Resposta:** **três: a posição 1 ficou vazia**. Use `letras.splice(1, 1)`, que tira de verdade.
+**Resposta:** **5, e não 3**. Para tirar de verdade, use `filter`, que devolve uma lista só com os avisos que ficam.
 
 ### 3. Dois nomes
 **Enunciado.** Depois de `const lista = avisos`, você faz `lista.push(novo)`. O `avisos` mudou?

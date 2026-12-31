@@ -36,6 +36,7 @@ const doMarkdown = (md: string) =>
             .replace(/^<\/?details>$/gm, "")
             .replace(/<summary>.*<\/summary>/g, "")
             .replace(/^\s*\d+\.\s/gm, " ")
+            .replace(/\]\{(en|fr)\}/g, "]")
             .replace(/\]\((https:|tel:|#|\/)[^)]*\)/g, "]"),
         ),
   );
@@ -52,6 +53,83 @@ describe("Disciplinas em páginas", () => {
       ["matrizes", 12],
       ["estruturas", 12],
     ]);
+  });
+
+  it("Algoritmos: as contas dos exercícios de caixas, semanas, campeonato e alfabeto fecham", () => {
+    const exercicio = (slug: string, n: number) => {
+      const texto = fs.readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/algoritmos/${slug}/exercicios.md`, "utf8");
+      return texto.split(`### ${n}. `)[1]!.split(/^##+ /m)[0]!;
+    };
+    const ovos = exercicio("dados-entrada-e-saida", 8);
+    let resto = 388;
+    for (const caixa of [30, 12, 6]) {
+      expect(ovos).toContain(`| ${caixa} | ${resto} / ${caixa} = ${Math.floor(resto / caixa)} | ${resto} % ${caixa} = ${resto % caixa} |`);
+      resto %= caixa;
+    }
+    expect(12 * 30 + 2 * 12 + resto).toBe(388);
+
+    const guardar = (meta: number, valor = 10) => {
+      const totais = [0];
+      for (; totais.at(-1)! <= meta; valor += 5) totais.push(totais.at(-1)! + valor);
+      return totais;
+    };
+    const semanas = exercicio("decidir-e-repetir", 17);
+    expect(semanas).toContain(`${guardar(200).length - 1} semanas, total ${guardar(200).at(-1)}\n`);
+    expect(semanas).toContain(`Na 7ª semana, o total ainda é ${guardar(200)[7]}.`);
+    expect(semanas).toContain(`São ${guardar(1000).length - 1} semanas.`);
+    expect(semanas).toContain(`valeria 15, e a conta daria ${guardar(200, 15).length - 1} semanas.`);
+
+    const campeonato = exercicio("matrizes", 7);
+    const jogou = JSON.parse(
+      campeonato
+        .match(/= (\{\{.*\}\});/)![1]!
+        .replaceAll("{", "[")
+        .replaceAll("}", "]"),
+    ) as number[][];
+    const erros = jogou.flatMap((linha, i) => linha.slice(0, i).flatMap((v, j) => (v === jogou[j]![i] ? [] : [`${i} e ${j}`])));
+    expect(campeonato).toContain(`\`\`\`tela\n${erros.join("\n")}\n${erros.length} erro\n`);
+
+    const avesso = (s: string) => [...s].map((c) => String.fromCharCode(219 - c.charCodeAt(0))).join("");
+    expect(exercicio("strings", 11)).toContain(`\`mar\` vira \`${avesso("mar")}\``);
+    expect(avesso(avesso("mar"))).toBe("mar");
+  });
+
+  it("Laboratório de Programação II: a seleção, a fila da impressora e a pilha terminam como o exercício diz", () => {
+    const exercicio = (slug: string, n: number) => {
+      const texto = fs.readFileSync(`${PASTA}/laboratorio-de-programacao-2/${slug}/exercicios.md`, "utf8");
+      return texto.split(`### ${n}. `)[1]!.split(/^##+ /m)[0]!;
+    };
+    const selecao = exercicio("listas-partir-e-ordenar", 8);
+    const v = [6, 2, 9, 4];
+    let [trocas, comparacoes] = [0, 0];
+    v.forEach((_, i) => {
+      const resto = v.slice(i);
+      const menor = Math.min(...resto);
+      comparacoes += resto.length - 1;
+      if (menor === v[i]) return;
+      const sai = v[i]!;
+      v[v.indexOf(menor)] = sai;
+      v[i] = menor;
+      trocas += 1;
+      expect(selecao).toContain(`| ${trocas} | ${menor} | ${sai} | ${v.join(", ")} |`);
+    });
+    expect(selecao).toContain(`**${trocas}** trocas. As comparações são ${comparacoes},`);
+
+    const impressora = exercicio("pilhas-e-filas-em-uso", 8);
+    const chegada = [...impressora.split("**Resolução.**")[0]!.matchAll(/([A-E]) com (?:grau )?(\d)/g)].map(([, nome, grau]) => ({
+      nome,
+      grau: Number(grau),
+    }));
+    expect(chegada).toHaveLength(5);
+    const saida = [...chegada].sort((a, b) => b.grau - a.grau).map((x) => x.nome);
+    expect(impressora).toContain(`**Resposta:** ${saida.join(", ")}.`);
+
+    const base = exercicio("pilhas-e-filas-em-uso", 10);
+    const pilha = base
+      .match(/a pilha é ([\d, ]+)\./)![1]!
+      .split(", ")
+      .map(Number);
+    expect(base).toContain(`fica **${[1, ...pilha.filter((x) => x !== 1)].join(", ")}**`);
   });
 
   it("Estrutura de Dados I tem os 11 capítulos na ordem, com todos os exercícios", () => {
@@ -221,9 +299,31 @@ describe("Disciplinas em páginas", () => {
     expect(internos).toBeGreaterThan(200);
   });
 
+  it("Ler em inglês: todo trecho em outra língua leva a marca de idioma", () => {
+    /* Neste curso, o itálico é de outra língua. Sem a marca, o leitor de tela lê o inglês com voz de português. */
+    const emPortugues = new Set(["O Pequeno Príncipe"]);
+    const semMarca = (html: string) =>
+      [
+        ...html
+          .replace(/<pre[\s\S]*?<\/pre>/g, "")
+          .replace(/<span lang="(en|fr)">[\s\S]*?<\/span>/g, "")
+          .matchAll(/<em>([\s\S]*?)<\/em>/g),
+      ]
+        .map((m) => m[1]!)
+        .filter((x) => !emPortugues.has(x));
+    expect(semMarca('<em>must</em> e <span lang="en"><em>may</em></span>')).toEqual(["must"]);
+    const doCurso = capitulos.filter(({ d }) => d.slug === "ler-em-ingles");
+    expect(doCurso).toHaveLength(2);
+    for (const { onde } of doCurso) {
+      const html = porArquivo.get(`${onde}/index.html`)!;
+      expect(html, onde).toContain('<span lang="en">');
+      expect(semMarca(html), onde).toEqual([]);
+    }
+  });
+
   it("os endereços do sitemap são os das páginas, e o convite leva a cada disciplina", () => {
     const enderecos = enderecosDasDisciplinas(l);
-    expect(enderecos).toHaveLength(288);
+    expect(enderecos).toHaveLength(448);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
@@ -240,13 +340,18 @@ describe("Disciplinas em páginas", () => {
       { nome: "Algoritmos e Complexidade", capitulos: 10, exercicios: 90 },
       { nome: "Análise de Dados", capitulos: 9, exercicios: 81 },
       { nome: "Arquitetura de Computadores", capitulos: 7, exercicios: 63 },
+      { nome: "Circuitos Digitais", capitulos: 10, exercicios: 80 },
       { nome: "DOS, UNIX e Linux", capitulos: 1, exercicios: 8 },
       { nome: "Introdução ao Linux", capitulos: 4, exercicios: 32 },
       { nome: "Introdução à Ciência da Computação", capitulos: 6, exercicios: 48 },
       { nome: "Redes de Computadores", capitulos: 9, exercicios: 72 },
+      { nome: "Sistemas Operacionais", capitulos: 10, exercicios: 80 },
+      { nome: "Sistemas Distribuídos", capitulos: 13, exercicios: 104 },
       { nome: "Algoritmos (IF)", capitulos: 3, exercicios: 25 },
       { nome: "Lógica Computacional", capitulos: 3, exercicios: 32 },
       { nome: "Análise de Sistemas (IF)", capitulos: 4, exercicios: 32 },
+      { nome: "Introdução à Análise de Sistemas", capitulos: 7, exercicios: 56 },
+      { nome: "Engenharia de Software", capitulos: 8, exercicios: 64 },
       { nome: "Aplicativos e Utilitários", capitulos: 2, exercicios: 16 },
       { nome: "Banco de Dados (IF)", capitulos: 4, exercicios: 33 },
       { nome: "Desenvolvimento Web (IF)", capitulos: 4, exercicios: 40 },
@@ -268,6 +373,18 @@ describe("Disciplinas em páginas", () => {
       { nome: "Engenharia de Usabilidade", capitulos: 6, exercicios: 48 },
       { nome: "Estrutura de Dados em Python", capitulos: 7, exercicios: 63 },
       { nome: "Falar e escrever no trabalho", capitulos: 5, exercicios: 45 },
+      { nome: "Ler em inglês", capitulos: 2, exercicios: 18 },
+      { nome: "Inteligência Artificial para Devs", capitulos: 10, exercicios: 90 },
+      { nome: "Matemática e Lógica", capitulos: 7, exercicios: 63 },
+      { nome: "Teoria dos Números", capitulos: 10, exercicios: 80 },
+      { nome: "Padrões de Projeto em Java", capitulos: 11, exercicios: 99 },
+      { nome: "Modelagem de Sistemas em UML", capitulos: 6, exercicios: 54 },
+      { nome: "Sistemas Operacionais (ADS)", capitulos: 10, exercicios: 90 },
+      { nome: "Paradigmas em Python", capitulos: 8, exercicios: 72 },
+      { nome: "Segurança da Informação", capitulos: 8, exercicios: 72 },
+      { nome: "Pensamento Computacional", capitulos: 7, exercicios: 63 },
+      { nome: "Sistemas de Informação e Sociedade", capitulos: 10, exercicios: 90 },
+      { nome: "Tempo, Mudança e Carreira", capitulos: 6, exercicios: 54 },
     ]);
     for (const d of convite.disciplinas) expect(enderecos).toContain(d.caminho);
   });

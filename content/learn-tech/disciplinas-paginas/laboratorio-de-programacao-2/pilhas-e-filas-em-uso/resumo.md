@@ -6,7 +6,7 @@
 - Uma pilha guarda o que ainda **espera a sua vez** de ser usado.
 - Com a forma pós-fixada, uma conta não precisa de parênteses.
 - Numa fila circular, um ponteiro só alcança as duas pontas.
-- Com poucos graus de urgência, uma fila para cada grau resolve a prioridade.
+- Com poucos graus de pressa, uma fila para cada grau resolve a prioridade.
 
 ## Contas em texto
 
@@ -61,8 +61,8 @@ Em Estrutura de Dados I, a fila encadeada guarda dois ponteiros: início e fim. 
 
 Guardar só o primeiro não serviria: para chegar ao último, seria preciso andar a fila inteira.
 
-### Furar a fila
-Pôr alguém **na frente de todos** quebra a regra da fila, mas é útil: um pedido devolvido precisa voltar para o lugar dele.
+### Pôr na frente
+Entrar **na frente de todos** quebra a regra da fila, mas é útil. O papel travou no meio de uma impressão: o trabalho volta para a frente, e não para o fim.
 
 ```cpp
 novo->prox = ultimo->prox;
@@ -75,22 +75,22 @@ São duas setas, com qualquer tamanho de fila. **O(1)**.
 O nó novo ficou entre o último e o primeiro. Esse lugar é, ao mesmo tempo, a frente e o fim. Quem decide é o ponteiro:
 
 ```cpp
-furar(valor);
+porNaFrente(valor);
 ultimo = ultimo->prox;
 ```
 
-Uma linha a mais, e quem furou a fila passa a ser o último.
+Uma linha a mais, e quem entrou na frente passa a ser o último.
 
 ### O caso do nó único
 Quando só há um nó, ele é o primeiro e o último, e a seta volta para ele mesmo. Ao tirá-lo, `ultimo` precisa virar `nullptr`. Quem esquece fica com o endereço de um nó já devolvido, e a fila parece ter alguém.
 
 ## Prioridade com poucos graus
 
-Um atendimento tem cinco graus de urgência. Sai sempre o de maior grau e, no empate, quem chegou antes.
+Uma impressora recebe trabalhos com três graus de pressa. Sai sempre o de maior grau e, no empate, o que chegou antes.
 
 A solução é ter **uma fila para cada grau**:
 - quem chega entra no fim da fila do seu grau;
-- quem atende procura, do maior para o menor, a primeira fila com gente.
+- a impressora procura, do maior para o menor, a primeira fila com trabalho.
 
 O empate se resolve sozinho, porque cada fila já respeita a chegada.
 
@@ -101,16 +101,18 @@ O empate se resolve sozinho, porque cada fila já respeita a chegada.
 | Empate | respeita a chegada | precisa de um número de chegada |
 | Serve quando | os graus são **poucos e conhecidos** | a prioridade pode ser qualquer número |
 
-**O problema dos dois:** se sempre chega alguém urgente, o grau 1 nunca é atendido. Uma saída comum é subir o grau de quem espera há muito tempo.
+**O problema dos dois:** se sempre chega trabalho urgente, o grau 1 nunca sai. Uma saída comum é subir o grau de quem espera há muito tempo.
 
-## Tirar do meio da pilha
+## Mexer no meio da pilha
 
-A pilha só mostra o topo. Para tirar alguém do meio:
+A pilha só mostra o topo. Para mexer num valor do meio:
 1. passe para uma pilha auxiliar quem está em cima;
-2. tire o valor;
+2. mexa no valor, que agora é o topo;
 3. devolva os outros.
 
 Passar para a auxiliar inverte a ordem, e devolver **desinverte**. Por isso, a auxiliar também é uma pilha. Com uma fila no lugar dela, os de cima voltariam ao contrário.
+
+Para levar um valor até a base, passe também os de baixo antes de devolver.
 
 Se o valor não existe, a pilha inteira vai e volta, e nada muda.
 

@@ -48,7 +48,7 @@ Saindo de A, sempre pelo mais perto que falta:
 O fio direto A–B custa 4, e dar a volta por C custa **3**. O caminho com menos paradas não é sempre o melhor. Este é o método de **Dijkstra**, passo a passo em [Algoritmos e Complexidade, capítulo 10](/disciplinas/algoritmos-e-complexidade/o-caminho-mais-barato-e-a-volta-completa).
 
 ## Quem escreve a tabela: o boato
-Aqui, cada um conta só aos **vizinhos** a que distância está de cada destino (método de **Bellman-Ford**). É simples, e tem um defeito famoso.
+Não é o boato de [Deixe recado](/disciplinas/sistemas-distribuidos/deixe-recado), que espalha uma notícia ao acaso. Aqui, cada um conta só aos **vizinhos** a que distância está de cada destino (método de **Bellman-Ford**). É simples, e tem um defeito famoso.
 
 A, B e C estão em linha, com custo 1 cada. O fio B–C cai. Mas A tinha dito: "chego a C em 2". B acredita e anota 3. A ouve e anota 4. E assim vai: 5, 6, 7…
 
@@ -110,7 +110,7 @@ Quem distingue é a **porta**. A resposta que chega à 40002 vai ao `.8`. E a qu
 
 Quem dá o endereço de dentro é o [DHCP](https://www.rfc-editor.org/rfc/rfc2131.html): o aparelho grita "alguém me dá um?", recebe uma oferta, aceita e ganha confirmação. É emprestado, por um prazo.
 
-O [IPv6](https://www.rfc-editor.org/rfc/rfc8200.html) tem **128 bits**: endereço de sobra, sem essa troca. A proteção que o NAT dava por acaso passa a ser trabalho do firewall.
+O [IPv6](https://www.rfc-editor.org/rfc/rfc8200.html) tem **128 bits**: endereço de sobra, sem essa troca. A proteção que o NAT dava por acaso passa a ser trabalho do firewall, visto em [As defesas do dia a dia](/disciplinas/seguranca-da-informacao/as-defesas-do-dia-a-dia).
 
 ## Passo a passo: "não chega na outra rede"
 1. Calcule a faixa dos dois lados. São mesmo diferentes?

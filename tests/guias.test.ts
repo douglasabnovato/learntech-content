@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { linha, paraHtml, textoDe } from "../scripts/lib/markdown-guia.mjs";
+import { linha, paraHtml, semMarca, slugDe, textoDe } from "../scripts/lib/markdown-guia.mjs";
 import { carregarGuias, montarGuia, paginasDosGuias } from "../scripts/lib/guias.mjs";
 import { montarRecursos, carregarConteudo } from "../scripts/lib/conteudo";
 
@@ -148,6 +148,35 @@ describe("conversor", () => {
     for (const n of ["188", "190", "192", "193"]) expect(linha(`[${n}](tel:${n})`)).toBe(`<a href="tel:${n}">${n}</a>`);
     for (const ruim of ["tel:191", "tel:1921", "tel:+5532999990000", "tel:", "tel:192;x", "TEL:192", "sms:192"])
       expect(() => linha(`[x](${ruim})`), ruim).toThrow(/não aceito/);
+  });
+
+  it("a marca de idioma vira <span lang>, sozinha ou com itálico, negrito, código e link", () => {
+    expect(linha("Leia [the call may fail]{en} e pare.")).toBe('Leia <span lang="en">the call may fail</span> e pare.');
+    expect(linha("[*Le Petit Prince*]{fr}")).toBe('<span lang="fr"><em>Le Petit Prince</em></span>');
+    expect(linha("**[must]{en}** e [**may**]{en}")).toBe(
+      '<strong><span lang="en">must</span></strong> e <span lang="en"><strong>may</strong></span>',
+    );
+    expect(linha("[use `a[0]{en}` here]{en}")).toBe('<span lang="en">use <code>a[0]{en}</code> here</span>');
+    expect(linha("[[docs]{en}](/guias)")).toBe('<a href="/guias"><span lang="en">docs</span></a>');
+    expect(linha("[read the [docs](/guias)]{en}")).toBe('<span lang="en">read the <a href="/guias">docs</a></span>');
+    expect(textoDe(linha("um [may]{en} dois"))).toBe("um may dois");
+  });
+
+  it("a marca de idioma só aceita a lista, e o HTML de dentro dela aparece como texto", () => {
+    for (const errada of ["[der]{de}", "[x]{EN}", "[x]{}", '[x]{en" onclick="y}', "[x]{en fr}", "[x]{constructor}"])
+      expect(() => linha(errada), errada).toThrow("idioma não aceito");
+    for (const torta of ["[a [b] c]{en}", "[]{en}", "[x]{en"]) expect(() => linha(torta), torta).toThrow("mal escrita");
+    expect(linha('[<img src=x onerror="y">]{en}')).toBe('<span lang="en">&lt;img src=x onerror=&quot;y&quot;&gt;</span>');
+    expect(linha("[</span><script>]{fr}")).toBe('<span lang="fr">&lt;/span&gt;&lt;script&gt;</span>');
+    expect(() => linha("[[x](javascript:alert)]{en}")).toThrow("link não aceito");
+  });
+
+  it("a marca de idioma não entra no endereço do título nem no nome da tabela, e não faz da citação um modelo", () => {
+    expect(slugDe("O que [may]{en} promete")).toBe("o-que-may-promete");
+    expect(semMarca("[*must*]{en} e `a[0]{en}`")).toBe("must e a[0]{en}");
+    expect(paraHtml("| [may]{en} | b |\n|---|---|\n| 1 | 2 |")).toContain('aria-label="Tabela: may, b"');
+    expect(paraHtml("> [The call may fail.]{en}")).toBe('<blockquote><p><span lang="en">The call may fail.</span></p></blockquote>');
+    expect(paraHtml("> [seu nome]")).toContain("guia-copiavel");
   });
 
   it("listas, tabela e código", () => {

@@ -8,7 +8,7 @@ O Circo Estrela já tinha três cópias do site. A Luzia dormia tranquila. Numa 
 
 O trapezista ouviu e deu de ombros. Ele nunca prende as duas cordas no mesmo gancho.
 
-**Para quem é.** Para quem já tem mais de uma cópia e quer saber se elas protegem de verdade.
+**Para quem é.** Para quem já tem mais de uma cópia e quer saber se elas protegem de verdade. **Para ir mais fundo:** [Três cópias, três opiniões](/disciplinas/sistemas-distribuidos/tres-copias-tres-opinioes), sobre quantas cópias gravar e quantas ler.
 
 ## A ideia central: separe o que não pode cair junto
 

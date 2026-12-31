@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { montarGuia } from "./guias.mjs";
-import { escapar, linha } from "./markdown-guia.mjs";
+import { escapar, linha, semMarca } from "./markdown-guia.mjs";
 import { dataBr, pagina, plural, tempo } from "./pagina-learntech.mjs";
 
 export const BASE = "/disciplinas";
@@ -24,7 +24,6 @@ const PARTES = [
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const PROGRAMA = /^[a-z0-9-]+\.(c|h|cpp|java|mjs|sql)$/;
 const CITADO = /<code>([a-z0-9-]+\.(?:c|cpp|java|mjs|sql))<\/code>/g;
-const semMarca = (s) => s.replace(/[`*]/g, "");
 const idDoPrograma = (nome) => `programa-${nome.replace(".", "-")}`;
 
 /* Os programas que um texto cita pelo nome, na ordem. */

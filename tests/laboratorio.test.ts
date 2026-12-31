@@ -4,6 +4,7 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import vm from "node:vm";
 import { gzipSync } from "node:zlib";
 import { afterAll, describe, it, expect } from "vitest";
@@ -88,6 +89,20 @@ describe("Laboratório", () => {
       expect(html, d.slug).toMatch(/<div class="rolo" id="rolo" role="group" aria-labelledby="t-mesa"><table class="mesa"/);
       expect(pagina, d.slug).toMatch(/desenharMesa\(foto\);\n(?:[\s\S]*?\n)? {2}rolarMesa\(\);/);
       expect(pagina, d.slug).toContain('acompanhar($("tela").textContent !== antes);');
+    }
+  });
+
+  it("o passo que fecha a cena não acende linha do método, e a página mostra as contas", () => {
+    for (const [slug, cena] of [
+      ["do-pedido-ao-diagrama", "pares"],
+      ["a-tabela-na-mao", "dobro"],
+    ] as const) {
+      const fotos = motorDe(slug).rodar(cena).fotos;
+      expect(fotos.at(-1)!.linha, slug).toBeUndefined();
+      for (const f of fotos.slice(0, -1)) expect(f.linha, `${slug}: ${f.texto}`).toBeDefined();
+      const pagina = lab.demonstracoes.find((d) => d.slug === slug)!.arquivos.find((a) => a.nome === "pagina.js")!.texto;
+      expect(pagina, slug).toContain("const fecho = cena.fotos[atual].linha === undefined;");
+      expect(pagina, slug).toContain('const mudou = fecho ? [...$("fora").querySelectorAll("li")] : partes()');
     }
   });
 
@@ -371,7 +386,7 @@ describe("Algoritmos", () => {
         trocaErrada: " | 8,8 | ",
         mediaErrada: "7.0 | 7,8,7.0 | ",
         mediaCerta: "7.5 | 7,8,7.5 | ",
-        cedulas: " | 3,1,2 | ",
+        caixas: " | 3,2,1 | ",
         conta: "33.33 | 100.0,3,33.333… | ",
         lixo: "21845 | ?,5 | ",
         ler: "24 | 4,6 | ",
@@ -628,10 +643,11 @@ describe("Laboratório de Programação II", () => {
     const cinco = "pilhas-e-filas-em-uso";
     expect(faixas(cinco, "calcular")).toMatchObject({ Pilha: "12" });
     expect(faixas(cinco, "traduzir")).toMatchObject({ Saída: "8 2 - 3 4 * -" });
-    expect(fim(cinco, "furar").faixas![0]).toMatchObject({ depois: 9 });
-    expect(faixas(cinco, "furar")).toEqual({ Fila: "9 4 8 1" });
+    expect(fim(cinco, "frente").faixas![0]).toMatchObject({ depois: 9 });
+    expect(faixas(cinco, "frente")).toEqual({ Fila: "9 4 8 1" });
     expect(faixas(cinco, "entrar")).toEqual({ Fila: "4 8 1 9" });
-    expect(faixas(cinco, "meio")).toMatchObject({ Pilha: "1 6 2 9" });
+    expect(faixas(cinco, "graus")).toEqual({ "Grau 3: vazia": "", "Grau 2": "C", "Grau 1: vazia": "" });
+    expect(faixas(cinco, "base")).toMatchObject({ Pilha: "7 6 2 3" });
   });
 
   it("as árvores mudam sem perder ninguém, menos na cena de erro", () => {
@@ -1468,6 +1484,292 @@ describe("Redes de Computadores", () => {
   });
 });
 
+describe("Sistemas Distribuídos", () => {
+  interface Foto {
+    texto: string;
+    variaveis: { nome: string; valor: string }[];
+    objetos: { classe: string; campos: { nome: string; valor: string }[] }[];
+    falha: string | null;
+  }
+  interface Posicao {
+    valor: number;
+    rotulo: string;
+    texto: string;
+    conta: string[];
+    barras: { valor: string; largura: number }[];
+    ys: number[];
+  }
+  const [muitos, bit, vez, chefe, horas, copias, metade, chamar, recado, nomes, ver, pasta, provar] = [
+    "muitos-que-parecem-um",
+    "um-bit-contra-a-repeticao",
+    "a-vez-passa-de-mao-em-mao",
+    "quem-manda-quando-o-chefe-some",
+    "que-horas-sao-depende",
+    "tres-copias-tres-opinioes",
+    "metade-feito",
+    "chamar-de-longe",
+    "deixe-recado",
+    "quem-guarda-este-nome",
+    "o-que-se-pode-ver",
+    "a-pasta-que-mora-longe",
+    "provar-quem-e-sem-mandar-a-senha",
+  ] as const;
+  const fotos = (slug: string, cena: string) => motorDe(slug).rodar(cena).fotos as unknown as Foto[];
+  const regua = (slug: string, cena: string) => motorDe(slug).rodar(cena).fotos as unknown as Posicao[];
+  const valor = (f: Foto, nome: string) => f.variaveis.find((v) => v.nome === nome)?.valor.replaceAll('"', "");
+  const campo = (f: Foto, classe: string, nome: string) =>
+    f.objetos
+      .find((o) => o.classe === classe)
+      ?.campos.find((c) => c.nome === nome)
+      ?.valor.replaceAll('"', "");
+  const texto = (slug: string) =>
+    fs.readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/sistemas-distribuidos/${slug}/resumo.md`, "utf8").replace(/\r\n/g, "\n");
+  const cercas = (slug: string) => [...texto(slug).matchAll(/```text\n([\s\S]*?)\n```/g)].map((m) => m[1]!.split("\n"));
+  const linhas = (slug: string, modelo: RegExp) =>
+    [...texto(slug).matchAll(modelo)].map((m) => m.slice(1).map((c) => c.replace(/[*.]/g, "").trim()));
+
+  it("muitos: o fôlego, a gangorra e a viagem do dado são os do texto", () => {
+    const folego = linhas(muitos, /^\| (\d) \| (\d+) \| ([\d*]+) \|$/gm);
+    expect(folego).toHaveLength(4);
+    for (const [n, mensagens, alcancadas] of folego)
+      expect(regua(muitos, "folego")[Number(n)]!.ys).toEqual([Number(mensagens), Number(alcancadas)]);
+    const cena = regua(muitos, "folego");
+    // Conta de fora: a rede do texto, percorrida como matriz de vizinhos.
+    const rede = Object.fromEntries(cercas(muitos)[0]!.map((l) => [l[0]!, l.slice(3).split(" ")]));
+    let perto = new Set(["A"]);
+    for (const n of [1, 2, 3, 4, 5]) {
+      perto = new Set([...perto].flatMap((x) => [x, ...rede[x]!]));
+      expect(cena[n]!.conta).toEqual([`ouviram: ${[...perto].sort().join(" ")}`]);
+    }
+    expect(regua(muitos, "folga").map((f) => f.ys[0])).toEqual([3, 4, 4, 4, 4, 4, 4, 4, 4]);
+    expect(regua(muitos, "gangorra").map((f) => f.ys[0])).toEqual([3, 4, 3, 4, 3, 4, 3, 4, 3]);
+    expect(texto(muitos)).toContain("dá 4.000 segundos");
+    expect(regua(muitos, "levar").at(-1)!.ys).toEqual([4000]);
+  });
+
+  it("bit: os dois caminhos até a falha são os do texto, e com o bit nada se repete", () => {
+    const [sem, velha] = cercas(bit);
+    expect(motorDe(bit).rodar("sem").codigo.slice(0, 4)).toEqual(sem);
+    expect(motorDe(bit).rodar("velha").codigo.slice(0, 7)).toEqual(velha);
+    expect(fotos(bit, "sem").findIndex((f) => f.falha)).toBe(sem!.length - 1);
+    expect(fotos(bit, "velha").findIndex((f) => f.falha)).toBe(velha!.length - 1);
+    expect(valor(fotos(bit, "sem").at(-1)!, "entregues")).toBe("0 0");
+    expect(valor(fotos(bit, "velha").at(-1)!, "entregues")).toBe("0 1 0");
+    expect(valor(fotos(bit, "com").at(-1)!, "entregues")).toBe("0 1");
+  });
+
+  it("vez e chefe: as mensagens contadas são as do texto", () => {
+    expect(valor(fotos(vez, "anel").at(-1)!, "mensagens")).toBe(linhas(vez, /^\| 2 \| (\d+) \| \d+ \|$/gm)[0]![0]);
+    expect(texto(vez)).toContain(`Foram **${valor(fotos(vez, "todos").at(-1)!, "mensagens")}** mensagens`);
+    const [eleicao, resposta, aviso, total] = linhas(chefe, /^\| 1 \| (\d+) \| (\d+) \| (\d+) \| ([\d*]+) \|$/gm)[0]!;
+    const fim = fotos(chefe, "valentao").at(-1)!;
+    expect(["perguntas", "respostas", "avisos"].map((n) => valor(fim, n))).toEqual([eleicao, resposta, aviso]);
+    expect(Number(eleicao) + Number(resposta) + Number(aviso)).toBe(Number(total));
+    expect(fim.texto).toContain(`= ${total} mensagens`);
+    expect(texto(chefe)).toContain(`são **${valor(fotos(chefe, "roda").at(-1)!, "mensagens")}** mensagens`);
+    expect(valor(fim, "chefe")).toBe(valor(fotos(chefe, "roda").at(-1)!, "chefe"));
+    expect(
+      campo(
+        fotos(chefe, "dois").find((f) => f.falha)!,
+        "Lado de 1 e 2",
+        "chefe",
+      ),
+    ).toBe("2");
+  });
+
+  it("horas: números, vetores e correções são os da tabela", () => {
+    const tabela = linhas(horas, /^\| [abc]\d \| (\w+) [^|]+ \| (\d+) \| ([\d, ]+) \|$/gm);
+    expect(tabela).toHaveLength(7);
+    fotos(horas, "numeros").forEach((f, i) => {
+      const [quem, numero, vetor] = tabela[i]!;
+      expect([campo(f, quem!, "número"), campo(f, quem!, "vetor")]).toEqual([numero, vetor]);
+    });
+    const correcao = fotos(horas, "berkeley").at(-1)!;
+    expect(texto(horas)).toContain(
+      `**${campo(correcao, "Relógios", "Ana")}**, **${campo(correcao, "Relógios", "Beto")}** e **${campo(correcao, "Relógios", "Caio")}**`,
+    );
+    expect(texto(horas)).toContain(`A média é ${valor(correcao, "média")}`);
+    expect(
+      valor(
+        fotos(horas, "duracao").find((f) => f.falha)!,
+        "duração",
+      ),
+    ).toMatch(/^[-−]3$/);
+  });
+
+  it("cópias: a chance de ler o velho e o tempo no ar saem da contagem, caso por caso", () => {
+    const grupos = (n: number, k: number) =>
+      Array.from({ length: 2 ** n }, (_, m) => [...Array(n).keys()].filter((i) => m & (1 << i))).filter((g) => g.length === k);
+    for (const [cena, grava] of [
+      ["dois", 2],
+      ["tres", 3],
+    ] as const)
+      for (const f of regua(copias, cena)) {
+        const pares = grupos(5, grava).flatMap((g) => grupos(5, f.valor).map((l) => l.some((x) => g.includes(x))));
+        expect(f.ys[0], `${cena} ${f.valor}`).toBeCloseTo((100 * pares.filter((viu) => !viu).length) / pares.length, 9);
+      }
+    // As linhas de cinco cópias que o texto traz.
+    for (const [grava, le, escolhas, velhas] of linhas(copias, /^\| 5 \| (\d) \| (\d) \| (\d+) \| (\d+) \|$/gm))
+      expect(regua(copias, grava === "2" ? "dois" : "tres").find((f) => f.valor === Number(le))!.ys[0]).toBeCloseTo(
+        (100 * Number(velhas)) / Number(escolhas),
+        9,
+      );
+    const parado = (n: number, precisa: number) =>
+      [...Array(2 ** n).keys()].reduce((s, m) => {
+        const vivas = [...m.toString(2)].filter((b) => b === "1").length;
+        return vivas >= precisa ? s : s + 0.99 ** vivas * 0.01 ** (n - vivas);
+      }, 0) * 8760;
+    for (const f of regua(copias, "maioria")) expect(f.ys[0]).toBeCloseTo(parado(f.valor, Math.floor(f.valor / 2) + 1), 6);
+    for (const f of regua(copias, "todas")) expect(f.ys[0]).toBeCloseTo(parado(f.valor, f.valor), 6);
+  });
+
+  it("metade e chamar: o desfazer, o dominó, as reservas e os bytes são os do texto", () => {
+    const [viagem, recuo] = cercas(metade);
+    expect(motorDe(metade).rodar("saga").codigo).toEqual(viagem);
+    expect(motorDe(metade).rodar("domino").codigo).toEqual(recuo);
+    fotos(metade, "domino").forEach((f, i) => {
+      const [, quem, ponto] = /^(\w) volta a (\d+)$/.exec(recuo![i]!)!;
+      expect(campo(f, "Volta ao instante", quem!)).toBe(ponto);
+    });
+    expect(valor(fotos(metade, "sem").at(-1)!, "cobrado")).toBe("100");
+    expect(valor(fotos(metade, "chave").at(-1)!, "cobrado")).toBe("50");
+
+    const [semLembrar, lembrando] = linhas(chamar, /^\| a volta se perdeu, uma vez \| ([\d*]+) \| ([\d*]+) \|$/gm)[0]!;
+    expect(valor(fotos(chamar, "volta").at(-1)!, "reservas")).toBe(semLembrar);
+    expect(valor(fotos(chamar, "lembra").at(-1)!, "reservas")).toBe(lembrando);
+    expect(valor(fotos(chamar, "ida").at(-1)!, "reservas")).toBe(linhas(chamar, /^\| a ida se perdeu, uma vez \| (\d) \|/gm)[0]![0]);
+    const b = Buffer.alloc(4);
+    b.writeUInt32BE(258);
+    const trocado = fotos(chamar, "bytes").find((f) => f.falha)!;
+    expect(valor(trocado, "bytes")).toBe([...b].join(" "));
+    expect(valor(trocado, "leu")).toBe(String(b.readUInt32LE()));
+    expect(trocado.falha).toContain(String(b.readUInt32LE()));
+    expect(texto(chamar)).toContain(`vira **${b.readUInt32LE().toLocaleString("pt-BR")}**`);
+  });
+
+  it("recado: o boato, a fila e a reserva são os do texto", () => {
+    const [rodadas] = linhas(recado, /^\| Rodada \| (.+) \|$/gm);
+    const [sabem] = linhas(recado, /^\| Sabem \| (.+) \|$/gm);
+    const boato = regua(recado, "boato").map((f) => f.ys[0]!);
+    expect(rodadas![0]!.split(" | ").map((n) => boato[Number(n)])).toEqual(sabem![0]!.split(" | ").map(Number));
+    expect(boato).toHaveLength(13);
+    // Cada rodada, no máximo, dobra; e as mensagens somam quem já sabia.
+    boato.forEach((n, i) => i && expect(n).toBeLessThanOrEqual(2 * boato[i - 1]!));
+    expect(regua(recado, "boato").at(-1)!.barras[1]!.valor).toBe(String(boato.slice(0, -1).reduce((a, n) => a + n, 0)));
+    expect(regua(recado, "dois").find((f) => f.valor === 3)!.ys).toEqual([360]);
+    expect(regua(recado, "tres").map((f) => f.ys[0])).toEqual([360, 180, 0, 0, 0, 0, 0]);
+    const atrasos = /levaram ([\d, e]+) ms/
+      .exec(texto(recado))![1]!
+      .split(/, | e /)
+      .map(Number);
+    for (const f of regua(recado, "reserva")) expect(f.ys[0]).toBe(atrasos.filter((a) => a > f.valor).length);
+  });
+
+  it("nomes: caminhos, atalhos e trocas de dono são os do texto", () => {
+    const nos = /casas \*\*([\d, e]+)\*\*/
+      .exec(texto(nomes))![1]!
+      .split(/, | e /)
+      .map(Number);
+    // De outro jeito: anda casa por casa até achar alguém.
+    const dono = (casa: number, vivos = nos) => {
+      let c = casa % 64;
+      while (!vivos.includes(c)) c = (c + 1) % 64;
+      return c;
+    };
+    const vizinho = valor(fotos(nomes, "vizinho").at(-1)!, "caminho")!;
+    expect(texto(nomes)).toContain(`o caminho é ${vizinho}:`);
+    expect(texto(nomes)).toContain(`O caminho é ${valor(fotos(nomes, "atalhos").at(-1)!, "caminho")}:`);
+    const tabela = linhas(nomes, /^\| (\d+) \| (\d+) \| (\d+) \|$/gm);
+    expect(tabela).toHaveLength(6);
+    for (const [distancia, casa, quem] of tabela) {
+      expect(dono(8 + Number(distancia))).toBe(Number(quem));
+      expect(8 + Number(distancia)).toBe(Number(casa));
+      expect(campo(fotos(nomes, "atalhos")[0]!, "Atalhos do 8", `a ${distancia}`)).toBe(quem);
+    }
+    const casas = [...Array(64).keys()];
+    const sem = nos.filter((n) => n !== 52);
+    const [noAnel, noResto] = [casas.filter((c) => dono(c) !== dono(c, sem)).length, casas.filter((c) => c % 9 !== c % 8).length];
+    expect(valor(fotos(nomes, "sai").at(-1)!, "mudaram de dono")).toBe(`${noAnel} de 64`);
+    expect(valor(fotos(nomes, "resto").at(-1)!, "mudaram de dono")).toBe(`${noResto} de 64`);
+    expect(texto(nomes)).toContain(`São ${noAnel} das 64`);
+    expect(texto(nomes)).toContain(`**${noResto} das 64**`);
+    expect(campo(fotos(nomes, "sai").at(-1)!, "Casas de cada um", "o 59")).toBe(String(casas.filter((c) => dono(c, sem) === 59).length));
+  });
+
+  it("ver: as histórias e a sessão são as do texto, e só a 2 fica sem fila", () => {
+    // Todas as filas possíveis de duas gravações e quatro leituras, sem usar a cena.
+    const temFila = (historia: string[]) => {
+      const gente = historia.map((l) => l.split(": ")[1]!.split(", "));
+      const tentar = (pos: number[], x: string): boolean =>
+        pos.every((p, i) => p === gente[i]!.length) ||
+        gente.some((g, i) => {
+          const passo = g[pos[i]!];
+          if (!passo) return false;
+          const [op, , v] = passo.split(" ");
+          return (
+            (op === "g" || v === x) &&
+            tentar(
+              pos.map((p, j) => p + (j === i ? 1 : 0)),
+              op === "g" ? v! : x,
+            )
+          );
+        });
+      return tentar(
+        gente.map(() => 0),
+        "0",
+      );
+    };
+    const [, dois, tres, , , sessao] = cercas(ver);
+    expect([temFila(dois!), temFila(tres!)]).toEqual([false, true]);
+    expect(motorDe(ver).rodar("semFila").codigo.slice(0, 2)).toEqual(dois!.slice(2));
+    expect(motorDe(ver).rodar("sessao").codigo).toEqual(sessao);
+    expect(fotos(ver, "sessao").findIndex((f) => f.falha)).toBe(2);
+    expect(fotos(ver, "fila").at(-1)!.falha).toBeNull();
+    expect(valor(fotos(ver, "numero").at(-1)!, "leu")).toBe("5");
+  });
+
+  it("pasta e provar: a lista, a validade e as respostas da porta são as do texto", () => {
+    expect(campo(fotos(pasta, "perde").at(-1)!, "No servidor", "lista")).toBe("Vidas Secas");
+    expect(cercas(pasta)[0]!.at(-1)).toContain("Vidas Secas");
+    expect(campo(fotos(pasta, "confere").at(-1)!, "No servidor", "lista")).toBe("Iracema, Vidas Secas");
+    const tabela = linhas(pasta, /^\| (\d+) \| (origem|cópia|conferida) \| ([\d*]+) \|$/gm);
+    expect(fotos(pasta, "validade").map((f) => ["segundo", "veio de", "versão vista"].map((n) => valor(f, n)))).toEqual(tabela);
+    const daPorta = cercas(provar)[0]!.map((l) => l.split(" -> ")[1]!);
+    const vistas = fotos(provar, "tentar").map((f) => valor(f, "resposta")!);
+    expect(new Set(vistas)).toHaveLength(5);
+    for (const r of vistas)
+      expect(
+        daPorta.some((d) => d.startsWith(r)),
+        r,
+      ).toBe(true);
+  });
+
+  it("toda cena de erro mostra uma falha só, e as réguas cabem no celular", () => {
+    let passos = 0;
+    for (const slug of [bit, vez, chefe, horas, metade, chamar, nomes, ver, pasta, provar])
+      for (const nome of motorDe(slug).cenas) {
+        const { titulo } = motorDe(slug).rodar(nome);
+        passos += fotos(slug, nome).length;
+        expect(fotos(slug, nome).filter((f) => f.falha).length, `${slug}: ${nome}`).toBe(titulo.startsWith("Erro: ") ? 1 : 0);
+        for (const f of fotos(slug, nome)) expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+      }
+    let posicoes = 0;
+    for (const slug of [muitos, copias, recado])
+      for (const nome of motorDe(slug).cenas) {
+        const cena = regua(slug, nome);
+        // Um gráfico sem altura nenhuma não se desenha.
+        expect(new Set(cena.flatMap((f) => f.ys)).size, nome).toBeGreaterThan(1);
+        for (const f of cena) {
+          posicoes++;
+          expect(`${f.rotulo}. ${f.texto}`.length, f.texto).toBeLessThanOrEqual(135);
+          expect(JSON.stringify(f), nome).not.toMatch(/NaN|Infinity|undefined/);
+          for (const b of f.barras) expect(b.largura >= 0 && b.largura <= 1, `${nome}: ${b.valor}`).toBe(true);
+        }
+      }
+    expect({ passos, posicoes }).toEqual({ passos: 164, posicoes: 96 });
+  });
+});
+
 describe("começo de cada cena", () => {
   it("toda cena com régua começa num valor que existe", () => {
     let cenas = 0;
@@ -1488,8 +1790,8 @@ describe("linha de código na tela estreita", () => {
     /id="codigo"/.test(fs.readFileSync(`${CONTENT}/learn-tech/laboratorio/${d.slug}/index.html`, "utf8")),
   );
 
-  it("nas 69 demonstrações com código, o sinal fica inteiro e o texto não ganha caractere", () => {
-    expect(comCodigo).toHaveLength(69);
+  it("nas 86 demonstrações com código, o sinal fica inteiro e o texto não ganha caractere", () => {
+    expect(comCodigo).toHaveLength(86);
     for (const { slug } of comCodigo) {
       const js = fs.readFileSync(`${CONTENT}/learn-tech/laboratorio/${slug}/pagina.js`, "utf8");
       const fonte = /function linhaDeCodigo[\s\S]*?\n}\n/.exec(js)?.[0];
@@ -2022,6 +2324,512 @@ describe("Análise de Sistemas (IF)", () => {
   });
 });
 
+describe("Introdução à Análise de Sistemas", () => {
+  interface Foto {
+    texto: string;
+    variaveis: { nome: string; valor: string }[];
+    objetos: { classe: string; campos: { nome: string; valor: string }[] }[];
+    falha: string | null;
+  }
+  interface Posicao {
+    valor: number;
+    rotulo: string;
+    texto: string;
+    conta: string[];
+    barras: { valor: string; largura: number }[];
+    ys: number[];
+  }
+  const [relatorio, comprar, impressora, nove, mexeu, fila, papel] = [
+    "um-relatorio-que-ninguem-usa",
+    "comprar-adaptar-ou-fazer",
+    "a-impressora-parou-de-novo",
+    "quanto-vale-um-nove",
+    "quem-mexeu",
+    "a-fila-nao-avisa-antes-de-explodir",
+    "siga-o-papel",
+  ] as const;
+  const fotos = (slug: string, cena: string) => motorDe(slug).rodar(cena).fotos as unknown as Foto[];
+  const regua = (slug: string, cena: string) => motorDe(slug).rodar(cena).fotos as unknown as Posicao[];
+  const em = (slug: string, cena: string, v: number) => regua(slug, cena).find((f) => f.valor === v)!;
+  const valor = (f: Foto, nome: string) => f.variaveis.find((v) => v.nome === nome)?.valor.replaceAll('"', "");
+  const campo = (f: Foto, classe: string, nome: string) =>
+    f.objetos
+      .find((o) => o.classe === classe)
+      ?.campos.find((c) => c.nome === nome)
+      ?.valor.replaceAll('"', "");
+  const texto = (slug: string) =>
+    fs
+      .readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/introducao-a-analise-de-sistemas/${slug}/resumo.md`, "utf8")
+      .replace(/\r\n/g, "\n");
+  const exercicios = (slug: string) =>
+    fs.readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/introducao-a-analise-de-sistemas/${slug}/exercicios.md`, "utf8");
+  const linhas = (slug: string, modelo: RegExp) =>
+    [...texto(slug).matchAll(modelo)].map((m) => m.slice(1).map((c) => c.replace(/[*.]/g, "").trim()));
+  const lerNumero = (t: string) => Number(t.replace(/[.%]/g, "").replace(",", "."));
+
+  it("relatório: o aviso sai no ponto, a conferência é a da tabela e o prazo velho deixa faltar", () => {
+    expect(texto(relatorio)).toContain("120 + 40 = **160**");
+    const ponto = fotos(relatorio, "ponto");
+    expect(ponto.map((f) => valor(f, "estoque"))).toEqual(["280", "220", "160", "100", "40", "280"]);
+    // O aviso aparece na primeira vez em que o estoque está no ponto ou abaixo dele.
+    expect(ponto.findIndex((f) => valor(f, "aviso") === "compre pão")).toBe(ponto.findIndex((f) => Number(valor(f, "estoque")) <= 160));
+    const tabela = linhas(relatorio, /^\| \d \| (\d+) \| (\w+) \| (-?\d+) \| ([^|]+) \|$/gm);
+    expect(tabela).toHaveLength(4);
+    fotos(relatorio, "critica")
+      .slice(0, 4)
+      .forEach((f, i) => {
+        expect(["dia", "item", "quantidade"].map((c) => campo(f, "Linha digitada", c))).toEqual(tabela[i]!.slice(0, 3));
+        expect(valor(f, "resposta")).toBe(tabela[i]![3] === "nada" ? "guardada" : tabela[i]![3]);
+      });
+    expect(valor(fotos(relatorio, "critica").at(-1)!, "resposta")).toBe("são 600 mesmo?");
+    expect(valor(fotos(relatorio, "critica").at(-1)!, "guardadas")).toBe("1");
+    const prazo = fotos(relatorio, "prazo");
+    // Seis dias de 25, com 130 no começo.
+    expect(
+      valor(
+        prazo.find((f) => f.falha)!,
+        "faltaram",
+      ),
+    ).toBe(String(6 * 25 - 130));
+    expect(exercicios(relatorio)).toContain(`= **${valor(prazo[0]!, "ponto")}**`);
+    expect(exercicios(relatorio)).toContain(`25 × 6 + 30 = **${valor(prazo.at(-1)!, "ponto")}**`);
+  });
+
+  it("comprar: os custos, os empates e as notas são os do texto", () => {
+    const tabela = linhas(comprar, /^\| (?:assinar|adaptar|fazer) \| ([\d.*]{6,}) \| ([\d.*]{6,}) \|$/gm);
+    expect(tabela).toHaveLength(3);
+    const barras = (f: Posicao) => f.barras.map((b) => lerNumero(b.valor.replace("R$ ", "")));
+    expect(barras(em(comprar, "pessoas", 10))).toEqual(tabela.map((l) => Number(l[0])));
+    expect(barras(em(comprar, "pessoas", 60))).toEqual(tabela.map((l) => Number(l[1])));
+    expect(barras(em(comprar, "dez", 36))).toEqual(tabela.map((l) => Number(l[0])));
+    expect(barras(em(comprar, "sessenta", 36))).toEqual(tabela.map((l) => Number(l[1])));
+    const [adaptar, fazer] = /adaptar empata no \*\*mês (\d+)\*\*, e fazer, no \*\*mês (\d+)\*\*/
+      .exec(texto(comprar))!
+      .slice(1)
+      .map(Number);
+    const meses = regua(comprar, "sessenta");
+    expect(meses.find((f) => barras(f)[0]! >= barras(f)[1]!)!.valor).toBe(adaptar);
+    expect(meses.find((f) => barras(f)[0]! >= barras(f)[2]!)!.valor).toBe(fazer);
+    expect(meses.find((f) => f.texto.startsWith("Adaptar já"))!.valor).toBe(adaptar);
+    expect(meses.find((f) => f.texto.startsWith("Assinar virou"))!.valor).toBe(fazer);
+    for (const f of regua(comprar, "dez")) expect(Math.min(...barras(f))).toBe(barras(f)[0]);
+    const vira = regua(comprar, "pessoas").find((f) => f.texto.includes("adaptar sai"))!;
+    expect(exercicios(comprar)).toContain(`com **${vira.valor}** pessoas`);
+    const total = linhas(comprar, /^\| \*\*Total\*\* \| 10 \| (\S+) \| (\S+) \| (\S+) \|$/gm)[0]!;
+    expect(em(comprar, "peso", 2).barras.map((b) => b.valor)).toEqual(total);
+    for (const f of regua(comprar, "peso")) {
+      const notas = f.barras.map((b) => Number(b.valor));
+      const venceram = ["assinar", "adaptar", "fazer"].filter((_, i) => notas[i] === Math.max(...notas));
+      expect(f.texto).toMatch(new RegExp(`^(Ganha|Empate entre) ${venceram.join(" e ")}\\.`));
+    }
+  });
+
+  it("impressora: a ordem, as somas do mês e o teste comparado são os do texto", () => {
+    const chamados = linhas(impressora, /^\| ([^|]+) \| 8h\d\d \| (\d) \| (\d) \| (\d) \|$/gm);
+    expect(chamados).toHaveLength(5);
+    fotos(impressora, "fila")
+      .slice(0, 5)
+      .forEach((f, i) => {
+        const [, impacto, urgencia, prioridade] = chamados[i]!;
+        expect(valor(f, "conta")).toBe(`${impacto} + ${urgencia} − 1 = ${prioridade}`);
+      });
+    expect(texto(impressora)).toContain(`A ordem: ${valor(fotos(impressora, "fila").at(-1)!, "fila")!.replace(/, (\w+)$/, ", $1")}.`);
+    const causas = linhas(impressora, /^\| ([a-zã]+) \| (\d+) \| (\d+) \| (\d+) \|$/gm);
+    const mes = fotos(impressora, "causas").at(-1)!;
+    expect(causas).toHaveLength(5);
+    for (const [causa, vezes, cada, total] of causas) {
+      expect(Number(vezes) * Number(cada)).toBe(Number(total));
+      expect(campo(mes, "Minutos no mês", causa!)).toBe(total);
+    }
+    expect(texto(impressora)).toContain("720 dos 1.140 minutos");
+    expect(["chamados", "minutos", "lentidão e rede"].map((n) => valor(mes, n))).toEqual(["40", "1140", "720 de 1140"]);
+    const rolo = fotos(impressora, "rolo");
+    expect(valor(rolo.at(-1)!, "conclusão")).toBe("não dá para dizer");
+    expect(exercicios(impressora)).toContain(`de 9 para ${campo(rolo.at(-1)!, "Chamados por mês", "sem o rolo")}`);
+  });
+
+  it("nove: os minutos, a corrente, a reserva e o conserto são os do texto", () => {
+    const tabela = linhas(nove, /^\| (99[\d,]*)% \| ([\d,]+) minutos/gm);
+    expect(tabela).toHaveLength(3);
+    for (const [no, minutos] of tabela) expect(em(nove, "noves", lerNumero(no!)).ys[0]).toBeCloseTo(lerNumero(minutos!), 6);
+    expect(em(nove, "noves", 99.5).ys[0]).toBeCloseTo(216, 6);
+    // Conta de fora: soma, estado por estado, a chance de haver alguma peça parada.
+    const parada = (n: number, p: number, para: (vivas: number) => boolean) =>
+      [...Array(2 ** n).keys()].reduce((s, m) => {
+        const vivas = [...m.toString(2)].filter((b) => b === "1").length;
+        return para(vivas) ? s + p ** vivas * (1 - p) ** (n - vivas) : s;
+      }, 0) * 43200;
+    for (const f of regua(nove, "corrente"))
+      expect(f.ys[0]).toBeCloseTo(
+        parada(f.valor, 0.999, (v) => v < f.valor),
+        6,
+      );
+    for (const f of regua(nove, "reserva"))
+      expect(f.ys[0]).toBeCloseTo(
+        parada(f.valor, 0.99, (v) => v === 0),
+        6,
+      );
+    expect(em(nove, "corrente", 4).conta[0]).toContain("99,60%");
+    expect(texto(nove)).toContain("1 − 0,01 × 0,01 = **99,99%**");
+    expect(em(nove, "reserva", 2).conta[0]).toContain("no ar 99,99%");
+    expect(texto(nove)).toContain("720 ÷ 724 = 99,45%");
+    expect(["99,45%", "99,72%", "99,86%"]).toEqual([4, 2, 1].map((h) => em(nove, "conserto", h).conta[0]!.split(" = ")[1]));
+    for (const p of ["99,72%", "**99,86%**"]) expect(texto(nove)).toContain(p);
+  });
+
+  it("mexeu: as chances são as do texto", () => {
+    const tabela = linhas(mexeu, /^\| (\d+) \| ([\d*]+%\**) \| (\d+) \|$/gm);
+    expect(tabela).toHaveLength(2);
+    for (const [n, chance] of tabela) expect(em(mexeu, "juntas", Number(n)).barras[0]!.valor).toBe(chance);
+    expect(exercicios(mexeu)).toContain(`**${em(mexeu, "juntas", 5).barras[0]!.valor}**`);
+    expect(texto(mexeu)).toContain(`= **${em(mexeu, "canario", 1).barras[0]!.valor}**`);
+    expect(em(mexeu, "canario", 100).barras[1]!.valor).toBe("200");
+    expect(texto(mexeu)).toContain("200 pessoas com erro no primeiro dia");
+    expect(em(mexeu, "raro", 1).ys[0]).toBeCloseTo(1, 1);
+    const quantas = regua(mexeu, "quantas");
+    expect(quantas.find((f) => f.ys[0]! >= 95)!.valor).toBe(300);
+    expect(em(mexeu, "quantas", 250).ys[0]).toBeLessThan(95);
+    expect(exercicios(mexeu)).toContain(`**${em(mexeu, "quantas", 100).barras[0]!.valor}**`);
+  });
+
+  it("fila: os tempos, os lotes e a cópia são os do texto", () => {
+    const tabela = linhas(fila, /^\| ([\d,]+) \| (\d+)% \| ([\d*]+) \|$/gm);
+    expect(tabela).toHaveLength(4);
+    for (const [chegam, ocupado, minutos] of tabela) {
+      const f = em(fila, "fila", lerNumero(chegam!));
+      expect(f.ys[0]).toBeCloseTo(Number(minutos), 6);
+      expect(f.conta[0]).toContain(`ocupado ${ocupado}%`);
+    }
+    expect([8, 9.5].map((n) => Math.round(em(fila, "fila", n).ys[1]!))).toEqual([24, 114]);
+    expect(texto(fila)).toContain("foi de 24 para 114 minutos");
+    expect([20, 21].map((n) => em(fila, "rapido", n).ys[0])).toEqual([60, 30]);
+    const lotes = linhas(fila, /^\| (?:uma por vez|de 100 em 100|tudo junto) \| [^|]+ \| ([\d.*]+) segundos \|$/gm);
+    expect([1, 100, 1000].map((n) => em(fila, "lote", n).ys[0])).toEqual(lotes.map((l) => Number(l[0])));
+    expect(
+      regua(fila, "copia")
+        .filter((f) => f.texto.startsWith("Cumpre"))
+        .map((f) => f.valor),
+    ).toEqual([1]);
+  });
+
+  it("papel: os três buracos, o conserto e o dígito são os do texto", () => {
+    const setas = linhas(papel, /^\| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm).map((l) => l.map((c) => c.replace("arquivo ", "")).join(" → "));
+    for (const cena of ["buracos", "conserto"])
+      for (const linha of motorDe(papel)
+        .rodar(cena)
+        .codigo.filter((l) => l.includes("→")))
+        expect(setas).toContain(linha);
+    const furos = fotos(papel, "buracos");
+    expect(furos).toHaveLength(9);
+    expect(campo(furos.at(-1)!, "Arquivo cadastro", "quem escreve")).toBe("ninguém");
+    expect(campo(furos.at(-1)!, "2 Comprar", "recebe")).toBe("saldo");
+    const fim = fotos(papel, "conserto").at(-1)!;
+    expect(JSON.stringify(fim.objetos)).not.toContain("ninguém");
+    expect(campo(fim, "Arquivo estoque", "quem escreve")).toBe("1 Vender, 3 Receber");
+    expect(valor(fim, "quem está fora")).toContain("gerente");
+    const conta = fotos(papel, "digito");
+    expect(texto(papel)).toContain(`= **${valor(conta[3]!, "soma")}**`);
+    expect(texto(papel)).toContain(`O código é \`4182-${valor(conta[5]!, "dígito")}\``);
+    expect(texto(papel)).toContain(`a soma dá ${valor(conta.at(-1)!, "soma")}, o dígito seria 7`);
+    expect(conta.at(-1)!.texto).toContain("o dígito seria 7");
+    const simples = fotos(papel, "simples");
+    expect(
+      valor(
+        simples.find((f) => f.falha)!,
+        "resposta",
+      ),
+    ).toBe("aceito");
+    expect(valor(simples.at(-1)!, "com pesos")).toBe("52 e 59");
+  });
+
+  it("toda cena de erro mostra uma falha só, e as réguas cabem no celular", () => {
+    let passos = 0;
+    for (const slug of [relatorio, impressora, papel])
+      for (const nome of motorDe(slug).cenas) {
+        const { titulo } = motorDe(slug).rodar(nome);
+        passos += fotos(slug, nome).length;
+        expect(fotos(slug, nome).filter((f) => f.falha).length, `${slug}: ${nome}`).toBe(titulo.startsWith("Erro: ") ? 1 : 0);
+        for (const f of fotos(slug, nome)) expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+      }
+    let posicoes = 0;
+    for (const slug of [comprar, nove, mexeu, fila])
+      for (const nome of motorDe(slug).cenas) {
+        const cena = regua(slug, nome);
+        // Um gráfico sem altura nenhuma não se desenha.
+        expect(new Set(cena.flatMap((f) => f.ys)).size, nome).toBeGreaterThan(1);
+        for (const f of cena) {
+          posicoes++;
+          expect(`${f.rotulo}. ${f.texto}`.length, f.texto).toBeLessThanOrEqual(135);
+          expect(JSON.stringify(f), nome).not.toMatch(/NaN|Infinity|undefined/);
+          // Um valor mais comprido passa da borda no celular estreito.
+          for (const b of f.barras) expect(b.valor.length, b.valor).toBeLessThanOrEqual(9);
+          for (const b of f.barras) expect(b.largura >= 0 && b.largura <= 1, `${nome}: ${b.valor}`).toBe(true);
+        }
+      }
+    expect({ passos, posicoes }).toEqual({ passos: 59, posicoes: 244 });
+  });
+});
+
+describe("Engenharia de Software", () => {
+  interface Foto {
+    texto: string;
+    variaveis: { nome: string; valor: string }[];
+    objetos: { classe: string; campos: { nome: string; valor: string }[] }[];
+    falha: string | null;
+    tela: string[];
+  }
+  interface Posicao {
+    valor: number;
+    rotulo: string;
+    texto: string;
+    conta: string[];
+    barras: { valor: string; largura: number }[];
+    ys: number[];
+  }
+  const [treze, tamanho, rastro, testes, leitores, padroes, legado, forma] = [
+    "treze-dias-e-meio",
+    "de-que-tamanho-e-um-programa",
+    "se-eu-mudar-isto-o-que-quebra",
+    "todos-os-testes-passaram-e-dai",
+    "dois-leitores-valem-uma-conta",
+    "solucoes-com-nome-proprio",
+    "mexer-no-que-ninguem-quer-tocar",
+    "a-forma-do-predio-inteiro",
+  ] as const;
+  const fotos = (slug: string, cena: string) => motorDe(slug).rodar(cena).fotos as unknown as Foto[];
+  const regua = (slug: string, cena: string) => motorDe(slug).rodar(cena).fotos as unknown as Posicao[];
+  const em = (slug: string, cena: string, v: number) => regua(slug, cena).find((f) => f.valor === v)!;
+  const valor = (f: Foto, nome: string) => f.variaveis.find((v) => v.nome === nome)?.valor.replaceAll('"', "");
+  const campo = (f: Foto, classe: string, nome: string) =>
+    f.objetos
+      .find((o) => o.classe === classe)
+      ?.campos.find((c) => c.nome === nome)
+      ?.valor.replaceAll('"', "");
+  const ler = (slug: string, pagina: string) =>
+    fs.readFileSync(`${CONTENT}/learn-tech/disciplinas-paginas/engenharia-de-software/${slug}/${pagina}.md`, "utf8").replace(/\r\n/g, "\n");
+  const texto = (slug: string) => ler(slug, "resumo");
+  const exercicios = (slug: string) => ler(slug, "exercicios");
+  const linhas = (slug: string, modelo: RegExp) =>
+    [...texto(slug).matchAll(modelo)].map((m) => m.slice(1).map((c) => c.replace(/[*.`]/g, "").trim()));
+  const lerNumero = (t: string) => Number(t.replace(/[.%]/g, "").replace(",", "."));
+
+  it("prazo: as chances são as do texto, e um sorteio independente chega às mesmas", () => {
+    const tabela = linhas(treze, /^\| ([\d,]+) dias \| (\d+%) \|$/gm);
+    expect(tabela).toHaveLength(4);
+    for (const [d, p] of tabela) expect(em(treze, "prometer", lerNumero(d!)).barras[0]!.valor).toBe(p);
+    // Outro caminho: sorteia cada tarefa e soma pelas dependências.
+    let s = 7;
+    const acaso = () => (s = (s * 48271) % 2147483647) / 2147483647;
+    const tri = (a: number, m: number, b: number) => {
+      const u = acaso();
+      return u < (m - a) / (b - a) ? a + Math.sqrt(u * (b - a) * (m - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - m));
+    };
+    const fins = Array.from({ length: 40000 }, () => tri(2, 3, 7) + Math.max(tri(3, 5, 12), tri(2, 4, 9)) + tri(2, 4, 9) + tri(1, 1.5, 3));
+    for (const f of regua(treze, "prometer"))
+      expect(Math.abs((100 * fins.filter((x) => x <= f.valor).length) / fins.length - f.ys[0]!), f.rotulo).toBeLessThan(1.2);
+    const cem = regua(treze, "prometer").filter((f) => f.barras[0]!.valor === "100%");
+    expect(cem.map((f) => f.valor)).toEqual([31]);
+    const juntas = linhas(treze, /^\| (\d+) \| ([\d,]+%) \|$/gm);
+    expect(juntas).toHaveLength(3);
+    for (const [n, p] of juntas) expect(em(treze, "juntas", Number(n)).barras[0]!.valor).toBe(p);
+    const azar = regua(treze, "azar");
+    expect(em(treze, "azar", 12).ys[0]).toBeCloseTo(20, 0);
+    azar.slice(1).forEach((f, i) => expect(f.ys[0]).toBeGreaterThanOrEqual(azar[i]!.ys[0]!));
+    expect(new Set(azar.map((f) => f.ys[1]))).toEqual(new Set([13.5]));
+  });
+
+  it("tamanho: os pontos, as horas e a fórmula são os do texto", () => {
+    const pontos = linhas(tamanho, /^\| [^|]+ \| [a-zí ]+ \| (?:baixa|média|alta) \| (\d+) \|$/gm).reduce((s, l) => s + Number(l[0]), 0);
+    expect(texto(tamanho)).toContain(`Total: **${pontos}** pontos`);
+    for (const f of regua(tamanho, "horas")) expect(f.ys).toEqual([pontos * f.valor, (pontos + 7) * f.valor]);
+    for (const n of [8, 12]) expect(texto(tamanho)).toContain(`${pontos} × ${n} = **${em(tamanho, "horas", n).ys[0]}**`);
+    for (const f of regua(tamanho, "crescer")) expect(f.ys).toEqual([8, 12].map((h) => h * (pontos + 5 * f.valor)));
+    const tipos = linhas(tamanho, /^\| (?:simples|médio|preso) \([^)]+\) \| [^|]+ \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \|$/gm);
+    expect(tipos).toHaveLength(3);
+    expect(em(tamanho, "formula", 10).barras.map((b) => b.valor)).toEqual(tipos.map((t) => t[0]));
+    expect(em(tamanho, "prazo", 10).barras.map((b) => b.valor)).toEqual(tipos[1]!.slice(1));
+    expect(em(tamanho, "formula", 20).ys[1]! / em(tamanho, "formula", 10).ys[1]!).toBeCloseTo(2.3, 1);
+  });
+
+  it("rastro: os furos, a mudança e a auditoria saem das tabelas do texto", () => {
+    const nomes = (c: string) => (c === "nenhum" ? [] : c.split(", "));
+    const pedidos = linhas(rastro, /^\| (R\d) [^|]+ \| ([^|]+) \| ([^|]+) \|$/gm).map(([r, ,]) => r!);
+    const crus = [...texto(rastro).matchAll(/^\| (R\d) [^|]+ \| ([^|]+) \| ([^|]+) \|$/gm)].map((m) => ({
+      pedido: m[1]!,
+      codigo: nomes(m[2]!.replaceAll("`", "").trim()),
+      teste: nomes(m[3]!.replaceAll("`", "").trim()),
+    }));
+    expect(pedidos).toEqual(["R1", "R2", "R3", "R4", "R5"]);
+    // O código mostrado na demonstração é a mesma tabela.
+    const mostrado = motorDe(rastro).rodar("furos").codigo.slice(0, 5);
+    expect(mostrado).toEqual(
+      crus.map((c) => `${c.pedido} → ${c.codigo.join(", ") || "nenhum código"} → ${c.teste.join(", ") || "nenhum teste"}`),
+    );
+    const furos = fotos(rastro, "furos").at(-1)!;
+    expect(campo(furos, "Furos", "sem código")).toBe(
+      crus
+        .filter((c) => !c.codigo.length)
+        .map((c) => c.pedido)
+        .join(", "),
+    );
+    expect(campo(furos, "Furos", "sem teste")).toBe(
+      crus
+        .filter((c) => !c.teste.length)
+        .map((c) => c.pedido)
+        .join(", "),
+    );
+    expect(campo(furos, "Furos", "sem motivo")).toBe("exportar.js");
+    const frente = fotos(rastro, "frente").at(-1)!;
+    expect(valor(frente, "rever")).toBe([...crus[0]!.codigo, ...crus[0]!.teste].join(", "));
+    expect(valor(frente, "quem usa aviso.js")).toBe(
+      crus
+        .filter((c) => c.codigo.includes("aviso.js"))
+        .map((c) => c.pedido)
+        .join(", "),
+    );
+    const servidor = linhas(rastro, /^\| (`[^`]+`) \| (`\w{4}`|nada) \| (`\w{4}`|nada) \| .+ \|$/gm);
+    const crusServidor = [...texto(rastro).matchAll(/^\| `([^`]+)` \| `?(\w{4})`? \| `?(\w{4})`? \| .+ \|$/gm)].map((m) => m.slice(1));
+    expect(servidor).toHaveLength(4);
+    const fim = fotos(rastro, "auditoria").at(-1)!;
+    for (const [arquivo, antes, agora] of crusServidor) {
+      expect(campo(fim, "Combinado", arquivo!) ?? "nada").toBe(antes);
+      expect(campo(fim, "No ar", arquivo!) ?? "nada").toBe(agora);
+    }
+    expect(["mudou", "falta", "sobra"].map((n) => campo(fim, "Resultado", n))).toEqual(["multa.js", "aviso.js", "teste-rapido.js"]);
+  });
+
+  it("testes: os mutantes são os do texto, executados de verdade, e os nove casos cobrem todos os pares", () => {
+    const fonte = /```js\n([\s\S]+?)\n```/.exec(texto(testes))![1]!;
+    expect(motorDe(testes).rodar("mutantes").codigo.join("\n")).toBe(fonte);
+    const montar = (js: string) => new Function(`return ${js}`)() as (d: number, s: boolean) => number;
+    const trocas = [...texto(testes).matchAll(/^\| `([^`]+)` → `([^`]+)` \| (.+) \|$/gm)].map((m) => ({
+      nome: `${m[1]} vira ${m[2]}`,
+      f: montar(fonte.replace(m[1]!, m[2]!)),
+      notado: m[3] === "sim",
+    }));
+    expect(trocas).toHaveLength(5);
+    const certo = montar(fonte);
+    const estado = (casos: [number, boolean][]) =>
+      trocas.map((t) => (casos.some(([d, s]) => t.f(d, s) !== certo(d, s)) ? "notado" : "vivo"));
+    const tres: [number, boolean][] = [
+      [0, false],
+      [5, false],
+      [20, true],
+    ];
+    const fim = (cena: string) => trocas.map((t) => campo(fotos(testes, cena).at(-1)!, "Trocas no código", t.nome));
+    expect(fim("mutantes")).toEqual(estado(tres));
+    expect(fim("mutantes")).toEqual(trocas.map((t) => (t.notado ? "notado" : "vivo")));
+    expect(fim("beiradas")).toEqual(estado([...tres, [2, false], [3, false], [11, false], [10, false]]));
+    expect(fim("vazio")).toEqual(estado([[20, true]]));
+    for (const f of [...fotos(testes, "mutantes"), ...fotos(testes, "beiradas")]) {
+      const c = /^(\d+) dias, (\w+) → (\d+)$/.exec(valor(f, "caso") ?? "");
+      if (c) expect(certo(Number(c[1]), c[2] === "associado")).toBe(Number(c[3]));
+    }
+    const casos = fotos(testes, "pares")
+      .slice(1)
+      .map((f) => f.objetos[0]!.campos.map((c) => c.valor));
+    expect(casos).toHaveLength(9);
+    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) expect(new Set(casos.map((c) => `${c[a]}|${c[b]}`)).size).toBe(9);
+    expect(texto(testes)).toContain("| 4 opções de 3 valores | 81 | **9** |");
+  });
+
+  it("leitores: as estimativas são as do texto e a média dos difíceis confere, caso a caso", () => {
+    const v = (r: RegExp) => Number(r.exec(texto(leitores))![1]);
+    expect(em(leitores, "comuns", 6).barras.map((b) => Number(b.valor))).toEqual([
+      v(/= \*\*(20)\*\*/),
+      v(/= \*\*(16)\*\*/),
+      v(/\*\*faltam\*\* \| \*\*(\d+)\*\*/),
+    ]);
+    expect(em(leitores, "comuns", 2).ys[0]).toBe(v(/a estimativa subiria para (\d+)/));
+    expect(exercicios(leitores)).toContain(`= **${em(leitores, "chapman", 0).barras[0]!.valor}**`);
+    for (const f of regua(leitores, "dificeis")) {
+      const p = [...Array(10).fill(0.9), ...Array(10).fill(f.valor / 100)] as number[];
+      const cada = p.reduce((s, x) => s + x, 0);
+      expect(f.ys[0]).toBeCloseTo((cada * cada) / p.reduce((s, x) => s + x * x, 0), 9);
+      expect(f.ys[0]).toBeLessThanOrEqual(20 + 1e-9);
+    }
+    const escapam = regua(leitores, "leitores").map((f) => f.ys[0]!);
+    expect(escapam[0]).toBeCloseTo(8, 9);
+    escapam.slice(1).forEach((x, i) => expect(x).toBeCloseTo(escapam[i]! - escapam[i]! * 0.6, 9));
+  });
+
+  it("padrões: as regras são as do texto, o painel quebrado não cala o histórico e o esquecido repete", () => {
+    const js = [...texto(padroes).matchAll(/```js\n([\s\S]+?)\n```/g)].map((m) => m[1]!);
+    expect(motorDe(padroes).rodar("estrategia").codigo.slice(0, 5).join("\n")).toBe(js[0]!.replace("export ", ""));
+    const regras = new Function(`${js[0]!.replace("export ", "")} return regras;`)() as Record<string, (d: number) => number>;
+    for (const f of fotos(padroes, "estrategia").slice(1, 4)) expect(Number(valor(f, "multa"))).toBe(regras[valor(f, "tipo")!]!(5));
+    expect(valor(fotos(padroes, "estrategia")[4]!, "multa")).toBe("sem valor");
+    const fim = fotos(padroes, "observador").at(-1)!;
+    expect([campo(fim, "Ouvintes", "painel"), campo(fim, "Ouvintes", "histórico"), valor(fim, "erros")]).toEqual([
+      "quebrou",
+      "anotou",
+      "1",
+    ]);
+    expect(fotos(padroes, "esquecido").find((f) => f.falha)!.tela).toHaveLength(2);
+  });
+
+  it("legado: as diferenças são as 21 do texto, dia a dia", () => {
+    const tabela = linhas(legado, /^\| (\d+) \| (\d+) \| (\d+) \|$/gm).map((l) => l.map(Number));
+    expect(tabela).toHaveLength(2);
+    for (const [d, a, n] of tabela) expect(em(legado, "tipo3", d!).ys).toEqual([a, n]);
+    const diferentes = (cena: string) =>
+      regua(legado, cena)
+        .filter((f) => f.ys[0] !== f.ys[1])
+        .map((f) => f.valor);
+    expect(diferentes("tipo3")).toEqual([3, ...Array.from({ length: 20 }, (_, i) => 11 + i)]);
+    expect([...diferentes("comum"), ...diferentes("socio")]).toEqual([]);
+    expect(texto(legado)).toContain(`Diferentes: **${em(legado, "casos", 30).ys[0]}**`);
+    expect(texto(legado)).toContain("São 93 casos");
+    expect(em(legado, "casos", 30).barras[1]!.valor).toBe("93");
+    for (const f of regua(legado, "casos")) expect(f.ys[0]).toBe(diferentes("tipo3").filter((d) => d <= f.valor).length);
+    expect(em(legado, "socio", 15).ys).toEqual([10, 10]);
+  });
+
+  it("forma: a soma, a leitura curta e as duas formas são as do texto", () => {
+    const blocos = [...texto(forma).matchAll(/```text\n([\s\S]+?)\n```/g)].map((m) => m[1]!.split("\n"));
+    const tubos = fotos(forma, "tubos");
+    expect(tubos.slice(0, 5).map((f) => valor(f, "chegou"))).toEqual(blocos[0]);
+    expect(tubos.at(-1)!.objetos[0]!.campos.map((c) => `${c.nome} ${c.valor}`)).toEqual(blocos[1]);
+    expect(texto(forma)).toContain(`duas primeiras válidas lê ${valor(fotos(forma, "puxar").at(-1)!, "linhas lidas")} linhas`);
+    expect(Number(valor(fotos(forma, "semValidar").at(-1)!, "total de dias"))).toBe(
+      blocos[1]!.reduce((s, l) => s + Number(l.split(" ")[1]), 0),
+    );
+    const formas = linhas(forma, /^\| (?:\*\*)?(em fila|com aviso)(?:\*\*)? \| (\d+ ms) \| ([\d,]+%) \|$/gm);
+    expect(formas).toHaveLength(2);
+    const fim = fotos(forma, "aviso").at(-1)!;
+    expect(["Em fila", "Com aviso"].map((c) => [campo(fim, c, "a pessoa espera"), campo(fim, c, "dá certo na hora")])).toEqual(
+      formas.map((f) => f.slice(1)),
+    );
+  });
+
+  it("toda cena de erro mostra uma falha só, e as réguas cabem no celular", () => {
+    let passos = 0;
+    for (const slug of [rastro, testes, padroes, forma])
+      for (const nome of motorDe(slug).cenas) {
+        const { titulo } = motorDe(slug).rodar(nome);
+        passos += fotos(slug, nome).length;
+        expect(fotos(slug, nome).filter((f) => f.falha).length, `${slug}: ${nome}`).toBe(titulo.startsWith("Erro: ") ? 1 : 0);
+        for (const f of fotos(slug, nome)) expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+      }
+    let posicoes = 0;
+    for (const slug of [treze, tamanho, leitores, legado])
+      for (const nome of motorDe(slug).cenas) {
+        const cena = regua(slug, nome);
+        // Um gráfico sem altura nenhuma não se desenha.
+        expect(new Set(cena.flatMap((f) => f.ys)).size, nome).toBeGreaterThan(1);
+        for (const f of cena) {
+          posicoes++;
+          expect(`${f.rotulo}. ${f.texto}`.length, f.texto).toBeLessThanOrEqual(135);
+          expect(JSON.stringify(f), nome).not.toMatch(/NaN|Infinity|undefined/);
+          // Um valor mais comprido passa da borda no celular estreito.
+          for (const b of f.barras) expect(b.valor.length, b.valor).toBeLessThanOrEqual(9);
+          for (const b of f.barras) expect(b.largura >= 0 && b.largura <= 1, `${nome}: ${b.valor}`).toBe(true);
+        }
+      }
+    expect({ passos, posicoes }).toEqual({ passos: 88, posicoes: 284 });
+  });
+});
+
 describe("Aplicativos e Utilitários", () => {
   const [jogo, pecas] = ["quando-isto-faca-aquilo", "inspirado-em-e-nao-copiado-de"] as const;
   const cena = (slug: string, nome: string) =>
@@ -2234,38 +3042,83 @@ describe("Banco de Dados (IF)", () => {
         }
   });
 
-  it("chave: entram 5, 7 e 8 voos, e a chave não vê duas reservas que se cruzam", () => {
-    expect(grade(chave, "voos")).toEqual(["11001011", "11011111", "11111111"]);
-    expect(cena(chave, "chaves")[0]!.lista!.itens.map((x) => x.n)).toEqual([5, 7, 8, 8]);
+  // O banco da rádio, lido do fim do capítulo 2: as demonstrações repetem os dados dele.
+  const radio = () => {
+    const md = fs.readFileSync(
+      path.resolve(__dirname, "../content/learn-tech/disciplinas-paginas/banco-de-dados-if", junta, "resumo.md"),
+      "utf8",
+    );
+    const banco = new DatabaseSync(":memory:");
+    banco.exec([...md.matchAll(/```sql\r?\n([\s\S]*?)\r?\n```/g)].map((m) => m[1]!).find((s) => s.includes("CREATE TABLE exibicao ("))!);
+    return (sql: string) =>
+      banco
+        .prepare(sql)
+        .all()
+        .map((l) => Object.values(l));
+  };
+  const um = (sql: string) => Number(radio()(sql)[0]![0]);
+
+  it("chave: entram 4, 8 e 9 exibições, e a chave não vê duas reservas que se cruzam", () => {
+    expect(grade(chave, "exibicoes")).toEqual(["101010100", "101111111", "111111111"]);
+    const itens = cena(chave, "chaves")[0]!.lista!.itens.map((x) => x.n);
+    expect(itens).toEqual([4, 8, 9, 9]);
+    expect(
+      ["programa", "programa, dia", "programa, dia, hora"].map((c) => um(`SELECT COUNT(*) FROM (SELECT DISTINCT ${c} FROM exibicao)`)),
+    ).toEqual(itens.slice(0, 3));
+    expect(cena(chave, "exibicoes").map((f) => f.rotulo)).toEqual(
+      radio()(
+        "SELECT p.nome || ', dia ' || CAST(substr(e.dia, 9) AS INTEGER) || ', ' || e.hora FROM exibicao e JOIN programa p ON p.id = e.programa ORDER BY e.dia, e.hora",
+      ).map((l) => l[0]),
+    );
     expect(grade(chave, "quadra")).toEqual(["0001000", "0011100"]);
     for (const f of cena(chave, "mudar")) expect(f.ys).toEqual([f.valor + 1, 1]);
   });
 
-  it("junção: 80, 28, 14 e 10 linhas, e os pares de 20 passageiros são 190", () => {
-    expect(cena(junta, "condicao")[0]!.lista!.itens.map((x) => x.n)).toEqual([80, 28, 14, 10]);
-    expect(cena(junta, "reservas").map((f) => f.ys[0])).toEqual([0, 4, 8, 12, 13, 17, 21, 22, 23, 27, 28]);
-    expect(cena(junta, "lugares").map((f) => f.ys[0])).toEqual([4, 8, 12, 16]);
+  it("junção: 99, 31, 14 e 11 linhas, e os pares de 20 participantes são 190", () => {
+    const itens = cena(junta, "condicao")[0]!.lista!.itens.map((x) => x.n);
+    expect(itens).toEqual([99, 31, 14, 11]);
+    const on = [
+      "1",
+      "e.programa = a.programa",
+      "e.programa = a.programa AND e.dia = a.dia",
+      "e.programa = a.programa AND e.dia = a.dia AND e.hora = a.hora",
+    ];
+    expect(on.map((c) => um(`SELECT COUNT(*) FROM participacao a JOIN exibicao e ON ${c}`))).toEqual(itens);
+    expect(cena(junta, "participacoes").map((f) => f.ys)).toEqual([0, 4, 8, 12, 14, 16, 20, 21, 25, 27, 29, 31].map((n, i) => [n, i]));
+    expect(cena(junta, "ouvintes").map((f) => f.ys)).toEqual([120, 240, 360, 480].map((n) => [n, 120]));
     expect(cena(junta, "juntos").at(-1)!.ys).toEqual([400, 190]);
   });
 
-  it("vazio: 17,5 ou 14, 7.500 ou 4.300, e o BETWEEN perde dois voos", () => {
-    expect(cena(vazio, "media").at(-1)!.ys).toEqual([17.5, 14]);
-    expect(cena(vazio, "total").at(-1)!.ys).toEqual([7500, 4300]);
-    expect(grade(vazio, "estado")).toEqual(["1100000", "0011100", "0000011"]);
-    expect(grade(vazio, "datas")).toEqual(["11100000", "11111000"]);
+  it("vazio: 22,2 ou 18,2, os 160 que não avisam, e o BETWEEN perde duas exibições", () => {
+    expect(cena(vazio, "media").at(-1)!.conta).toEqual(["pulando: 200 ÷ 9 ≈ 22,2", "como zero: 200 ÷ 11 ≈ 18,2"]);
+    expect(cena(vazio, "media").at(-1)!.ys).toEqual([
+      um("SELECT AVG(minutos) FROM participacao"),
+      um("SELECT SUM(minutos) * 1.0 / COUNT(*) FROM participacao"),
+    ]);
+    expect(cena(vazio, "total").map((f) => f.ys)).toEqual(
+      [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((v) => [um("SELECT SUM(valor) FROM anuncio") + v, 160]),
+    );
+    expect(grade(vazio, "lugar")).toEqual(["111111000", "000000011", "000000100"]);
+    expect(radio()("SELECT transmitido FROM exibicao ORDER BY dia, hora").map((l) => `transmitido: ${l[0] ?? "vazio (NULL)"}`)).toEqual(
+      cena(vazio, "lugar").map((f) => f.conta[0]),
+    );
+    expect(grade(vazio, "datas")).toEqual(["111000000", "111110000"]);
   });
 
   it("casas: o vazio volta do CSV, e os três números pegam três dos quatro defeitos", () => {
     expect(grade(casas, "bancos")).toEqual(["1000", "1011", "1110"]);
     expect(cena(casas, "csv").map((f) => f.conta[1])).toEqual([
-      "no arquivo: Juiz de Fora",
-      'no arquivo: "São Paulo, centro"',
+      "no arquivo: Morro da Antena",
+      'no arquivo: "Praça da Feira, coreto"',
       'no arquivo: "Bar do ""Zé"""',
       "no arquivo: (nada)",
       'no arquivo: ""',
     ]);
     expect(grade(casas, "prova")).toEqual(["01000", "01100", "00010"]);
-    expect(cena(casas, "virgula").map((f) => f.ys[1])).toEqual([2, 5, 6, 7, 9, 10, 10]);
+    const prova = radio()("SELECT COUNT(*), SUM(ouvintes), COUNT(*) - COUNT(ouvintes) FROM exibicao")[0]!.join(" | ");
+    expect(cena(casas, "prova")[0]!.conta).toEqual([`origem:  ${prova}`, `destino: ${prova}`]);
+    expect(cena(casas, "virgula").map((f) => f.ys)).toEqual([2, 5, 7, 9, 11, 11].map((n, i) => [11 * (i + 1), n]));
+    expect(um("SELECT COUNT(*) FROM pessoa, participacao")).toBe(66);
   });
 });
 
@@ -4313,5 +5166,1460 @@ describe("Falar e escrever no trabalho", () => {
     expect(saida(ACENTO, "corretor")).toEqual(
       itens(ACENTO, "corretor", 0).map((p) => String(p.filter((x) => !lista.includes(x.toLowerCase())).length)),
     );
+  });
+});
+
+/* Os números da cooperativa, refeitos por outro caminho a partir do enunciado. */
+describe("Inteligência Artificial para Devs", () => {
+  interface Regua {
+    fotos: {
+      valor: number;
+      rotulo: string;
+      texto: string;
+      conta: string[];
+      barras: { rotulo: string; valor: string; largura: number }[];
+      ys: number[];
+    }[];
+  }
+  interface Passo {
+    fotos: { saida: { nome: string; valor: string }[]; fileiras: { nome: string; itens: { nome: string; detalhe: string }[] }[] }[];
+  }
+  const [REGRA, EXEMPLOS, DECOROU, JUNTAR, TENTAR, UM, VARIOS, JANELA, TEXTO, NOAR] = [
+    "regra-escrita-ou-exemplo-mostrado",
+    "aprender-com-exemplos",
+    "decorou-ou-aprendeu",
+    "juntar-sem-ninguem-dizer-o-nome",
+    "tentar-errar-e-ajustar",
+    "um-neuronio",
+    "varios-neuronios",
+    "olhar-por-uma-janelinha",
+    "texto-e-voz-viram-numeros",
+    "antes-de-por-no-ar",
+  ] as const;
+  const fotos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Regua).fotos;
+  const ys = (slug: string, nome: string, valor: number) => fotos(slug, nome).find((f) => Math.abs(f.valor - valor) < 1e-9)!.ys;
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Passo).fotos;
+  const saida = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]!.valor);
+
+  it("toda posição da régua tem texto que cabe no celular e barra dentro do trilho", () => {
+    for (const slug of [REGRA, EXEMPLOS, DECOROU, TENTAR, UM, VARIOS, JANELA, NOAR])
+      for (const nome of motorDe(slug).cenas)
+        for (const f of fotos(slug, nome)) {
+          expect(`${f.rotulo}. ${f.texto}`.length, `${nome}: ${f.texto}`).toBeLessThanOrEqual(135);
+          expect(JSON.stringify(f), nome).not.toMatch(/NaN|Infinity|undefined/);
+          expect(f.barras.length, nome).toBeGreaterThan(0);
+          for (const b of f.barras) expect(b.largura >= 0 && b.largura <= 1, `${nome}: ${b.valor}`).toBe(true);
+        }
+  });
+
+  it("as réguas de conta simples seguem as fórmulas dos capítulos", () => {
+    const formulas: [string, string, (v: number) => number[]][] = [
+      [REGRA, "garrafa", (v) => [40 + v, 150]],
+      [EXEMPLOS, "reta", (v) => [4.75 * v + 12.5]],
+      [DECOROU, "raro", (v) => [100 - v / 10]],
+      [DECOROU, "teto", (v) => [100 - v]],
+      [VARIOS, "custo", (v) => [Math.log(1 / v)]],
+      [VARIOS, "softmax", (v) => [100 / (1 + Math.exp(1 - v) + Math.exp(-v))]],
+      [JANELA, "luz", (v) => [27, 27 + 3 * v]],
+      [JANELA, "pesos", (v) => [((v * v + 1) * (v - 2) ** 2) / 1000]],
+      [JANELA, "caixa", (v) => [v >= 20 ? 0 : (20 - v) / (20 + v), 0.5]],
+      [NOAR, "total", (v) => [95 - v / 4]],
+      [NOAR, "avisos", (v) => [v * v, v]],
+    ];
+    for (const [slug, nome, conta] of formulas)
+      for (const f of fotos(slug, nome)) {
+        const esperado = conta(f.valor);
+        expect(f.ys, nome).toHaveLength(esperado.length);
+        esperado.forEach((n, i) => expect(f.ys[i], `${nome} em ${f.valor}`).toBeCloseTo(n, 6));
+      }
+  });
+
+  it("o corte acerta os oito de 88 a 119, e em mais nenhum lugar", () => {
+    for (const f of fotos(REGRA, "corte")) expect(f.ys[0] === 0, f.rotulo).toBe(f.valor >= 88 && f.valor < 120);
+    expect(ys(REGRA, "corte", 150)).toEqual([1]);
+  });
+
+  it("os vizinhos dão as telas do capítulo", () => {
+    expect(ys(EXEMPLOS, "escala", 100)).toEqual([3]);
+    expect(
+      fotos(EXEMPLOS, "quantos")
+        .at(-1)!
+        .barras.map((b) => b.valor),
+    ).toEqual(["3 de 9", "3 de 9", "3 de 9"]);
+    expect([1, 5, 15, 45, 199].map((k) => ys(DECOROU, "vizinhos", k))).toEqual([
+      [100, 72.5],
+      [81, 78.5],
+      [80.5, 81.5],
+      [78.5, 80],
+      [63, 62.5],
+    ]);
+    const validacao = fotos(DECOROU, "vizinhos");
+    expect(validacao.reduce((a, b) => (b.ys[1]! > a.ys[1]! ? b : a)).valor).toBe(35);
+  });
+
+  it("precisão e revocação saem dos quatro casos da frase", () => {
+    for (const f of fotos(DECOROU, "aviso")) {
+      const [achou = 0, falso = 0, passou = 0] = (f.texto.match(/\d+/g) ?? []).map(Number);
+      expect(f.ys[0], f.rotulo).toBeCloseTo((100 * achou) / (achou + falso), 9);
+      expect(f.ys[1], f.rotulo).toBeCloseTo((100 * achou) / (achou + passou), 9);
+      expect(achou + passou, f.rotulo).toBe(75);
+    }
+  });
+
+  it("o agrupamento e o cotovelo dão os números do capítulo", () => {
+    expect(saida(JUNTAR, "espalhado").at(-1)).toBe("10,7");
+    expect(saida(JUNTAR, "amontoado").at(-1)).toBe("232,5");
+    expect(
+      passos(JUNTAR, "cotovelo")
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe),
+    ).toEqual(["374,9", "134,8", "10,7", "7,7", "4,7"]);
+    const queda = (nome: string) =>
+      saida(JUNTAR, nome)
+        .slice(1)
+        .map((s) => Number(s.replace(",", ".")));
+    for (const nome of ["espalhado", "amontoado"]) expect(queda(nome)).toEqual([...queda(nome)].sort((a, b) => b - a));
+  });
+
+  it("a curiosidade e o corredor repetem o capítulo", () => {
+    expect(
+      [0, 0.1, 0.5, 1].map(
+        (v) =>
+          fotos(TENTAR, "curiosidade")
+            .find((f) => f.valor === v)!
+            .conta[1]!.match(/em (\d+)/)![1],
+      ),
+    ).toEqual(["756", "939", "994", "328"]);
+    expect([0, 0.1, 0.5, 1].map((v) => ys(TENTAR, "curiosidade", v)[0]!.toFixed(1))).toEqual(["25.1", "25.4", "24.4", "23.0"]);
+    expect(
+      fotos(TENTAR, "corredor")
+        .at(-1)!
+        .barras.map((b) => b.valor),
+    ).toEqual(["3,1", "4,6", "6,2", "8,0", "10,0"]);
+    // Na forma fechada: quatro passos que custam 1 e um prêmio de 10, tudo descontado.
+    for (const f of fotos(TENTAR, "futuro"))
+      expect(f.ys[0], f.rotulo).toBeCloseTo(10 * f.valor ** 4 - (1 + f.valor + f.valor ** 2 + f.valor ** 3), 9);
+  });
+
+  it("o neurônio aprende o “e” em seis voltas e nunca o “só um”", () => {
+    expect(fotos(UM, "aprende").map((f) => f.ys[0])).toEqual([1, 3, 3, 2, 1, 0]);
+    expect(fotos(UM, "impossivel").map((f) => f.ys[0])).toEqual([2, 3, ...new Array<number>(10).fill(4)]);
+    for (const f of fotos(UM, "vies")) expect(f.ys[0], f.rotulo).toBe([0, 1, 1, 2].filter((s) => s + f.valor > 0).length);
+    for (const f of fotos(UM, "ativacao")) expect(f.ys[0], f.rotulo).toBeCloseTo((1 + Math.tanh(f.valor / 2)) / 2, 9);
+  });
+
+  it("a rede de três neurônios dá os erros do capítulo, e um começo em seis fica preso", () => {
+    expect([0, 100, 500, 2000].map((v) => ys(VARIOS, "treino", v)[0]!.toFixed(3))).toEqual(["0.717", "0.533", "0.018", "0.003"]);
+    expect(
+      fotos(VARIOS, "comecos")
+        .filter((f) => f.ys[0]! > 0.1)
+        .map((f) => f.valor),
+    ).toEqual([5]);
+  });
+
+  it("a janela repete a segunda linha do mapa de bordas", () => {
+    expect(fotos(JANELA, "janela").map((f) => f.ys[0])).toEqual([9, 27, 18, -18, -27, -9]);
+  });
+
+  it("os recados: distâncias do capítulo, e a dúvida vai para a Ivone", () => {
+    expect(saida(TEXTO, "pastas").at(-1)).toBe("3,2");
+    expect(saida(TEXTO, "duvida", 1)).toEqual(["o programa", "o programa", "Ivone", "Ivone", "o programa"]);
+    expect(saida(TEXTO, "duvida").slice(2)).toEqual(["0,03", "0,00", "1,76"]);
+    expect(saida(TEXTO, "letras")).toEqual(passos(TEXTO, "letras").map((f) => String(f.fileiras[0]!.itens.length)));
+    const [sete, tres] = passos(TEXTO, "som")[3]!.fileiras.map((l) =>
+      l.itens.map((i) => Number(i.nome.replace(",", ".").replace("−", "-"))),
+    );
+    sete!.forEach((x, i) => expect(x + tres![i]!).toBeCloseTo(0, 9));
+  });
+
+  it("no corte 5, os bairros têm os números do capítulo, e subir o corte só perde urgências", () => {
+    expect(ys(NOAR, "corte", 5)).toEqual([90, 40]);
+    expect(ys(NOAR, "nada", 5)).toEqual([70, 75]);
+    const achadas = fotos(NOAR, "corte").map((f) => f.ys);
+    achadas.slice(1).forEach((y, i) => y.forEach((n, b) => expect(n).toBeLessThanOrEqual(achadas[i]![b]!)));
+    for (const f of fotos(NOAR, "nada")) expect(f.ys[0], f.rotulo).toBeLessThanOrEqual(75);
+  });
+});
+
+describe("Valores ao lado da barra", () => {
+  const ler = (slug: string, arquivo: string) => fs.readFileSync(`${CONTENT}/learn-tech/laboratorio/${slug}/${arquivo}`, "utf8");
+
+  it('o "> 99%" de quem-mexeu chega ao leitor de tela como "mais de 99%"', () => {
+    expect(ler("quem-mexeu", "contas.js")).toContain('"> 99%"');
+    expect(ler("quem-mexeu", "pagina.js")).toContain('valor.replace("> ", "mais de "), "falado"');
+    expect(ler("quem-mexeu", "index.html")).toMatch(/#fala, \.falado \{ position:absolute;/);
+  });
+
+  it("nenhum valor passa de 18 letras em o-que-ha-dentro-da-caixa: com mais, sai da margem a 320 px", () => {
+    const { fotos } = motorDe("o-que-ha-dentro-da-caixa").rodar("fios") as unknown as { fotos: { barras: { valor: string }[] }[] };
+    expect(fotos.length).toBeGreaterThan(30);
+    for (const f of fotos) for (const b of f.barras) expect(b.valor.length, b.valor).toBeLessThanOrEqual(18);
+  });
+});
+
+/* Os números da festa junina, refeitos por outro caminho a partir do enunciado. */
+describe("Matemática e Lógica", () => {
+  interface Regua {
+    fotos: {
+      valor: number;
+      rotulo: string;
+      texto: string;
+      conta: string[];
+      barras: { rotulo: string; valor: string; largura: number }[];
+      ys: number[];
+    }[];
+  }
+  interface Passo {
+    fotos: { saida: { nome: string; valor: string }[]; fileiras: { nome: string; itens: { nome: string; detalhe: string }[] }[] }[];
+  }
+  const [LISTAS, CONTAR, GRAFICO, FUNCAO, ARGUMENTO, TODOS, SEMPRE] = [
+    "quem-esta-em-cada-lista",
+    "contar-sem-listar",
+    "ler-um-grafico",
+    "uma-entrada-uma-saida",
+    "o-argumento-se-sustenta",
+    "todos-algum-nenhum",
+    "por-que-e-sempre-assim",
+  ] as const;
+  const fotos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Regua).fotos;
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Passo).fotos;
+  const saida = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]!.valor);
+
+  it("toda posição da régua tem texto que cabe no celular e barra dentro do trilho", () => {
+    for (const slug of [CONTAR, GRAFICO, FUNCAO, SEMPRE])
+      for (const nome of motorDe(slug).cenas)
+        for (const f of fotos(slug, nome)) {
+          expect(`${f.rotulo}. ${f.texto}`.length, `${nome}: ${f.texto}`).toBeLessThanOrEqual(135);
+          expect(JSON.stringify(f), nome).not.toMatch(/NaN|Infinity|undefined/);
+          for (const b of f.barras) expect(b.largura >= 0 && b.largura <= 1, `${nome}: ${b.valor}`).toBe(true);
+        }
+  });
+
+  it("as réguas seguem as fórmulas dos capítulos", () => {
+    const formulas: [string, string, (v: number) => number[]][] = [
+      [CONTAR, "codigos", (v) => [10 ** 4 * 2.6 ** v, 50000]],
+      [CONTAR, "pasteis", (v) => [((v + 1) * (v + 2)) / 2]],
+      [CONTAR, "pombos", (v) => [1 + Math.floor((v - 1) / 12)]],
+      [GRAFICO, "preco", (v) => [160 - 10 * (v - 6) ** 2, 0]],
+      [GRAFICO, "custo", (v) => [2.5 * (10 - v) ** 2]],
+      [GRAFICO, "folga", (v) => [160 - 10 * v * v]],
+      [GRAFICO, "eixo", (v) => [100 - 1000 / (100 - v)]],
+      [FUNCAO, "quadrado", (v) => [v * v]],
+      [FUNCAO, "pessoas", (v) => [v === 0 ? 0 : 600 / v]],
+      [SEMPRE, "soma", (v) => [(v * (v + 1)) / 2]],
+      [SEMPRE, "impares", (v) => [v * v]],
+    ];
+    for (const [slug, nome, conta] of formulas)
+      for (const f of fotos(slug, nome)) conta(f.valor).forEach((n, i) => expect(f.ys[i], `${nome} em ${f.valor}`).toBeCloseTo(n, 6));
+  });
+
+  it("as equipes saem do triângulo de Pascal", () => {
+    let linha = [1];
+    for (let n = 0; n < 10; n++) linha = [1, ...linha.slice(1).map((x, i) => x + linha[i]!), 1];
+    for (const f of fotos(CONTAR, "equipe")) expect(f.ys[0], f.rotulo).toBe(linha[f.valor]);
+  });
+
+  it("o código só tem volta quando o número não divide nada com o dez", () => {
+    expect(
+      fotos(FUNCAO, "volta")
+        .filter((f) => f.ys[0] === 10)
+        .map((f) => f.valor),
+    ).toEqual([1, 3, 7, 9]);
+    expect(fotos(FUNCAO, "volta")[7]!.conta[1]).toBe("5 2 9 6 3 0 7 4 1 8");
+  });
+
+  it("o dia da semana bate com o calendário, a partir de um sábado", () => {
+    const sabado = Date.UTC(2026, 11, 26);
+    for (const f of fotos(FUNCAO, "semana").filter((x) => x.valor % 7)) {
+      const dia = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" }).format(sabado + f.valor * 86400000);
+      expect(f.texto, f.rotulo).toContain(dia.replace("-feira", ""));
+    }
+  });
+
+  it("a fórmula dos primos falha em 40, 41 e 44, e o meio estoura quando a soma passa do limite", () => {
+    const falhas = fotos(SEMPRE, "primos").filter((f) => f.texto.startsWith("Não é primo"));
+    expect(falhas.map((f) => f.valor)).toEqual([40, 41, 44]);
+    for (const f of falhas) {
+      const [a, b] = f.texto
+        .match(/= (\d+) × (\d+)/)!
+        .slice(1)
+        .map(Number);
+      expect(a! * b!, f.rotulo).toBe(f.valor ** 2 + f.valor + 41);
+    }
+    for (const f of fotos(SEMPRE, "meio")) {
+      const soma = Math.round(f.valor * 1e9) * 2 - 2e8;
+      expect(f.ys[1], f.rotulo).toBeCloseTo(soma / 2e9, 9);
+      expect(f.ys[0], f.rotulo).toBeCloseTo((soma > 2 ** 31 - 1 ? soma - 2 ** 32 : soma) / 2e9, 6);
+    }
+  });
+
+  it("as listas dão cinco camisetas, 37 pessoas nos turnos e oito grupos", () => {
+    expect(saida(LISTAS, "camisetas")).toEqual(["4", "4", "4", "5"]);
+    expect(saida(LISTAS, "pedacos")).toEqual(["7", "5", "2", "2", "3"]);
+    expect(saida(LISTAS, "turnos")).toEqual(["2", "13", "37", "37"]);
+    expect(saida(LISTAS, "subconjuntos")).toEqual(["1", "2", "4", "8"]);
+  });
+
+  it("os argumentos: dois se sustentam, e os outros dois caem quando não choveu e foi no salão", () => {
+    for (const [nome, fim, onde] of [
+      ["condicao", "válido", -1],
+      ["resultado", "válido", -1],
+      ["salao", "não vale", 2],
+      ["seco", "não vale", 2],
+    ] as const) {
+      expect(saida(ARGUMENTO, nome, 1).at(-1), nome).toBe(fim);
+      expect(saida(ARGUMENTO, nome).indexOf("sim"), nome).toBe(onde);
+      for (const f of passos(ARGUMENTO, nome)) {
+        const [a, b, c] = f.fileiras[1]!.itens.map((i) => i.detalhe === "vale");
+        expect(f.saida[0]!.valor === "sim", nome).toBe(a! && b! && !c!);
+      }
+    }
+  });
+
+  it("“todos” para no primeiro não, e “algum” só é falso no fim", () => {
+    expect(saida(TODOS, "todos", 1)).toEqual(["ainda não sei", "ainda não sei", "falso"]);
+    expect(saida(TODOS, "algum", 1).slice(-2)).toEqual(["ainda não sei", "falso"]);
+    expect(saida(TODOS, "vazio").slice(1)).toEqual(["verdadeiro", "verdadeiro"]);
+    expect(saida(TODOS, "chaves", 1)).toEqual(["ainda não sei", "ainda não sei", "verdadeira", "ainda não sei", "ainda não sei", "falsa"]);
+  });
+});
+
+/* Os números da brinquedoteca, refeitos por outro caminho a partir do enunciado. */
+describe("Padrões de Projeto em Java", () => {
+  interface Regua {
+    fotos: { valor: number; rotulo: string; texto: string; barras: { valor: string; largura: number }[]; ys: number[] }[];
+  }
+  interface Item {
+    nome: string;
+    detalhe: string;
+    estado: string;
+  }
+  interface Passo {
+    fotos: { saida: { nome: string; valor: string }[]; fileiras: { nome: string; itens: Item[] }[] }[];
+  }
+  const regua = (nome: string) => (motorDe("separar-para-nao-multiplicar").rodar(nome) as unknown as Regua).fotos;
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Passo).fotos;
+  const saida = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]!.valor);
+
+  it("toda posição da régua tem texto que cabe no celular e barra dentro do trilho", () => {
+    for (const nome of ["meios", "juntos", "modelos"])
+      for (const f of regua(nome)) {
+        expect(`${f.rotulo}. ${f.texto}`.length, `${nome}: ${f.texto}`).toBeLessThanOrEqual(135);
+        for (const b of f.barras) expect(b.largura >= 0 && b.largura <= 1, `${nome}: ${b.valor}`).toBe(true);
+      }
+  });
+
+  it("a ponte soma onde as classes juntas multiplicam, e os modelos param em seis", () => {
+    for (const f of regua("meios")) expect(f.ys).toEqual([3 * f.valor, 3 + f.valor]);
+    for (const f of regua("juntos")) expect(f.ys).toEqual([f.valor ** 2, 2 * f.valor]);
+    for (const f of regua("modelos")) expect(f.ys).toEqual([f.valor, Math.min(f.valor, 6)]);
+  });
+
+  it("cada extra dobra as classes da herança e soma uma peça na composição", () => {
+    expect(saida("um-nome-para-a-solucao", "misturas")).toEqual(["1", "2", "4", "8", "1.024"]);
+    expect(saida("um-nome-para-a-solucao", "misturas", 1)).toEqual(["1", "2", "3", "4", "11"]);
+  });
+
+  it("a ordem dos embrulhos muda o preço, e o álbum só busca o que pedem", () => {
+    expect(saida("embrulhar-sem-abrir", "dentro").at(-1)).toBe(`R$ ${(4 + 2 + 1) * 2}`);
+    expect(saida("embrulhar-sem-abrir", "fora").at(-1)).toBe(`R$ ${(4 + 2) * 2 + 1}`);
+    expect(saida("embrulhar-sem-abrir", "pouco")).toEqual(["0", "1", "1", "1"]);
+    expect(saida("embrulhar-sem-abrir", "tudo")).toEqual(["0", "1", "2", "3", "3"]);
+  });
+
+  it("a doação tem 53 peças, e a cópia rasa estraga o exemplar", () => {
+    expect(saida("um-balcao-na-frente", "caixas", 1).at(-1)).toBe(String(1 + 28 + 24));
+    expect(saida("montar-aos-poucos", "rasa", 1)).toEqual(["não", "não", "sim", "sim"]);
+    expect(saida("montar-aos-poucos", "funda", 1)).toEqual(["não", "não", "não", "não"]);
+  });
+
+  it("o laço pula o c na própria lista e vê os quatro na cópia", () => {
+    const vistos = (nome: string) =>
+      passos("um-de-cada-vez", nome)
+        .at(-1)!
+        .fileiras[1]!.itens.map((i) => i.nome);
+    expect(vistos("pula")).toEqual(["a", "b", "d"]);
+    expect(vistos("copia")).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("os recados saem nos dias 10 e 14, com a tolerância de um dia", () => {
+    const VENCE = [8, 12];
+    for (const f of passos("de-quem-e-esta-tarefa", "cobrar")) {
+      const hoje = Number(f.saida[0]!.valor.replace(/\D/g, ""));
+      if (f.saida[1]!.valor !== "…") expect(Number(f.saida[1]!.valor), `dia ${hoje}`).toBe(VENCE.filter((v) => hoje > v + 1).length);
+    }
+  });
+
+  it("cada pedido para na camada certa, e a ordem dos elos decide o que fica anotado", () => {
+    const fim = (nome: string) => passos("da-tela-ao-banco", nome).at(-1)!;
+    const resposta = (nome: string) => fim(nome).saida.map((s) => s.valor);
+    const barrado = (nome: string) =>
+      fim(nome)
+        .fileiras[0]!.itens.filter((i) => i.estado === "marcado")
+        .map((i) => i.nome);
+    expect(["certo", "semEntrada", "repetido", "errado", "trocada"].map(resposta)).toEqual([
+      ["201", "1"],
+      ["401", "1"],
+      ["409", "1"],
+      ["404", "1"],
+      ["401", "0"],
+    ]);
+    expect(["certo", "semEntrada", "repetido", "errado", "trocada"].map(barrado)).toEqual([
+      [],
+      ["entrada"],
+      ["serviço"],
+      ["rotas"],
+      ["entrada"],
+    ]);
+  });
+});
+
+/* Os números da casa de sementes, refeitos por outro caminho a partir do enunciado. */
+describe("Modelagem de Sistemas em UML", () => {
+  interface Item {
+    nome: string;
+    detalhe: string;
+    estado: string;
+  }
+  interface Passo {
+    fotos: { saida: { nome: string; valor: string }[]; fileiras: { nome: string; itens: Item[] }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Passo).fotos;
+  const saida = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]!.valor);
+  const [GAVETA, TROCAR, RODA, PEDIDO, PROJETO, PERGUNTAS] = [
+    "cada-coisa-na-sua-gaveta",
+    "trocar-sem-abrir",
+    "onde-isso-roda",
+    "do-pedido-ao-modelo",
+    "do-modelo-ao-projeto",
+    "cinco-perguntas-antes-de-mexer",
+  ] as const;
+
+  it("mudar sócios alcança quatro pacotes nos dois desenhos, e a ordem de montagem respeita as setas", () => {
+    expect(saida(GAVETA, "antes")).toEqual(["0", "2", "4", "4"]);
+    expect(saida(GAVETA, "depois")).toEqual(["0", "2", "4", "4"]);
+    const usa: Record<string, string[]> = {
+      telas: ["empréstimos", "catálogo", "consultas"],
+      consultas: ["empréstimos", "catálogo"],
+      empréstimos: ["sócios", "catálogo", "avisos"],
+      avisos: ["sócios"],
+    };
+    const ordem = passos(GAVETA, "conserto")
+      .at(-1)!
+      .fileiras[0]!.itens.map((i) => i.nome);
+    expect(ordem).toHaveLength(6);
+    ordem.forEach((p, i) => (usa[p] ?? []).forEach((q) => expect(ordem.indexOf(q), `${p} usa ${q}`).toBeLessThan(i)));
+  });
+
+  it("a volta entre empréstimos e catálogo tem duas linhas, uma em cada sentido, com as pontas afastadas", () => {
+    const { ligacoes } = (
+      motorDe(GAVETA).rodar("siga") as unknown as { fotos: { desenho: { ligacoes: Record<"x1" | "x2" | "y1" | "y2", number>[] } }[] }
+    ).fotos.at(-1)!.desenho;
+    const planas = ligacoes.filter((l) => l.y1 === l.y2 && Math.abs(l.y1 - 90) < 20);
+    expect(planas.map((l) => Math.sign(l.x2 - l.x1)).sort()).toEqual([-1, 1]);
+    expect(Math.abs(planas[0]!.y1 - planas[1]!.y1)).toBeGreaterThanOrEqual(16);
+  });
+
+  it("a peça que falta é o Aviso, e só a mensagem cumpre os três pedidos", () => {
+    expect(saida(TROCAR, "falta")).toEqual(["0", "0", "1", "1", "1", "0"]);
+    expect(saida(TROCAR, "mensagem").at(-1)).toBe("3 de 3");
+    expect(saida(TROCAR, "apressada").at(-1)).toBe("1 de 3");
+    expect(saida(TROCAR, "onze")).toEqual(["11", "12", "11", "6", "1", "1"]);
+  });
+
+  it("cada queda para as tarefas da tabela do capítulo", () => {
+    const fim = (nome: string) =>
+      passos(RODA, nome)
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe === "funciona");
+    expect(fim("banco")).toEqual([false, false, false]);
+    expect(fim("mensagens")).toEqual([true, true, false]);
+    expect(fim("internet")).toEqual([true, false, true]);
+    expect(fim("copia")).toEqual([true, true, true]);
+  });
+
+  it("59 reprova, o dia 300 ainda vale, e quatro pacotes passam do limite", () => {
+    expect(saida(PEDIDO, "vida")).toEqual(["3", "3", "3", "1", "0", "0"]);
+    expect(saida(PEDIDO, "limite", 1)).toEqual(["…", "testado", "recusado", "recusado"]);
+    expect(saida(PEDIDO, "vencido", 1)).toEqual(["sim", "sim", "não", "não"]);
+    expect(saida(PEDIDO, "regra", 1).map((v) => v.split(", ")[1])).toEqual(["aceito", "recusado", "aceito", "aceito", "recusado"]);
+  });
+
+  it("perguntar a todos guarda o feijão; retirar cedo perde um; e Rute deve o dobro do que levou", () => {
+    expect(saida(PROJETO, "todos", 1).at(-1)).toBe("10");
+    expect(saida(PROJETO, "cedo", 1).at(-1)).toBe("9");
+    expect(saida(PROJETO, "cruzar").at(-1)).toBe("2");
+    let deve = 0;
+    const levou = [2, 0, 1, 1, 0, -2, 1];
+    expect(saida(PROJETO, "rute", 2)).toEqual(levou.map((n) => String((deve += 2 * n))));
+  });
+
+  it("o aviso só sai quando faltam 15 dias, e cada desenho abre o que o texto diz", () => {
+    for (const f of passos(PERGUNTAS, "dias")) {
+      const faltam = 40 + 240 - Number(f.saida[0]!.valor.replace(/\D/g, ""));
+      expect(f.saida[1]!.valor).toBe(`${faltam} dias`);
+      expect(f.fileiras[0]!.itens.every((i) => (i.detalhe !== "sem aviso") === (faltam === 15))).toBe(true);
+    }
+    expect(saida(PERGUNTAS, "junto").at(-1)).toBe("3");
+    expect(saida(PERGUNTAS, "dividida").at(-1)).toBe("2");
+    expect(saida(PERGUNTAS, "quebra", 1).at(-1)).toBe("9");
+    expect(saida(PERGUNTAS, "verdade", 1).at(-1)).toBe("10");
+  });
+});
+
+/* Os números do computador da associação, refeitos por outro caminho a partir do enunciado. */
+describe("Sistemas Operacionais (ADS)", () => {
+  interface Passo {
+    fotos: { saida: { nome: string; valor: string }[]; fileiras: { nome: string; itens: { nome: string; detalhe: string }[] }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Passo).fotos;
+  const fim = (slug: string, nome: string, qual = 0) => passos(slug, nome).at(-1)!.saida[qual]!.valor;
+
+  it("sem tranca o estoque fecha em 7, e com ela, em 12", () => {
+    expect(fim("dois-ao-mesmo-tempo", "corrida")).toBe(String(10 - 3));
+    expect(fim("dois-ao-mesmo-tempo", "tranca")).toBe(String(10 + 5 - 3));
+    expect(passos("dois-ao-mesmo-tempo", "vagas").map((f) => f.saida[0]!.valor)).toEqual(["3", "2", "1", "0", "0", "0", "0", "0", "1"]);
+  });
+
+  it("só as ordens trocadas fecham o círculo", () => {
+    const volta = (nome: string) => passos("todos-esperando-todos", nome).map((f) => f.saida[0]!.valor);
+    expect(volta("impasse").at(-1)).toBe("sim");
+    expect(volta("ordem")).not.toContain("sim");
+    expect(volta("tudo")).not.toContain("sim");
+    expect(volta("prazo").indexOf("sim")).toBeGreaterThan(0);
+    expect(volta("prazo").at(-1)).toBe("não");
+  });
+
+  it("as médias das duas filas saem dos minutos em que cada pedido termina", () => {
+    const media = (...tempos: number[]) => (tempos.reduce((a, b) => a + b, 0) / tempos.length).toFixed(2).replace(".", ",");
+    expect(fim("quem-passa-na-frente", "chegada", 1)).toBe(media(8, 10 - 1, 11 - 3));
+    expect(fim("quem-passa-na-frente", "menos", 1)).toBe(media(11, 3 - 1, 4 - 3));
+    expect(fim("quem-passa-na-frente", "inversao", 1)).toBe("média");
+    expect(fim("quem-passa-na-frente", "heranca", 1)).toBe("alta");
+  });
+
+  it("sobram 270 livres sem lugar para 100, e a última página sobra 2.288 bytes", () => {
+    expect(fim("onde-cabe", "primeiro")).toBe(String(140 + 210 + 90 - 50 - 120));
+    expect(fim("onde-cabe", "melhor")).toBe(String(140 + 210 + 90 - 50 - 120 - 100));
+    expect(fim("onde-cabe", "paginas", 1)).toBe("2.288");
+    expect(3 * 4096 - 10_000).toBe(2288);
+  });
+
+  it("as faltas de cada regra batem com uma contagem pelo último uso e pela entrada", () => {
+    const dia = [1, 2, 3, 1, 4, 1, 5, 1, 2, 1, 3, 1];
+    const conta = (lugares: number, renova: boolean) => {
+      const marca = new Map<number, number>();
+      let faltas = 0;
+      dia.forEach((p, t) => {
+        if (marca.has(p)) {
+          if (renova) marca.set(p, t);
+          return;
+        }
+        faltas++;
+        if (marca.size === lugares) marca.delete([...marca].reduce((a, b) => (b[1] < a[1] ? b : a))[0]);
+        marca.set(p, t);
+      });
+      return String(faltas);
+    };
+    expect(fim("mais-memoria-do-que-existe", "antiga", 1)).toBe(conta(3, false));
+    expect(fim("mais-memoria-do-que-existe", "recente", 1)).toBe(conta(3, true));
+    expect(passos("mais-memoria-do-que-existe", "tamanho").map((f) => f.saida[1]!.valor)).toEqual(
+      [1, 2, 3, 4, 5, 6].map((q) => conta(q, true)),
+    );
+  });
+
+  it("a cópia que confere guarda os 12 arquivos, e a regra roda em três dos cinco dias", () => {
+    expect(fim("enquanto-todos-dormem", "mente", 1)).toBe("0");
+    expect(fim("enquanto-todos-dormem", "confere", 1)).toBe("12");
+    const tercaOu22 = [19, 20, 22, 23, 26].filter((d) => d === 22 || new Date(2027, 0, d).getDay() === 2);
+    expect(fim("enquanto-todos-dormem", "regra")).toBe(String(tercaOu22.length));
+  });
+
+  it("cabem seis virtuais ou vinte contêineres, e só um núcleo dividido derruba os três", () => {
+    expect(fim("um-computador-dentro-do-outro", "vm", 1)).toBe((6144 - 6 * 1000).toLocaleString("pt-BR"));
+    expect(fim("um-computador-dentro-do-outro", "conteiner", 1)).toBe((6144 - 20 * 300).toLocaleString("pt-BR"));
+    expect(fim("um-computador-dentro-do-outro", "muroc")).toBe("3");
+    expect(fim("um-computador-dentro-do-outro", "murov")).toBe("1");
+  });
+
+  it("na corrente são quatro consultas até o quinto bloco; na ficha, uma", () => {
+    expect(fim("onde-o-arquivo-mora", "corrente")).toBe("4");
+    expect(fim("onde-o-arquivo-mora", "ficha")).toBe("1");
+  });
+});
+
+/* Os números da cantina, da mudança e do contador, refeitos por outro caminho a partir do enunciado. */
+describe("Paradigmas em Python", () => {
+  interface Passo {
+    fotos: { saida: { nome: string; valor: string }[]; fileiras: { nome: string; itens: { nome: string; detalhe: string }[] }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as Passo).fotos;
+  const fim = (slug: string, nome: string, qual = 0) => passos(slug, nome).at(-1)!.saida[qual]!.valor;
+
+  it("os três jeitos da caderneta apontam Ana e Caio, e o que copia faz 7 cópias", () => {
+    expect(1200 + 900).toBeGreaterThan(2000);
+    expect(fim("o-mesmo-problema-de-tres-jeitos", "passo")).toBe("Ana e Caio");
+    expect(fim("o-mesmo-problema-de-tres-jeitos", "nova", 1)).toBe("Ana e Caio");
+    expect(fim("o-mesmo-problema-de-tres-jeitos", "nova")).toBe(String(0 + 1 + 2 + 2 + 2));
+    expect(fim("o-mesmo-problema-de-tres-jeitos", "porta")).toBe((1200 - 200).toLocaleString("pt-BR"));
+  });
+
+  it("o café aparece nas duas etiquetas, e não na cópia", () => {
+    expect(fim("a-etiqueta-e-o-valor", "apelido", 1)).toBe("arroz, feijão, café");
+    expect(fim("a-etiqueta-e-o-valor", "copia", 1)).toBe("arroz, feijão");
+    expect(fim("a-etiqueta-e-o-valor", "arquivo")).toBe("a do arquivo");
+  });
+
+  it("a mudança pesa 10, e o Fibonacci de 20 faz 21.891 contas sem guardar", () => {
+    expect(fim("uma-caixa-dentro-da-outra", "peso")).toBe(String(2 + 3 + 1 + 4));
+    expect(fim("uma-caixa-dentro-da-outra", "chega")).toBe(String(21 / 7));
+    expect(fim("uma-caixa-dentro-da-outra", "pula")).toBe("erro");
+    const contas = [1, 1];
+    for (let n = 2; n <= 20; n++) contas.push(1 + contas[n - 1]! + contas[n - 2]!);
+    const fotos = passos("uma-caixa-dentro-da-outra", "refaz");
+    expect(fotos.map((f) => f.saida[0]!.valor)).toEqual([2, 5, 10, 20].map((n) => contas[n]!.toLocaleString("pt-BR")));
+    expect(fotos.map((f) => f.saida[1]!.valor)).toEqual(["3", "6", "11", "21"]);
+  });
+
+  it("a importação guarda 2 linhas e anota 4, e as letras saem na ordem do Python", () => {
+    expect([fim("quem-descobre-avisa", "importa"), fim("quem-descobre-avisa", "importa", 1)]).toEqual(["2", "4"]);
+    expect(fim("quem-descobre-avisa", "certo")).toBe("A C D");
+    expect(fim("quem-descobre-avisa", "errado")).toBe("A B D");
+  });
+
+  it("a caixa d'água transborda 100 litros e termina em 380", () => {
+    const ultima = passos("a-regra-na-porta", "porta").at(-1)!;
+    expect(ultima.saida[0]!.valor).toBe(String(300 + 300 - 500));
+    expect(ultima.fileiras[1]!.itens.map((i) => i.detalhe)).toEqual([String(500 - 120), "120"]);
+    expect(fim("a-regra-na-porta", "aberta")).toBe("quebrada");
+    expect(fim("a-regra-na-porta", "juntas")).toBe("Ana");
+    expect(fim("a-regra-na-porta", "separadas")).toBe("nenhum");
+  });
+
+  it("o cineclube fecha em 21.000, a fila responde BCA e o quadrado quadruplica", () => {
+    expect(fim("todo-x-e-um-y", "caixa")).toBe((2000 + 2000 / 2 + 2000 * 10 * 0.9).toLocaleString("pt-BR"));
+    expect(fim("todo-x-e-um-y", "fila")).toBe("BCA");
+    expect(fim("todo-x-e-um-y", "retangulo", 1)).toBe(`${(6 * 4) / (3 * 4)} vezes`);
+    expect(fim("todo-x-e-um-y", "quadrado", 1)).toBe(`${(6 * 6) / (3 * 3)} vezes`);
+  });
+
+  it("os cinco quadrados terminados em 6 pedem 24 contas", () => {
+    const quadrados = Array.from({ length: 30 }, (_, i) => (i + 1) ** 2)
+      .filter((q) => String(q).endsWith("6"))
+      .slice(0, 5);
+    const ultima = passos("a-conta-longe-do-mundo", "preguica").at(-1)!;
+    expect(ultima.fileiras[0]!.itens.map((i) => i.nome)).toEqual(quadrados.map(String));
+    expect(ultima.saida[0]!.valor).toBe(String(Math.sqrt(quadrados[4]!)));
+    expect(passos("a-conta-longe-do-mundo", "lotes").at(-1)!.fileiras[1]!.itens).toHaveLength(Math.ceil(7 / 3));
+  });
+
+  it("só em fila ou com trava o contador chega a 2, e isso vale para 2 das 6 ordens", () => {
+    expect(fim("o-contador-que-perde-visitas", "fila")).toBe("2");
+    expect(fim("o-contador-que-perde-visitas", "mistura")).toBe("1");
+    expect(fim("o-contador-que-perde-visitas", "trava", 1)).toBe("2");
+    expect(fim("o-contador-que-perde-visitas", "seis")).toBe("2");
+    expect(fim("o-contador-que-perde-visitas", "seis", 1)).toBe("6");
+  });
+});
+
+/* Os números da clínica veterinária, refeitos por outro caminho a partir do enunciado. */
+describe("Segurança da Informação", () => {
+  interface Foto {
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const fim = (slug: string, nome: string, qual = 0) => passos(slug, nome).at(-1)!.saida[qual]!.valor;
+
+  it("a pior nota escolhe o cuidado, e a média diria outra coisa", () => {
+    const cuidado = ["livre", "comum", "reforçado", "máximo"];
+    expect(fim("o-que-vale-a-pena-proteger", "precos")).toBe(cuidado[2]);
+    expect(fim("o-que-vale-a-pena-proteger", "endereco")).toBe(cuidado[3]);
+    expect(fim("o-que-vale-a-pena-proteger", "dose")).toBe(cuidado[3]);
+    expect([fim("o-que-vale-a-pena-proteger", "media"), fim("o-que-vale-a-pena-proteger", "media", 1)]).toEqual([
+      cuidado[3 / 3],
+      cuidado[3],
+    ]);
+  });
+
+  it("cada papel deixa só o que está na lista, e a espera dobra até 15 minutos", () => {
+    expect(["teo", "nair", "bia"].map((q) => fim("a-porta-o-cracha-e-a-senha", q, 1))).toEqual(["não pode", "pode", "não pode"]);
+    const espera: number[] = [];
+    for (let falha = 1, s = 0; falha <= 20; falha++) {
+      s = falha < 3 ? 0 : falha === 3 ? 1 : Math.min(s * 2, 15 * 60);
+      espera.push(s);
+    }
+    expect(passos("a-porta-o-cracha-e-a-senha", "espera").map((f) => f.saida[0]!.valor)).toEqual(
+      [1, 2, 3, 4, 5, 8, 12, 20].map((n) => `${espera[n - 1]} s`),
+    );
+    expect(fim("a-porta-o-cracha-e-a-senha", "muitas", 1)).toBe("5");
+  });
+
+  it("o dono de cada endereço é o que o navegador acha", () => {
+    const enderecos = {
+      simples: "https://registro.example/boleto",
+      arroba: "https://registro.example@pagamento-dominios.example/boleto",
+      comprido: "https://registro.example.seguro-cliente.example/entrar",
+      ajuda: "https://ajuda.registro.example:8443/entrar",
+    };
+    for (const [cena, e] of Object.entries(enderecos)) {
+      expect(fim("por-onde-entram", cena)).toBe(new URL(e).hostname.split(".").slice(-2).join("."));
+      expect(
+        passos("por-onde-entram", cena)[0]!
+          .fileiras[0]!.itens.map((i) => i.nome)
+          .join(""),
+      ).toBe(e);
+    }
+  });
+
+  it("o selo 70 volta a 42 com a chave da Nair, e só com ela", () => {
+    const potencia = (base: bigint, expoente: bigint, modulo: bigint) => String(base ** expoente % modulo);
+    expect(potencia(42n, 107n, 187n)).toBe("70");
+    expect(fim("o-cadeado-e-a-assinatura", "certa")).toBe(potencia(70n, 3n, 187n));
+    expect(fim("o-cadeado-e-a-assinatura", "outra")).toBe(potencia(70n, 3n, 253n));
+    expect(["certa", "trocada", "outra"].map((c) => fim("o-cadeado-e-a-assinatura", c, 1))).toEqual(["sim", "não", "não"]);
+    expect(fim("o-cadeado-e-a-assinatura", "fechar")).toBe(potencia(42n, 3n, 187n));
+  });
+
+  it("a incremental ocupa 130 GB em 7 peças, e a diferencial, 205 GB em 2", () => {
+    const d = "as-defesas-do-dia-a-dia";
+    expect([fim(d, "incremental"), fim(d, "incremental", 1)]).toEqual([`${100 + 6 * 5} GB`, "7"]);
+    expect([fim(d, "diferencial"), fim(d, "diferencial", 1)]).toEqual([`${100 + 5 + 10 + 15 + 20 + 25 + 30} GB`, "2"]);
+    expect(fim(d, "estragou", 2)).toBe("segunda");
+    expect([fim(d, "aberta"), fim(d, "fechada")]).toEqual(["2", "1"]);
+    expect(passos(d, "registro").filter((f) => f.saida[1]!.valor === "sim")).toHaveLength(1);
+  });
+
+  it("o risco que sobra é 4 e 6, e a cópia deixa 1.400 por ano", () => {
+    const r = "quanto-risco-da-para-aceitar";
+    expect([fim(r, "email"), fim(r, "email", 1)]).toEqual(["16, alto", "4, baixo"]);
+    expect([fim(r, "disco"), fim(r, "disco", 1)]).toEqual(["15, alto", "6, médio"]);
+    expect(fim(r, "dinheiro")).toBe(`R$ ${(6000 / 2 - 800 / 2 - 1200).toLocaleString("pt-BR")}`);
+  });
+
+  it("três dos cinco cuidados têm algo a resolver", () => {
+    expect(fim("para-que-serve-a-norma", "cinco", 1)).toBe(String(5 - ["cópia em dia", "programas, fora com motivo"].length));
+  });
+
+  it("as fichas não ganham com a segunda pessoa, e a agenda ganha", () => {
+    const volta = (cena: string, servico: string) =>
+      passos("e-se-parar-tudo", cena)
+        .at(-1)!
+        .fileiras[0]!.itens.find((i) => i.nome === servico)!.detalhe;
+    const h = (n: number) => String(n).replace(".", ",");
+    expect([volta("uma", "fichas"), volta("uma", "agenda")]).toEqual([
+      `${h(2 + 1 + 0.5)} h, tarde`,
+      `${h(2 + 1 + 0.5 + 1 + 0.5)} h, tarde`,
+    ]);
+    expect([volta("duas", "fichas"), volta("duas", "agenda")]).toEqual([`${h(2 + 1 + 0.5)} h, tarde`, `em ${h(2 + 1 + 0.5)} h`]);
+    expect(volta("reserva", "fichas")).toBe(`${h(0.25 + 1 + 0.5)} h, tarde`);
+    expect(["uma", "duas", "reserva"].map((c) => fim("e-se-parar-tudo", c, 1))).toEqual(["2", "1", "1"]);
+  });
+});
+
+describe("Circuitos Digitais", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const fim = (slug: string, nome: string, qual = 0) => saidas(slug, nome, qual).at(-1)!;
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Circuitos Digitais")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são dez demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantas = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantas++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantas).toBeGreaterThan(150);
+  });
+
+  it("quatro grupos cobrem os oito casos, e o maior fica de fora", () => {
+    const d = "quando-o-desenho-engana";
+    expect([fim(d, "sobra"), fim(d, "sobra", 1)]).toEqual(["8 de 8", "4"]);
+    const escolhidos = passos(d, "sobra").at(-1)!.fileiras[1]!.itens;
+    expect(escolhidos.filter((i) => !i.estado).map((i) => i.nome)).toEqual(["BD"]);
+    expect(saidas(d, "empate")).toEqual(["0 de 6", "0 de 6", "6 de 6", "6 de 6"]);
+    expect(fim(d, "nao", 1)).toBe("16 de 16");
+  });
+
+  it("um bit virado se conserta, e dois viram três", () => {
+    const d = "o-bit-que-denuncia";
+    expect(nomes(passos(d, "um")[0]!).join("")).toBe("0110011");
+    expect(nomes(passos(d, "um")[1]!).join("")).toBe("0110111");
+    expect(nomes(passos(d, "um").at(-1)!).join("")).toBe("0110011");
+    expect([fim(d, "um"), fim(d, "um", 1)]).toEqual(["c1 e c4", "0"]);
+    expect([fim(d, "dois"), fim(d, "dois", 1)]).toEqual(["c1 e c2", "3"]);
+    expect(saidas(d, "paridade", 1)).toEqual(["aceito", "houve erro", "aceito"]);
+    expect(saidas(d, "gray")).toEqual(["3", "1"]);
+  });
+
+  it("a tabela nos fios responde, e o zero só vale com o fio válido", () => {
+    const d = "uma-torneira-para-muitos-canos";
+    expect(nomes(passos(d, "oito")[0]!, 1).join("")).toBe("00010111");
+    expect(saidas(d, "quatro", 1)).toEqual(["quieto", "quieto", "toca", "toca"]);
+    expect(saidas(d, "exatos", 1)).toEqual(["toca", "quieto", "toca"]);
+    expect(saidas(d, "pressa").map((n, i) => `${n}/${saidas(d, "pressa", 1)[i]}`)).toEqual(["2/1", "3/1", "0/1", "0/0"]);
+  });
+
+  it("a saída pisca só no passo 2, e a soma passa por sete respostas antes do 16", () => {
+    const d = "o-circuito-leva-tempo";
+    expect(saidas(d, "pisca")).toEqual(["1", "1", "1", "0", "1"]);
+    expect(saidas(d, "conserto")).toEqual(["1", "1", "1", "1", "1"]);
+    expect(fim(d, "conserto", 1)).toBe("não");
+    expect(saidas(d, "soma").join(" ")).toBe("15 15 14 12 12 8 8 0 16");
+    expect(passos(d, "volts").map((f) => f.fileiras[0]!.itens.map((i) => i.detalhe))).toEqual([
+      ["lê 0", "lê 0"],
+      ["lê 1", "não garante"],
+      ["não garante", "lê 0"],
+      ["lê 1", "lê 1"],
+    ]);
+  });
+
+  it("a trava segue o dado, o flip-flop só olha na subida, e o JK corre", () => {
+    const d = "na-hora-certa";
+    expect(saidas(d, "sinal").join("")).toBe("01000011");
+    expect(saidas(d, "sinal", 1).join("")).toBe("01111000");
+    expect(nomes(passos(d, "corrida").at(-1)!).join("")).toBe("010101");
+    expect(saidas(d, "sr")).toEqual(["1", "1", "0", "0", "não se sabe"]);
+  });
+
+  it("os contadores em fila mostram os números falsos, e a letra que chega é A", () => {
+    const d = "contar-e-deslocar";
+    expect(nomes(passos(d, "sobe").at(-1)!, 1).join(" ")).toBe("7 6 4 0 8");
+    expect(nomes(passos(d, "desce").at(-1)!, 1).join(" ")).toBe("8 9 11 15 7");
+    expect(saidas(d, "carga").join(" ")).toBe("3 4 5 6 7 3");
+    expect(nomes(passos(d, "serial").at(-1)!).join("")).toBe("0100000101");
+    expect(fim(d, "serial", 1)).toBe("A");
+  });
+
+  it("chegar ganha do botão, e um aperto segurado conta um só", () => {
+    const d = "um-botao-so";
+    const onde = passos(d, "caminho").map((f) => f.fileiras[1]!.itens.find((i) => i.estado === "atual")!.nome);
+    expect(onde).toEqual(["fechada", "abrindo", "aberta", "fechando", "abrindo", "aberta"]);
+    expect([fim(d, "segurado"), fim(d, "segurado", 1)]).toEqual(["3", "1"]);
+    expect([fim(d, "ruido"), fim(d, "ruido", 1)]).toEqual(["3", "1"]);
+    expect(
+      passos(d, "ruido")
+        .map((p) => nomes(p, 1)[1])
+        .join(""),
+    ).toBe("00011100");
+  });
+
+  it("o portão cabe em F1E0, e só a troca simultânea troca", () => {
+    const d = "descrever-em-vez-de-desenhar";
+    expect(fim(d, "numero")).toBe("F1E0");
+    const lugares = nomes(passos(d, "portao")[0]!, 1).map(Number);
+    expect(lugares.reduce((s, b, i) => s + b * 2 ** i, 0)).toBe(0xf1e0);
+    expect(saidas(d, "portao", 2).slice(1)).toEqual(["abrindo", "aberta", "fechando", "fechada"]);
+    expect(saidas(d, "troca")).toEqual(["ainda não", "sim", "não: ficaram iguais", "não: ficaram iguais"]);
+    expect([fim(d, "trava"), fim(d, "trava", 1)]).toEqual(["0", "1"]);
+  });
+
+  it("o placar mostra 9 quando entra 12, e as duas contas chegam a 1 e 3", () => {
+    const d = "pecas-que-ja-vem-prontas";
+    expect(saidas(d, "placar", 1)).toEqual(["7", "2", "8", "9"]);
+    expect(fim(d, "soma")).toBe("13");
+    expect(nomes(passos(d, "converte").at(-1)!, 1)).toEqual(["0001", "0011"]);
+    expect(fim(d, "maior")).toBe("o primeiro");
+    for (const [i, f] of passos(d, "maior").slice(0, 2).entries())
+      expect(f.texto).toMatch(i ? /1 e 1\.$/ : /^0110 contra 0101\. .*0 e 0\.$/);
+  });
+
+  it("gravar não traz o 1 de volta, e apagar leva o bloco", () => {
+    const d = "onde-os-bits-dormem";
+    expect(saidas(d, "porcima")).toEqual(["11111111", "11111111", "11110000", "10100000", "10100000", "11111111", "11110000"]);
+    expect(nomes(passos(d, "porcima").at(-1)!)[1]).toBe("11111111");
+    expect([fim(d, "outrolugar"), fim(d, "outrolugar", 1)]).toEqual(["nenhuma", "3"]);
+    expect(fim(d, "esquece", 1)).toBe("1 de 2");
+    expect([fim(d, "chips"), fim(d, "chips", 1)]).toEqual(["8", "2"]);
+  });
+});
+
+describe("Teoria dos Números", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const fim = (slug: string, nome: string, qual = 0) => saidas(slug, nome, qual).at(-1)!;
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Teoria dos Números")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são dez demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantas = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantas++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantas).toBeGreaterThan(140);
+  });
+
+  it("os selos somam o valor, o palpite cai no 40, e o passo dos cavalos falha em 2", () => {
+    const d = "dominos";
+    for (const f of passos(d, "selos").slice(1)) expect(nomes(f, 1).reduce((s, n) => s + Number(n), 0)).toBe(Number(f.saida[0]!.valor));
+    expect(saidas(d, "palpite")).toEqual(["1", "2", "3", "21", "40", "40"]);
+    expect(fim(d, "palpite", 1)).toBe("não");
+    expect(saidas(d, "cavalos", 1)).toEqual(["não se usa", "2", "1", "0"]);
+  });
+
+  it("mil dias caem na sexta, o resto nunca é negativo, e quadrado não deixa 2 por 3", () => {
+    const d = "o-que-sobra";
+    expect(
+      passos(d, "dias")
+        .at(-1)!
+        .fileiras[0]!.itens.find((i) => i.estado === "atual")!.nome,
+    ).toBe("sexta");
+    expect([fim(d, "negativo"), fim(d, "negativo", 1)]).toEqual(["−4", "3"]);
+    expect(fim(d, "quadrados")).toBe("0 e 1");
+  });
+
+  it("o 156 é 312 na base 7 e 9C na 16, e os algarismos testam o 9 e o 11", () => {
+    const d = "o-mesmo-numero-outras-roupas";
+    expect(fim(d, "sete", 1)).toBe((156).toString(7));
+    expect(fim(d, "hexa")).toBe("9C");
+    expect([fim(d, "nove"), fim(d, "nove", 1)]).toEqual(["18", String(8523 % 9)]);
+    expect(saidas(d, "onze")).toEqual(["3", "−4", "−2", "−11"]);
+    expect(9273 % 11).toBe(0);
+  });
+
+  it("o ladrilho tem 18, a combinação dá sempre 18, e Fibonacci leva nove divisões", () => {
+    const d = "a-maior-medida-comum";
+    expect(fim(d, "ladrilho", 1)).toBe("18");
+    expect(saidas(d, "volta")).toEqual(["18", "18", "18"]);
+    expect([fim(d, "teimoso"), fim(d, "teimoso", 1)]).toEqual(["9", "5"]);
+  });
+
+  it("o crivo deixa os dez primos até 30, e o produto dos pedaços não muda", () => {
+    const d = "os-tijolos";
+    const ficam = passos(d, "crivo")
+      .at(-1)!
+      .fileiras[0]!.itens.filter((i) => i.estado === "pronto");
+    expect(ficam.map((i) => i.nome).join(" ")).toBe("2 3 5 7 11 13 17 19 23 29");
+    expect(saidas(d, "crivo")).toEqual(["0", "14", "18", "19", "19"]);
+    expect(new Set(saidas(d, "quebra", 1))).toEqual(new Set(["360"]));
+    expect(nomes(passos(d, "quebra").at(-1)!).join(" ")).toBe("2 2 2 3 3 5");
+    expect(nomes(passos(d, "escapa").at(-1)!, 1)).toEqual(["59", "509"]);
+  });
+
+  it("o 105 não se paga, só um par de ingressos existe, e sobram 4 litros", () => {
+    const d = "troco-exato";
+    expect([fim(d, "da", 1), fim(d, "naoda", 1)]).toEqual(["sim", "não"]);
+    expect(new Set(saidas(d, "ingressos"))).toEqual(new Set(["84"]));
+    expect(saidas(d, "ingressos", 1).filter((x) => x === "sim")).toHaveLength(1);
+    expect(nomes(passos(d, "baldes").at(-1)!)).toEqual(["4", "0"]);
+    expect([fim(d, "baldes"), fim(d, "baldes", 1)]).toEqual(["2 vezes", "2 vezes"]);
+  });
+
+  it("7 elevado a 222 termina em 9, e o corte muda o módulo", () => {
+    const d = "a-conta-do-relogio";
+    expect(nomes(passos(d, "ultimo").at(-1)!).join("")).toBe("17931");
+    expect(fim(d, "ultimo", 1)).toBe(String(7n ** 222n % 10n));
+    expect(saidas(d, "tabela", 1)).toEqual(["não tem", "não tem", "5", "4"]);
+    expect(saidas(d, "corte", 1)).toEqual(["sim", "não", "sim"]);
+  });
+
+  it("as potências voltam em 6 e em 3, e a conta rápida acerta", () => {
+    const d = "potencias-que-voltam";
+    expect([fim(d, "tres"), fim(d, "dois")]).toEqual(["6 passos", "3 passos"]);
+    expect(fim(d, "cem")).toBe(String(2n ** 100n % 13n));
+    expect([fim(d, "rapida"), fim(d, "rapida", 1)]).toEqual(["5", String(3n ** 13n % 7n)]);
+    const usadas = passos(d, "rapida")
+      .at(-1)!
+      .fileiras[0]!.itens.filter((i) => i.estado === "pronto");
+    expect(usadas.map((i) => i.detalhe)).toEqual(["a 1", "a 4", "a 8"]);
+  });
+
+  it("três restos deixam só o 23, e as pistas que brigam não deixam nenhum", () => {
+    const d = "tres-pistas-um-numero";
+    expect(saidas(d, "soldados")).toEqual(["105", "35", "7", "1"]);
+    expect(nomes(passos(d, "soldados").at(-1)!)).toEqual(["23"]);
+    expect([fim(d, "mistura"), fim(d, "mistura", 1)]).toEqual(["233", "23"]);
+    expect(saidas(d, "brigam")).toEqual(["…", "9 e 21", "nenhum"]);
+  });
+
+  it("a mensagem volta, a chave d nunca vai à praça, e o mdc abre as duas", () => {
+    const d = "um-cadeado-aberto-na-praca";
+    expect(42n ** 5n % 247n).toBe(74n);
+    expect(nomes(passos(d, "mandar").at(-1)!)).toEqual(["74", "42"]);
+    const fabrica = passos(d, "fabricar").at(-1)!;
+    expect([nomes(fabrica), nomes(fabrica, 1)]).toEqual([
+      ["247", "5"],
+      ["13", "19", "216", "173"],
+    ]);
+    expect([fim(d, "primo"), fim(d, "primo", 1)]).toEqual(["13", "2"]);
+    expect(nomes(passos(d, "livro")[1]!)).toEqual([String(10n ** 5n % 247n), String(20n ** 5n % 247n)]);
+  });
+});
+
+describe("Sistemas Operacionais", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const saidas = (slug: string, nome: string, qual = 0) => passos(slug, nome).map((f) => f.saida[qual]?.valor);
+  const fim = (slug: string, nome: string, qual = 0) => saidas(slug, nome, qual).at(-1)!;
+  const nomes = (f: Foto, fileira = 0) => f.fileiras[fileira]!.itens.map((i) => i.nome);
+  const slugs = () =>
+    (lab.temas.find((t: { nome: string }) => t.nome === "Sistemas Operacionais")!.demonstracoes as { slug: string }[]).map((d) => d.slug);
+
+  it("são dez demonstrações, e o texto de cada passo cabe no celular", () => {
+    expect(slugs()).toHaveLength(10);
+    let quantas = 0;
+    for (const slug of slugs())
+      for (const cena of motorDe(slug).cenas)
+        for (const f of passos(slug, cena)) {
+          quantas++;
+          expect(f.texto.length, f.texto).toBeLessThanOrEqual(110);
+        }
+    expect(quantas).toBeGreaterThan(230);
+  });
+
+  it("juntar antes de pedir poupa a porta, e a cópia não muda o original", () => {
+    const d = "pedir-ao-dono-da-casa";
+    expect(saidas(d, "porta", 1)).toEqual(["1.048.576", "10.486", "256", "16"]);
+    expect(passos(d, "copia").map((f) => nomes(f)[0])).toEqual(["1", "1", "1", "1", "1"]);
+    expect(nomes(passos(d, "copia")[2]!, 1)).toEqual(["2"]);
+    expect(saidas(d, "encerrar")).toEqual(["ainda não", "sim", "não"]);
+  });
+
+  it("o C começa em 16 sem envelhecer e em 12 envelhecendo", () => {
+    const d = "quem-e-o-proximo-e-quem-nunca-e";
+    expect(nomes(passos(d, "fixa").at(-1)!, 1).join("")).toBe("AABBDDDDAABBAABBCCCC");
+    expect(nomes(passos(d, "envelhece").at(-1)!, 1).join("")).toBe("AABBDDDDAABBCCAABBCC");
+    expect([fim(d, "fixa", 1), fim(d, "envelhece", 1)]).toEqual(["16", "12"]);
+    const doC = passos(d, "envelhece").map((f) => f.fileiras[0]!.itens.find((i) => i.nome === "C")!.detalhe.replace("prioridade ", ""));
+    expect(doC.join(" ")).toBe("1 1 2 2 3 3 4 1 1 2 acabou");
+    expect(passos(d, "sorteio")[1]!.fileiras[0]!.itens.map((i) => i.detalhe)).toEqual(["5 vezes", "1 vez", "4 vezes"]);
+    expect([1, 2, 3].map((k) => fim(d, "sorteio", k))).toEqual(["50%", "30%", "20%"]);
+    expect(saidas(d, "marte")).toEqual(["simples", "simples", "média", "simples", "importante"]);
+  });
+
+  it("sem tranca, duas somas dão 1; com ela, 2; e só 2 de 20 ordens acertam", () => {
+    const d = "um-mais-um-deu-um";
+    expect([fim(d, "ruim"), fim(d, "tranca")]).toEqual(["1", "2"]);
+    expect(
+      saidas(d, "tranca", 1)
+        .map((x) => x!.at(-1))
+        .join(""),
+    ).toBe("m11111m2222m");
+    expect([saidas(d, "todas"), saidas(d, "todas", 1)]).toEqual([
+      ["20", "1.680"],
+      ["2", "6"],
+    ]);
+    for (const f of passos(d, "fila")) expect(Number(f.saida[0]!.valor) + Number(f.saida[1]!.valor)).toBe(3);
+    expect(saidas(d, "aviso", 1)).toEqual(["não", "não", "não", "sim", "não"]);
+  });
+
+  it("a ordem trocada trava, a combinada não, e o banqueiro acha Q, P, R", () => {
+    const d = "voce-primeiro-nao-voce-primeiro";
+    expect(saidas(d, "trocada", 1)).toEqual(["não", "não", "não", "não", "sim"]);
+    expect([fim(d, "combinada"), fim(d, "combinada", 1)]).toEqual(["2", "não"]);
+    expect([saidas(d, "encerrar"), saidas(d, "encerrar", 1)]).toEqual([
+      ["0", "2", "5", "4"],
+      ["sim", "sim", "não", "não"],
+    ]);
+    const ordem = passos(d, "segura").flatMap((f) => f.fileiras[0]!.itens.filter((i) => i.estado === "atual").map((i) => i.nome));
+    expect(ordem).toEqual(["Q", "P", "R"]);
+    expect([fim(d, "segura", 1), fim(d, "insegura", 1)]).toEqual(["sim", "não"]);
+  });
+
+  it("mais memória dá mais faltas na fila, e quatro páginas em volta fazem um degrau", () => {
+    const d = "quem-sai-para-o-proximo-entrar";
+    expect([fim(d, "tres", 1), fim(d, "quatro", 1)]).toEqual(["9", "10"]);
+    expect(saidas(d, "favorito", 1)).toEqual(["10", "9", "8", "7"]);
+    expect(nomes(passos(d, "degrau").at(-1)!)).toEqual(["40", "40", "4", "4"]);
+  });
+
+  it("apagar os dois nomes solta os blocos e deixa o texto lá", () => {
+    const d = "o-nome-nao-e-o-arquivo";
+    const p = passos(d, "nomes");
+    expect(saidas(d, "nomes")).toEqual(["0", "2", "2", "2", "0", "1"]);
+    expect(nomes(p[4]!, 2).slice(0, 2)).toEqual(['"bom "', '"dia"']);
+    expect(p[4]!.fileiras[1]!.itens).toHaveLength(0);
+    expect(nomes(p[5]!, 2).slice(0, 2)).toEqual(['"oi"', '"dia"']);
+    expect(saidas(d, "porcima")[0]).toBe("perde os dois");
+  });
+
+  it("a regra fixa perde um prazo, a do prazo não perde, e separar custa 8 trocas", () => {
+    const d = "como-se-monta-um-sistema";
+    const letras = (c: string) => nomes(passos(d, c).at(-1)!).join("").replaceAll("…", ".");
+    expect(letras("fixa")).toBe("AABBBAABBBAAB.BAABBBAABBBAABBBAABB.");
+    expect(letras("prazo")).toBe("AABBBBAABBBBAABAABBBAABBBBAABBAABB.");
+    expect([fim(d, "fixa", 1), fim(d, "prazo", 1)]).toEqual(["1", "0"]);
+    expect(saidas(d, "lote")).toEqual(["…", "20", "…", "29"]);
+    expect(saidas(d, "nucleo", 1)).toEqual(["2", "8", "8", "2", "8"]);
+  });
+
+  it("cada pedido errado cai pelo motivo certo, e juntar os buracos faz caber", () => {
+    const d = "um-pedaco-para-cada-parte";
+    expect(saidas(d, "traduzir", 1)).toEqual(["1450", "4899", "erro: passou do limite", "erro: não pode", "erro: segmento não existe"]);
+    expect(saidas(d, "buracos", 1)).toEqual(["não", "não", "não", "sim"]);
+    expect([fim(d, "buracos"), fim(d, "buracos", 2)]).toEqual(["450", "350"]);
+    expect(saidas(d, "dividir", 1)).toEqual(["1.700", "17.000", "8.900"]);
+    expect(saidas(d, "disco", 1)).toEqual(["2", "4", "0,2"]);
+  });
+
+  it("o endereço volta inteiro, e a coluna perde um milhão de traduções", () => {
+    const d = "a-tabela-que-nao-cabe";
+    expect(nomes(passos(d, "cortar").at(-1)!)).toEqual(["1", "3", "37"]);
+    expect(fim(d, "cortar")).toBe("4.206.629");
+    expect(saidas(d, "niveis", 1)).toEqual(["4.096 KB", "4 KB", "8 KB", "16 KB"]);
+    expect(saidas(d, "tlb", 1)).toEqual(["1.954", "1.000.000", "2.938", "4"]);
+    expect(nomes(passos(d, "tamanho").at(-1)!)).toEqual(["8.704", "5.120", "4.096", "5.120", "32.896"]);
+    expect(saidas(d, "quadros", 2)).toEqual(["42", "6", "44"]);
+  });
+
+  it("o elevador anda menos, a 95 passa fome com o mais perto, e 4 lugares perdem um", () => {
+    const d = "quem-fala-com-o-aparelho";
+    expect(["chegada", "perto", "elevador", "subida"].map((c) => fim(d, c, 1))).toEqual(["295", "145", "131", "165"]);
+    expect([fim(d, "fomeperto", 1), fim(d, "fomeelevador", 1)]).toEqual(["8", "1"]);
+    expect([fim(d, "area4", 1), fim(d, "area6", 1)]).toEqual(["1", "0"]);
+  });
+});
+
+/* Os números de Pensamento Computacional, refeitos por outro caminho a partir do enunciado. */
+describe("Pensamento Computacional", () => {
+  interface Foto {
+    texto: string;
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+    desenho: { nos: { nome: string; estado: string }[] } | null;
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const fim = (slug: string, nome: string, qual = 0) => passos(slug, nome).at(-1)!.saida[qual]!.valor;
+
+  it("o robô para onde falta medida, e a água que sobra é a pedida menos a tigela", () => {
+    expect(fim("rapido-e-sem-juizo", "lia")).toBe("2 de 5");
+    expect(fim("rapido-e-sem-juizo", "reescrita")).toBe("5 de 5");
+    expect(passos("rapido-e-sem-juizo", "litros").at(-1)!.fileiras[0]!.itens[1]!.detalhe).toBe(`${300 - 5} l`);
+    expect([fim("rapido-e-sem-juizo", "par")]).toEqual(["sim"]);
+  });
+
+  it("o mutirão leva o caminho mais comprido, e sem a secagem o papel promete duas horas a menos", () => {
+    const caminho = 1 + 1 + 1 + 2 + 1;
+    expect(fim("partir-o-problema", "mutirao", 1)).toBe(`${caminho} h`);
+    expect(fim("partir-o-problema", "esquecida", 1)).toBe(`${caminho - 2} h`);
+    expect(fim("partir-o-problema", "tinta")).toBe(`${6 * 1.5 * 2} m², ${Math.ceil((6 * 1.5 * 2) / 10)} latas`);
+    const fica = (cena: string) =>
+      passos("partir-o-problema", cena)
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe === "fica");
+    expect(fica("tinta")).toEqual([true, true, true, false, false]);
+    expect(fica("idade")).toEqual([false, false, false, true, false]);
+  });
+
+  it("a escala andada semana por semana dá o mesmo vizinho que o resto", () => {
+    const andar = (semana: number, lista: number[]) => {
+      let i = 0;
+      for (let s = 1; s < semana; s++) i = i === lista.length - 1 ? 0 : i + 1;
+      return String(lista[i]);
+    };
+    const predio = [11, 12, 21, 22, 31];
+    expect(["trinta", "ponta", "entrou"].map((c) => fim("achar-o-que-se-repete", c, 1))).toEqual([
+      andar(38, predio),
+      andar(5, predio),
+      andar(38, [...predio, 32]),
+    ]);
+    expect(fim("achar-o-que-se-repete", "maior")).toBe("9");
+    let pior = 0;
+    for (let x = 1; x <= 100; x++) {
+      let [a, b, n] = [1, 100, 0];
+      for (let m = 0; m !== x;) {
+        m = (a + b) >> 1;
+        n++;
+        if (m < x) a = m + 1;
+        else b = m - 1;
+      }
+      pior = Math.max(pior, n);
+    }
+    expect(passos("achar-o-que-se-repete", "meio").at(-1)!.fileiras[0]!.itens).toHaveLength(pior);
+  });
+
+  it("a foto aberta pesa nove vezes o arquivo, e 64 GB são 59,6 GiB", () => {
+    expect(fim("do-clique-ao-resultado", "foto", 1)).toBe(`${(4000 * 3000 * 3) / 1e6} MB de pontos`);
+    expect(fim("do-clique-ao-resultado", "trinta", 1)).toBe("1.080 MB");
+    expect(fim("do-clique-ao-resultado", "pendrive", 1)).toBe((64e9 / 2 ** 30).toFixed(1).replace(".", ","));
+    expect(passos("do-clique-ao-resultado", "lento")[3]!.saida.map((s) => s.valor)).toEqual(["11 de 8 GB", "3 GB"]);
+    expect(fim("do-clique-ao-resultado", "energia")).toBe("2");
+  });
+
+  it("linha antes de coluna: o olho é preto, e o par trocado é branco", () => {
+    expect([fim("uma-imagem-e-uma-tabela", "olho", 2), fim("uma-imagem-e-uma-tabela", "trocado", 2)]).toEqual(["preto", "branco"]);
+    const nariz = passos("uma-imagem-e-uma-tabela", "nariz");
+    expect(nariz[2]!.desenho!.nos.filter((n) => n.estado.includes("cor-255-0-0"))).toHaveLength(1);
+    expect(nariz[3]!.desenho!.nos.filter((n) => n.estado.includes("cor-255-0-0"))).toHaveLength(0);
+  });
+
+  it("o laranja perde por um, o sinal trocado perde o último, e o tabuleiro pinta cinco de nove", () => {
+    const saida = (cena: string) =>
+      passos("mandar-repetir-e-mandar-escolher", cena)
+        .at(-1)!
+        .fileiras[1]!.itens.map((i) => i.nome);
+    expect(saida("inverter")).toEqual(["0, 255, 255", "0, 127, 255", "155, 155, 155", "0, 0, 0"]);
+    expect(saida("destaque")).toEqual(["255, 0, 0", "128, 128, 128", "100, 100, 100", "255, 255, 255"]);
+    expect([fim("mandar-repetir-e-mandar-escolher", "soma", 1), fim("mandar-repetir-e-mandar-escolher", "porum", 1)]).toEqual([
+      String((4 * 5) / 2),
+      String((3 * 4) / 2),
+    ]);
+    const pintados = passos("mandar-repetir-e-mandar-escolher", "tabuleiro").at(-1)!.desenho!.nos;
+    expect(pintados.filter((n) => n.estado.includes("cor-0-0-0"))).toHaveLength(5);
+  });
+
+  it("o teto da espera decide quem passa, e as duas medidas não concordam", () => {
+    expect([fim("fora-da-computacao", "tres"), fim("fora-da-computacao", "dois")]).toEqual(["Caio", "Beto"]);
+    expect(
+      passos("fora-da-computacao", "grupos")
+        .at(-1)!
+        .saida.map((s) => s.valor),
+    ).toEqual(["10%", "5%", "30%"]);
+    const ultima = passos("fora-da-computacao", "medidas").at(-1)!;
+    expect(ultima.saida.map((s) => s.valor)).toEqual(["60% e 60%", "40% e 10%"]);
+    for (const grupo of ["Grupo A", "Grupo B"]) {
+      const caixas = ultima.fileiras.filter((f) => f.nome.startsWith(grupo)).flatMap((f) => f.itens);
+      expect(caixas).toHaveLength(4);
+      expect(caixas.reduce((t, i) => t + Number(i.nome), 0)).toBe(100);
+    }
+  });
+});
+
+/* Os números de Sistemas de Informação e Sociedade, refeitos por outro caminho a partir do enunciado. */
+describe("Sistemas de Informação e Sociedade", () => {
+  interface Foto {
+    saida: { nome: string; valor: string }[];
+    fileiras: { nome: string; itens: { nome: string; detalhe: string; estado: string }[] }[];
+  }
+  const passos = (slug: string, nome: string) => (motorDe(slug).rodar(nome) as unknown as { fotos: Foto[] }).fotos;
+  const fim = (slug: string, nome: string, qual = 0) => passos(slug, nome).at(-1)!.saida[qual]!.valor;
+  const regua = (slug: string, nome: string) =>
+    (motorDe(slug).rodar(nome) as unknown as { fotos: { rotulo: string; ys: number[] }[] }).fotos;
+
+  it("o aviso leva 140 minutos, e tirar os combinados poupa mais que trocar o telefone", () => {
+    const minutos = ["dia", "automatica", "combinado", "dois"].map((c) => fim("o-caderno-o-radio-e-o-computador", c));
+    expect(minutos).toEqual([5 + 60 + 35 + 20 * 2, 5 + 60 + 35 + 1, 5 + 20 * 2, 5 + 1].map(String));
+    expect(fim("o-caderno-o-radio-e-o-computador", "previsao")).toBe("40 cm por hora");
+  });
+
+  it("faltam as casas 3 e 6, e uma terceira casa leva a média do Porto a 60", () => {
+    expect(fim("a-mesma-cheia-quatro-perguntas", "falta")).toBe("3 e 6");
+    expect(fim("a-mesma-cheia-quatro-perguntas", "media")).toBe("5 min e 40 min");
+    expect(fim("a-mesma-cheia-quatro-perguntas", "cem")).toBe("60 min");
+    expect(
+      passos("a-mesma-cheia-quatro-perguntas", "ese")
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe),
+    ).toEqual(["60 min", "15 min", "20 min"]);
+  });
+
+  it("no preço que empata, um prazo inteiro ficando custa o mesmo que sair", () => {
+    for (const [cena, sair] of [
+      ["papel", 960],
+      ["arquivo", 120],
+    ] as const)
+      for (const f of regua("quem-tem-escolha", cena)) {
+        const m = Number.parseInt(f.rotulo);
+        expect(f.ys[0]! * m).toBeCloseTo(100 * m + sair);
+      }
+    const empate = regua("quem-tem-escolha", "decide").find((f) => f.ys[0] === f.ys[1]);
+    expect(empate?.rotulo).toContain("150");
+  });
+
+  it("sem energia sobram dois caminhos, e a ordem da fila não muda o total", () => {
+    expect(["energia", "internet", "duas"].map((c) => fim("o-que-precisa-estar-de-pe", c, 1))).toEqual(["2 de 4", "2 de 4", "1 de 4"]);
+    expect([fim("o-que-precisa-estar-de-pe", "cadastro"), fim("o-que-precisa-estar-de-pe", "perigo")]).toEqual(["120", "120"]);
+    expect(fim("o-que-precisa-estar-de-pe", "perigo", 1)).toBe("todas, em 16 s");
+  });
+
+  it("um número escondido volta pelo total, e dois não", () => {
+    const visto = 41 + 28 + 17 + 0 + 6;
+    expect(fim("o-formulario-pergunta-quem-voce-e", "uma")).toBe(String(visto + 3));
+    expect(["uma", "juntar", "duas", "perto"].map((c) => fim("o-formulario-pergunta-quem-voce-e", c, 1))).toEqual([
+      `sim: ${visto + 3 - visto}`,
+      "sim: 3",
+      "não, só a soma",
+      "não",
+    ]);
+  });
+
+  it("as casas somam 100 por grupo, e o rádio no lugar errado aumenta a distância", () => {
+    const S = "o-que-os-numeros-contam-e-escondem";
+    expect(fim(S, "separa")).toBe(`${String((100 * (72 + 12 + 27 + 42)) / 200).replace(".", ",")}%`);
+    expect([fim(S, "separa", 1), fim(S, "baixo"), fim(S, "cima")]).toEqual(["84% e 69%", "90% e 90%", "92% e 72%"]);
+    expect([fim(S, "baixo", 1), fim(S, "cima", 1)]).toEqual(["0 pontos", "20 pontos"]);
+    for (const { itens } of passos(S, "separa")[0]!.fileiras)
+      expect(itens.reduce((t, i) => t + Number(i.nome.split(" de ")[1]), 0)).toBe(100);
+  });
+
+  it("sorteando todos os pares, a chance de espécies diferentes é a da tela", () => {
+    const chance = (vistos: number[]) => {
+      const bichos = vistos.flatMap((n, k) => Array<number>(n).fill(k));
+      let dif = 0;
+      for (const a of bichos) for (const b of bichos) if (a !== b) dif++;
+      return (dif / bichos.length ** 2).toFixed(2).replace(".", ",");
+    };
+    const S = "o-rio-tambem-faz-parte";
+    expect(["mata", "grama", "duas"].map((c) => fim(S, c, 1))).toEqual([chance([25, 25, 25, 25]), chance([85, 5, 5, 5]), chance([50, 50])]);
+    expect(
+      passos(S, "terreno")
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.detalhe),
+    ).toEqual(["100 m³", "200 m³", "450 m³"]);
+  });
+
+  it("durar divide a fabricação, e a troca empata em cinco anos ou em um", () => {
+    const S = "o-aparelho-tem-antes-e-depois";
+    expect(regua(S, "celular").map((f) => f.ys[0])).toEqual([65, 35, 25, 20, 17, 15]);
+    const empate = (cena: string) =>
+      regua(S, cena)
+        .filter((f) => f.ys[0] === f.ys[1])
+        .map((f) => f.rotulo);
+    expect([empate("limpa"), empate("suja")]).toEqual([["5 anos"], ["1 ano"]]);
+    expect(regua(S, "sensor").at(-1)!.ys[0]).toBeCloseTo((5 * 24 * 365) / 1000);
+  });
+
+  it("três exigências deixam cinco de oito na chuva, e trocar a ordem não deixa ninguém", () => {
+    const S = "direitos-antes-do-cadastro";
+    expect(["juntas", "uma"].map((c) => fim(S, c, 1))).toEqual(["5 de 8", "1 de 8"]);
+    expect(fim(S, "ordem")).toBe("0 de 8");
+    for (const cena of ["juntas", "uma"]) {
+      const fora = passos(S, cena)
+        .at(-1)!
+        .fileiras[0]!.itens.filter((i) => i.estado === "marcado");
+      expect(fora).toHaveLength(Number.parseInt(fim(S, cena, 1)));
+    }
+  });
+
+  it("a média inventa 2.400 de dívida só para quem parou de trabalhar", () => {
+    const S = "quando-o-sistema-erra-com-alguem";
+    expect(["fausto", "igual", "janeiro"].map((c) => fim(S, c))).toEqual(["R$ 2.400", "R$ 0", "R$ 0"]);
+    expect(["fausto", "igual", "janeiro"].map((c) => fim(S, c, 1))).toEqual(["R$ 0", "R$ 0", "R$ 0"]);
+  });
+});
+
+describe("os números de Tempo, Mudança e Carreira", () => {
+  const passos = (slug: string, cena: string) =>
+    (
+      motorDe(slug).rodar(cena) as unknown as {
+        fotos: { texto: string; fileiras: { itens: { nome: string; detalhe: string; estado: string }[] }[]; saida: { valor: string }[] }[];
+      }
+    ).fotos;
+  const regua = (slug: string, cena: string) =>
+    (motorDe(slug).rodar(cena) as unknown as { fotos: { rotulo: string; ys: number[] }[] }).fotos;
+  const fim = (slug: string, cena: string, n = 0) => String(passos(slug, cena).at(-1)!.saida[n]!.valor);
+
+  it("300 minutos: a ordem decide o que cabe", () => {
+    const S = "o-dia-nao-cabe";
+    expect(["importancia", "chegada", "interrupcao"].map((c) => fim(S, c))).toEqual(["30 min", "45 min", "0 min"]);
+    const depois = (c: string) =>
+      passos(S, c)
+        .at(-1)!
+        .fileiras[0]!.itens.filter((i) => i.estado === "marcado")
+        .map((i) => i.nome);
+    expect(depois("importancia")).toEqual(["mensagens", "vitrine"]);
+    expect(depois("chegada")).toEqual(["convite"]);
+    expect(depois("interrupcao")).toEqual(["estudar", "vitrine"]);
+    expect([fim(S, "historia"), fim(S, "historia", 1)]).toEqual(["130 min", "20 min"]);
+  });
+
+  it("anotar piora na primeira semana e volta ao tempo de antes na quarta", () => {
+    const S = "ninguem-pediu-esta-mudanca";
+    const horas = [40 * 3, 38 * 7, 41 * 5, 42 * 3].map((m) => (m / 60).toFixed(1).replace(".", ","));
+    const ditas = passos(S, "piora")
+      .slice(1, 5)
+      .map((f) => f.saida[0]!.valor.replace("≈ ", ""));
+    expect(ditas).toEqual(horas);
+    const onde = passos(S, "dois")[2]!.fileiras[0]!.itens.map((i) => i.detalhe);
+    expect(onde.filter((o) => o !== "só no computador")).toHaveLength(4);
+    expect(onde.filter((o) => o !== "só no caderno")).toHaveLength(4);
+  });
+
+  it("o peso de trabalhar perto troca quem fica na frente", () => {
+    const S = "para-onde-eu-vou-daqui";
+    expect(regua(S, "perto").map((f) => f.ys)).toEqual([1, 2, 3, 4, 5].map((p) => [21 + 2 * p, 14 + 4 * p]));
+    expect(regua(S, "falta").map((f) => f.ys[0])).toEqual([23, 25, 27, 29, 31]);
+  });
+
+  it("mudar o peso depois troca a pessoa, e 90% de acerto escondem 40% de erro", () => {
+    const S = "o-que-a-tela-conta-de-voce";
+    const dois = passos(S, "peso");
+    expect([dois[1]!.saida[1]!.valor, dois[3]!.saida[1]!.valor]).toEqual(["32,3 e 32,7", "42,3 e 34,7"]);
+    expect([fim(S, "triagem"), fim(S, "triagem", 1)]).toEqual(["10%", "2,5% e 40%"]);
+  });
+
+  it("sobram 4.950 etiquetas, e uma pessoa muda a porcentagem", () => {
+    const S = "a-ideia-que-ja-existia";
+    expect(fim(S, "folha", 1)).toBe((5 * 1000 - 5 * 10).toLocaleString("pt-BR"));
+    expect(["abrir", "tres", "uso"].map((c) => fim(S, c))).toEqual(["1", "50% ou 75%", "2"]);
+  });
+
+  it("a tinta barata empata em 15 meses, ou com o descarte a 240", () => {
+    const S = "quem-paga-a-conta-da-decisao";
+    const empate = (c: string) =>
+      regua(S, c)
+        .filter((f) => f.ys[0] === f.ys[1])
+        .map((f) => f.rotulo);
+    expect([empate("meses"), empate("descarte"), empate("quem")]).toEqual([["15 meses"], ["R$ 240"], ["5 min"]]);
+  });
+});
+
+describe("os números de Ler em inglês", () => {
+  const passos = (slug: string, cena: string) =>
+    (
+      motorDe(slug).rodar(cena) as unknown as {
+        fotos: { texto: string; fileiras: { itens: { nome: string; detalhe: string; estado: string }[] }[]; saida: { valor: string }[] }[];
+      }
+    ).fotos;
+  const D = "ler-documentacao-em-ingles";
+  const L = "um-livro-curto-em-outra-lingua";
+  const fim = (slug: string, cena: string) =>
+    passos(slug, cena)
+      .at(-1)!
+      .saida.map((s) => s.valor);
+
+  it("a função inventada completa com zeros e nunca corta", () => {
+    const sai = passos(D, "exemplo")
+      .at(-1)!
+      .fileiras.map((f) => f.itens[1]!.nome);
+    const pad = (t: string, n: number) => "0".repeat(Math.max(0, n - t.length)) + t;
+    expect(sai).toEqual([pad("7", 3), pad("42", 5), pad("1234", 2)].map((t) => `“${t}”`));
+  });
+
+  it("três perguntas abrem três partes da página", () => {
+    expect(fim(D, "titulo")).toEqual(["3", "3"]);
+  });
+
+  it("três palavras novas, quatro encontros: três seguem, e um vai ao dicionário", () => {
+    const novas = new Set(
+      passos(L, "seguir")
+        .at(-1)!
+        .fileiras[0]!.itens.map((i) => i.nome),
+    );
+    expect([novas.size, ...fim(L, "seguir")]).toEqual([3, "3", "1"]);
+  });
+
+  it("dois cartões e uma palavra que passa", () => {
+    expect(fim(L, "guardar")).toEqual(["2", "1"]);
+  });
+
+  it("numa página de 300 palavras, só 3 novas passam dos 98%", () => {
+    const pc = [18, 9, 3].map((n) => ((300 - n) / 300) * 100);
+    expect(fim(L, "serve")).toEqual([pc.map((p) => `${Math.round(p)}%`).join(", ")]);
+    expect(pc.filter((p) => p >= 98)).toHaveLength(1);
   });
 });

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O próximo pode falhar</title>
+<meta name="description" content="Procure o contraexemplo, empurre dominós de soma e veja uma conta provada estourar.">
+<style>
+html { scrollbar-gutter:stable; }
+:root { color-scheme: light dark; --fundo:#fff; --texto:#1b1f24; --suave:#57606a; --linha:#8c959f; --caixa:#f6f8fa; --destaque:#0a56c2; --sobre:#fff; --erro:#b3261e; --fundo-erro:#fdecea; }
+@media (prefers-color-scheme: dark) { :root { --fundo:#0f1318; --texto:#e8ecf1; --suave:#a9b4c0; --linha:#768390; --caixa:#1a2027; --destaque:#8ab8ff; --sobre:#0f1318; --erro:#ff9d94; --fundo-erro:#3a1a18; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:1rem/1.5 system-ui, sans-serif; }
+main { max-width:72rem; margin:auto; padding:1.25rem 1rem 3rem; }
+h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
+h2 { font-size:1.15rem; margin:0 0 .5rem; }
+p { max-width:65ch; }
+label { display:grid; gap:.2rem; font-weight:600; max-width:32rem; }
+select, button { min-height:2.75rem; font:inherit; border-radius:.4rem; }
+select { width:100%; padding:0 .6rem; border:1px solid var(--linha); background:var(--fundo); color:inherit; }
+button { padding:0 1rem; font-weight:600; border:1px solid var(--destaque); background:var(--fundo); color:var(--destaque); cursor:pointer; }
+button.principal { background:var(--destaque); color:var(--sobre); }
+button[aria-disabled="true"] { border-color:var(--linha); background:var(--fundo); color:var(--suave); cursor:default; }
+:is(button, select):focus-visible { outline:3px solid var(--destaque); outline-offset:2px; }
+.botoes { display:flex; flex-wrap:wrap; gap:.6rem; }
+.passo { padding:.9rem 1rem; background:var(--caixa); border-left:4px solid var(--destaque); }
+.codigo { list-style:none; margin:0; padding:.5rem 0; background:var(--caixa); border:1px solid var(--linha); border-radius:.4rem; font:1rem/1.6 ui-monospace, Consolas, monospace; }
+.codigo li { padding:.1rem .75rem; border-left:4px solid transparent; overflow-wrap:anywhere; }
+/* A altura em rem é a reserva do navegador que não conhece lh. */
+#texto { min-height:4.8rem; min-height:3lh; margin:0 0 .75rem; }
+@media (max-width:22.5rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+.lado { display:grid; gap:1.25rem; margin-top:1.25rem; }
+@media (min-width:56rem) { .lado { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); } }
+.meta { color:var(--suave); font-size:.9rem; }
+.codigo li { white-space:pre-wrap; }
+@media (min-width:56rem) { .lado { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.barras { list-style:none; margin:0; padding:0; display:grid; gap:.75rem; }
+.barras p { display:flex; justify-content:space-between; gap:1rem; margin:0 0 .2rem; font-variant-numeric:tabular-nums; }
+.trilho { height:1rem; border:1px solid var(--linha); border-radius:.25rem; }
+.cheio { height:100%; min-width:2px; background:var(--destaque); }
+/* No celular, os botões ficam numa linha só, e sobra altura para ver o que muda. */
+@media (max-width:55.99rem) { .lado { gap:.8rem; margin-top:.8rem; } .codigo { padding:.3rem 0; font-size:.95rem; line-height:1.45; } .codigo li { padding-block:0; } .bloco { padding-block:.3rem; } .passo { padding:.6rem .8rem; } #texto { margin-bottom:.5rem; } .botoes { flex-wrap:nowrap; gap:.3rem; } .botoes button { padding-inline:.45rem; white-space:nowrap; } }
+/* No HTML, o passo é o último da área. Na tela larga ele fica sob o código; na média, logo depois dele. */
+.area { display:contents; }
+@media (min-width:56rem) { .lado { grid-template-rows:auto 1fr; } .area > * { grid-row:1 / span 2; } .area > .principal { grid-row:1; } .lado > .passo { grid-area:2 / 1; align-self:start; } }
+@media (max-width:55.99rem) { :is(.area > .principal, .lado > .passo) { order:-1; } }
+/* No celular em pé, o passo e os botões ficam presos embaixo: basta rolar uma vez por cena. */
+@media (max-width:40rem) and (min-height:36rem) { .lado { display:contents; } .area { display:flex; flex-direction:column; gap:.8rem; margin-top:.8rem; } .area > .principal { display:contents; } .passo { position:sticky; bottom:0; margin:.8rem -1rem 0; border-top:1px solid var(--linha); }
+  /* O passo pertence à página inteira, e por isso aparece já na primeira tela. Com a altura da área, ele nunca se solta do pé. */
+  .area { min-height:calc(100vh - 5rem); min-height:calc(100svh - 5rem); }
+  /* O aviso de erro abre para cima, e os botões não saem do lugar. */
+  .passo { display:flex; flex-direction:column; } #falha { order:-1; margin:0 0 .5rem; } }
+@media (min-width:56rem) { #texto { min-height:6.4rem; min-height:4lh; } }
+.regua { display:grid; gap:.2rem; margin:0 0 .5rem; max-width:32rem; }
+.regua input { width:100%; min-height:2.75rem; margin:0; accent-color:var(--destaque); }
+.regua input:focus-visible { outline:3px solid var(--destaque); outline-offset:2px; border-radius:.4rem; }
+.grafico { display:block; width:100%; max-width:32rem; height:auto; border:1px solid var(--linha); border-radius:.4rem; }
+.eixo { stroke:var(--linha); }
+.aqui { stroke:var(--suave); stroke-dasharray:2 3; }
+.curva { fill:none; stroke:var(--destaque); stroke-width:2.5; }
+.tracejada { stroke:var(--texto); stroke-dasharray:6 4; }
+.ponto { fill:var(--destaque); stroke:var(--fundo); stroke-width:1.5; }
+.barras p { max-width:none; }
+.barras p strong { white-space:nowrap; }
+@media (max-width:55.99rem) { .regua { margin-bottom:.2rem; } .barras { gap:.4rem; } }
+#legenda { margin:.4rem 0 .9rem; }
+@media (max-width:55.99rem) { #legenda { margin:.2rem 0 .5rem; } }
+@media (min-width:56rem) { #texto { min-height:4.8rem; min-height:3lh; } }
+/* As barras vêm antes do gráfico. No celular, nome, barra e valor ficam numa linha só. */
+#grafico { margin-top:.8rem; }
+@media (max-width:40rem) { .barras li { display:grid; grid-template-columns:8.6rem minmax(0,1fr) auto; align-items:center; gap:.5rem; } .barras li p { display:contents; } .barras li p span { grid-area:1 / 1; } .barras li .trilho { grid-area:1 / 2; } .barras li p strong { grid-area:1 / 3; min-width:3.6rem; text-align:right; } }
+/* Só para o leitor de tela. */
+#fala { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+/* Na tela estreita, o valor comprido deixava a barra curta: ela passa para baixo do nome. */
+@media (max-width:22.4rem) { .barras li { grid-template-columns:minmax(0,1fr) auto; row-gap:.1rem; } .barras li p strong { grid-area:1 / 2; } .barras li .trilho { grid-area:2 / 1 / 3 / 3; height:.7rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>O próximo pode falhar</h1>
+  <p>Mova a régua. Antes, diga se você apostaria no próximo valor.</p>
+  <label>Cena <select id="cena"></select></label>
+  <div class="lado">
+    <div class="area">
+      <div class="principal">
+        <h2>A conta</h2>
+        <ol class="codigo" id="conta"></ol>
+      </div>
+      <div>
+        <h2 id="t-dentro">O resultado</h2>
+        <ul class="barras" id="dentro" aria-labelledby="t-dentro"></ul>
+        <div id="grafico"></div>
+        <p class="meta" id="legenda"></p>
+      </div>
+    </div>
+    <div class="passo">
+      <label class="regua"><span id="r-regua"></span> <input type="range" id="regua" min="0" step="1"></label>
+      <p id="texto" aria-hidden="true"></p>
+      <p id="fala" role="status"></p>
+      <div class="botoes">
+        <button type="button" id="anterior" aria-label="Menos um passo">Menos</button>
+        <button type="button" class="principal" id="proximo" aria-label="Mais um passo">Mais</button>
+        <button type="button" id="inicio">Recomeçar</button>
+      </div>
+    </div>
+  </div>
+  <p class="meta">Na última cena, a conta é feita com inteiros de 32 bits, que vão até 2.147.483.647. Meio negativo aparece com a barra vazia.</p>
+</main>
+<script src="base.js"></script>
+<script src="contas.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
