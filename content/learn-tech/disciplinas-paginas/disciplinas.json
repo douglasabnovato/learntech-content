@@ -1018,6 +1018,97 @@
       ]
     },
     {
+      "slug": "modelagem-de-sistemas",
+      "nome": "Modelagem de Sistemas",
+      "resumo": "Casos de uso, classes, estados, sequência e atividades: como conferir cada desenho, e todos juntos, antes de programar.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "o-mapa-nao-e-a-cidade",
+          "nome": "O mapa não é a cidade",
+          "resumo": "Um modelo responde a uma pergunta e esquece o resto de propósito. Que desenho responde a quê, e para quem."
+        },
+        {
+          "slug": "siga-o-dado",
+          "nome": "Siga o dado",
+          "resumo": "O que entra, o que sai e que identificador nasce em cada caso de uso. Uma conta simples acha as classes e os buracos."
+        },
+        {
+          "slug": "o-que-o-desenho-nao-diz",
+          "nome": "O que o desenho não diz",
+          "resumo": "Quantidade não é regra. Uma foto absurda, que o desenho aceita, mostra o que falta escrever ao lado."
+        },
+        {
+          "slug": "e-ou-esta-sendo",
+          "nome": "É, ou está sendo?",
+          "resumo": "Herança é para a vida toda. O que muda com o tempo é papel ou estado, e o que só tem nome diferente é um campo."
+        },
+        {
+          "slug": "a-vida-inteira-de-um-objeto",
+          "nome": "A vida inteira de um objeto",
+          "resumo": "Estado que nunca chega, sem saída, ambíguo ou com buraco: quatro defeitos que se acham antes de programar."
+        },
+        {
+          "slug": "quem-faz-a-conta",
+          "nome": "Quem faz a conta?",
+          "resumo": "Peça o resultado, e não os ingredientes. A conta fica com quem já tem os dados, e as idas ao banco se contam no desenho."
+        },
+        {
+          "slug": "a-barra-que-esperou-para-sempre",
+          "nome": "A barra que esperou para sempre",
+          "resumo": "Siga as fichas pelo desenho de atividades. Trocar losango por barra faz o processo travar ou cobrar duas vezes."
+        },
+        {
+          "slug": "quatro-desenhos-uma-mentira",
+          "nome": "Quatro desenhos, uma mentira",
+          "resumo": "Cada desenho passou sozinho, e juntos eles se desmentem. Uma lista curta de conferências acha a contradição."
+        }
+      ]
+    },
+    {
+      "slug": "interface-humano-computador",
+      "nome": "Interface Humano-Computador",
+      "resumo": "Do erro de quem clicou à tela que serve a todos: observar, desenhar no papel, inspecionar, testar com gente, medir o tempo e o contraste.",
+      "origem": "Conteúdo criado a partir do estudo da disciplina de Interface Humano-Computador do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.",
+      "capitulos": [
+        {
+          "slug": "a-culpa-nao-e-de-quem-clicou",
+          "nome": "A culpa não é de quem clicou",
+          "resumo": "Deslize ou engano? Impedir, avisar, deixar voltar e só então explicar: a mensagem de erro é o último recurso."
+        },
+        {
+          "slug": "antes-de-desenhar-olhe",
+          "nome": "Antes de desenhar, olhe",
+          "resumo": "O que a pessoa conta é a versão resumida. A tarefa desmontada mostra o papel no monitor, a espera e a cópia."
+        },
+        {
+          "slug": "errar-no-papel-e-barato",
+          "nome": "Errar no papel é barato",
+          "resumo": "Protótipo é uma pergunta com desenho. Cinco folhas, os estados por baixo delas e o caminho triste."
+        },
+        {
+          "slug": "dez-perguntas-para-uma-tela",
+          "nome": "Dez perguntas para uma tela",
+          "resumo": "Inspecionar com uma lista, dar a gravidade no fim e juntar as listas de quem olhou separado."
+        },
+        {
+          "slug": "cinco-pessoas-e-um-silencio",
+          "nome": "Cinco pessoas e um silêncio",
+          "resumo": "Cinco pessoas acham muito defeito e não provam quase nada. A conta mostra os dois lados."
+        },
+        {
+          "slug": "meio-segundo-mil-vezes-por-dia",
+          "nome": "Meio segundo, mil vezes por dia",
+          "resumo": "O tempo da mão, o da escolha e o de cada tecla, em conta. A melhor tela é a que quase não pergunta."
+        },
+        {
+          "slug": "se-so-funciona-para-voce-nao-funciona",
+          "nome": "Se só funciona para você, não funciona",
+          "resumo": "Contraste é uma conta. Largar o mouse, tirar as cores e ouvir a tela mostram o resto."
+        }
+      ]
+    },
+    {
       "slug": "engenharia-de-software",
       "nome": "Engenharia de Software",
       "resumo": "Perguntas que aparecem depois do básico, respondidas com números: prazo com risco, tamanho, rastro, testes, revisão, padrões, código antigo e arquitetura.",

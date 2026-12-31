@@ -1759,6 +1759,166 @@
       ]
     },
     {
+      "nome": "Modelagem de Sistemas",
+      "demonstracoes": [
+        {
+          "slug": "o-mapa-nao-e-a-cidade",
+          "nome": "O mapa não é a cidade",
+          "resumo": "Pergunte a um mapa de metrô o que ele esqueceu, e veja quando isso faz falta.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O mapa não é a cidade",
+            "caminho": "/disciplinas/modelagem-de-sistemas/o-mapa-nao-e-a-cidade"
+          }
+        },
+        {
+          "slug": "siga-o-dado",
+          "nome": "Siga o dado",
+          "resumo": "Ache a coluna do relatório que não vem de lugar nenhum.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Siga o dado",
+            "caminho": "/disciplinas/modelagem-de-sistemas/siga-o-dado"
+          }
+        },
+        {
+          "slug": "o-que-o-desenho-nao-diz",
+          "nome": "O que o desenho não diz",
+          "resumo": "Veja a mesma bicicleta na mão de duas pessoas, com o desenho dizendo que está tudo certo.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "O que o desenho não diz",
+            "caminho": "/disciplinas/modelagem-de-sistemas/o-que-o-desenho-nao-diz"
+          }
+        },
+        {
+          "slug": "e-ou-esta-sendo",
+          "nome": "É, ou está sendo?",
+          "resumo": "Contrate uma cliente como mecânica e veja o cadastro dela virar dois.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "É, ou está sendo?",
+            "caminho": "/disciplinas/modelagem-de-sistemas/e-ou-esta-sendo"
+          }
+        },
+        {
+          "slug": "a-vida-inteira-de-um-objeto",
+          "nome": "A vida inteira de um objeto",
+          "resumo": "Ache o caso mais comum de todos, que ninguém desenhou.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A vida inteira de um objeto",
+            "caminho": "/disciplinas/modelagem-de-sistemas/a-vida-inteira-de-um-objeto"
+          }
+        },
+        {
+          "slug": "quem-faz-a-conta",
+          "nome": "Quem faz a conta?",
+          "resumo": "Dê um desconto e veja o recibo e o histórico discordarem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quem faz a conta?",
+            "caminho": "/disciplinas/modelagem-de-sistemas/quem-faz-a-conta"
+          }
+        },
+        {
+          "slug": "a-barra-que-esperou-para-sempre",
+          "nome": "A barra que esperou para sempre",
+          "resumo": "Siga duas fichas com o dedo e veja uma delas esperar para sempre.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A barra que esperou para sempre",
+            "caminho": "/disciplinas/modelagem-de-sistemas/a-barra-que-esperou-para-sempre"
+          }
+        },
+        {
+          "slug": "quatro-desenhos-uma-mentira",
+          "nome": "Quatro desenhos, uma mentira",
+          "resumo": "Conserte quatro contradições, uma por vez, e veja surgir uma quinta no caminho.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Quatro desenhos, uma mentira",
+            "caminho": "/disciplinas/modelagem-de-sistemas/quatro-desenhos-uma-mentira"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Interface Humano-Computador",
+      "demonstracoes": [
+        {
+          "slug": "a-culpa-nao-e-de-quem-clicou",
+          "nome": "A culpa não é de quem clicou",
+          "resumo": "Envie um formulário com três erros e conte quantas vezes a tela o devolve.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "A culpa não é de quem clicou",
+            "caminho": "/disciplinas/interface-humano-computador/a-culpa-nao-e-de-quem-clicou"
+          }
+        },
+        {
+          "slug": "antes-de-desenhar-olhe",
+          "nome": "Antes de desenhar, olhe",
+          "resumo": "Ponha no ar um formulário lindo e veja quatro problemas continuarem de pé.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Antes de desenhar, olhe",
+            "caminho": "/disciplinas/interface-humano-computador/antes-de-desenhar-olhe"
+          }
+        },
+        {
+          "slug": "errar-no-papel-e-barato",
+          "nome": "Errar no papel é barato",
+          "resumo": "Leve um pedido de viagem até o único estado de onde não se sai.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Errar no papel é barato",
+            "caminho": "/disciplinas/interface-humano-computador/errar-no-papel-e-barato"
+          }
+        },
+        {
+          "slug": "dez-perguntas-para-uma-tela",
+          "nome": "Dez perguntas para uma tela",
+          "resumo": "Clique de novo numa tela que não responde e crie dois pedidos da mesma viagem.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Dez perguntas para uma tela",
+            "caminho": "/disciplinas/interface-humano-computador/dez-perguntas-para-uma-tela"
+          }
+        },
+        {
+          "slug": "cinco-pessoas-e-um-silencio",
+          "nome": "Cinco pessoas e um silêncio",
+          "resumo": "Teste com cinco pessoas e veja um defeito raro escapar quase sempre.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Cinco pessoas e um silêncio",
+            "caminho": "/disciplinas/interface-humano-computador/cinco-pessoas-e-um-silencio"
+          }
+        },
+        {
+          "slug": "meio-segundo-mil-vezes-por-dia",
+          "nome": "Meio segundo, mil vezes por dia",
+          "resumo": "Parta um menu grande em dois e veja a escolha demorar mais.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Meio segundo, mil vezes por dia",
+            "caminho": "/disciplinas/interface-humano-computador/meio-segundo-mil-vezes-por-dia"
+          }
+        },
+        {
+          "slug": "se-so-funciona-para-voce-nao-funciona",
+          "nome": "Se só funciona para você, não funciona",
+          "resumo": "Percorra um formulário só com o Tab e descubra que não dá para enviar.",
+          "motor": "Contas",
+          "texto": {
+            "nome": "Se só funciona para você, não funciona",
+            "caminho": "/disciplinas/interface-humano-computador/se-so-funciona-para-voce-nao-funciona"
+          }
+        }
+      ]
+    },
+    {
       "nome": "Engenharia de Software",
       "demonstracoes": [
         {

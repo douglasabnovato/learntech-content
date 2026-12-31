@@ -93,6 +93,12 @@ function acompanhar(antes) {
   else if (falta > 0) scrollBy({ top: Math.min(falta, topo), behavior: "instant" });
 }
 
+/* Pelo teclado, o foco continua no seletor de cena: a página não o leva para fora da tela. */
+function segurarSeletor() {
+  const acima = $("cena").getBoundingClientRect().top - 8;
+  if (acima < 0) scrollBy({ top: acima, behavior: "instant" });
+}
+
 function ir(n, daRegua = false) {
   pelaRegua = daRegua;
   const novo = Math.min(Math.max(n, 0), cena.fotos.length - 1);
@@ -114,7 +120,16 @@ function abrir(nome) {
 }
 
 $("cena").append(...Contas.cenas.map((nome) => new Option(Contas.rodar(nome).titulo, nome)));
-$("cena").addEventListener("change", () => abrir($("cena").value));
+// Quem troca de cena no celular também precisa ver o resultado: a página rola até as barras, como nos toques seguintes.
+let teclou = false;
+$("cena").addEventListener("keydown", () => (teclou = true));
+$("cena").addEventListener("pointerdown", () => (teclou = false));
+$("cena").addEventListener("change", () => {
+  abrir($("cena").value);
+  acompanhar([]);
+  if (teclou) segurarSeletor();
+  teclou = false;
+});
 $("regua").addEventListener("input", () => ir(Number($("regua").value), true));
 $("proximo").addEventListener("click", () => ir(atual + 1));
 $("anterior").addEventListener("click", () => ir(atual - 1));

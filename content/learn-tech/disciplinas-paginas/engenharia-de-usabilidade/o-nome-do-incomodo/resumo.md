@@ -2,7 +2,7 @@
 
 "Essa tela é confusa." Todos concordam, e ninguém sabe o que mudar. Falta dar nome ao incômodo. Com o nome certo, o conserto quase aparece sozinho.
 
-**Antes de começar:** as dez perguntas de Nielsen, em Interface Humano-Computador, capítulo 4. Aqui entra uma lista mais fina.
+**Antes de começar:** as dez perguntas de Nielsen, em [Interface Humano-Computador, capítulo 4](/disciplinas/interface-humano-computador/dez-perguntas-para-uma-tela). Aqui entra uma lista mais fina.
 
 ## A ideia central: dezoito critérios em oito famílias
 Christian Bastien e Dominique Scapin publicaram em 1993, na França, uma lista de **critérios ergonômicos**. São [18, em 8 famílias](https://www.usabilis.com/criteres-ergonomiques-bastien-et-scapin/). A coluna da pergunta é nossa.

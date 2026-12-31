@@ -61,7 +61,7 @@ Por isso se olha para as três juntas, e se escolhe antes qual pesa mais. Num po
 5. Escreva isso **antes** do teste. Depois, todo número parece bom.
 6. Meça, conserte e meça de novo.
 
-Como montar o teste com pessoas está em Interface Humano-Computador, capítulo 5. Na mesma disciplina, o processo inteiro, da observação ao desenho no papel, está nos capítulos 2 e 3.
+Como montar o teste com pessoas está em [Interface Humano-Computador, capítulo 5](/disciplinas/interface-humano-computador/cinco-pessoas-e-um-silencio). Na mesma disciplina, o processo inteiro, da observação ao desenho no papel, está nos capítulos [2](/disciplinas/interface-humano-computador/antes-de-desenhar-olhe) e [3](/disciplinas/interface-humano-computador/errar-no-papel-e-barato).
 
 ## Para fazer hoje
 Escolha uma tela que você fez ou usa. Escreva uma meta com quem, o quê, onde e quanto.

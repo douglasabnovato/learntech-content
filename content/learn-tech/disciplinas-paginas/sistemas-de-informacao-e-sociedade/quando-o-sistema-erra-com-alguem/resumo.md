@@ -2,7 +2,7 @@
 
 A carta dizia que o Fausto devia R$ 2.400. Ele tinha recebido ajuda por seis meses, sem renda, depois da cheia. "O sistema cruzou os dados", explicou a moça do balcão. Ele perguntou que dados. Ela virou a tela para ele: havia um número vermelho e nenhum lugar para clicar.
 
-**Para quem é.** Quem faz sistemas que decidem sobre pessoas, e quem recebe a carta. Leia antes [Direitos antes do cadastro](/disciplinas/sistemas-de-informacao-e-sociedade/direitos-antes-do-cadastro). **Para ir mais fundo:** revisar um modelo antes de usar, em [Antes de pôr no ar](/disciplinas/inteligencia-artificial-para-devs/antes-de-por-no-ar).
+**Para quem é.** Quem faz sistemas que decidem sobre pessoas, e quem recebe a carta. Leia antes [Direitos antes do cadastro](/disciplinas/sistemas-de-informacao-e-sociedade/direitos-antes-do-cadastro). **Para ir mais fundo:** revisar um modelo antes de usar, em [Antes de pôr no ar](/disciplinas/inteligencia-artificial-para-devs/antes-de-por-no-ar); e contraste e leitor de tela, em [Se só funciona para você, não funciona](/disciplinas/interface-humano-computador/se-so-funciona-para-voce-nao-funciona).
 
 ## A ideia central: quem decide precisa poder ser contestado
 Todo sistema erra. A pergunta é o que acontece **depois**. Uma decisão sobre alguém precisa de cinco coisas:

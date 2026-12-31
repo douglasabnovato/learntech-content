@@ -2,7 +2,7 @@
 
 A horta comunitária abriu uma casa de sementes. O sócio leva um pacote, planta, colhe e devolve dois. O programa começou com 6 arquivos e chegou a 90. Mudaram o cadastro de sócios, e o catálogo parou. Ninguém sabia que um tinha a ver com o outro.
 
-**Antes de começar:** classes, em [Análise de Sistemas do IF, capítulo 3](/disciplinas/analise-de-sistemas-if/classes-quem-sabe-e-quem-faz), e para que serve um modelo, em outra disciplina, Modelagem de Sistemas. A horta, os sócios e os números são inventados.
+**Antes de começar:** classes, em [Análise de Sistemas do IF, capítulo 3](/disciplinas/analise-de-sistemas-if/classes-quem-sabe-e-quem-faz), e para que serve um modelo, em [Modelagem de Sistemas, capítulo 1](/disciplinas/modelagem-de-sistemas/o-mapa-nao-e-a-cidade). A horta, os sócios e os números são inventados.
 
 ## O mapa dos desenhos
 A UML 2 tem [14 tipos de diagrama](https://en.wikipedia.org/wiki/Unified_Modeling_Language), em [duas famílias](https://www.uml-diagrams.org/uml-25-diagrams.html):

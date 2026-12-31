@@ -2,7 +2,7 @@
 
 A página do posto ficou pronta em junho. Em julho, chegou o relatório de acessibilidade, com 140 defeitos. Em agosto, alguém perguntou: "Dá para deixar para a versão 2?". Os 140 eram quatro erros, repetidos em 35 telas. Os quatro nasceram na primeira semana.
 
-**Antes de começar:** contraste, teclado e leitor de tela, em Interface Humano-Computador, capítulo 7. Lá se confere **uma** tela. Aqui é o projeto inteiro.
+**Antes de começar:** contraste, teclado e leitor de tela, em [Interface Humano-Computador, capítulo 7](/disciplinas/interface-humano-computador/se-so-funciona-para-voce-nao-funciona). Lá se confere **uma** tela. Aqui é o projeto inteiro.
 
 ## A ideia central: a barreira está no caminho, e não na pessoa
 Uma pessoa surda usa boa parte da página do posto, até o aviso ser "ligue para confirmar". A barreira foi posta ali, e pode ser tirada.

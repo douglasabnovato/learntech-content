@@ -6,7 +6,7 @@ No cartaz da praça: "QUINTA TEM CINEMA! Traga o lenço." Na página de estudos:
 
 O filme era o mesmo.
 
-**Para quem é.** Para quem escreve igual para todo mundo, ou para quem recebeu um "não entendi o tom".
+**Para quem é.** Para quem escreve igual para todo mundo, ou para quem recebeu um "não entendi o tom". **Para ir mais fundo:** observar quem usa antes de desenhar a tela, em [Interface Humano-Computador, capítulo 2](/disciplinas/interface-humano-computador/antes-de-desenhar-olhe).
 
 ## A ideia central: o texto está na página; o sentido, na situação
 

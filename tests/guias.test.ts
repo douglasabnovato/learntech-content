@@ -155,6 +155,10 @@ describe("conversor", () => {
     for (const comum of ["- a) um", "- a) um\n- c) três", "- um\n- a) dois", "- a) um\n- dois", "- a um\n- b dois"])
       expect(paraHtml(comum), comum).toMatch(/^<ul>/);
     expect(paraHtml("1. a) um\n2. b) dois")).toMatch(/^<ol>/);
+    // Só o endereço fica preso à letra; o código curto continua com o espaço comum.
+    expect(paraHtml("- a) `https://loja.example/`\n- b) `x = 1`")).toContain(
+      "<li>a)\u00a0<code>https://loja.example/</code></li>\n<li>b) <code>x = 1</code></li>",
+    );
   });
 
   it("a marca de idioma vira <span lang>, sozinha ou com itálico, negrito, código e link", () => {

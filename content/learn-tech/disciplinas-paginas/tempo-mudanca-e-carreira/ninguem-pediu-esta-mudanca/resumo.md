@@ -8,7 +8,7 @@ A Neide, que imprimia havia trinta anos, não disse nada. Na segunda, usou o com
 
 Na quinta, o computador dizia uma coisa e o caderno, outra. O caderno estava certo.
 
-**Para quem é.** Para quem vai mudar algo que outras pessoas usam, e também para quem está sendo mudado.
+**Para quem é.** Para quem vai mudar algo que outras pessoas usam, e também para quem está sendo mudado. **Para ir mais fundo:** olhar como se trabalha antes de propor, em [Antes de desenhar, olhe](/disciplinas/interface-humano-computador/antes-de-desenhar-olhe).
 
 ## A ideia central: a resistência é informação
 
