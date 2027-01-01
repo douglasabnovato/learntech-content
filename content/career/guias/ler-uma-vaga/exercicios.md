@@ -71,3 +71,10 @@ Vagas, pessoas e valores são inventados.
 **Enunciado.** Lia tem duas horas no sábado: enviar 20 candidaturas iguais ou 3 cuidadas?
 
 **Resposta:** 3 cuidadas, com cerca de 40 minutos cada: ler, calcular a aderência, ajustar o currículo e anotar no quadro. E, no fim do mês, conferir nos números se funcionou.
+
+## 13. A contagem das vagas
+**Enunciado.** Em 10 anúncios, SQL aparece em 7, Docker em 3 e testes em 6. Rui já tem um projeto com SQL no ar e está aprendendo testes. O que ele estuda primeiro? E, se tem 15 horas por semana, quanto tempo vai para construir essa prova?
+
+**Resolução.** Passam da metade SQL (7 de 10) e testes (6 de 10). SQL ele já prova. Sobram os testes. Docker, com 3 de 10, pode esperar. Construir a prova leva 40% do tempo: 0,4 × 15 = 6.
+
+**Resposta:** testes, com 6 horas por semana. As outras 6 vão para pessoas e candidaturas, e 3 para o perfil e a contagem.

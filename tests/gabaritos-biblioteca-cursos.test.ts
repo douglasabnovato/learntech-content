@@ -1682,6 +1682,11 @@ describe("Uma ideia de negócio em uma semana", () => {
 
 describe("Embaixadores de um evento", () => {
   const md = ler("embaixadores-de-um-evento");
+
+  it("o convite e o aviso sobre a data dizem tudo o que a pessoa precisa", () => {
+    expect(md).toContain("São três coisas: contar para o seu grupo, compartilhar dois avisos e nos dizer o que as pessoas perguntam.");
+    expect(md).toContain("O `hoje` também vai só com o dia, sem a hora.");
+  });
   type Convite = { grupo: string; situacao: string; prazo?: string; lembrete?: string };
   const saidas: string[] = [];
   const m = new Function("console", `${blocos(md, "js")[0]!};return { proximoPasso, convites };`)({
@@ -1744,6 +1749,11 @@ describe("Uma estante com olhar crítico", () => {
     expect(md.match(/^De .+\.$/gm)).toHaveLength(17);
     expect(fichas.filter((f) => /inteir/.test(f[3]!))).toHaveLength(1);
     expect(md).toContain("**Só uma das 17 obras foi lida inteira.**");
+    /* As três fichas conferidas nos livros em 01/01/2027: a linha "Lido" diz o trecho que sustenta cada uma. */
+    const lido = (titulo: string) => fichas.find((f) => f[1] === titulo)![3];
+    expect(lido("O poder do hábito")).toMatch(/capítulos 1 e 3, na primeira parte.*Alcoólicos Anônimos/);
+    expect(lido("Cartas entre amigos: sobre ganhar e perder")).toMatch(/quase toda a primeira carta, onde estão os relatos de violência/);
+    expect(lido("O caçador de pipas")).toMatch(/a cena da violência, no primeiro quarto do livro/);
     expect(exercicio(md, 3)).toContain("*Casais inteligentes enriquecem juntos*: a ideia dele");
     const titulos = fichas.map((f) => f[1]);
     for (const citado of ["O poder do hábito", "Casais inteligentes enriquecem juntos", "Como organizar sua vida financeira"]) {
@@ -1784,6 +1794,7 @@ describe("Uma estante com olhar crítico", () => {
     expect(2027 - livreEm(machado)).toBeGreaterThanOrEqual(20);
     expect(exercicio(md, 7)).toMatch(/\n\*\*Não\.\*\* O romance está em domínio público/);
     expect(exercicio(md, 7)).toContain("pelo artigo 14, não pode impedir **outra** tradução");
+    expect(exercicio(md, 7)).toContain("o domínio público dispensa a autorização, e não o nome (artigo 24)");
     expect(exercicio(md, 9)).toContain(`3 ÷ 12 = **${(3 / 12) * 100}%**`);
   });
 });

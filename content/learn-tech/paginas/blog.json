@@ -892,7 +892,7 @@
       "tag": "Carreira",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-10-28",
-      "readingTime": "3 min",
+      "readingTime": "4 min",
       "lead": "Processo seletivo parece uma caixa-preta, mas a maioria das empresas segue um roteiro parecido. O guia público de candidatos de um banco digital, por exemplo, descreve seis etapas até a oferta: teste de alinhamento cultural, triagem, conversa com recrutador, entrevista com a liderança, entrevista com stakeholder e desafio técnico. Saber em que etapa você está muda tudo na hora de se preparar.",
       "highlights": [
         {
@@ -916,7 +916,10 @@
       "bodyContinued": [
         "Com a liderança, o objetivo é comprovar experiência. O guia recomenda compartilhar exemplos que tornem a trajetória concreta, e a estrutura situação, tarefa, ação e resultado ajuda a não se perder. Leve três histórias prontas: um problema técnico que você resolveu, um prazo apertado ou conflito que você contornou e algo que aprendeu sozinho. Com os pares, a pergunta implícita é como seria trabalhar com você, então aproveite para perguntar sobre a rotina do time.",
         "No desafio técnico, leia o enunciado duas vezes, confirme o prazo e entregue um README que explique as decisões e o que você faria com mais tempo. Se houver apresentação, ensaie em dez minutos. O mesmo raciocínio vale para seleções internas: um comunicado de promoção em um contact center previa inscrição validada pelo gestor, provas de qualidade, Excel e redação, apresentação de 15 minutos seguida de 15 minutos de entrevista com banca e feedback para todos. Quando a empresa publica o conteúdo cobrado, isso é um roteiro de estudo pronto.",
-        "Para não se perder com várias candidaturas, mantenha uma planilha com empresa, requisitos, vaga, etapa atual e próxima ação. Peça feedback mesmo quando não avançar e, se conhece alguém na empresa, peça uma indicação: o próprio guia do banco incentiva isso."
+        "Para não se perder com várias candidaturas, mantenha uma planilha com empresa, requisitos, vaga, etapa atual e próxima ação. Peça feedback mesmo quando não avançar e, se conhece alguém na empresa, peça uma indicação: o próprio guia do banco incentiva isso.",
+        "Três perguntas suas ajudam em qualquer etapa. Quais etapas faltam, e até quando? Quem vai avaliar o desafio, e com quais critérios? O que a pessoa contratada precisa ter feito nos primeiros três meses? As respostas dizem o que preparar e mostram se a empresa sabe o que procura.",
+        "Quando vier a proposta, peça por escrito a função, o salário, os benefícios, o tipo de contrato, o local, o horário e a data de início. Não peça demissão do emprego atual com base só numa conversa. Documentos completos ficam para esta fase, e pelo canal oficial da empresa.",
+        "Se não passou, agradeça e peça uma coisa só: \"Agradeço o retorno. Se for possível, gostaria de saber um ponto em que posso melhorar.\" Anote também em que etapa você parou. Três paradas na mesma etapa são uma boa pista do que treinar primeiro."
       ],
       "sources": [
         {
@@ -1031,7 +1034,7 @@
       "tag": "Carreira",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-10-28",
-      "readingTime": "3 min",
+      "readingTime": "4 min",
       "lead": "Quem recruta usa o LinkedIn como um buscador: digita um cargo e algumas tecnologias e olha os primeiros resultados. Se essas palavras não estão no seu perfil, você simplesmente não aparece, por melhor que seja. Um guia curto que circula na comunidade de dados resume a técnica em quatro áreas do perfil; aqui adaptamos a ideia para quem desenvolve software.",
       "highlights": [
         {
@@ -1055,7 +1058,10 @@
       "bodyContinued": [
         "Nas experiências, troque o genérico responsável pelo desenvolvimento do site por itens objetivos: interfaces em React com TypeScript, consumo de APIs REST, testes automatizados com Jest, deploy contínuo. Projetos pessoais, freelas e trabalhos voluntários também entram, desde que tenham tecnologia e resultado. Em competências, use os termos que aparecem nas vagas (React, JavaScript, HTML, CSS, Git, SQL, Node.js, APIs REST, testes) e destaque as principais.",
         "Para escolher as palavras, comece pelo objetivo. Cursos de empregabilidade costumam seguir esta ordem: definir o objetivo profissional, encontrar as palavras-chave, reescrever o currículo e só então ajustar o LinkedIn. Sem objetivo, palavra-chave vira lista aleatória. Uma forma prática é reunir cinco vagas do cargo desejado e pedir a uma IA que liste os termos repetidos, mas revise o resultado: só entra no perfil o que você consegue defender numa entrevista.",
-        "Os erros que mais derrubam a visibilidade são títulos vagos, experiências curtas demais, ferramentas omitidas e competências em branco. Os sinais de que funcionou são mais visualizações, visitas de recrutadores e convites para conversar. A promessa de resultado em 48 horas é otimista, porque depende do mercado, mas revisar o perfil todo mês com base nas vagas-alvo costuma dar retorno."
+        "Os erros que mais derrubam a visibilidade são títulos vagos, experiências curtas demais, ferramentas omitidas e competências em branco. Os sinais de que funcionou são mais visualizações, visitas de recrutadores e convites para conversar. A promessa de resultado em 48 horas é otimista, porque depende do mercado, mas revisar o perfil todo mês com base nas vagas-alvo costuma dar retorno.",
+        "Três trocas mostram a diferença, com exemplos inventados. No título, sai \"Em busca de desafios\" e entra \"Desenvolvedora front-end júnior | JavaScript | React | testes\". Nas experiências, sai \"Responsável por telas\" e entra \"Criei 4 telas em React e escrevi os testes\". No Sobre, sai \"Sou dedicado e proativo\" e entra \"Desenvolvo telas com JavaScript e React. No último projeto, fiz a agenda de uma associação, usada por 30 pessoas. O código e a demonstração estão nos links. Procuro uma vaga júnior, remota ou em [cidade].\" Troque pelos seus fatos.",
+        "Separe os termos das vagas em três grupos: sei e provo, estou aprendendo e não sei. O primeiro entra no perfil. O segundo pode entrar no Sobre, com a palavra estudando. O terceiro fica de fora, mesmo que apareça em todas as vagas.",
+        "Para saber se funcionou, meça no seu próprio perfil. Anote quantas vezes ele apareceu em buscas nesta semana, mude só o título e compare depois de duas semanas. Se você mudar tudo de uma vez, não descobre o que ajudou. O número também varia sozinho de uma semana para outra, então trate o resultado como pista. Aparecer é o começo: o que vale são as conversas."
       ],
       "sources": [
         {
@@ -1077,7 +1083,7 @@
       "tag": "Carreira",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-10-28",
-      "readingTime": "3 min",
+      "readingTime": "4 min",
       "lead": "Networking não é colecionar contatos. É deixar claro o que você faz para que as pessoas saibam quando lembrar de você e para quem te indicar. Seja num grupo de negócios, seja no coffee break de um evento de comunidade, a ferramenta é a mesma: uma apresentação curta, ensaiada e com um pedido concreto no final.",
       "highlights": [
         {
@@ -1101,7 +1107,9 @@
       "bodyContinued": [
         "Para montar o seu, pense em quatro blocos de uns 15 segundos: quem você é; que problema resolve e para quem; uma prova, como um projeto ou resultado; e um pedido concreto. Corte jargão, ensaie em voz alta com cronômetro e grave para ouvir. Adapte ao público: num grupo de negócios, o pedido é um cliente; num evento de comunidade, pode ser uma conversa sobre a área, uma indicação de vaga ou uma mentoria.",
         "Eventos como o CodeXperience Zona da Mata, em Juiz de Fora, são ótimos para praticar. No coffee break e nas rodas de conversa do fim da tarde, todo mundo está disposto a se apresentar, e uma pergunta preparada abre conversas com palestrantes e com pessoas alguns passos à frente.",
-        "O contato só vira relação com acompanhamento. Anote com quem falou e o que combinou, mande uma mensagem em até dois dias e transforme o evento em registro: o que aprendeu, quem conheceu e qual é a próxima ação. Contar essa história no LinkedIn mostra o que você resolve melhor do que qualquer lista de habilidades. Antes de entrar num grupo pago, avalie o custo, a frequência das reuniões e se os participantes são, de fato, clientes em potencial."
+        "O contato só vira relação com acompanhamento. Anote com quem falou e o que combinou, mande uma mensagem em até dois dias e transforme o evento em registro: o que aprendeu, quem conheceu e qual é a próxima ação. Contar essa história no LinkedIn mostra o que você resolve melhor do que qualquer lista de habilidades. Antes de entrar num grupo pago, avalie o custo, a frequência das reuniões e se os participantes são, de fato, clientes em potencial.",
+        "Para avaliar o custo, faça a conta do ano inteiro. Com números de exemplo: 12 parcelas de R$ 400 somam R$ 4.800. Se cada projeto deixa R$ 1.200 de lucro, são 4 projetos a mais por ano só para empatar. Some também o tempo: 2 horas por semana, em 48 semanas, são 96 horas.",
+        "Antes de assinar, pergunte: posso visitar sem compromisso? Já existe alguém da minha área? Quantas indicações viraram negócio no último ano, e como vocês medem? O que acontece se eu faltar ou quiser sair? Desconfie de pressa para assinar e de promessa de ganho. E compare com o que costuma ser gratuito ou barato: comunidades de tecnologia, eventos da cidade, projetos abertos e antigos colegas. Nos dois casos, o que faz funcionar é voltar sempre."
       ],
       "sources": [
         {
@@ -1126,7 +1134,7 @@
       "tag": "Carreira",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-10-28",
-      "readingTime": "3 min",
+      "readingTime": "4 min",
       "lead": "O primeiro cliente freelancer costuma ser pequeno: uma escola, uma clínica, uma loja do bairro. O projeto raramente desanda por causa do código; desanda porque ninguém escreveu o que estava incluído. Para mostrar como evitar isso, usamos um caso real anonimizado: o site institucional de uma escola técnica da área da saúde, aqui chamada de Instituto Aurora de Educação em Saúde.",
       "highlights": [
         {
@@ -1150,7 +1158,10 @@
       "bodyContinued": [
         "O escopo cresce, e isso é normal. Na segunda reunião surgiram pedidos como unir páginas, renomear seções, botão de login no ambiente virtual e lista de interesse com limite de alunos por turma. Depois, o briefing passou a incluir seção de pagamentos, identidade visual, produção dos textos, configuração de hospedagem e domínio e criação de redes sociais. Cada item novo custa horas: registre por escrito, separe o que é MVP do que fica para uma segunda fase e deixe explícito o que está fora do escopo, como produção de fotos, gestão de redes e manutenção mensal.",
         "O preço partiu de uma estimativa simples: valor da hora técnica multiplicado pelas horas previstas por seção. No caso, o total foi calculado assim, com o pagamento parcelado ao longo do projeto e o período de desenvolvimento incluído no valor. Para não sair no prejuízo, acrescente uma margem para ajustes, limite o número de rodadas de revisão, divida o pagamento entre entrada e entrega, coloque validade na proposta e considere custos como hospedagem, domínio e impostos.",
-        "Depois da apresentação, a proposta ficou em avaliação pelos sócios, o que é comum com pequenos clientes: combine uma data para o retorno e faça o follow-up. O programa 503 do LearnTECH, MVP na Prática, aprofunda este caso passo a passo, da entrevista com o stakeholder ao mockup, ao recorte do MVP e à proposta de escopo."
+        "Depois da apresentação, a proposta ficou em avaliação pelos sócios, o que é comum com pequenos clientes: combine uma data para o retorno e faça o follow-up. O programa 503 do LearnTECH, MVP na Prática, aprofunda este caso passo a passo, da entrevista com o stakeholder ao mockup, ao recorte do MVP e à proposta de escopo.",
+        "As três reuniões também servem de roteiro para um projeto menor. Neste exemplo inventado, o cliente é uma escola de música de bairro. Na primeira reunião, você ouve o problema e sai com uma página escrita: para quem é, o que será feito e até quando. Na segunda, mostra um rascunho clicável e sai com uma lista de ajustes. Na terceira, apresenta escopo, preço e prazo e sai com um sim, um não ou uma data para decidir. O rascunho deve ser simples: um site quase pronto antes do aceite é trabalho sem garantia de pagamento.",
+        "No mesmo exemplo inventado, a proposta é de R$ 3.000 e a hora custa R$ 60, então cabem 50 horas: 35 para as páginas e a inscrição e 15 para ajustes e publicação. Textos e fotos ficam com o cliente, e redes sociais viram outra proposta. Se o documento prometer \"tudo o que for preciso\" e o trabalho chegar a 100 horas, os mesmos R$ 3.000 passam a pagar R$ 30 por hora.",
+        "Quando a resposta for \"vamos pensar\", faça três perguntas antes de sair da reunião: quem mais participa da decisão? O que falta para decidir? Posso retomar na quinta-feira? Depois, siga um ritmo: um lembrete em 3 dias úteis, outro em 10 e um encerramento em 20. A última mensagem pode ser assim: \"Olá! Encerro esta proposta na sexta-feira, para organizar a agenda. Se o projeto voltar, refaço os prazos com prazer. Agradeço a confiança!\""
       ],
       "sources": [
         {
@@ -1171,7 +1182,7 @@
       "tag": "Carreira",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-10-28",
-      "readingTime": "3 min",
+      "readingTime": "4 min",
       "lead": "Universidades públicas abrem todo semestre editais para bolsistas e voluntários em projetos internos. Para quem estuda computação, costuma ser a primeira chance de trabalhar num sistema real antes do estágio. Mesmo assim, muita gente perde a vaga por ler só o título. Usando como exemplo editais públicos do Programa de Treinamento Profissional da UFJF, publicados entre 2017 e 2019, este guia mostra o que procurar em cada parte do documento.",
       "highlights": [
         {
@@ -1196,7 +1207,9 @@
       "bodyContinued": [
         "Os critérios de seleção mudam de projeto para projeto: alguns só entrevistam, outros combinam análise do histórico, do currículo e da experiência. O desempate quase sempre é o índice de rendimento acadêmico. Na prática, isso significa que o histórico conta desde o primeiro período e que vale levar uma versão atualizada, com as disciplinas que você está cursando.",
         "Documentos e prazos merecem atenção dobrada. Alguns editais pediam, no ato da inscrição, cópia do histórico e uma declaração com e-mail de contato e horários livres. A inscrição podia ser presencial, na secretaria do departamento, ou por formulário online. A janela era curta, de cinco a sete dias, a seleção acontecia logo depois e o resultado saía no quadro de avisos. Deixe pronta, antes do início do semestre, uma pasta com histórico, currículo de uma página e sua grade de horários.",
-        "Antes de enviar, passe por cinco perguntas: sou elegível pelo curso e pelas disciplinas? Tenho as horas semanais livres de verdade? Entendi as atividades? Sei quando e como é a seleção? Sei onde sai o resultado? E confira sempre a página oficial do programa e a resolução que o regulamenta, porque regras, valores e datas mudam de um ano para outro."
+        "Antes de enviar, passe por cinco perguntas: sou elegível pelo curso e pelas disciplinas? Tenho as horas semanais livres de verdade? Entendi as atividades? Sei quando e como é a seleção? Sei onde sai o resultado? E confira sempre a página oficial do programa e a resolução que o regulamenta, porque regras, valores e datas mudam de um ano para outro.",
+        "Vaga de voluntário vale a pena quando há orientação, uma entrega definida e um prazo. Faça a conta antes de aceitar: 12 horas por semana, durante 40 semanas, são 480 horas. Pergunte se há certificado e combine, desde o começo, o que você vai poder mostrar depois.",
+        "No fim, o projeto vira uma linha do currículo. \"Bolsista de projeto de TI\" diz pouco. Este modelo diz mais: \"Bolsista no sistema de [nome], usado por [quem]. Fiz [parte]. Antes, [problema]; depois, [resultado].\" Preencha só com o que aconteceu e, se não souber o número, pergunte ao orientador antes de sair. Ao longo do projeto, guarde telas sem dados de pessoas, as decisões e o porquê delas, os erros que ensinaram algo e o contato de quem aceita dar referência."
       ],
       "sources": [
         {
@@ -1391,7 +1404,7 @@
       "tag": "Carreira",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-10-28",
-      "readingTime": "4 min",
+      "readingTime": "5 min",
       "lead": "Ao se candidatar, você entrega currículo, contatos, histórico profissional, às vezes resultados de testes e até dados sensíveis para programas de diversidade. A Lei Geral de Proteção de Dados Pessoais (Lei 13.709/2018) define o que a empresa pode fazer com isso e quais direitos você tem. Usando como exemplo o aviso de privacidade de recrutamento de uma consultoria global, este texto mostra como ler esse tipo de documento.",
       "highlights": [
         {
@@ -1416,6 +1429,9 @@
       "bodyContinued": [
         "O mesmo aviso separa o consentimento para a comunidade de talentos do consentimento para receber e-mails sobre vagas, chama as duas escolhas de \"decisões separadas e individuais\" e diz que recusar os e-mails não afeta o processo seletivo. É um bom sinal: consentimento específico e que pode ser revogado. Sobre prazo, o texto diz que os dados são mantidos enquanto necessários, que o período conta a partir da última atividade e que depois eles são excluídos. Desconfie de avisos que não dizem nada sobre retenção.",
         "O artigo 18 lista seus direitos: confirmar se há tratamento, acessar os dados, corrigi-los, pedir anonimização, bloqueio ou eliminação do que for desnecessário, portabilidade, eliminação do que foi tratado com consentimento, saber com quem os dados foram compartilhados, ser informado sobre a opção de não consentir e revogar o consentimento. Para exercê-los, procure no aviso o canal do encarregado de dados, envie o pedido por escrito indicando o processo seletivo e o direito que quer exercer, e guarde o protocolo. Sem resposta, é possível reclamar à Autoridade Nacional de Proteção de Dados (ANPD).",
+        "Um aviso de privacidade é longo, mas dá para achar o que importa em poucos minutos com a busca do navegador. No computador, use Ctrl + F, ou Cmd + F no Mac. No celular, procure no menu do navegador a opção de localizar na página.",
+        "Procure um termo por vez. \"Finalidade\" mostra o uso de cada dado. \"Compartilh\", sem terminar a palavra, acha compartilhar e compartilhamento. \"Retenção\" e \"prazo\" dizem por quanto tempo os dados ficam. \"Perfil\", \"pontuação\" e \"automatizad\", também sem terminar, mostram se um sistema avalia você. \"Consentimento\" mostra o que é opcional. \"Transferência\" diz se os dados saem do país. \"Encarregado\" leva ao canal do pedido. Se uma busca não der resultado, anote: é a pergunta que falta fazer à empresa.",
+        "Este é um pedido pronto para copiar e completar: \"Olá! Participei da seleção para [vaga] em [mês]. Peço que confirmem quais dados meus vocês guardam, por quanto tempo e com quem foram compartilhados. Peço também a exclusão do meu perfil no banco de talentos.\" Se você ainda está na seleção, deixe a exclusão para depois, porque sem o perfil a empresa pode não conseguir seguir com a sua candidatura. Guarde a data do envio. Este texto é material de estudo, e não orientação jurídica.",
         "Antes de enviar uma candidatura, confira: o aviso existe e é fácil de achar? Diz finalidade, dados coletados, compartilhamento, local de armazenamento, prazo e canal de contato? Pede só o necessário para aquela etapa? Documentos pessoais, como RG, CPF e comprovante de endereço, normalmente só fazem sentido na contratação. E se você desenvolve sistemas, o programa 404 do LearnTECH, sobre segurança de dados, aprofunda a LGPD do lado de quem constrói: os mesmos princípios viram requisitos de software."
       ],
       "sources": [
@@ -2008,6 +2024,8 @@
       "quote": "Deep tech não é uma tecnologia mais difícil. É uma aposta de anos em algo que ainda não existe, e cada degrau da escala TRL precisa de gente que transforme experimento em sistema confiável.",
       "bodyContinued": [
         "A América Latina já tem um mapa desse ecossistema. O Deep Tech Radar Latam 2025, da consultoria Emerge com o Cubo Itaú, apresentado em setembro de 2025 e noticiado pela Agência FAPESP, mapeou 1.316 deeptechs na região, 952 delas no Brasil (72,3%), sendo 467 no estado de São Paulo. Mas quantidade não é capital: 47% das brasileiras não tinham recebido investimento, 36% contavam apenas com recursos públicos e só 7% tinham capital privado. No volume investido, segundo a cobertura da Bloomberg Línea em outubro de 2025, o Brasil ficou em terceiro, com US$ 216,2 milhões, atrás do Chile (US$ 607 milhões) e da Argentina (US$ 486 milhões), países em que poucas empresas concentram quase todo o valor.",
+        "A edição de 2026 do mesmo radar mapeou 1.746 deeptechs em 12 países, 1.269 delas no Brasil (72,7%). Segundo a página do relatório, 65,5% já estão em estágio tecnológico avançado, e um terço ainda não tem estratégia de propriedade intelectual definida. Ou seja, para boa parte delas, a dificuldade já não é só provar que a tecnologia funciona, e sim protegê-la e transformá-la em negócio.",
+        "Leia esses números com cuidado. De 1.316 para 1.746 são 430 empresas a mais no mapa, e não 430 empresas criadas em um ano: um mapeamento mostra quem foi encontrado, e a busca pode ter ficado melhor. O relatório é de uma consultoria que trabalha no setor, o que não invalida os dados, mas ajuda a ler as recomendações. E números assim envelhecem: antes de citar, abra a fonte e veja se já saiu uma edição nova.",
         "Por isso a palavra-chave é capital paciente. Fundos de venture capital tradicionais esperam retorno em ciclos mais curtos do que o tempo de maturação de uma deep tech, e uma deep tech pode passar boa parte desse tempo entre o TRL 3 e o 6. No Brasil, quem costuma bancar essa travessia são instrumentos públicos de fomento, como o programa PIPE da FAPESP, citado no relatório como apoio relevante para empresas de saúde, fármacos e agro, além das linhas de subvenção e investimento da Finep. O mesmo estudo aponta a falta de fundos especializados e de ambição global como gargalos, e coloca biotecnologia (saúde e agricultura) na liderança, com inteligência artificial e computação aparecendo como tecnologias transversais.",
         "E o dev nessa história? Quase toda deep tech precisa de software para sair da bancada: pipelines de dados de sensores e experimentos, modelos de machine learning, sistemas embarcados, simulação, dashboards para pesquisadores e, mais adiante, o produto que o cliente usa. As habilidades que mais aparecem são Python e bibliotecas científicas, engenharia de dados, nuvem, C ou C++ para hardware, testes e documentação rigorosos (porque um resultado precisa ser reproduzível) e a capacidade de conversar com quem fala a língua da biologia, da química ou da física.",
         "Para encontrar essas vagas, olhe para spin-offs de universidades, parques tecnológicos, incubadoras ligadas a núcleos de inovação, empresas apoiadas por programas de fomento e laboratórios que contratam bolsistas de desenvolvimento. O salário nem sempre compete com o de uma fintech no curto prazo, e o risco de a empresa não chegar ao mercado é real. Em troca, você aprende a construir produto sob incerteza técnica de verdade, uma experiência rara e cada vez mais valorizada."
@@ -2028,6 +2046,14 @@
         {
           "label": "The Dawn of the Deep Tech Ecosystem — BCG e Hello Tomorrow (2019)",
           "url": "https://web.archive.org/web/20250723213323/https://media-publications.bcg.com/BCG-The-Dawn-of-the-Deep-Tech-Ecosystem-Mar-2019.pdf"
+        },
+        {
+          "label": "Emerge: Deep Tech Radar Latam 2026",
+          "url": "https://emergebrasil.in/radar-2026-lp/"
+        },
+        {
+          "label": "Agência FAPESP: Natural capital could give Latin American startups a competitive advantage (em inglês)",
+          "url": "https://agencia.fapesp.br/natural-capital-could-give-latin-american-startups-a-competitive-advantage/59091"
         }
       ]
     },
@@ -2089,7 +2115,7 @@
       "tag": "Carreira",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-11-01",
-      "readingTime": "4 min",
+      "readingTime": "5 min",
       "lead": "Criatividade não é um dom de quem trabalha com design. É uma habilidade treinável, e quem desenvolve software usa o tempo todo: para achar a causa de um bug, propor uma arquitetura ou imaginar uma funcionalidade que o usuário nem sabia que queria. O problema é que a rotina de tickets e sprints empurra todo mundo para a primeira solução que aparece. Este texto mostra a diferença entre criatividade e inovação, como transformar problemas em perguntas e três métodos para gerar ideias de propósito.",
       "highlights": [
         {
@@ -2114,7 +2140,9 @@
         "Primeiro método: brainstorming com regras. O IDEO.org lista sete: adiar o julgamento, encorajar ideias malucas, construir sobre a ideia do outro (usando \"e\" em vez de \"mas\"), manter o foco no tema, uma conversa de cada vez, ser visual com post-its e rascunhos e buscar quantidade. Segundo o próprio Design Kit, uma boa sessão pode chegar a cerca de 100 ideias em 60 minutos. Para times de tecnologia, a regra mais difícil costuma ser a primeira: a vontade de dizer \"isso não escala\" aparece cedo. Deixe a avaliação para depois.",
         "Segundo método: SCAMPER. É uma lista de perguntas para mexer em algo que já existe, organizada por Bob Eberle a partir de perguntas de Alex Osborn, o criador do brainstorming. Cada letra é um verbo: Substituir, Combinar, Adaptar, Modificar (aumentar ou diminuir), Propor outro uso, Eliminar e Reorganizar. Funciona muito bem com funcionalidades existentes: o que acontece se eu eliminar esta etapa do cadastro? E se eu combinar a busca com o histórico de pedidos?",
         "Terceiro método: Crazy 8s, do kit de Design Sprint do Google. Cada pessoa dobra uma folha em oito partes, liga um cronômetro de oito minutos e desenha uma ideia diferente em cada quadro. O objetivo é passar da primeira ideia e calar o crítico interno; desenhar mal não é problema, porque o rascunho só precisa ser entendido pelo time na hora de compartilhar e votar.",
-        "Exercício para fazer hoje. Problema de produto: muitos usuários abandonam um app de agendamento de consultas antes de confirmar o horário. Reescreva como pergunta: como poderíamos fazer a pessoa confirmar o agendamento em menos passos, sem perder informações importantes? Rode 15 minutos de brainstorming com as regras acima, aplique o SCAMPER sobre o fluxo atual (eliminar o login obrigatório, combinar escolha de horário e confirmação numa tela, substituir o formulário por dados já salvos) e feche com um Crazy 8s para desenhar as telas. Escolha duas ideias, prototipe e meça a taxa de confirmação. É aí que criatividade começa a virar inovação."
+        "Exercício para fazer hoje. Problema de produto: muitos usuários abandonam um app de agendamento de consultas antes de confirmar o horário. Reescreva como pergunta: como poderíamos fazer a pessoa confirmar o agendamento em menos passos, sem perder informações importantes? Rode 15 minutos de brainstorming com as regras acima, aplique o SCAMPER sobre o fluxo atual (eliminar o login obrigatório, combinar escolha de horário e confirmação numa tela, substituir o formulário por dados já salvos) e feche com um Crazy 8s para desenhar as telas. Escolha duas ideias, prototipe e meça a taxa de confirmação. É aí que criatividade começa a virar inovação.",
+        "Está só, com papel e 20 minutos? Use os primeiros 3 minutos para escrever o problema como pergunta, sem pôr a solução dentro. Nos 7 seguintes, liste dez ideias sem julgar; as primeiras são as óbvias, então passe delas. Gaste 5 minutos forçando três caminhos: e se fosse o contrário? E se custasse zero? Como outro setor resolve? Em 3 minutos, dê notas de 0 a 5 para impacto e para facilidade, e some. Nos 2 últimos, escolha uma ideia e marque o dia do teste.",
+        "Um exemplo, com a pergunta \"como poderíamos fazer quem se inscreveu aparecer na aula?\". O lembrete na véspera leva 4 de impacto e 5 de facilidade, e soma 9. O colega de estudo leva 4 e 3, e soma 7. O aplicativo próprio leva 3 e 1, e soma 4. O lembrete ganha e dá para testar nesta semana. As notas são palpites: ajudam a escolher o primeiro teste, mas não provam que a ideia funciona. Em grupo, cada pessoa escreve antes de falar, para a primeira voz não decidir por todos."
       ],
       "sources": [
         {
@@ -2374,7 +2402,7 @@
       "tag": "Produtos Digitais",
       "author": "Equipe learnTECH",
       "publishedAt": "2026-11-03",
-      "readingTime": "4 min",
+      "readingTime": "6 min",
       "lead": "Um site institucional parece simples até a primeira reunião, quando cada pessoa da empresa descreve um site diferente. Levantar requisitos é transformar essas expectativas numa lista que dá para estimar, construir e entregar. Este roteiro serve para pequenos negócios em geral e vai do briefing à proposta, passando pelo que o cliente raramente lembra de pedir.",
       "highlights": [
         {
@@ -2401,6 +2429,11 @@
         "Etapa 3: a proposta em níveis. Em vez de um preço único, apresente três pacotes com escopo crescente. O essencial cobre o que resolve o objetivo principal: poucas páginas, formulário de contato, layout responsivo, política de privacidade e configuração básica de SEO. O profissional acrescenta, por exemplo, mais páginas, blog, integração com e-mail marketing ou CRM e uma rodada extra de revisão. O premium pode incluir produção de textos, fotos com profissional contratado, área restrita ou treinamento para a equipe atualizar o site. O preço de cada nível sai das horas estimadas para o que ele inclui; o importante é que o cliente veja o que muda de um para outro e escolha com informação.",
         "Em todos os níveis, escreva o que fica fora do escopo, quantas rodadas de revisão estão incluídas, quem paga domínio e hospedagem, como o prazo conta a partir da entrega do conteúdo e qual é a validade da proposta. O artigo Proposta de freelancer: escopo, prazo e preço para um pequeno cliente mostra uma proposta desse tipo seção por seção.",
         "Etapa 4: o acompanhamento. Depois de enviar, combine uma data de retorno e faça o follow-up. Com a proposta aprovada, transforme os requisitos num cronograma com marcos de validação: mapa de páginas, layout, versão de testes e publicação. Cada pedido novo passa pela mesma pergunta: entra no nível contratado, vira um aditivo ou fica para uma segunda fase? Registrar a resposta por escrito protege os dois lados.",
+        "Um atalho para chegar à lista de páginas é partir das perguntas de quem visita. Tome como exemplo o site de uma escola. É séria, e onde fica? A resposta vai na página Sobre, com a autorização de funcionamento e o endereço.",
+        "Tem o curso que eu quero? Lista de cursos, com busca simples. Quanto dura, quando começa e quanto custa? Uma página por curso, que também pode ser achada na busca e enviada por mensagem.",
+        "Como entro? Inscrição. E se eu tiver uma dúvida? Perguntas frequentes e contato. Já sou aluno? Link para a área do aluno, no alto da página.",
+        "Cada curso pede a mesma ficha: nome, para quem é, o que se aprende, carga horária, formato, próxima turma, requisito, preço ou como saber o preço e botão de inscrição. Se faltar um dado, escreva \"a confirmar\" e cobre do cliente, em vez de inventar. Na inscrição, peça só o necessário e diga o que acontece depois do envio: \"Recebemos! Respondemos em até 2 dias úteis.\"",
+        "Combine também o que quer dizer pronto, com critérios que os dois lados conseguem conferir. Cinco exemplos: no celular, dá para achar um curso e se inscrever em menos de 2 minutos; tudo funciona só com o teclado; as imagens têm descrição, e as fotos de pessoas têm autorização; o formulário mostra o erro ao lado do campo; e alguém da equipe consegue mudar uma data sem chamar quem desenvolveu.",
         "O programa MVP na Prática: Do Briefing à Validação com Baixo Custo aplica este roteiro a um site institucional real, com o cliente anonimizado, do levantamento de requisitos à proposta de escopo. Fundamentos de Projetos Tech: do Escopo à Entrega trabalha escopo, prazo, custo, stakeholders e riscos num projeto pequeno, do termo de abertura à retrospectiva."
       ],
       "sources": [

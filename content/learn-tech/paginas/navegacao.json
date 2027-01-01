@@ -11,6 +11,11 @@
       "path": "/programs"
     },
     {
+      "id": 7,
+      "name": "Categorias",
+      "path": "/category"
+    },
+    {
       "id": 6,
       "name": "Trilhas",
       "path": "/trilhas"

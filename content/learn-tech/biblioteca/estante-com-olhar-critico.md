@@ -4,7 +4,7 @@
 
 **Para quem.** Quem quer escolher o próximo livro pela pergunta, e não pela fama.
 
-**O que foi lido.** **Só uma das 17 obras foi lida inteira.** As outras foram lidas em partes, e cada ficha diz quais. "Use" é sempre sugestão nossa. "Cuidado" junta o que está no texto com a nossa opinião. Os livros são obras protegidas: aqui há o título, o nome de quem escreveu e ideias ditas com as nossas palavras. Sobre direitos autorais, foram lidos os artigos 7º, 14 e 41 da [Lei 9.610, de 1998](https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html), no site da Câmara dos Deputados, em 01/01/2027. Os exercícios e o código são nossos.
+**O que foi lido.** **Só uma das 17 obras foi lida inteira.** As outras foram lidas em partes, e cada ficha diz quais. "Use" é sempre sugestão nossa. "Cuidado" junta o que está no texto com a nossa opinião. Os livros são obras protegidas: aqui há o título, o nome de quem escreveu e ideias ditas com as nossas palavras. Sobre direitos autorais, foram lidos os artigos 7º, 14, 24 e 41 da [Lei 9.610, de 1998](https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html), no site da Câmara dos Deputados, em 01/01/2027. Os exercícios e o código são nossos.
 
 **De qual site é.** Este texto é do [Tools](https://douglasabnovato.github.io/tools), o site de ferramentas do LearnTech, e mora aqui na Biblioteca.
 
@@ -242,7 +242,7 @@ Os 70 anos contam de 1º de janeiro de 1958, e terminam no fim de 2027. A obra f
 <details>
 <summary>Resposta do exercício 7</summary>
 
-**Não.** O romance está em domínio público, e a tradução é **outra obra**, protegida pelo artigo 7º da lei. Quem traduziu em 2015 tem direito sobre ela. Mas, pelo artigo 14, não pode impedir **outra** tradução do mesmo romance, se não for cópia da sua. Você pode ler o original, fazer a sua tradução ou procurar uma tradução antiga que já esteja livre.
+**Não.** O romance está em domínio público, e a tradução é **outra obra**, protegida pelo artigo 7º da lei. Quem traduziu em 2015 tem direito sobre ela. Mas, pelo artigo 14, não pode impedir **outra** tradução do mesmo romance, se não for cópia da sua. Você pode ler o original, fazer a sua tradução ou procurar uma tradução antiga que já esteja livre. Em todos os casos, diga quem escreveu e quem traduziu: o domínio público dispensa a autorização, e não o nome (artigo 24).
 
 </details>
 
