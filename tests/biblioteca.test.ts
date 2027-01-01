@@ -37,8 +37,8 @@ const doMarkdown = (md: string) =>
   );
 
 describe("Biblioteca", () => {
-  it("tem 24 leituras e 9 projetos, em 6 temas, cada um com exercícios respondidos e algo para fazer hoje", () => {
-    expect(b.temas.map((t) => t.textos.length)).toEqual([8, 6, 3, 2, 5, 9]);
+  it("tem 52 leituras e 9 projetos, em 7 temas, cada um com exercícios respondidos e algo para fazer hoje", () => {
+    expect(b.temas.map((t) => t.textos.length)).toEqual([12, 7, 5, 2, 12, 14, 9]);
     for (const t of b.textos) {
       expect(t.respostas, t.slug).toBeGreaterThanOrEqual(8);
       expect(t.titulos.filter((x) => /^\d+\. /.test(x.texto) && x.n === 3).length, t.slug).toBe(t.respostas);
@@ -80,12 +80,30 @@ describe("Biblioteca", () => {
   });
 
   it("todo link interno chega a uma página ou a um título que existe", () => {
-    const doSite = new Set(["/", "/programs", "/trilhas", "/conheca", "/terms", "/privacy", ...menu.map((m: { path: string }) => m.path)]);
+    const artigos = (JSON.parse(fs.readFileSync(path.join(CONTENT, "learn-tech/paginas/blog.json"), "utf8")) as { itens: { id: string }[] })
+      .itens;
+    const doSite = new Set([
+      "/",
+      "/programs",
+      "/trilhas",
+      "/conheca",
+      "/terms",
+      "/privacy",
+      ...menu.map((m: { path: string }) => m.path),
+      ...artigos.map((a) => `/blog/${a.id}`),
+    ]);
     let internos = 0;
     for (const { arquivo, texto } of paginas)
       for (const [, alvo] of texto.matchAll(/ (?:href|src)="([^"]+)"/g)) {
         if (/^https:/.test(alvo!)) continue;
         const [caminho, ancora] = alvo!.split("#");
+        const capitulo = /^\/disciplinas\/([\w-]+\/[\w-]+)$/.exec(caminho!)?.[1];
+        if (capitulo) {
+          expect(fs.existsSync(path.join(CONTENT, "learn-tech/disciplinas-paginas", capitulo, "resumo.md")), `${arquivo}: ${alvo}`).toBe(
+            true,
+          );
+          continue;
+        }
         if (caminho && !caminho.startsWith(BASE)) {
           expect(doSite.has(caminho) || caminho.startsWith("/trilha/") || /^\/[\w-]+\.png$/.test(caminho), `${arquivo}: ${alvo}`).toBe(
             true,
@@ -105,7 +123,7 @@ describe("Biblioteca", () => {
 
   it("os endereços do sitemap são os das páginas", () => {
     const enderecos = enderecosDaBiblioteca(b);
-    expect(enderecos).toHaveLength(34);
+    expect(enderecos).toHaveLength(62);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
