@@ -46,7 +46,7 @@ A última linha é a que mais se esquece. Sem ela, quem comprou ontem recebe hoj
 | id | e-mail | aceitou | saiu | cadastro | comprou |
 |---|---|---|---|---|---|
 | 1 | ana@example.com | sim | não | dia 0 | não |
-| 2 | Ana@Exemplo.com | sim | não | dia 0 | não |
+| 2 | Ana@Example.com | sim | não | dia 0 | não |
 | 3 | beto@example.com | não | não | dia 0 | não |
 | 4 | caio@example.com | sim | sim | dia 0 | não |
 | 5 | duda@example.com | sim | não | dia 0 | dia 2 |

@@ -1,7 +1,7 @@
 {
   "titulo": "Biblioteca",
   "resumo": "Livros, cursos e projetos lidos com calma: a ideia central, um exemplo completo e exercícios com resposta.",
-  "atualizadoEm": "2026-12-26",
+  "atualizadoEm": "2026-12-31",
   "temas": [
     {
       "nome": "Programação e algoritmos",
@@ -15,6 +15,16 @@
           "slug": "desafio-da-semana",
           "nome": "Desafio da semana",
           "resumo": "Dez propostas de projeto pequeno, cada uma com problema real, critério de pronto e armadilha."
+        },
+        {
+          "slug": "catalogo-em-json",
+          "nome": "Um catálogo em JSON",
+          "resumo": "Produtos num arquivo, preço em centavos e uma conferência que acha o erro antes do cliente."
+        },
+        {
+          "slug": "app-movel-seis-ideias",
+          "nome": "App móvel: seis ideias",
+          "resumo": "Segredo, dados, estado, teste, memória e rapidez: o que estudar depois do primeiro aplicativo."
         },
         {
           "slug": "introducao-a-programacao-com-python",
@@ -37,6 +47,16 @@
           "resumo": "Cinco perguntas para entender qualquer linguagem nova sem começar do zero."
         },
         {
+          "slug": "codigo-limpo",
+          "nome": "Código Limpo",
+          "resumo": "O livro de Robert C. Martin com ressalvas: nomes que fazem aparecer perguntas, e testes antes de arrumar."
+        },
+        {
+          "slug": "arquitetura-limpa",
+          "nome": "Arquitetura Limpa",
+          "resumo": "O livro de Robert C. Martin numa regra só: separar o que muda, testar sem banco e saber quando não usar."
+        },
+        {
           "slug": "algoritmos-parte-1",
           "nome": "Algoritmos, parte 1",
           "resumo": "Ordenar, procurar e escolher pela conta: o que muda quando a lista dobra de tamanho."
@@ -55,6 +75,11 @@
           "slug": "html-e-css",
           "nome": "HTML & CSS",
           "resumo": "O que continua valendo no livro mais bonito sobre o assunto, e o que fazer diferente hoje."
+        },
+        {
+          "slug": "html-pelo-significado",
+          "nome": "HTML pelo significado",
+          "resumo": "Escolher a etiqueta pelo que o pedaço é, com a página de uma receita inteira."
         },
         {
           "slug": "uma-pagina-em-oito-aulas",
@@ -92,9 +117,19 @@
           "resumo": "O computador em andares, do binário ao programa, com as contas feitas à mão."
         },
         {
+          "slug": "arquitetura-e-organizacao-de-computadores",
+          "nome": "Arquitetura e Organização de Computadores",
+          "resumo": "O livro de William Stallings pelo desempenho: quanto custa esperar os dados e quanto adianta ter mais núcleos."
+        },
+        {
           "slug": "programacao-shell-linux",
           "nome": "Programação Shell Linux",
           "resumo": "O terminal que trabalha por você: filtros, laços e uma cópia de segurança que avisa se falhar."
+        },
+        {
+          "slug": "arquivo-de-log-estranho",
+          "nome": "Achei um arquivo .log estranho",
+          "resumo": "Quatro perguntas, dois comandos que contam os erros e o que esconder antes de pedir ajuda."
         },
         {
           "slug": "criptografia-e-seguranca-de-redes",
@@ -127,9 +162,24 @@
           "resumo": "Caminho crítico, metas que dá para medir e cuidado com dados pessoais."
         },
         {
+          "slug": "ia-como-mentora-de-projetos",
+          "nome": "IA como mentora de projetos",
+          "resumo": "Dar limites à conversa, somar as horas e sair com tarefas que terminam."
+        },
+        {
+          "slug": "automacao-de-marketing",
+          "nome": "Automação de marketing para quem programa",
+          "resumo": "O lembrete da primeira aula visto por dentro, e uma planilha importada sem estragar a base."
+        },
+        {
           "slug": "administracao-para-pequenas-empresas",
           "nome": "Administração para pequenas empresas",
           "resumo": "Por que uma loja com lucro fica sem dinheiro, com as contas de um mês inteiro."
+        },
+        {
+          "slug": "planilha-de-atendimento",
+          "nome": "Planilha de atendimento",
+          "resumo": "Tempo médio que pesa as chamadas, metas, folgas e uma lista que evita erro de digitação."
         },
         {
           "slug": "financas-pessoais",
@@ -142,9 +192,104 @@
           "resumo": "De onde vem o dinheiro da cidade, para onde vai e como perguntar por ele."
         },
         {
+          "slug": "lgpd-em-um-formulario",
+          "nome": "A LGPD em um formulário",
+          "resumo": "Os dez princípios da lei, campo por campo: o que pedir, o que avisar e quando apagar."
+        },
+        {
+          "slug": "prova-para-curso-tecnico",
+          "nome": "Prova para curso técnico",
+          "resumo": "Um plano de seis semanas com provas antigas, o relógio e dez questões resolvidas."
+        },
+        {
+          "slug": "video-de-inscricao",
+          "nome": "Vídeo de inscrição em 90 segundos",
+          "resumo": "Cinco partes com tempo e palavras contadas, um roteiro completo e como gravar com o celular."
+        },
+        {
+          "slug": "palestra-com-uma-decisao",
+          "nome": "Palestra: saia com uma decisão",
+          "resumo": "Uma ficha de três colunas, a pergunta que falta nas histórias de sucesso e a venda do fim."
+        },
+        {
           "slug": "tendencia-de-tecnologia",
           "nome": "Tendência de tecnologia",
           "resumo": "Como testar uma previsão com pouco dinheiro antes de gastar muito com ela."
+        }
+      ]
+    },
+    {
+      "nome": "Cursos lidos",
+      "textos": [
+        {
+          "slug": "r-do-arquivo-ao-grafico",
+          "nome": "R: do arquivo ao gráfico",
+          "resumo": "Importar, olhar, resumir e desenhar, com três erros que ensinam."
+        },
+        {
+          "slug": "typescript-no-caixa-de-um-sarau",
+          "nome": "TypeScript no caixa de um sarau",
+          "resumo": "O que os tipos avisam antes de rodar, o que eles não veem e como receber dados de fora."
+        },
+        {
+          "slug": "react-fichas-de-uma-festa",
+          "nome": "React: o que guardar e o que calcular",
+          "resumo": "As fichas de uma festa com um estado só, e os livros atrasados de uma biblioteca numa consulta."
+        },
+        {
+          "slug": "dois-financiamentos-em-javascript",
+          "nome": "Dois financiamentos em JavaScript",
+          "resumo": "Um projeto que ficou para trás, terminado: parcela fixa e parcela que cai, em duas classes."
+        },
+        {
+          "slug": "esperar-sem-travar",
+          "nome": "Esperar sem travar",
+          "resumo": "Pedidos em fila ou juntos, a falha de um só e a resposta que chega fora de ordem, em JavaScript."
+        },
+        {
+          "slug": "o-prazo-de-um-chamado",
+          "nome": "O prazo de um chamado",
+          "resumo": "Horas úteis em JavaScript: a sexta à tarde, o feriado, a pausa e o fuso que atrasa a resposta."
+        },
+        {
+          "slug": "tic-de-2008-para-hoje",
+          "nome": "TIC de 2008 para hoje",
+          "resumo": "O que um curso antigo de tecnologia ainda ensina: dado e informação, senha, cópia e a conta por trás de cada um."
+        },
+        {
+          "slug": "csharp-o-que-compila-e-da-errado",
+          "nome": "C#: o que compila e dá errado",
+          "resumo": "Quatro linhas que o compilador aceita e que não fazem o que parecem, com um exemplo que evita todas."
+        },
+        {
+          "slug": "teste-de-mesa",
+          "nome": "Teste de mesa",
+          "resumo": "A lógica no papel: uma linha por passo, uma coluna por variável, e o erro aparece antes do computador."
+        },
+        {
+          "slug": "prova-pratica-divisores-e-faixas",
+          "nome": "Prova prática: divisores e faixas",
+          "resumo": "Dois problemas pequenos de prova de programação, e os limites que derrubam a resposta."
+        },
+        {
+          "slug": "imersao-em-c-sem-professor",
+          "nome": "Imersão em C, sem professor",
+          "resumo": "O método das escolas sem aulas, para usar em casa: contar palavras e repetir um texto, byte por byte."
+        },
+        {
+          "slug": "semana-academica-e-minicursos",
+          "nome": "Semana acadêmica e minicursos",
+          "resumo": "Como escolher um minicurso e sair dele com algo que funciona: achar fotos parecidas em vinte linhas."
+        },
+        {
+          "slug": "plano-de-aula-de-programacao",
+          "nome": "Plano de aula de programação",
+          "resumo": "Cinco partes em 90 minutos, um exemplo inteiro e uma ficha para copiar, para quem vai dar a primeira aula."
+        },
+        {
+          "slug": "programa-longo-para-mudar-de-carreira",
+          "nome": "Um programa longo para mudar de carreira",
+          "resumo": "Regra de conclusão, datas e horas: o que olhar antes de entrar num programa de meses, e o que aproveitar dele."
         }
       ]
     },
