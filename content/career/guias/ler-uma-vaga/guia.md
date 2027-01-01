@@ -33,6 +33,29 @@ O corte de 60% é uma regra prática deste guia, não uma lei do mercado. Um imp
 
 Use o mesmo critério para todas. E não marque 1 no que você não consegue explicar.
 
+### Conte o que 10 vagas pedem
+Aqui a conta é outra: não quanto da vaga você cobre, e sim quantas vagas pedem cada item.
+
+Uma vaga sozinha engana: pode pedir algo que quase ninguém pede. Junte 10 anúncios da mesma função e conte em quantos cada requisito aparece. Os números desta tabela são inventados.
+
+| Requisito | Vagas | Tenho prova? |
+|---|---|---|
+| JavaScript | 9 de 10 | sim, um projeto no ar |
+| testes | 6 de 10 | ainda não, estou aprendendo |
+| inglês para leitura | 5 de 10 | sim |
+| nuvem | 2 de 10 | não |
+
+Comece pelo que aparece em **mais da metade** e você ainda não prova. No exemplo, são os testes. Nuvem pode esperar.
+
+### Divida a semana de estudo
+| Parte do tempo | Para quê | Com 10 horas |
+|---|---|---|
+| 40% | conversar com pessoas e se candidatar | 4 horas |
+| 40% | construir a prova que falta | 4 horas |
+| 20% | cuidar do perfil e rever a contagem | 2 horas |
+
+A divisão é uma sugestão deste guia. Ela evita dois extremos: só estudar, sem se candidatar, e só se candidatar, sem construir nada novo.
+
 ## 3. Olhe quem oferece
 Em 15 minutos: o que a empresa faz, quem paga por isso, como fala com clientes e o que dizem as pessoas que trabalharam lá. Uma opinião isolada não decide. A mesma queixa, muitas vezes, sim.
 

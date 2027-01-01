@@ -167,6 +167,12 @@
           "resumo": "Caminho crítico, metas que dá para medir e cuidado com dados pessoais."
         },
         {
+          "slug": "primeira-versao-para-um-cliente",
+          "nome": "A primeira versão para um cliente",
+          "resumo": "O que cabe no prazo, a ata que protege os dois e como saber que ficou pronto.",
+          "atualizadoEm": "2027-01-01"
+        },
+        {
           "slug": "ia-como-mentora-de-projetos",
           "nome": "IA como mentora de projetos",
           "resumo": "Dar limites à conversa, somar as horas e sair com tarefas que terminam."
@@ -210,6 +216,12 @@
           "slug": "video-de-inscricao",
           "nome": "Vídeo de inscrição em 90 segundos",
           "resumo": "Cinco partes com tempo e palavras contadas, um roteiro completo e como gravar com o celular."
+        },
+        {
+          "slug": "apresentacao-sem-cara-de-modelo",
+          "nome": "Uma apresentação sem cara de modelo",
+          "resumo": "Uma frase por tela, a conta das palavras e do tempo, e o modelo só no fim.",
+          "atualizadoEm": "2027-01-01"
         },
         {
           "slug": "palestra-com-uma-decisao",
@@ -350,6 +362,12 @@
           "slug": "estudar-por-desafio",
           "nome": "Estudar por desafio",
           "resumo": "Como fazer uma loja de estudo sair do lugar, em quatro semanas."
+        },
+        {
+          "slug": "do-curso-ao-portfolio",
+          "nome": "Do projeto de curso ao portfólio",
+          "resumo": "Achar a palavra que quebra o programa, consertar, testar e contar em três frases.",
+          "atualizadoEm": "2027-01-01"
         },
         {
           "slug": "a-pagina-de-um-evento",
