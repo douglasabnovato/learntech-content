@@ -402,11 +402,8 @@ describe("Dois financiamentos em JavaScript", () => {
   });
 });
 
-/* O C é compilado e rodado onde há gcc, como na CI. Isto nunca rodou lá: até rodar uma vez, um problema vira aviso
-   e não derruba o conjunto.
-   Dona: a sessão do LearnTech. Quando: no primeiro CI verde na main do learntech-content em que este teste rodou e não
-   escreveu o aviso. Aí ela prepara o commit que troca para true, com o link do log (decisão do Líder, 01/01/2027). */
-const C_DERRUBA_A_CI = false;
+/* O C é compilado e rodado onde há gcc, como na CI. Rodou lá sem aviso em 01/01/2027:
+   https://github.com/douglasabnovato/learntech-content/actions/runs/53093261891 . Desde então, um problema reprova. */
 const TEM_GCC = spawnSync("gcc", ["--version"]).status === 0;
 
 /** Compila e roda o programa. Devolve o problema, ou null se tudo saiu como esperado. */
@@ -486,8 +483,7 @@ int main(void)
 }
 `;
       const problema = problemaNoC(programa, esperada);
-      if (C_DERRUBA_A_CI) expect(problema).toBeNull();
-      else if (problema) console.warn(`\n::warning::O C de imersao-em-c-sem-professor: ${problema.replace(/\s+/g, " ")}`);
+      expect(problema).toBeNull();
     },
     60_000,
   );
@@ -1389,6 +1385,9 @@ describe("Planilha de atendimento", () => {
     expect(exercicio(md, 3)).toContain(`30 − 24 = ${30 % 24}`);
     const textos = ["Concluída", "concluída", "Concluida", "Concluída "];
     expect(textos.map((x) => x.toLowerCase() === "concluída")).toEqual([true, true, false, false]);
+    const iguais = textos.filter((x) => x.toLowerCase() === "concluída").length;
+    expect(md).toContain(`a contagem de "Concluída" deu ${iguais}.`);
+    expect(exercicio(md, 9)).toContain(`essas duas já somam ${iguais}. Como a contagem parou em ${iguais},`);
     expect(exercicio(md, 10)).toContain(`**${(100 * 6) / 60}%** dos clientes de Ana e **${(100 * 10) / 40}%** dos de Cida`);
   });
 });

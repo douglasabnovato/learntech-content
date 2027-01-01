@@ -8,7 +8,7 @@
 
 **De qual site é.** Este texto é do [Tools](https://douglasabnovato.github.io/tools), o site de ferramentas do LearnTech, e mora aqui na Biblioteca.
 
-**O que foi testado.** As três fórmulas de tempo (a média simples, a ponderada e a soma) rodaram no Excel para Windows, em português, em 01/01/2027. As outras contas foram refeitas em código, e não no Excel. Também não rodamos lá o que o texto diz sobre o comportamento do programa: o formato `[h]:mm:ss`, o limite incluído, o `SE` sem o `E`, os textos que o `CONT.SE` iguala, a cor das folgas e a lista. Confira esses pontos na sua planilha. As regras do [CONT.SE](https://support.microsoft.com/pt-br/excel/get-started/use-the-countif-function-in-microsoft-excel) e do [PROCV](https://support.microsoft.com/pt-br/excel/functions/vlookup-function) foram lidas na ajuda da Microsoft, no mesmo dia. Os caminhos de menu podem mudar com a versão.
+**O que foi testado.** As três fórmulas de tempo (a média simples, a ponderada e a soma) rodaram no Excel para Windows, em português, em 01/01/2027. As outras contas foram refeitas em código. O que o texto diz sobre o comportamento do Excel vem da ajuda da Microsoft, lida no mesmo dia e ligada em cada ponto, e não de teste nosso. Os nomes dos menus podem mudar com a versão.
 
 ## A ideia central: a média precisa saber quantos
 Ana atendeu 60 chamadas e Cida, 40. Somar os tempos médios das duas e dividir por dois trata as duas quantidades como se fossem iguais. **Quem atendeu mais tem de pesar mais.** Essa conta se chama média ponderada.
@@ -32,7 +32,7 @@ A média simples, `=MÉDIA(C2:C4)`, dá 00:04:30. A ponderada multiplica cada te
 =SOMARPRODUTO(B2:B4;C2:C4)/SOMA(B2:B4)
 ```
 
-O resultado é **00:04:34**. Se aparecer um número como 0,00317, a conta está certa e falta o formato: o Excel guarda a hora como uma parte do dia. Aperte `Ctrl + 1`, escolha **Personalizado** e escreva `hh:mm:ss`.
+O resultado é **00:04:34**. Se aparecer um número como 0,00317, a conta está certa e falta o formato: o Excel guarda a hora como [uma parte do dia](https://support.microsoft.com/pt-br/excel/functions/time-function). Aperte `Ctrl + 1`, escolha **Personalizado** e escreva `hh:mm:ss`.
 
 A diferença aqui é de 4 segundos, porque as quantidades são parecidas. No exercício 1, ela passa de um minuto.
 
@@ -62,7 +62,7 @@ Na célula F2, e depois copie para baixo:
 =PROCV(D2;$G$2:$H$5;2;VERDADEIRO)
 ```
 
-Ana tem 2 escutas, Beto, 3 e Cida, 4. O `VERDADEIRO` procura a maior nota mínima que não passa da nota da pessoa. Por isso a coluna G precisa estar em ordem crescente. Os `$` seguram a tabela no lugar quando você copia a fórmula.
+Ana tem 2 escutas, Beto, 3 e Cida, 4. O `VERDADEIRO` pede a busca aproximada: a maior nota mínima que não passa da nota da pessoa. A ajuda do [PROCV](https://support.microsoft.com/pt-br/excel/functions/vlookup-function) pede a primeira coluna em ordem e fala só em "valor mais próximo". A regra completa está na ajuda, em inglês, da função irmã, a [HLOOKUP](https://support.microsoft.com/en-us/excel/functions/hlookup-function), que procura em linha. Os `$` [seguram a tabela no lugar](https://support.microsoft.com/pt-br/excel/switch-between-relative-absolute-and-mixed-references) quando você copia a fórmula.
 
 ### Parte 4: As folgas da semana
 Em outra aba, uma linha por pessoa, uma coluna por dia, e um `X` na folga:
@@ -81,16 +81,20 @@ Na célula B5, e depois copie para a direita:
 =CONT.SE(B2:B4;"X")
 ```
 
-Se só uma pessoa pode folgar por dia, a quarta-feira tem um problema. Para o Excel avisar, selecione de B5 a F5, vá em **Página Inicial**, **Formatação Condicional**, **Realçar Regras das Células**, **É Maior do que**, e escreva 1. Deixe também o número à vista: a cor sozinha não avisa quem não a distingue.
+Se só uma pessoa pode folgar por dia, a quarta-feira tem um problema. Para o Excel avisar, selecione de B5 a F5 e use a [formatação condicional](https://support.microsoft.com/pt-br/excel/use-conditional-formatting-to-highlight-information-in-excel): em **Página Inicial**, **Formatação Condicional**, **Realçar Regras das Células**, escolha a regra de "maior do que" e escreva 1. Deixe também o número à vista: a cor sozinha não avisa quem não a distingue.
 
 ### Parte 5: Uma lista que evita erro
-Numa coluna de situação, selecione as células, vá em **Dados**, **Validação de Dados**, escolha **Lista** e escreva na fonte:
+Em outra aba, escreva as situações, uma por célula:
 
 ```
-Em andamento;Concluída;Em espera
+Em andamento
+Concluída
+Em espera
 ```
 
-Agora a pessoa escolhe em vez de digitar, e "Concluida", sem acento, não entra mais. O exercício 9 mostra o que acontece sem a lista.
+Volte à coluna de situação, selecione as células, vá em **Dados**, **Validação de Dados**, e em **Permitir** escolha **Lista**. Na caixa **Origem**, selecione as três células. É o caminho da ajuda sobre a [lista suspensa](https://support.microsoft.com/pt-br/excel/get-started/create-a-drop-down-list).
+
+Agora a pessoa escolhe em vez de digitar. Para um valor fora da lista, o Excel pode mostrar um [alerta de erro](https://support.microsoft.com/pt-br/excel/get-started/apply-data-validation-to-cells). Teste com "Concluida", sem acento. O exercício 9 mostra o que acontece sem a lista.
 
 ## Antes de mostrar a alguém
 Uma planilha assim fala do trabalho de pessoas com nome. Três cuidados:
@@ -129,7 +133,7 @@ São **11:25:00**, ou 685 minutos. Confira: 685 ÷ 150 chamadas dá 4,57 minutos
 <details>
 <summary>Resposta do exercício 3</summary>
 
-O formato `hh:mm:ss` mostra a hora do relógio, e recomeça a cada 24 horas: 30 − 24 = 6. A conta está certa, e a aparência, não. Com o formato `[h]:mm:ss`, com colchetes, aparece **30:00:00**.
+O formato `hh:mm:ss` mostra a hora do relógio, que vai de 00 a 23: 30 − 24 = 6. A conta está certa, e a aparência, não. Para tempo decorrido, a tabela de [códigos de formato](https://support.microsoft.com/pt-br/excel/number-format-codes-in-excel-for-mac) usa colchetes na hora. Com `[h]:mm:ss`, as 30 horas aparecem inteiras. Essa tabela é da ajuda do Excel para Mac: no Windows, confira na sua planilha.
 
 </details>
 
@@ -138,7 +142,7 @@ O formato `hh:mm:ss` mostra a hora do relógio, e recomeça a cada 24 horas: 30 
 <details>
 <summary>Resposta do exercício 4</summary>
 
-**100** e **80**. O sinal `<=` inclui o limite. Com `<`, os 5 minutos exatos ficariam fora. Combine isso com a equipe antes de usar: um segundo muda o resultado.
+**100** e **80**. O sinal `<=` quer dizer ["menor ou igual a"](https://support.microsoft.com/pt-br/excel/calculation-operators-and-precedence-in-excel), e por isso inclui o limite. Com `<`, os 5 minutos exatos ficariam fora. Combine isso com a equipe antes de usar: um segundo muda o resultado.
 
 </details>
 
@@ -151,7 +155,7 @@ O formato `hh:mm:ss` mostra a hora do relógio, e recomeça a cada 24 horas: 30 
 <details>
 <summary>Resposta do exercício 5</summary>
 
-Para Ana, **VERDADEIRO**. Para Cida, **80**. Sem o `E`, a segunda comparação virou a resposta do "então", e os 100 pontos sumiram. Duas condições ao mesmo tempo pedem `E(…;…)`.
+Para Ana, **VERDADEIRO**. Para Cida, **80**. Sem o `E`, a segunda comparação virou a resposta do "então", e os 100 pontos sumiram. A resposta sai de duas regras da ajuda: o [SE](https://support.microsoft.com/pt-br/excel/functions/if-function) devolve o que está no "então", e uma [comparação](https://support.microsoft.com/pt-br/excel/calculation-operators-and-precedence-in-excel) devolve verdadeiro ou falso. Duas condições ao mesmo tempo pedem `E(…;…)`.
 
 </details>
 
@@ -195,7 +199,7 @@ Passar Ana **ou** Beto para segunda, terça ou quinta, os dias com 0. Sexta não
 <details>
 <summary>Resposta do exercício 9</summary>
 
-As **duas primeiras**: maiúscula e minúscula contam como iguais, mas a falta do acento e o espaço no fim fazem outro texto. A ajuda da Microsoft avisa sobre o espaço. O resto, confirme digitando os quatro textos: leva um minuto. A lista da parte 5 evita os dois erros.
+As **duas primeiras**. A ajuda do [CONT.SE](https://support.microsoft.com/pt-br/excel/get-started/use-the-countif-function-in-microsoft-excel) diz que ele ignora a diferença entre maiúscula e minúscula: essas duas já somam 2. Como a contagem parou em 2, as outras ficaram de fora. A mesma página avisa que um espaço no fim pode dar um resultado inesperado. Sobre o acento, ela não fala. A lista da parte 5 ajuda a evitar os dois erros.
 
 </details>
 
