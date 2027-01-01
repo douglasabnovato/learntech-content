@@ -1389,6 +1389,9 @@ describe("Planilha de atendimento", () => {
     expect(exercicio(md, 3)).toContain(`30 − 24 = ${30 % 24}`);
     const textos = ["Concluída", "concluída", "Concluida", "Concluída "];
     expect(textos.map((x) => x.toLowerCase() === "concluída")).toEqual([true, true, false, false]);
+    const iguais = textos.filter((x) => x.toLowerCase() === "concluída").length;
+    expect(md).toContain(`a contagem de "Concluída" deu ${iguais}.`);
+    expect(exercicio(md, 9)).toContain(`essas duas já somam ${iguais}. Como a contagem parou em ${iguais},`);
     expect(exercicio(md, 10)).toContain(`**${(100 * 6) / 60}%** dos clientes de Ana e **${(100 * 10) / 40}%** dos de Cida`);
   });
 });
