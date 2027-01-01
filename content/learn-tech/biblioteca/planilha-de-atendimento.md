@@ -81,7 +81,7 @@ Na célula B5, e depois copie para a direita:
 =CONT.SE(B2:B4;"X")
 ```
 
-Se só uma pessoa pode folgar por dia, a quarta-feira tem um problema. Para o Excel avisar, selecione de B5 a F5 e use a [formatação condicional](https://support.microsoft.com/pt-br/excel/use-conditional-formatting-to-highlight-information-in-excel): em **Página Inicial**, **Formatação Condicional**, **Realçar Regras das Células**, escolha a regra de "maior do que" e escreva 1. Deixe também o número à vista: a cor sozinha não avisa quem não a distingue.
+Se só uma pessoa pode folgar por dia, a quarta-feira tem um problema. Para o Excel avisar, selecione de B5 a F5 e use a [formatação condicional](https://support.microsoft.com/pt-br/excel/use-conditional-formatting-to-highlight-information-in-excel): em **Página Inicial**, **Formatação Condicional**, **Realçar Regras de Células**, escolha a regra de "maior do que" e escreva 1. Deixe também o número à vista: a cor sozinha não avisa quem não a distingue.
 
 ### Parte 5: Uma lista que evita erro
 Em outra aba, escreva as situações, uma por célula:

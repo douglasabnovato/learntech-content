@@ -1055,7 +1055,11 @@ describe("Automação de marketing para quem programa", () => {
   type Linha = { codigo: string; nome: string; permitiu: string; permitiuEm?: string };
   const m = new Function(`${blocos(md, "js").join("\n")};return { proximaMensagem, importar, aula };`)() as {
     proximaMensagem: (p: Inscricao, agora: number) => string | null;
-    importar: (base: Map<string, object>, linhas: Linha[], hoje: string) => Record<string, number>;
+    importar: (
+      base: Map<string, object>,
+      linhas: Linha[],
+      hoje: string,
+    ) => { lidas: number; novas: number; atualizadas: number; recusadas: { linha: number; motivo: string }[] };
     aula: string;
   };
   /** De hora em hora, envia e anota; devolve [hora, mensagem]. */
@@ -1104,19 +1108,62 @@ describe("Automação de marketing para quem programa", () => {
     const base = new Map<string, object>([["A2", { nome: "Beto", saiuDaLista: true }]]);
     const c = m.importar(base, linhas, "2027-01-01");
     expect(exercicio(md, 7)).toContain(
-      `Lidas **${c.lidas}**, novas **${c.novas}** (A1 e A4), atualizadas **${c.atualizadas}** (A2 e a segunda linha do A1), recusadas **${c.recusadas}**`,
+      `Lidas **${c.lidas}**, novas **${c.novas}** (A1 e A4), atualizadas **${c.atualizadas}** (A2 e a segunda linha do A1), recusadas **${c.recusadas.length}**`,
     );
-    expect(c.novas! + c.atualizadas! + c.recusadas!).toBe(c.lidas);
-    expect(base.get("A2")).toEqual({ nome: "Beto", saiuDaLista: true, permitiuEm: "2027-01-01" });
-    expect(base.get("A1")).toEqual({ nome: "Ana Reis", permitiuEm: "2027-01-01" });
+    expect(c.novas + c.atualizadas + c.recusadas.length).toBe(c.lidas);
+    expect(c.recusadas).toEqual([
+      { linha: 3, motivo: "não permitiu" },
+      { linha: 4, motivo: "sem código" },
+    ]);
+    /* Sem data na planilha nem na base, o campo fica vazio: o dia da importação não é o dia do aceite. */
+    expect(base.get("A2")).toEqual({ nome: "Beto", saiuDaLista: true, importadoEm: "2027-01-01" });
+    expect(base.get("A1")).toEqual({ nome: "Ana Reis", importadoEm: "2027-01-01" });
     m.importar(base, [{ codigo: "A1", nome: "Ana", permitiu: "não" }], "2027-01-02");
-    expect(base.get("A1")).toEqual({ nome: "Ana Reis", permitiuEm: "2027-01-01" });
-    /* A data da planilha vale mais que a da base, e a da base vale mais que a de hoje. */
+    expect(base.get("A1")).toEqual({ nome: "Ana Reis", importadoEm: "2027-01-01" });
+    /* Entre a data da base e a da planilha, fica a mais nova; sem data na planilha, fica a da base. */
     const sim = { codigo: "A1", nome: "Ana", permitiu: "sim" };
-    m.importar(base, [sim], "2027-02-01");
-    expect(base.get("A1")).toEqual({ nome: "Ana", permitiuEm: "2027-01-01" });
-    m.importar(base, [{ ...sim, permitiuEm: "2026-11-20" }], "2027-02-01");
-    expect(base.get("A1")).toEqual({ nome: "Ana", permitiuEm: "2026-11-20" });
+    const passos: [string | undefined, string][] = [
+      ["2026-11-20", "2026-11-20"],
+      ["2027-01-15", "2027-01-15"],
+      ["2025-03-10", "2027-01-15"],
+      [undefined, "2027-01-15"],
+    ];
+    for (const [permitiuEm, fica] of passos) {
+      m.importar(base, [{ ...sim, permitiuEm }], "2027-02-01");
+      expect(base.get("A1")).toEqual({ nome: "Ana", permitiuEm: fica, importadoEm: "2027-01-01" });
+    }
+    /* O dia da primeira importação não muda, e uma data que não serve recusa a linha e não mexe na base. */
+    const formato = "data fora do formato 2027-01-31";
+    const casos: [string | undefined, string | null, string][] = [
+      ["2027-01-15", null, "2027-01-15"],
+      ["", null, "2027-01-15"],
+      ["   ", null, "2027-01-15"],
+      ["31/12/2020", formato, "2027-01-15"],
+      ["2027-1-5", formato, "2027-01-15"],
+      ["sim", formato, "2027-01-15"],
+      ["2027-02-30", formato, "2027-01-15"],
+      ["2027-13-01", formato, "2027-01-15"],
+      ["2027-01-15T09:00", formato, "2027-01-15"],
+      ["2027-02-02", "data no futuro", "2027-01-15"],
+      ["2072-01-15", "data no futuro", "2027-01-15"],
+      [" 2027-01-20 ", null, "2027-01-20"],
+      ["2027-02-01", null, "2027-02-01"],
+    ];
+    for (const [permitiuEm, motivo, fica] of casos) {
+      const r = m.importar(base, [{ ...sim, permitiuEm }], "2027-02-01");
+      expect([permitiuEm, r.recusadas]).toEqual([permitiuEm, motivo ? [{ linha: 1, motivo }] : []]);
+      expect(r.atualizadas).toBe(motivo ? 0 : 1);
+      expect([permitiuEm, base.get("A1")]).toEqual([permitiuEm, { nome: "Ana", permitiuEm: fica, importadoEm: "2027-01-01" }]);
+    }
+    /* As duas vazias: o aceite fica sem data. E uma data ruim não cria contato novo. */
+    m.importar(base, [{ codigo: "A5", nome: "Gil", permitiu: "sim", permitiuEm: "" }], "2027-01-05");
+    m.importar(base, [{ codigo: "A5", nome: "Gil", permitiu: "sim" }], "2027-02-01");
+    expect(base.get("A5")).toEqual({ nome: "Gil", importadoEm: "2027-01-05" });
+    m.importar(base, [{ codigo: "A6", nome: "Lia", permitiu: "sim", permitiuEm: "31/12/2020" }], "2027-02-01");
+    expect(base.has("A6")).toBe(false);
+    /* Quem saiu continua fora, mesmo com um aceite novo na planilha. */
+    m.importar(base, [{ codigo: "A2", nome: "Beto", permitiu: "sim", permitiuEm: "2027-01-20" }], "2027-02-01");
+    expect(m.proximaMensagem({ aula: 100, enviadas: [], ...base.get("A2") }, 10)).toBeNull();
     expect(exercicio(md, 8)).toContain(`dá ${310 + 150 + 30}, e **${500 - 310 - 150 - 30}** linhas`);
     expect(exercicio(md, 10)).toContain(`**${(30 / 40) * 100}%** contra **${(24 / 40) * 100}%**`);
   });
@@ -1334,6 +1381,8 @@ describe("Planilha de atendimento", () => {
 
   it("o tempo médio simples, o ponderado e o somado", () => {
     expect(equipe.map((p) => p.nome)).toEqual(["Ana", "Beto", "Cida"]);
+    /* O nome do menu é o da ajuda da Microsoft. */
+    expect(md).toContain("**Realçar Regras de Células**");
     const simples = equipe.reduce((a, p) => a + p.tma, 0) / 3;
     expect(md).toContain(`\`=MÉDIA(C2:C4)\`, dá ${hora(simples)}`);
     expect(md).toContain("=SOMARPRODUTO(B2:B4;C2:C4)/SOMA(B2:B4)");
@@ -1414,6 +1463,328 @@ describe("Marketing Cloud: quem pode receber", () => {
     const codigo = blocos(md, "js").find((b) => b.includes("function podemReceber"))!;
     const podem = new Function(`${codigo};return podemReceber;`)() as (c: typeof contatos) => typeof contatos;
     expect(podem(contatos).map((c) => c.id)).toEqual([1, 5]);
+  });
+});
+
+describe("Um manual de marca em duas páginas", () => {
+  const md = ler("manual-de-marca-em-duas-paginas");
+  type Par = { nome: string; letra: string; fundo: string; minimo: number };
+  const m = new Function("console", `${blocos(md, "js")[0]!};return { contraste, reprovados, trilho };`)({ log: () => {} }) as {
+    contraste: (a: string, b: string) => number;
+    reprovados: (p: Par[]) => string[];
+    trilho: Par[];
+  };
+  const br = (x: number) => x.toFixed(2).replace(".", ",");
+
+  it("os limites da fórmula e a tabela de cores", () => {
+    expect(m.contraste("#000000", "#FFFFFF")).toBeCloseTo(21, 10);
+    expect(m.contraste("#0B5CAD", "#0B5CAD")).toBe(1);
+    const linhas = [...md.matchAll(/^\| \S+ `(#\w{6})` \| \S+ `(#\w{6})` \| ([\d,]+) \| (.+) \|$/gm)];
+    expect(linhas).toHaveLength(4);
+    for (const [, a, b, valor, passa] of linhas) {
+      expect(br(m.contraste(a!, b!))).toBe(valor);
+      expect(passa).toBe(m.contraste(a!, b!) >= 4.5 ? "passa" : "**não passa**");
+    }
+    expect(linhas.map((l) => [l[1], l[2]])).toEqual(m.trilho.map((p) => [p.letra, p.fundo]));
+  });
+
+  it("o código acha o par que não passa, e as cores do manual são as do CSS", () => {
+    expect(m.reprovados(m.trilho)).toEqual(["sol no branco"]);
+    expect(md).toContain("console.log(reprovados(trilho)); // [ 'sol no branco' ]");
+    const regra = /^\| 5\. Cores \| (.+) \|$/m.exec(md)![1]!;
+    const css = blocos(md, "css")[0]!;
+    expect([...css.matchAll(/#\w{6}/g)].map((x) => x[0])).toEqual([...regra.matchAll(/#\w{6}/g)].map((x) => x[0]));
+    expect(md).toContain(`| 4. Tamanho mínimo | ${/--logo-minimo: (\d+)px/.exec(css)![1]} pixels`);
+  });
+
+  it("os exercícios de conta", () => {
+    const [, l, a, t] = /tem (\d+) por (\d+) pixels, e a letra "T" tem (\d+)/.exec(md)!.map(Number) as [number, number, number, number];
+    expect(exercicio(md, 1)).toContain(`**${l + 2 * t}** de largura`);
+    expect(exercicio(md, 1)).toContain(`**${a + 2 * t}** de altura`);
+    const px = (25 / 25.4) * 300;
+    expect(exercicio(md, 2)).toContain(`= ${px.toFixed(1).replace(".", ",")}. Arredonde para cima: **${Math.ceil(px)} pixels**`);
+    const dito = (n: number, letra: string, fundo: string) => {
+      const c = m.contraste(letra, fundo);
+      expect(exercicio(md, n)).toContain(letra);
+      expect(exercicio(md, n)).toContain(br(c));
+      return c;
+    };
+    const cinza = dito(3, "#8A8A8A", "#FFFFFF");
+    expect(cinza >= 3 && cinza < 4.5).toBe(true);
+    expect(dito(4, "#777777", "#FFFFFF")).toBeLessThan(4.5);
+    expect(dito(4, "#767676", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(m.contraste("#0B5CAD", "#0F1C2E")).toBeLessThan(4.5);
+    expect(exercicio(md, 5)).toContain(`o contraste dá ${br(m.contraste("#0B5CAD", "#0F1C2E"))}`);
+    expect(m.contraste("#7DB7F0", "#0F1C2E")).toBeGreaterThanOrEqual(4.5);
+    expect(exercicio(md, 5)).toContain(`que dá ${br(m.contraste("#7DB7F0", "#0F1C2E"))}`);
+    expect(exercicio(md, 5)).toContain("Deixe o link **sublinhado**");
+    expect(exercicio(md, 5)).toContain(`\`#7DB7F0\` contra \`#E6E6E6\` dá só ${br(m.contraste("#7DB7F0", "#E6E6E6"))}`);
+    const novo = { nome: "sol no azul", letra: "#F2C200", fundo: "#0B5CAD", minimo: 4.5 };
+    expect(m.reprovados([...m.trilho, novo])).toEqual(["sol no branco", "sol no azul"]);
+    expect(m.reprovados([...m.trilho, { ...novo, minimo: 3 }])).toEqual(["sol no branco"]);
+    expect(exercicio(md, 8)).toContain(`é ${br(m.contraste(novo.letra, novo.fundo))}`);
+  });
+});
+
+describe("Telas salvas: 20 minutos por semana", () => {
+  const md = ler("telas-salvas-em-20-minutos");
+  /* Um laço sem fim no texto reprova em vez de travar a suíte. */
+  const comTeto = blocos(md, "js")[0]!.replace("n++;", 'if (++n > 1000) throw new Error("laço sem fim");');
+  const semanas = new Function("console", `${comTeto};return semanas;`)({ log: () => {} }) as (
+    guardadas: number,
+    novas: number,
+    porSemana: number,
+  ) => number | null;
+  /** Desenha os botões com um React de mentira e devolve o que cada um recebeu em onClick. */
+  const botoes = (jsx: string, nomes: Record<string, unknown>) => {
+    const js = ts.transpileModule(`const v = <>${jsx}</>;`, { compilerOptions: { jsx: ts.JsxEmit.React } }).outputText;
+    const React = { Fragment: "f", createElement: (_: unknown, p: { onClick?: unknown } | null, ...f: unknown[]) => (p ? p.onClick : f) };
+    const lista = new Function("React", ...Object.keys(nomes), `${js};return v;`)(React, ...Object.values(nomes)) as unknown[];
+    return lista.filter((x) => typeof x !== "string");
+  };
+
+  it("as semanas do texto e dos exercícios, e os casos da borda", () => {
+    for (const [, a, b, c, r] of blocos(md, "js")[0]!.matchAll(/semanas\((\d+), (\d+), (\d+)\)\); \/\/ (\w+)/g))
+      expect(String(semanas(Number(a), Number(b), Number(c)))).toBe(r);
+    expect(md).toContain(
+      `Com 45 telas guardadas, 8 novas por semana e 15 decididas em cada sessão, a pilha acaba em **${semanas(45, 8, 15)} semanas**`,
+    );
+    /* Pilha vazia e nada que passe da conta: zero semanas. */
+    expect(semanas(0, 15, 15)).toBe(0);
+    expect(semanas(0, 0, 15)).toBe(0);
+    expect(semanas(0, 16, 15)).toBeNull();
+    expect(semanas(3, 2, 15)).toBe(1);
+    expect(semanas(1, 15, 15)).toBeNull();
+    expect(semanas(0, 0, 0)).toBe(0);
+    expect(exercicio(md, 1)).toContain(`1.200 ÷ 15 = **${(20 * 60) / 15} segundos**`);
+    expect(exercicio(md, 2)).toContain(`**${semanas(30, 5, 10)} semanas**`);
+    expect(semanas(20, 12, 10)).toBeNull();
+    expect(exercicio(md, 3)).toContain(`20 + 8 × 2 = **${20 + 8 * (12 - 10)}**`);
+    expect(exercicio(md, 8)).toContain(`30 ÷ 40 = **${(30 / 40) * 100}%**. De quem entrou: 30 ÷ 200 = **${(30 / 200) * 100}%**`);
+    expect(exercicio(md, 8)).toContain(`por que ${200 - 40} pessoas`);
+  });
+
+  it("os botões: quem roda ao desenhar e quem roda no clique", () => {
+    const salvar = vi.fn(() => undefined);
+    const [a, b, c] = botoes(blocos(md, "jsx")[0]!, { salvar });
+    expect(salvar).toHaveBeenCalledTimes(1);
+    expect(a).toBeUndefined();
+    expect(b).toBe(salvar);
+    (c as () => void)();
+    expect(salvar.mock.calls.at(-1)).toEqual([7]);
+    const [errado, certo] = blocos(exercicio(md, 5), "jsx");
+    const apagar = vi.fn();
+    for (const id of [1, 2, 3]) botoes(errado!, { apagar, tarefa: { id } });
+    expect(exercicio(md, 5)).toContain(`roda **${apagar.mock.calls.length} vezes**`);
+    apagar.mockClear();
+    const [clique] = botoes(certo!, { apagar, tarefa: { id: 2 } });
+    expect(apagar).not.toHaveBeenCalled();
+    (clique as () => void)();
+    expect(apagar).toHaveBeenCalledWith(2);
+    salvar.mockClear();
+    const [mudo] = botoes(blocos(exercicio(md, 6), "jsx")[0]!, { salvar });
+    expect((mudo as () => unknown)()).toBe(salvar);
+    expect(salvar).not.toHaveBeenCalled();
+  });
+});
+
+describe("Estágio, bolsa e hackathon: compare antes de se inscrever", () => {
+  const md = ler("comparar-estagio-bolsa-e-hackathon");
+  type Programa = Record<"bolsa" | "alimentacao" | "auxilio" | "transporte" | "jornada" | "dias" | "caminho", number>;
+  const saidas: string[] = [];
+  const m = new Function("console", `${blocos(md, "js")[0]!};return { sobra, horas, porHora, a, b };`)({
+    log: (...x: unknown[]) => saidas.push(x.join(" ")),
+  }) as Record<"sobra" | "horas" | "porHora", (p: Programa) => number> & { a: Programa; b: Programa };
+  const mil = (n: number) => String(n).replace(/(\d)(\d{3})$/, "$1.$2");
+  const reais = (n: number) => n.toFixed(2).replace(".", ",");
+
+  it("as duas tabelas, o código e o que ele imprime", () => {
+    const linha = (nome: string) => {
+      const x = new RegExp(`^\\| \\**${nome}\\** \\| \\**([\\d.]+)[^|]* \\| \\**([\\d.]+)[^|]* \\|$`, "m").exec(md);
+      expect(x, nome).not.toBeNull();
+      return [x![1]!, x![2]!].map((v) => Number(v.replace(".", "")));
+    };
+    const campos: [string, keyof Programa][] = [
+      ["Bolsa", "bolsa"],
+      ["Alimentação", "alimentacao"],
+      ["Auxílio-transporte", "auxilio"],
+      ["Gasto com transporte", "transporte"],
+      ["Jornada", "jornada"],
+      ["Dias no escritório", "dias"],
+      ["Caminho, ida e volta", "caminho"],
+    ];
+    for (const [nome, campo] of campos) expect([nome, ...linha(nome)]).toEqual([nome, m.a[campo], m.b[campo]]);
+    expect(linha("Sobra")).toEqual([m.sobra(m.a), m.sobra(m.b)]);
+    expect(linha("Tempo total")).toEqual([m.horas(m.a), m.horas(m.b)]);
+    expect([...md.matchAll(/^console\.log\(.+\); \/\/ (.+)$/gm)].map((x) => x[1])).toEqual(saidas);
+    expect(md).toContain(`o A dá ${reais(m.porHora(m.a))}, e o B dá ${reais(m.porHora(m.b))}`);
+    expect([m.a.jornada - m.b.jornada, m.horas(m.a) - m.horas(m.b)]).toEqual([10, 2]);
+  });
+
+  it("os exercícios de conta", () => {
+    const b2 = { ...m.b, bolsa: 2000 };
+    expect(exercicio(md, 1)).toContain(`**${mil(m.sobra(b2))}**, ainda menor que os ${mil(m.sobra(m.a))} do A`);
+    expect(m.sobra(b2)).toBeLessThan(m.sobra(m.a));
+    expect(m.porHora(b2)).toBeGreaterThan(m.porHora(m.a));
+    expect(exercicio(md, 1)).toContain(`**${reais(m.porHora(b2))}**, contra ${reais(m.porHora(m.a))}`);
+    expect(exercicio(md, 2)).toContain(`**${(Date.UTC(2027, 1, 1) - Date.UTC(2026, 10, 10)) / 864e5} dias**`);
+    expect(exercicio(md, 3)).toContain(
+      `40 ÷ 4 = **${40 / 4} horas por semana**. Você faria ${6 * 4} das 40. Só comece se achar mais ${40 / 4 - 6} horas`,
+    );
+    expect(exercicio(md, 4)).toContain(`**${30 / 2} horas**`);
+    expect(exercicio(md, 5)).toContain(`seriam ${8 * 5} horas por semana, e o limite é 30`);
+    expect(exercicio(md, 6)).toContain(`30 × 8 ÷ 12 = **${(30 * 8) / 12} dias**`);
+    expect(exercicio(md, 9)).toContain(`20 em 1.000 dá ${(20 / 1000) * 100}%`);
+    expect(exercicio(md, 9)).toContain(`**${Math.round((1 - (1 - 20 / 1000) ** 50) * 100)}%**`);
+  });
+});
+
+describe("Uma ideia de negócio em uma semana", () => {
+  const md = ler("ideia-de-negocio-em-uma-semana");
+  type Suposicao = { frase: string; estrago: number; certeza: number };
+  const saidas: string[] = [];
+  const m = new Function("console", `${blocos(md, "js")[0]!};return { risco, fila, suposicoes };`)({
+    log: (x: string) => saidas.push(x),
+  }) as {
+    risco: (s: Suposicao) => number;
+    fila: (l: Suposicao[]) => string[];
+    suposicoes: Suposicao[];
+  };
+
+  it("a fila das suposições, as conversas e o tempo da fala", () => {
+    expect(saidas).toEqual([blocos(md, "text")[0]!.trim()]);
+    const motivos = [...md.matchAll(/^\| [A-E] \| .+ \| (.+) \|$/gm)].map((x) => x[1]);
+    expect(motivos).toHaveLength(5);
+    expect(motivos.filter((x) => x === "falta de tempo")).toHaveLength(3);
+    expect(motivos.filter((x) => x === "esqueceu")).toHaveLength(1);
+    expect(md).toContain("Três de cinco perderam por **falta de tempo**, e só uma esqueceu");
+    const tempos = [...md.matchAll(/^\| [^|*]+ \| (\d+) s \|$/gm)].map((x) => Number(x[1]));
+    expect(tempos).toHaveLength(5);
+    expect(md).toContain(`| **Total** | **${tempos.reduce((a, x) => a + x, 0)} s** |`);
+    expect(tempos.reduce((a, x) => a + x, 0)).toBe(3 * 60);
+  });
+
+  it("os exercícios de conta", () => {
+    const nova = { frase: "a faculdade deixa ler os prazos do portal", estrago: 3, certeza: 1 };
+    expect(exercicio(md, 1)).toContain(`= **${m.risco(nova)}**, empatado com a primeira`);
+    expect(
+      m
+        .fila([...m.suposicoes, nova])
+        .slice(0, 2)
+        .sort(),
+    ).toEqual([`9 ${nova.frase}`, "9 perdem o prazo porque esquecem"]);
+    expect(exercicio(md, 2)).toContain(`3 × 130 = **${3 * 130}** palavras. Sobram ${450 - 3 * 130}.`);
+    expect(exercicio(md, 3)).toContain(`60 ÷ 5 = **${60 / 5}** pessoas`);
+    expect(exercicio(md, 3)).toContain(`12 × 10 = **${(60 / 5) * 10}** precisam`);
+    expect(exercicio(md, 8)).toContain(`10.000 ÷ 4 = **${String(10000 / (5 - 1)).replace(/(\d)(\d{3})$/, "$1.$2")}** reais`);
+  });
+});
+
+describe("Embaixadores de um evento", () => {
+  const md = ler("embaixadores-de-um-evento");
+  type Convite = { grupo: string; situacao: string; prazo?: string; lembrete?: string };
+  const saidas: string[] = [];
+  const m = new Function("console", `${blocos(md, "js")[0]!};return { proximoPasso, convites };`)({
+    log: (x: string) => saidas.push(x),
+  }) as {
+    proximoPasso: (c: Convite, hoje: string) => string;
+    convites: Convite[];
+  };
+  const pct = (x: number) => String(Number((x * 100).toFixed(1))).replace(".", ",");
+
+  it("o próximo passo de cada grupo é o da tabela, e o lembrete é um só", () => {
+    const tabela = [...md.matchAll(/^\| ([^|]+) \| (?:aceitou|recusou|prazo|lembrete)[^|]* \| ([^|]+) \|$/gm)].map(
+      (x) => `${x[1]}: ${x[2]}`,
+    );
+    expect(tabela).toHaveLength(5);
+    expect(saidas).toEqual(tabela);
+    /* O convite fica num bloco com "Copiar" e tem as quatro coisas; o motivo da recusa não vai para a planilha. */
+    const convite = blocos(md, "text")[0]!;
+    for (const parte of ["São três coisas", "duas horas", "você recebe [o que recebe]", "até [dia]"]) expect(convite).toContain(parte);
+    expect(exercicio(md, 2)).toContain("**a tarefa, o tempo, a troca e o prazo**");
+    expect(exercicio(md, 7)).toContain('Só **"recusou"**.');
+    const doGrupo = (g: string) => m.convites.find((c) => c.grupo === g)!;
+    expect(exercicio(md, 3)).toContain(`Infraestrutura: **${m.proximoPasso(doGrupo("Infraestrutura"), "2027-03-09")}**`);
+    expect(exercicio(md, 3)).toContain(`Turma da noite: **${m.proximoPasso(doGrupo("Turma da noite"), "2027-03-09")}**`);
+    /* No próprio dia do prazo ainda se espera. */
+    expect(m.proximoPasso(doGrupo("Turma da noite"), "2027-03-10")).toBe("esperar");
+    expect(m.proximoPasso(doGrupo("Turma da noite"), "2027-03-11")).toBe("mandar um lembrete");
+    const avisado = { ...doGrupo("Infraestrutura"), lembrete: "2027-03-08" };
+    const dia = [8, 9, 10, 11, 12].find((d) => m.proximoPasso(avisado, `2027-03-${String(d).padStart(2, "0")}`) !== "esperar");
+    expect(exercicio(md, 4)).toContain(`No dia **${dia}**`);
+  });
+
+  it("a tabela do resultado e os exercícios de conta", () => {
+    const linhas = [...md.matchAll(/^\| ([^|*]+) \| (\d+) de (\d+) \| (\d+) \|$/gm)].map(
+      (x) => [x[1]!, Number(x[3]), Number(x[2]), Number(x[4])] as [string, number, number, number],
+    );
+    expect(linhas).toHaveLength(3);
+    const total = [1, 2, 3].map((i) => linhas.reduce((a, l) => a + (l[i] as number), 0));
+    expect(md).toContain(`| **Total** | **${total[1]} de ${total[0]}** | **${total[2]}** |`);
+    const [est, inf] = linhas as [[string, number, number, number], [string, number, number, number]];
+    expect(md).toContain(`vieram **${pct(est[3] / est[1])}** estudantes e **${pct(inf[3] / inf[1])}** da infraestrutura`);
+    for (const [grupo, , inscritos, vieram] of linhas)
+      expect(exercicio(md, 5)).toContain(`${grupo}: ${vieram} ÷ ${inscritos} = **${pct(vieram / inscritos)}%**`);
+    expect(exercicio(md, 5)).toContain(`4 ÷ 6 já daria ${Math.round((4 / 6) * 100)}%`);
+    expect(exercicio(md, 1)).toContain(`6 × 3 = **${6 * 3}** convites`);
+    expect(exercicio(md, 6)).toContain(`120 ÷ 0,6 = **${Math.round(120 / 0.6)}** inscrições`);
+    expect(exercicio(md, 6)).toContain(`**${Math.round(120 / 0.6) - 120}** ficam sem lugar`);
+  });
+});
+
+describe("Uma estante com olhar crítico", () => {
+  const md = ler("estante-com-olhar-critico");
+
+  it("as 17 fichas têm as quatro partes, e só uma obra foi lida inteira", () => {
+    const fichas = [
+      ...md.matchAll(/^### (.+)\nDe (.+)\.\n\n- \*\*Ideia:\*\* .+\n- \*\*Use:\*\* .+\n- \*\*Cuidado:\*\* .+\n- \*\*Lido:\*\* (.+)$/gm),
+    ];
+    expect(fichas).toHaveLength(17);
+    expect(md.match(/^## Prateleira: /gm)).toHaveLength(5);
+    expect(md.match(/^De .+\.$/gm)).toHaveLength(17);
+    expect(fichas.filter((f) => /inteir/.test(f[3]!))).toHaveLength(1);
+    expect(md).toContain("**Só uma das 17 obras foi lida inteira.**");
+    expect(exercicio(md, 3)).toContain("*Casais inteligentes enriquecem juntos*: a ideia dele");
+    const titulos = fichas.map((f) => f[1]);
+    for (const citado of ["O poder do hábito", "Casais inteligentes enriquecem juntos", "Como organizar sua vida financeira"]) {
+      expect(titulos).toContain(citado);
+      expect(md).toContain(`*${citado}*`);
+    }
+  });
+
+  it("os dias de leitura, o domínio público e os outros exercícios de conta", () => {
+    const saidas: string[] = [];
+    const js = blocos(md, "js")[0]!;
+    const dias = new Function("console", `${js};return diasDeLeitura;`)({ log: (x: number) => saidas.push(String(x)) }) as (
+      p: number,
+      m: number,
+      d: number,
+    ) => number;
+    expect([...js.matchAll(/\/\/ (\d+)$/gm)].map((x) => x[1])).toEqual(saidas);
+    expect(saidas).toHaveLength(2);
+    expect(md).toContain(`20 minutos por dia, são **${dias(300, 2, 20)} dias**`);
+    expect(dias(301, 2, 20)).toBe(31);
+    const d = dias(240, 1.5, 20);
+    expect(exercicio(md, 1)).toContain(`360 ÷ 20 = **${d} dias**`);
+    /* De segunda a sexta, começando no dia 1, uma segunda. */
+    let calendario = 0;
+    for (let lidos = 0; lidos < d;) if ((++calendario - 1) % 7 < 5) lidos++;
+    const semana = ["segunda", "terça", "quarta", "quinta", "sexta"][(calendario - 1) % 7];
+    expect([semana, Math.ceil(calendario / 7)]).toEqual(["quarta", 4]);
+    expect(exercicio(md, 2)).toContain(`**${semana}-feira da quarta semana**, no ${calendario}º dia`);
+    const prazo = Number(/a regra geral é de \*\*(\d+) anos\*\*/.exec(md)![1]);
+    expect(prazo).toBe(70);
+    expect(exercicio(md, 6)).toContain(`Os ${prazo} anos contam de 1º de janeiro de ${1957 + 1}`);
+    const livreEm = (morte: number) => morte + 1 + prazo;
+    expect(exercicio(md, 6)).toContain(`**1º de janeiro de ${livreEm(1957)}**`);
+    expect(livreEm(1885)).toBeLessThan(2027);
+    const machado = Number(/Machado de Assis morreu em (\d{4})/.exec(md)![1]);
+    expect(machado).toBe(1908);
+    /* "Livre há décadas": pelo menos duas. */
+    expect(2027 - livreEm(machado)).toBeGreaterThanOrEqual(20);
+    expect(exercicio(md, 7)).toMatch(/\n\*\*Não\.\*\* O romance está em domínio público/);
+    expect(exercicio(md, 7)).toContain("pelo artigo 14, não pode impedir **outra** tradução");
+    expect(exercicio(md, 9)).toContain(`3 ÷ 12 = **${(3 / 12) * 100}%**`);
   });
 });
 

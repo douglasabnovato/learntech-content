@@ -26,9 +26,9 @@ tem solução, e ela é **uma só** módulo o produto deles.
 ## A tabela mostra por quê
 Módulos 3 e 7. Em cada casa, o número de 0 a 20 com aqueles restos:
 
-| \ | 0 (mod 7) | 1 | 2 | 3 | 4 | 5 | 6 |
+| \ | 0 (mod 7) | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|---|
-| **0 (mod 3)** | 0 | 15 | 9 | 3 | 18 | 12 | 6 |
+| **0 (mod 3)** | 0 | 15 | 9 | 3 | 18 | 12 | 6 |
 | **1** | 7 | 1 | 16 | 10 | 4 | 19 | 13 |
 | **2** | 14 | 8 | 2 | 17 | 11 | 5 | 20 |
 

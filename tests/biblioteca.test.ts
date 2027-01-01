@@ -37,8 +37,8 @@ const doMarkdown = (md: string) =>
   );
 
 describe("Biblioteca", () => {
-  it("tem 52 leituras e 9 projetos, em 7 temas, cada um com exercícios respondidos e algo para fazer hoje", () => {
-    expect(b.temas.map((t) => t.textos.length)).toEqual([12, 7, 5, 2, 12, 14, 9]);
+  it("tem 58 leituras e 9 projetos, em 7 temas, cada um com exercícios respondidos e algo para fazer hoje", () => {
+    expect(b.temas.map((t) => t.textos.length)).toEqual([12, 7, 5, 3, 16, 15, 9]);
     for (const t of b.textos) {
       expect(t.respostas, t.slug).toBeGreaterThanOrEqual(8);
       expect(t.titulos.filter((x) => /^\d+\. /.test(x.texto) && x.n === 3).length, t.slug).toBe(t.respostas);
@@ -123,7 +123,7 @@ describe("Biblioteca", () => {
 
   it("os endereços do sitemap são os das páginas", () => {
     const enderecos = enderecosDaBiblioteca(b);
-    expect(enderecos).toHaveLength(62);
+    expect(enderecos).toHaveLength(68);
     expect(paginas.map((p) => `${BASE}/${p.arquivo}`.replace(/\/index\.html$/, ""))).toEqual(enderecos);
     for (const e of enderecos)
       expect(porArquivo.get(`${e}/index.html`.slice(BASE.length + 1))).toContain(`href="https://learn-tech-pied.vercel.app${e}" />`);
