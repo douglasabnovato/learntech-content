@@ -150,6 +150,11 @@
           "slug": "ux-e-usabilidade-em-mobile-e-web",
           "nome": "UX e usabilidade em mobile e web",
           "resumo": "Desenhar para quem está no ônibus, com uma mão e pouco sinal: a tela de marcar consulta."
+        },
+        {
+          "slug": "manual-de-marca-em-duas-paginas",
+          "nome": "Um manual de marca em duas páginas",
+          "resumo": "Sete regras para um projeto pequeno, e um código que confere se as cores dão para ler."
         }
       ]
     },
@@ -215,6 +220,26 @@
           "slug": "tendencia-de-tecnologia",
           "nome": "Tendência de tecnologia",
           "resumo": "Como testar uma previsão com pouco dinheiro antes de gastar muito com ela."
+        },
+        {
+          "slug": "telas-salvas-em-20-minutos",
+          "nome": "Telas salvas: 20 minutos por semana",
+          "resumo": "Uma pergunta, cinco tipos e um prazo para esvaziar a pilha de vagas, dicas e cursos salvos."
+        },
+        {
+          "slug": "comparar-estagio-bolsa-e-hackathon",
+          "nome": "Estágio, bolsa e hackathon",
+          "resumo": "As etapas, a troca e o tempo: uma conta para comparar programas e o que a Lei do Estágio garante."
+        },
+        {
+          "slug": "ideia-de-negocio-em-uma-semana",
+          "nome": "Uma ideia de negócio em uma semana",
+          "resumo": "Sete dias, da pergunta à apresentação: cinco conversas antes da primeira tela do aplicativo."
+        },
+        {
+          "slug": "embaixadores-de-um-evento",
+          "nome": "Embaixadores de um evento",
+          "resumo": "Quem leva o convite até outros grupos: o texto pronto, um lembrete só e a conta de quem veio."
         }
       ]
     },
@@ -290,6 +315,11 @@
           "slug": "programa-longo-para-mudar-de-carreira",
           "nome": "Um programa longo para mudar de carreira",
           "resumo": "Regra de conclusão, datas e horas: o que olhar antes de entrar num programa de meses, e o que aproveitar dele."
+        },
+        {
+          "slug": "estante-com-olhar-critico",
+          "nome": "Uma estante com olhar crítico",
+          "resumo": "Dezessete livros em fichas que dizem a ideia, um uso, um cuidado e quanto foi lido de cada um."
         }
       ]
     },

@@ -75,20 +75,37 @@ Quem chama a função envia a mensagem e põe o nome dela em `enviadas`. É essa
 5. Só importe quem **permitiu** o contato, e registre quando.
 
 ```js
+const dataReal = (texto) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) return false;
+  const d = new Date(texto);
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(texto);
+};
+
+function motivoParaRecusar(codigo, permitiu, data, hoje) {
+  if (!codigo) return 'sem código';
+  if (permitiu !== 'sim') return 'não permitiu';
+  if (data && !dataReal(data)) return 'data fora do formato 2027-01-31';
+  if (data > hoje) return 'data no futuro';
+  return null;
+}
+
 function importar(base, linhas, hoje) {
-  const conta = { lidas: 0, novas: 0, atualizadas: 0, recusadas: 0 };
+  const conta = { lidas: 0, novas: 0, atualizadas: 0, recusadas: [] };
   for (const l of linhas) {
     conta.lidas++;
     const codigo = l.codigo.trim();
-    if (!codigo || l.permitiu !== 'sim') {
-      conta.recusadas++;
+    const data = (l.permitiuEm ?? '').trim();
+    const motivo = motivoParaRecusar(codigo, l.permitiu, data, hoje);
+    if (motivo) {
+      conta.recusadas.push({ linha: conta.lidas, motivo });
       continue;
     }
     const antes = base.get(codigo);
     if (antes) conta.atualizadas++;
     else conta.novas++;
-    const permitiuEm = l.permitiuEm || antes?.permitiuEm || hoje;
-    base.set(codigo, { ...antes, nome: l.nome.trim(), permitiuEm });
+    const permitiuEm = [antes?.permitiuEm, data].filter(Boolean).sort().at(-1);
+    const importadoEm = antes?.importadoEm ?? hoje;
+    base.set(codigo, { ...antes, nome: l.nome.trim(), permitiuEm, importadoEm });
   }
   return conta;
 }
@@ -96,7 +113,11 @@ function importar(base, linhas, hoje) {
 
 O `...antes` guarda o que já se sabia. Sem ele, quem saiu da lista voltaria a receber mensagens só porque estava na planilha.
 
-O `permitiuEm` é a data em que a pessoa aceitou. Se a planilha não traz essa data, fica a que a base já tinha. Se nenhuma das duas tem, fica o dia da importação, que só prova que o aceite veio **até ali**: peça a data a quem montou a planilha. O que mais guardar está em [LGPD nas comunicações de CRM](/blog/lgpd-nas-comunicacoes-de-crm).
+O `permitiuEm` é a data em que a pessoa aceitou. Se a planilha e a base trazem datas diferentes, fica **a mais nova**: uma planilha antiga não apaga um aceite recente. Se nenhuma das duas tem a data, o campo fica vazio. O `importadoEm` guarda o dia da **primeira** importação e só prova que o aceite veio **até ali**: peça a data a quem montou a planilha.
+
+A data precisa vir como `2027-01-31`, com o ano primeiro. **Uma linha com `31/12/2020`, o jeito mais comum numa planilha brasileira, é recusada inteira, com o motivo:** escreva `2020-12-31` na planilha e importe de novo. Também são recusados um dia que não existe, como `2027-02-30`, e uma data no futuro. Sem essa conferência, `31/12/2020` venceria `2027-01-15`, porque o código compara letra por letra, e "3" vem depois de "2". Cada recusada diz o número da linha, contando a partir da primeira linha de dados.
+
+Quem saiu da lista continua fora, mesmo com uma data nova: para voltar, a própria pessoa precisa pedir. O que mais guardar está em [LGPD nas comunicações de CRM](/blog/lgpd-nas-comunicacoes-de-crm).
 
 ## O que medir
 Abertura é um número fraco: há programas de e-mail que carregam as imagens sozinhos. Prefira o que importa ao objetivo. No exemplo, é a presença na aula. Compare com um grupo que não recebeu o lembrete.
